@@ -491,6 +491,39 @@ const setIntegrationData = async () => {
 
 This method allows you to connect user identities across different analytics and marketing platforms.
 
+## Meta Anonymous ID
+
+If your app also has the Meta (Facebook) SDK, update to `rn-linkrunner` 4.2.0. Linkrunner reads the Meta SDK's anonymous ID automatically and sends it with your events, and the Linkrunner backend passes it to Meta as `anon_id`. Meta then matches those events to the same device it already knows from its own SDK. There is no code for you to write.
+
+No set-up order is required. Linkrunner and the Meta SDK can start in either order, and if the Meta SDK only starts later, for example after a consent prompt, the ID is picked up on the next event. In apps without the Meta SDK nothing is read and nothing extra is sent.
+
+<Note>
+
+Finish the setup by removing your own Meta `logEvent` calls for the events you already send through Linkrunner, so each event reaches Meta from one source instead of two.
+
+</Note>
+
+**For a privacy review:** Linkrunner reads a single value, the Meta SDK's anonymous app ID. The Meta SDK creates it on the device, it is scoped to your app, and Linkrunner sends it only to Meta. Linkrunner creates no ID of its own and never writes to the Meta SDK's storage. Supported on Android and iOS.
+
+### Turning it off
+
+Add the opt-out flag to each native project:
+
+```xml
+<!-- android/app/src/main/AndroidManifest.xml, inside <application> -->
+<meta-data
+    android:name="io.linkrunner.sdk.MetaAnonymousIdCollectionEnabled"
+    android:value="false" />
+```
+
+```xml
+<!-- ios/<YourApp>/Info.plist -->
+<key>LinkrunnerMetaAnonymousIdCollectionEnabled</key>
+<false/>
+```
+
+With the flag set, the SDK makes no lookup and sends no `meta_anonymous_id`.
+
 ## Revenue Tracking
 
 <Note>
@@ -569,11 +602,15 @@ How `trackEvent` decides:
 Linkrunner keeps one payment per `paymentId`, event name, and status, so a retry with the same values is recorded once. See [Payment status](/sdk/track-payments#payment-status) for a full lifecycle example.
 
 <Note>
-    The event name is stored exactly as you send it. If you used one of the old payment types, pass it in uppercase exactly as before, such as `FIRST_PAYMENT` or `DEFAULT`, so your existing mappings and reports keep working. A different spelling such as `first_payment` is a new payment type. Any other name, such as `purchase`, is also stored as sent, and you need to add a mapping for it in the dashboard before it reaches ad networks.
+
+The event name is stored exactly as you send it. If you used one of the old payment types, pass it in uppercase exactly as before, such as `FIRST_PAYMENT` or `DEFAULT`, so your existing mappings and reports keep working. A different spelling such as `first_payment` is a new payment type. Any other name, such as `purchase`, is also stored as sent, and you need to add a mapping for it in the dashboard before it reaches ad networks.
+
 </Note>
 
 <Note>
-    `capturePayment` and `removePayment` are deprecated. They still work in 4.0.0 and show a deprecation warning, and they will be removed in a future major version. Use `trackEvent` with the payment keys instead. Apps on `rn-linkrunner` 3.x keep working unchanged. To move, see [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
+`capturePayment` and `removePayment` are deprecated. They still work in 4.0.0 and show a deprecation warning, and they will be removed in a future major version. Use `trackEvent` with the payment keys instead. Apps on `rn-linkrunner` 3.x keep working unchanged. To move, see [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
 </Note>
 
 ## Ecommerce Events
@@ -693,7 +730,7 @@ Track custom events in your app:
 const trackEvent = async () => {
     await linkrunner.trackEvent(
         "purchase_initiated", // Event name
-        { product_id: "12345", category: "electronics" }, // Optional: Event data
+        { product_id: "12345", category: "electronics" }, // Optional: event parameters
         "order_12345" // Optional: Your own unique event identifier (string or number)
     );
 };
@@ -702,8 +739,20 @@ const trackEvent = async () => {
 #### Parameters for `linkrunner.trackEvent`
 
 - `eventName`: string (required) - Name of the event to track
-- `eventData`: object (optional) - Key-value pairs for additional event data, including Meta ecommerce properties. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
+- `eventData`: object (optional) - [Event parameters](/features/event-parameters): key-value pairs that describe the event, including the Meta and Google ecommerce keys. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
 - `eventId`: string | number (optional) - Your own unique identifier for the event, useful for deduplication and correlating with your backend
+
+### Event parameters
+
+Put details that change from one event to the next, such as a plan or a product category, in `eventData` instead of creating one event per variant. Track `purchase` with a `plan` parameter, not `purchase_gold` and `purchase_silver`. You can then filter and break down the event by each parameter in the dashboard. See [Event parameters](/features/event-parameters) for value types, limits, and reserved keys.
+
+```javascript
+await linkrunner.trackEvent("purchase", {
+    plan: "gold",
+    billing_period: "yearly",
+    is_trial: false,
+});
+```
 
 ### Revenue Sharing with Ad Networks
 
@@ -749,6 +798,40 @@ linkrunner.enablePIIHashing(true);
 ```
 
 When PII hashing is enabled, sensitive user data like name, email, and phone number are hashed using SHA-256 before being sent to Linkrunner servers.
+
+## Privacy mode
+
+Use privacy mode for apps directed at children. It stops the native SDKs from collecting any device-level identifier. On Android: no Google Advertising ID, App Set ID or Android ID, no local IP address, no carrier name and no Meta install referrer. On iOS: no IDFA, no ATT prompt, no IDFV, no Google on-device conversion value, no user-assigned device name and no SKAdNetwork conversion values. Only the SDK's install instance ID identifies the install.
+
+It needs native Android SDK 5.1.0 and iOS SDK 5.1.0. Use `rn-linkrunner` 4.1.0 or later.
+
+Pass `true` as the sixth argument of `init`, after `debug`:
+
+```javascript
+await linkrunner.init(
+    "YOUR_PROJECT_TOKEN",
+    undefined, // secretKey
+    undefined, // keyId
+    false, // disableIdfa
+    false, // debug
+    true // privacyMode
+);
+```
+
+The SDK saves the setting. `true` stays on across launches until you call `init` with `privacyMode` set to `false`. If you leave the argument out, the SDK keeps the saved value.
+
+When privacy mode is on:
+
+- On iOS, skip the `NSUserTrackingUsageDescription` key in [Step 2](#step-2-ios-configuration) and the SKAdNetwork keys in [Step 3](#step-3-skadnetwork-configuration).
+- On Android, [remove the `AD_ID` permission](/sdk/android#removing-ad_id-permission) from your manifest, because the SDK still declares it.
+
+In Expo, also set `privacyMode` in the config plugin. See [Privacy mode in Expo](/sdk/expo#privacy-mode).
+
+For everything privacy mode removes, what is still sent, and how it changes your store privacy answers, see [Privacy mode](/sdk/data-collection#privacy-mode).
+
+## Privacy manifest (iOS)
+
+`rn-linkrunner` 4.3.1 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
@@ -949,6 +1032,12 @@ const initializeAPNsToken = async () => {
 | [`linkrunner.enableTCFConsentCollection`](/sdk/react-native#tcf-consent-collection) | Optional | iOS consent configuration | On every launch before `init`, if you opt into TCF consent collection |
 | [`linkrunner.getPackageVersion`](/sdk/react-native#sdk-package-version) | Optional | Diagnostics | When you need the installed SDK package version |
 
+<Note>
+
+**Publishing to Google Play or the App Store?** See [Data the SDK collects](/sdk/data-collection) for what the SDK sends and the answers for the Play Data safety form and Apple's App Privacy questions.
+
+</Note>
+
 ## Next Steps
 
 <CardGroup :cols="2">
@@ -962,6 +1051,12 @@ Validate your setup end-to-end
 <Card title="Set Up Deep Linking" icon="link" href="/features/deep-linking-setup">
 
 Configure deep links for your app
+
+</Card>
+
+<Card title="Check Your Android Build" icon="shield-check" href="/testing/sdk-health">
+
+Get a report with fixes
 
 </Card>
 

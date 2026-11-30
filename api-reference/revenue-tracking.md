@@ -7,6 +7,14 @@ description: "Documentation for Linkrunner Revenue Tracking API"
 
 <p class="vp-lead">Documentation for Linkrunner Revenue Tracking API</p>
 
+<Badge type="warning" text="Deprecated for app payments" />
+
+<Warning>
+
+`POST /capture-payment` is deprecated for app payments. It keeps working for existing integrations, but new integrations should send app payments through `/capture-event`. Website payments still use `/capture-payment`, see [Website payments](#website-payments). See [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
+</Warning>
+
 <Note>
 
 Revenue is stored for all users, including organic ones. Payments from users with no matching click are stored without campaign attribution. Each request must identify the user with `user_id` or `install_instance_id`. You can verify your events are being captured on the [Events](https://dashboard.linkrunner.io/dashboard/events) page.
@@ -51,7 +59,11 @@ POST: /capture-event
   "amount": 250.96,
   "payment_id": "ORD-12345",
   "currency": "USD",
-  "user_id": "user_12345"
+  "user_id": "user_12345",
+  "event_data": {
+    "plan": "gold",
+    "billing_period": "yearly"
+  }
 }
 ```
 
@@ -64,7 +76,7 @@ POST: /capture-event
 | status | string | **Optional**. Defaults to `PAYMENT_COMPLETED` |
 | user_id | string | **Required** unless `install_instance_id` is sent. Links the payment to your user. The SDKs always send it with a payment, so send it whenever you have it |
 | install_instance_id | string | **Required** unless `user_id` is sent. Linkrunner's ID for the install |
-| event_data | object | **Optional**. Additional data, such as ecommerce fields |
+| event_data | object | **Optional**. [Event parameters](/features/event-parameters) for the payment, such as `plan`, and ecommerce fields. You can filter and break down payments by them in the dashboard |
 | client_ip_address | string | **Optional**. See [End-user IP address](#end-user-ip-address) |
 
 Send `amount`, `payment_id`, and `currency` together. If you send none of them, or only one or two, the request is stored as a custom event, not a payment. An `amount` inside `event_data` does not make the event a payment.
@@ -92,10 +104,6 @@ These calls come from your server, so Linkrunner never sends your server's IP to
 1. **200** Payment captured. The response is the same as for a [custom event](/api-reference/event-capture#sample-response), including `processing_id`
 2. **400** Missing fields, or all three payment fields were sent but one is invalid
 3. **401** Invalid server key
-
-<Note>
-  `POST /capture-payment` is deprecated for app payments. It keeps working for existing integrations, but new integrations should send app payments through `/capture-event`. Website payments still use `/capture-payment`, see [Website payments](#website-payments). See [Migrate payments to in-app events](/sdk/migrate-to-track-event).
-</Note>
 
 ## Website payments
 
@@ -130,7 +138,7 @@ If you are tracking `Purchase` events to sync with Meta Catalog Sales, **you mus
 
 _Note: Any payment you send should be mapped with **Purchase** for Commerce Event Manager. For example, map **purchase_completed** with **Purchase**._
 
-While you can include any custom attributes in the `event_data` object, Meta requires specific fields for ecommerce events to correctly attribute catalog sales. Your `event_data` object should include the following fields:
+While you can include any event parameters in the `event_data` object, Meta requires specific fields for ecommerce events to correctly attribute catalog sales. Your `event_data` object should include the following fields:
 
 For comprehensive details on each field requirement, refer to our [Meta Commerce Manager](/ecommerce-manager/meta-commerce-manager#understanding-event_data) documentation.
 

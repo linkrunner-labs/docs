@@ -11,6 +11,12 @@ description: "Check whether each conversion reached your endpoint, and what your
 
 Open it from the left sidebar in the affiliate dashboard, or go straight to it: [dashboard.linkrunner.io/affiliate/postback-logs](https://dashboard.linkrunner.io/affiliate/postback-logs).
 
+<Note>
+
+This link is for **affiliate accounts**. If you are signed in to a customer (app) account, it opens your app's dashboard instead.
+
+</Note>
+
 The log shows one customer at a time. Switch customers with the project picker at the top of the sidebar.
 
 <Info>
@@ -41,6 +47,18 @@ The other columns:
 | **Latency**   | How long your endpoint took to answer the last attempt.                                        |
 
 Click **Clear filters** to go back to the full log.
+
+## App and web postbacks
+
+When the customer has connected you for app and web campaigns, the log opens on **App**, with your installs and in-app events. Pick **Web** to see your website conversions. The totals, the pages and the **All events** list follow the side you pick. If you are connected for one kind only, there is no switch and the log shows everything.
+
+![Postback Logs on the Web side, with the Web option marked](/images/affiliate-partners/postback-logs-web.webp)
+
+A website conversion shows the web campaign it came from under **Campaign**. It has no app install, so its expanded row shows **Source: Web conversion** instead of an install instance ID. See [Web Campaigns for affiliate partners](/affiliate-partners/web-campaigns).
+
+## Export the log
+
+Click the download icon at the end of the filters to get the log as a CSV file, emailed to you. The file holds the postbacks that match the current status filter, search and date range, and the App or Web side you are on.
 
 ## Statuses
 
@@ -87,7 +105,7 @@ Click a **Rejected (fraud)** row to see the notice Linkrunner sent.
 - **Attempt.** There is only one. Linkrunner never retries a rejected conversion, whatever your endpoint answers.
 - **Request sent.** Your rejection postback URL, with the reason codes filled in. Scroll the box to read the whole URL. See [Reason codes](/affiliate-partners/postbacks#reason-codes) for what the codes mean.
 
-A **Withheld (fraud)** row has no request. Linkrunner did not call your endpoint, because you have not added a rejection postback URL for that kind of conversion. Add one under **Settings → Postback URLs → Rejection postbacks** to receive them. See [Rejected conversions](/affiliate-partners/postbacks#rejected-conversions).
+A **Withheld (fraud)** row has no request. Linkrunner did not call your endpoint, because you have not added a rejection postback URL for that kind of conversion. Add one in **Settings → Postback URLs**, under **If we reject an app conversion as fraud** to receive them. See [Rejected conversions](/affiliate-partners/postbacks#rejected-conversions).
 
 ## Troubleshooting
 
