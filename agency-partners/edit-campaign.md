@@ -28,7 +28,7 @@ Sign in to [Linkrunner Dashboard](https://dashboard.linkrunner.io) and pick the 
 
 <Step title="Open the campaign">
 
-Open **All Campaigns** and click the campaign row.
+Open [**All Campaigns**](https://dashboard.linkrunner.io/dashboard/campaigns) and click the campaign row.
 
 </Step>
 
@@ -82,7 +82,7 @@ Click **Update**. You see **Campaign updated successfully**.
 
 <Accordion title="&quot;You can't make this change&quot;" description="The customer has not let your agency edit this campaign.">
 
-Either **App campaigns → Edit** is off for your agency, or the campaign is outside the networks or campaigns the customer shares with you. Ask the customer to check your agency's access in **Settings → Members**. See [Control agency access](/agency-partners/control-agency-access).
+Either **App campaigns → Edit** is off for your agency, or the campaign is outside the networks or campaigns the customer shares with you. Ask the customer to check your agency's access in [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members). See [Control agency access](/agency-partners/control-agency-access).
 
 </Accordion>
 
