@@ -15,7 +15,9 @@ Linkrunner AI answers from the **Linkrunner Support** WhatsApp number, the same 
 - **Your team's WhatsApp group with Linkrunner.** Once the Linkrunner team turns it on for your group, tag Linkrunner Support with a question and everyone in the group sees the answer.
 
 <Note>
-After you connect your number, Linkrunner AI answers every message you send to Linkrunner Support in a direct chat. To reach a person on our team, write in your team's WhatsApp group with us without tagging the number, or email [support@linkrunner.io](mailto:support@linkrunner.io).
+
+After you connect your number, Linkrunner AI answers every message you send to Linkrunner Support in a direct chat. To reach a person on our team, write in your team's WhatsApp group with us without tagging the number, or email <support@linkrunner.io>.
+
 </Note>
 
 ## Connect your number
