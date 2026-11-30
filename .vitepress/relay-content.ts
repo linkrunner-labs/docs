@@ -311,6 +311,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/features/events-tab": { title: "Events" },
   "/features/event-parameters": { title: "Event parameters" },
   "/features/data-export": { title: "Export data as CSV", label: "Export data" },
+  "/features/reports": { title: "Send reports by email, Slack and WhatsApp", label: "Scheduled reports" },
 
   "/features/uninstall-tracking": { title: "Track uninstalls" },
   "/features/retention": { title: "How retention is counted", label: "Retention" },
