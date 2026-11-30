@@ -285,6 +285,22 @@ const trackPurchase = async () => {
 
 Only `PAYMENT_COMPLETED` counts as revenue and is sent to ad networks. Plain strings such as `"PAYMENT_COMPLETED"` also work for `status`.
 
+### Event parameters
+
+Put details that change from one event to the next, such as a plan or a product category, in the event's parameters instead of creating one event per variant. Track `purchase` with a `plan` parameter, not `purchase_gold` and `purchase_silver`:
+
+```javascript
+import linkrunner from "rn-linkrunner";
+
+await linkrunner.trackEvent("purchase", {
+    plan: "gold",
+    billing_period: "yearly",
+    is_trial: false,
+});
+```
+
+You can then filter and break down the event by each parameter in the dashboard. See [Event parameters](/features/event-parameters) for value types, limits, and reserved keys.
+
 ## Privacy mode
 
 Use privacy mode for apps directed at children. It stops the native SDKs from collecting any device-level identifier, such as the advertising IDs, Android ID and IDFV, and the SDK never shows the ATT prompt. Only the SDK's install instance ID identifies the install. It needs native Android SDK 5.1.0 and iOS SDK 5.1.0. Use `expo-linkrunner` 4.1.0 and `rn-linkrunner` 4.1.0 or later.
@@ -326,6 +342,10 @@ await linkrunner.init(
 The plugin option only changes your native project files. The `init` argument is what stops the collection.
 
 For everything privacy mode removes, what is still sent, and how it changes your store privacy answers, see [Privacy mode](/sdk/data-collection#privacy-mode).
+
+## Privacy manifest (iOS)
+
+Included with `rn-linkrunner` 4.3.1 and later. Run prebuild again after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Function Placement Guide
 
@@ -403,6 +423,12 @@ Validate your setup end-to-end
 <Card title="Set Up Deep Linking" icon="link" href="/features/deep-linking-setup">
 
 Configure deep links for your app
+
+</Card>
+
+<Card title="Check Your Android Build" icon="shield-check" href="/testing/sdk-health">
+
+Get a report with fixes
 
 </Card>
 
