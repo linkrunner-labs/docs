@@ -9,7 +9,7 @@ description: "Choose which screens, actions, and data an agency can reach inside
 
 An engaged agency starts with every switch off except **Sign-ups**, which starts on. You decide, per agency, which screens they open, which actions they take, and how much of your project they measure. App campaigns and Web campaigns are set separately, so an agency can run your app installs without seeing your website, or the other way round.
 
-The panel comes to you when you connect an agency, and the sliders icon on their row in **Settings → Members** opens it again whenever you want to change your mind.
+The panel comes to you when you connect an agency, and the sliders icon on their row in [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) opens it again whenever you want to change your mind.
 
 <Info>
 
@@ -19,13 +19,13 @@ Only project admins can change agency access.
 
 ## 1. Open the access panel
 
-Open **Settings → Members**. Agencies appear underneath your people, marked **Agency**. A badge next to it shows which side they work on: **App**, **Web**, or **App + Web**. No badge means they cannot see any campaigns yet.
+Open [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) with your project selected. Agencies appear underneath your people, marked **Agency**. A badge next to it shows which side they work on: **App**, **Web**, or **App + Web**. No badge means they cannot see any campaigns yet.
 
 ![Agency rows in Members, each with an App badge, the sliders icon and the bin icon](/images/agency-partners/members-agency-surface-badges.webp)
 
 Click the sliders icon on the agency's row. The bin next to it ends the engagement. See [Invite an Agency](/agency-partners/invite-an-agency) for that.
 
-The panel also opens by itself the moment you connect an agency from **Integrations → Agencies**, so a new engagement never waits for someone to come back to it. [Invite an Agency](/agency-partners/invite-an-agency) covers that route.
+The panel also opens by itself the moment you connect an agency from [**Integrations → Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies), so a new engagement never waits for someone to come back to it. [Invite an Agency](/agency-partners/invite-an-agency) covers that route.
 
 ## 2. Choose their screens and actions
 
@@ -49,7 +49,7 @@ It does not need **Read** on either side.
 **Attribution windows** lets the agency see and change the click windows of paid networks, such as Meta and Google. It is off by default. It is one switch for App and Web campaigns, and it only works on a side where **Read** is on.
 
 - **Which networks.** Paid networks only. With **Only certain networks** on, only the networks you ticked on that side. With it off, every paid network on that side.
-- **What they can change.** The click window of each of those networks, from **Attribution Windows** in their sidebar. They confirm each change the way you do.
+- **What they can change.** The click window of each of those networks, from [**Attribution Windows**](https://dashboard.linkrunner.io/dashboard/settings/attribution-windows) in their sidebar. They confirm each change the way you do.
 - **What stays with you.** The agency cannot see or change the windows of affiliate partners or agencies, or view-through attribution.
 - **With the switch off.** The agency does not see **Attribution Windows** at all.
 
@@ -58,6 +58,16 @@ It does not need **Read** on either side.
 A window applies to every campaign on that network, yours included, so a change moves how installs are credited across your project.
 
 </Note>
+
+To turn it on:
+
+1. In [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members), click the sliders icon on the agency's row.
+2. Turn on **Attribution windows**.
+3. Click **Save**.
+
+![The agency's row in Members with the sliders icon marked 1](/images/agency-partners/agency-access-open-panel.webp)
+
+![The access panel with the Attribution windows switch turned on and marked 2, and Save marked 3](/images/agency-partners/agency-access-attribution-windows-switch.webp)
 
 See [Attribution Windows](/features/attribution-windows) for what a click window is.
 

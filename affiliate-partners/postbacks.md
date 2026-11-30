@@ -79,14 +79,30 @@ macros before sending traffic to Linkrunner.
 
 ## Send a test postback
 
-Test your Install Postback URL from **Settings → Postback URLs**. Pick a customer at the top of the page first, then click **Test** beside the URL. The test goes to the URL Linkrunner would use for that customer's installs, with the macros filled in. Choose **With a real click** or **Quick check without a click**.
+Test your Install Postback URL from [**Settings → Postback URLs**](https://dashboard.linkrunner.io/affiliate/settings?tab=postbacks) in your affiliate dashboard. The test goes to the URL Linkrunner would use for that customer's installs, with the macros filled in.
+
+1. Pick the customer in the project picker at the top of the sidebar.
+2. Click **Install Postback URL**.
+3. Click **Test**.
+4. Choose **With a real click** or **Quick check without a click**.
+
+![Postback URLs in the affiliate dashboard, with the project picker marked 1 and Install Postback URL marked 2](/images/affiliate-partners/test-postback-open-install-url.webp)
+
+![The Install Postback URL window with the Test button marked 3](/images/affiliate-partners/test-postback-test-button.webp)
+
+![The Test your install postback window with both test options marked 4](/images/affiliate-partners/test-postback-choose-test.webp)
 
 ### With a real click
 
 **With a real click** sends the install postback for a click you make yourself, so your tracker shows a conversion on your own click.
 
-1. Open one of your tracking links for that customer in the same browser as the dashboard. It is fine if it goes on to the app store.
-2. Come back to the dashboard. Linkrunner finds your click from the last 10 minutes, and you send the install postback for it.
+1. Click **Open** beside one of your tracking links for that customer. It opens in a new tab of the same browser. It is fine if it goes on to the app store.
+2. Come back to the dashboard tab. Linkrunner finds your click from the last 10 minutes. If you opened your link just before, pick your click from the list.
+3. Click **Send install postback**.
+
+![The Test end to end window with a tracking link's Open button marked 1 and the found click marked 2](/images/affiliate-partners/test-postback-real-click-open-link.webp)
+
+![The chosen click with its click ID, and the Send install postback button marked 3](/images/affiliate-partners/test-postback-real-click-send.webp)
 
 A click from a desktop browser has no platform, so `{platform}` is empty in this test. A click from an Android or iOS phone fills it in.
 
@@ -94,9 +110,21 @@ If Linkrunner only finds clicks from another network, for example when you use a
 
 ### Quick check without a click
 
-**Quick check without a click** sends one install postback with a click ID that starts with `lr_test_`, so it cannot match a real click in your tracker. You see what your server answered, including the start of its reply. Search your tracker for the click ID shown.
+**Quick check without a click** sends one install postback with a click ID that starts with `lr_test_`, so it cannot match a real click in your tracker.
 
-In **Event Mapping**, the paper plane button on an in-app event's row runs a quick check for that event. On the install row it offers the same two tests as Settings.
+1. Click **Continue**. Linkrunner sends the postback and shows what your server answered, including the start of its reply.
+2. Search your tracker for the click ID shown.
+
+![The Send a test install postback window with the Continue button marked 1](/images/affiliate-partners/test-postback-quick-check-continue.webp)
+
+![A delivered quick check showing the server's 200 OK answer, with the lr_test_ click ID to search for marked 2](/images/affiliate-partners/test-postback-quick-check-result.webp)
+
+### Test an in-app event
+
+1. Open [**Event Mapping**](https://dashboard.linkrunner.io/affiliate/event-mapping) in your affiliate dashboard, with the customer picked in the project picker.
+2. Click the paper plane button on the event's row. It runs a quick check for that event. On the install row it offers the same two tests as Settings.
+
+![Event Mapping in the affiliate dashboard, with Event Mapping in the sidebar marked 1 and the paper plane button on the purchase row marked 2](/images/affiliate-partners/event-mapping-test-button.webp)
 
 ### Limits
 

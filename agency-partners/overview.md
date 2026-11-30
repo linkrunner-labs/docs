@@ -18,7 +18,7 @@ You get one workspace, no matter how many Linkrunner customers you work with. Ea
 There are two ways in:
 
 - **Sign up yourself** at [Agency Partner Sign Up](https://dashboard.linkrunner.io/agency/signup). See [Create an agency account](/agency-partners/sign-up).
-- **Accept a customer's invitation.** A customer invites you from **Settings → Members → Invite Agency**, and their email is your starting point. See [Set up your agency workspace](/agency-partners/accept-invitation).
+- **Accept a customer's invitation.** A customer invites you from [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) **→ Invite Agency**, and their email is your starting point. See [Set up your agency workspace](/agency-partners/accept-invitation).
 
 ```
 You sign up, or a customer invites you
@@ -44,7 +44,7 @@ Each customer decides what their engagement gives you, so the answer differs fro
 
 Campaigns you create are always attributed to your agency. Campaigns the customer credits to your agency are yours to see too. Whether you also see the customer's other campaigns, and those of their other partners, is a setting they control.
 
-A screen a customer has not granted you says so when you open it, rather than showing an empty page. Ask them to change it from **Settings → Members**, on your agency's row. See [Control agency access](/agency-partners/control-agency-access) for what they can choose.
+A screen a customer has not granted you says so when you open it, rather than showing an empty page. Ask them to change it from [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members), on your agency's row. See [Control agency access](/agency-partners/control-agency-access) for what they can choose.
 
 ## Next steps
 
