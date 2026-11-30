@@ -9,10 +9,14 @@ description: "Message Linkrunner AI on WhatsApp to ask about your installs, camp
 
 Get the same answers as Ask AI in the dashboard without opening it. Send a question from your phone, for example while you are in a meeting or away from your desk, and Linkrunner AI replies in the same chat.
 
-You can use it in two ways:
+Linkrunner AI answers from the **Linkrunner Support** WhatsApp number, the same number our team uses to help you. You can use it in two ways:
 
-- **Direct chat.** Message Linkrunner AI yourself. This is the main way to use it, and you connect your number once.
-- **Your team's WhatsApp group with Linkrunner.** Tag Linkrunner AI in the group your team already shares with us, and everyone in the group sees the answer.
+- **Direct chat.** Once you connect your number, message Linkrunner Support with a question and Linkrunner AI answers. This is the main way to use it.
+- **Your team's WhatsApp group with Linkrunner.** Once the Linkrunner team turns it on for your group, tag Linkrunner Support with a question and everyone in the group sees the answer.
+
+<Note>
+After you connect your number, Linkrunner AI answers every message you send to Linkrunner Support in a direct chat. To reach a person on our team, write in your team's WhatsApp group with us without tagging the number, or email [support@linkrunner.io](mailto:support@linkrunner.io).
+</Note>
 
 ## Connect your number
 
@@ -22,7 +26,7 @@ Connect your WhatsApp number once. It takes about 10 seconds. Your number is sho
 
 <Step title="Start in the dashboard">
 
-Open **Settings → MCP → WhatsApp** in the [dashboard](https://dashboard.linkrunner.io/dashboard/settings/mcp) and tap **Connect WhatsApp**. If you message Linkrunner AI first, it sends you a link to the same screen.
+Open **Settings → MCP → WhatsApp** in the [dashboard](https://dashboard.linkrunner.io/dashboard/settings/mcp) and tap **Connect WhatsApp**.
 
 ![The Linkrunner on WhatsApp section in Settings, MCP, with the Connect WhatsApp button](/images/whatsapp-ask-ai/settings-not-connected.webp)
 
@@ -91,8 +95,10 @@ If you have more than one project, direct chats answer about the project you cho
 
 If your team has a WhatsApp group with Linkrunner, Linkrunner AI can answer there too.
 
-1. The Linkrunner team adds the Linkrunner AI number to your group and turns it on for your project. Ask your Linkrunner contact to set this up.
-2. In the group, tag **Linkrunner AI** with your question, or reply to one of its answers to follow up.
+1. Ask your Linkrunner contact to turn on Linkrunner AI for your group and project. The Linkrunner Support number is usually already in your group.
+2. In the group, tag **Linkrunner Support** with your question, or reply to one of its answers to follow up.
+
+Once it is on, tagging Linkrunner Support in that group asks Linkrunner AI. To ask our team instead, write in the group without tagging the number.
 
 Everyone in the group sees the answers, so people can build on each other's questions. Answers in a group cover only the project the group is set up for, and never personal chats or memory.
 
@@ -111,7 +117,7 @@ You also need to have connected your number first. If you have not, Linkrunner A
 - **Your own access.** Every question runs as your Linkrunner account, so you can only get answers about projects you can already open.
 - **Codes in groups are cancelled.** If the connect message is posted in a WhatsApp group, Linkrunner AI cancels it and asks you to get a new one, because everyone in the group could see it. Send your code in a direct chat only.
 - **Numbers expire.** A number that is not used for 90 days needs to be connected again.
-- **WhatsApp number privacy.** If you have number privacy turned on in WhatsApp, WhatsApp hides your number from us and you cannot connect yet. Turn it off for the chat with Linkrunner AI, or ask from your team's group with us.
+- **WhatsApp number privacy.** If you have number privacy turned on in WhatsApp, WhatsApp hides your number from us and you cannot connect yet. Turn it off for your chat with Linkrunner Support, or ask from your team's group with us.
 
 ## Disconnect or change your project
 
