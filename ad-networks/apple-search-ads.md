@@ -33,11 +33,13 @@ Apple Search Ads attribution is off for new projects. Until you turn it on, Link
 1. Open [Apple Search Ads integration](https://dashboard.linkrunner.io/dashboard/integrations/apple-search-ads) in the Linkrunner dashboard.
 2. In the **Apple Search Ads Attribution** card, switch the toggle to **Enabled**.
 
+![Apple Search Ads integration page in the Linkrunner dashboard, with the Apple Search Ads Attribution toggle at the top and the Add Apple Search Ads Account button above the organization accounts table](/images/apple-search-ads/integration-page.png)
+
 Installs from that point on are checked with Apple. Installs that happened before you turned it on are not re-attributed.
 
 ## 2. Connect your Apple Ads account
 
-1. On the same page, click **Add Apple Search Ads Account**.
+1. On the same page, click **Add Apple Search Ads Account**, above the organization accounts table.
 2. Apple's sign-in page opens in a new tab. Sign in with the Apple ID that has access to your Apple Ads account and allow access.
 3. In **Apple Search Ads Organization Accounts**, select the organizations that run ads for this app. Each row shows the organization's ID, timezone and currency.
 4. Click **Connect**.
