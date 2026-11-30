@@ -19,7 +19,7 @@ The examples on this page use **Acme Finance** (the customer), **Brightline Medi
 
 ## 1. Connect your affiliate partners
 
-Open **Integrations** and scroll to **Affiliate Partners**. Every affiliate on Linkrunner has a card here. Click **Connect** on each one you work with.
+Open [**Integrations → Affiliate Partners**](https://dashboard.linkrunner.io/dashboard/integrations?category=affiliate-partners). Every affiliate on Linkrunner has a card here. Click **Connect** on each one you work with.
 
 ![Nova Rewards and Orbit Ads connected, Zenith Clicks with Connect, under Integrations → Affiliate Partners](/images/agency-partners/affiliates-connected.webp)
 
@@ -33,7 +33,7 @@ Your affiliate is not listed? Click **Suggest Affiliate Partner** at the top of 
 
 ## 2. Engage your agency and let it create campaigns
 
-Scroll down to **Agencies** and click **Connect** on your agency, or **Invite Agency** if they are not on Linkrunner yet. See [Invite an agency](/agency-partners/invite-an-agency).
+Scroll down to [**Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies) and click **Connect** on your agency, or **Invite Agency** if they are not on Linkrunner yet. See [Invite an agency](/agency-partners/invite-an-agency).
 
 ![Brightline Media engaged under Integrations → Agencies](/images/agency-partners/agency-engaged.webp)
 
@@ -47,7 +47,7 @@ The agency does this from their own Linkrunner account. Send them these steps.
 
 <Step title="Open the customer's project">
 
-Sign in to [Linkrunner Dashboard](https://dashboard.linkrunner.io), pick the customer's project from the project picker, open **All Campaigns** and click **Create Link**.
+Sign in to [Linkrunner Dashboard](https://dashboard.linkrunner.io), pick the customer's project from the project picker, open [**All Campaigns**](https://dashboard.linkrunner.io/dashboard/campaigns) and click **Create Link**.
 
 </Step>
 
@@ -124,13 +124,13 @@ The affiliate sees only the campaigns attributed to it, including those the agen
 ## Troubleshooting
 
 **The affiliate is missing from the agency's Ad Channel list.**
-You have not connected that affiliate, or nobody from the affiliate has joined their Linkrunner account yet. Connect them in **Integrations → Affiliate Partners**, and ask the affiliate to accept their invitation.
+You have not connected that affiliate, or nobody from the affiliate has joined their Linkrunner account yet. Connect them in [**Integrations → Affiliate Partners**](https://dashboard.linkrunner.io/dashboard/integrations?category=affiliate-partners), and ask the affiliate to accept their invitation.
 
 **"That partner is not connected to this project".**
 Same cause as above. The agency can only pick affiliates you have connected.
 
 **The agency has no Create Link button.**
-Turn on **App campaigns → Edit** for the agency in **Settings → Members**. See [Control agency access](/agency-partners/control-agency-access).
+Turn on **App campaigns → Edit** for the agency in [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members). See [Control agency access](/agency-partners/control-agency-access).
 
 **The affiliate cannot see a campaign the agency made.**
 The agency left **Ad Channel** empty or picked another channel. The affiliate only sees campaigns attributed to them. Ask the agency to create a new campaign with the affiliate as **Ad Channel**.

@@ -39,11 +39,15 @@ The app ceiling is 30 days, and for a different reason: Linkrunner retains app c
 
 ## Change a window
 
-Go to **Settings → Attribution Windows** in the [dashboard](https://dashboard.linkrunner.io/dashboard/settings/attribution-windows) and switch to **Web**.
-
-The timeline shows each channel and its current click-to-conversion window. Italic values use the Linkrunner default.
+Open [**Settings → Attribution Windows**](https://dashboard.linkrunner.io/dashboard/settings/attribution-windows) with your project selected. The timeline shows each channel and its current click-to-conversion window. Italic values use the Linkrunner default.
 
 <Steps>
+
+<Step title="Switch to Web">
+
+Click **Web** above the timeline. **App** shows the app install windows instead. A project that tracks only a website has no switch and already shows its website windows.
+
+</Step>
 
 <Step title="Choose a channel">
 
@@ -58,6 +62,8 @@ Select a value from **1 day** to **90 days**. Linkrunner saves the change automa
 </Step>
 
 </Steps>
+
+![Attribution Windows on the Web tab, with Web marked 1, the Meta Ads day value marked 2 and 7 days in the open list marked 3](/images/attribution-windows/web-attribution-windows-change.webp)
 
 To return a channel to its default, select the italic default value.
 
