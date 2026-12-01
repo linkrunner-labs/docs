@@ -537,7 +537,7 @@ import linkrunner from "capacitor-linkrunner";
 const trackEvent = async () => {
     await linkrunner.trackEvent(
         "purchase_initiated", // Event name
-        { product_id: "12345", category: "electronics" }, // Optional: Event data
+        { product_id: "12345", category: "electronics" }, // Optional: event parameters
         "order_12345" // Optional: Your own unique event identifier (string or number)
     );
 };
@@ -546,8 +546,20 @@ const trackEvent = async () => {
 #### Parameters for `linkrunner.trackEvent`
 
 - `eventName`: string (required) - Name of the event to track
-- `eventData`: object (optional) - Key-value pairs for additional event data, including Meta ecommerce properties. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
+- `eventData`: object (optional) - [Event parameters](/features/event-parameters): key-value pairs that describe the event, including the Meta and Google ecommerce keys. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
 - `eventId`: string | number (optional) - Your own unique identifier for the event, useful for deduplication and correlating with your backend
+
+### Event parameters
+
+Put details that change from one event to the next, such as a plan or a product category, in `eventData` instead of creating one event per variant. Track `purchase` with a `plan` parameter, not `purchase_gold` and `purchase_silver`. You can then filter and break down the event by each parameter in the dashboard. See [Event parameters](/features/event-parameters) for value types, limits, and reserved keys.
+
+```typescript
+await linkrunner.trackEvent("purchase", {
+    plan: "gold",
+    billing_period: "yearly",
+    is_trial: false,
+});
+```
 
 ### Revenue Sharing with Ad Networks
 
@@ -617,6 +629,10 @@ When privacy mode is on:
 - On Android, [remove the `AD_ID` permission](/sdk/android#removing-ad_id-permission) from your manifest, because the SDK still declares it.
 
 For everything privacy mode removes, what is still sent, and how it changes your store privacy answers, see [Privacy mode](/sdk/data-collection#privacy-mode).
+
+## Privacy manifest (iOS)
+
+`capacitor-linkrunner` 3.3.1 and later include it. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
@@ -830,6 +846,12 @@ Validate your setup end-to-end
 <Card title="Set Up Deep Linking" icon="link" href="/features/deep-linking-setup">
 
 Configure deep links for your app
+
+</Card>
+
+<Card title="Check Your Android Build" icon="shield-check" href="/testing/sdk-health">
+
+Get a report with fixes
 
 </Card>
 

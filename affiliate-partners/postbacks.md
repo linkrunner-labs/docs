@@ -37,6 +37,27 @@ Missing an event you expected? Check that it has a mapping for this advertiser.
 
 </Note>
 
+## Website conversions
+
+When a customer connects you for Web campaigns, sign-ups and purchases on their website from your web links are sent to you too. See [Web Campaigns for affiliate partners](/affiliate-partners/web-campaigns).
+
+- They go to your **Event Postback URL**, unless you add a **Web Postback URL** under **Settings → Postback URLs**. See [Postbacks for website conversions](/affiliate-partners/web-campaigns#postbacks-for-website-conversions).
+- Only website events with a web mapping are sent. The web mapping sets the name in `{event_name}`, whether revenue is sent, and the currency. See [Web events](/affiliate-partners/event-mapping#web-events).
+- `{platform}` is `web`, so one URL can tell website and app conversions apart.
+
+### Macros on website conversions
+
+A website conversion has no app install behind it, so the app-only macros are sent empty.
+
+| Filled in      | Macros                                                                                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Always         | `{click_id}`, `{tid}`, `{event_name}`, `{event}`, `{timestamp}`, `{event_time}`, `{platform}` (`web`)                                                                                                    |
+| Revenue        | `{revenue}`, `{sale_amount}`, `{amount}` and `{currency}` carry the amount when the web mapping has **Send Revenue** on. Otherwise the amount is `0`.                                                     |
+| When available | `{ip}` and `{user_agent}`: the visitor's IP address and browser when they converted                                                                                                                      |
+| Empty          | `{install_id}`, `{campaign_id}`, `{cc}`, `{gaid}`, `{idfa}`, `{s2}`, `{s3}`, `{s4}`, `{click_time}`, `{install_time}`, `{bundle_id}`, `{app_version}`, `{os_version}`, `{device_model}`, `{device_brand}`, `{is_reinstall}`, `{touch_type}` |
+
+If your endpoint needs one of the empty macros, use a separate **Web Postback URL** without it.
+
 ## Allowlist Linkrunner postback IPs
 
 If your endpoint restricts incoming traffic by source IP, allowlist both Linkrunner production egress addresses:
@@ -56,16 +77,76 @@ macros before sending traffic to Linkrunner.
 
 </Note>
 
+## Send a test postback
+
+Test your Install Postback URL from [**Settings → Postback URLs**](https://dashboard.linkrunner.io/affiliate/settings?tab=postbacks) in your affiliate dashboard. The test goes to the URL Linkrunner would use for that customer's installs, with the macros filled in.
+
+1. Pick the customer in the project picker at the top of the sidebar.
+2. Click **Install Postback URL**.
+3. Click **Test**.
+4. Choose **With a real click** or **Quick check without a click**.
+
+![Postback URLs in the affiliate dashboard, with the project picker marked 1 and Install Postback URL marked 2](/images/affiliate-partners/test-postback-open-install-url.webp)
+
+![The Install Postback URL window with the Test button marked 3](/images/affiliate-partners/test-postback-test-button.webp)
+
+![The Test your install postback window with both test options marked 4](/images/affiliate-partners/test-postback-choose-test.webp)
+
+### With a real click
+
+**With a real click** sends the install postback for a click you make yourself, so your tracker shows a conversion on your own click.
+
+1. Click **Open** beside one of your tracking links for that customer. It opens in a new tab of the same browser. It is fine if it goes on to the app store.
+2. Come back to the dashboard tab. Linkrunner finds your click from the last 10 minutes. If you opened your link just before, pick your click from the list.
+3. Click **Send install postback**.
+
+![The Test end to end window with a tracking link's Open button marked 1 and the found click marked 2](/images/affiliate-partners/test-postback-real-click-open-link.webp)
+
+![The chosen click with its click ID, and the Send install postback button marked 3](/images/affiliate-partners/test-postback-real-click-send.webp)
+
+A click from a desktop browser has no platform, so `{platform}` is empty in this test. A click from an Android or iOS phone fills it in.
+
+If Linkrunner only finds clicks from another network, for example when you use a VPN, it asks you to confirm the click is yours before it sends. Only confirm a click you made. A postback for someone else's click records a conversion for them in your tracker.
+
+### Quick check without a click
+
+**Quick check without a click** sends one install postback with a click ID that starts with `lr_test_`, so it cannot match a real click in your tracker.
+
+1. Click **Continue**. Linkrunner sends the postback and shows what your server answered, including the start of its reply.
+2. Search your tracker for the click ID shown.
+
+![The Send a test install postback window with the Continue button marked 1](/images/affiliate-partners/test-postback-quick-check-continue.webp)
+
+![A delivered quick check showing the server's 200 OK answer, with the lr_test_ click ID to search for marked 2](/images/affiliate-partners/test-postback-quick-check-result.webp)
+
+### Test an in-app event
+
+1. Open [**Event Mapping**](https://dashboard.linkrunner.io/affiliate/event-mapping) in your affiliate dashboard, with the customer picked in the project picker.
+2. Click the paper plane button on the event's row. It runs a quick check for that event. On the install row it offers the same two tests as Settings.
+
+![Event Mapping in the affiliate dashboard, with Event Mapping in the sidebar marked 1 and the paper plane button on the purchase row marked 2](/images/affiliate-partners/event-mapping-test-button.webp)
+
+### Limits
+
+- You can send a few tests every 10 minutes, and there is a daily cap. If you hit a limit, wait and try again.
+- Each click can be tested once. If the postback could not be sent, you can try the same click again.
+
+<Note>
+
+A test **With a real click** can count twice. If a real install from the same click comes in later, your tracker can show a second conversion for it. Most trackers count a click once, so check how yours handles it.
+
+</Note>
+
 ## Rejected conversions
 
-A customer can run Fraud Control rules that reject conversions attributed to you. To be told about them, add rejection postback URLs in your affiliate dashboard under **Settings → Postback URLs → Rejection postbacks**.
+A customer can run Fraud Control rules that reject conversions attributed to you. To be told about them, add rejection postback URLs in your affiliate dashboard in **Settings → Postback URLs**, under **If we reject an app conversion as fraud**. Click a URL to add it. Rejections apply to app conversions only.
 
 | URL                       | Called for                                        |
 | ------------------------- | ------------------------------------------------- |
 | **Install Rejection URL** | A rejected install                                |
 | **Event Rejection URL**   | A rejected in-app event, signup, or revenue event |
 
-![The Rejection postbacks section in the affiliate Settings page, with both URLs](/images/affiliate-partners/rejection-postbacks-settings.webp)
+![The If we reject an app conversion as fraud section of Postback URLs, with both rejection URLs marked](/images/affiliate-partners/rejection-postbacks-map.webp)
 
 Both are optional. Leave one empty and you receive none of that kind. You can add them once your application is approved.
 
@@ -247,6 +328,8 @@ Use `{event_time}` for the time of the event itself.
 
 </Note>
 
+A customer can ask Linkrunner to include one of their event parameters, such as a plan name, in your event postbacks. Linkrunner staff set this up for you; you cannot add it to your postback URL yourself.
+
 ### Time
 
 All three are Unix timestamps in seconds, UTC.
@@ -297,7 +380,7 @@ not 9.99 cents. Parse it as a decimal amount.
 | `{device_brand}` | Device brand.                                                                   | `POCO`                                            |
 | `{device_model}` | Device model. Android sends a readable name, iOS sends the hardware identifier. | `Xiaomi 2302EPCC4I` (Android), `iPhone15,2` (iOS) |
 | `{os_version}`   | Operating system version.                                                       | `13`                                              |
-| `{platform}`     | `android` or `ios`, always lowercase.                                           | `android`                                         |
+| `{platform}`     | `android` or `ios`, or `web` on a website conversion. Always lowercase.         | `android`                                         |
 
 ### Network
 
@@ -407,7 +490,7 @@ Linkrunner retries a postback if your endpoint does not respond with a success s
 | Timestamps (`{timestamp}`, `{click_time}`, `{install_time}`, `{event_time}`) | Unix seconds, UTC.                         |
 | Revenue (`{revenue}`)                                                        | Decimal, two places, major currency units. |
 | Currency (`{currency}`)                                                      | ISO 4217 three-letter code.                |
-| Platform (`{platform}`)                                                      | Lowercase `android` or `ios`.              |
+| Platform (`{platform}`)                                                      | Lowercase `android`, `ios` or `web`.       |
 | Reinstall flag (`{is_reinstall}`)                                            | `1` or `0`.                                |
 | All values                                                                   | URL-encoded.                               |
 

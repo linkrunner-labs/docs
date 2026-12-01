@@ -29,7 +29,7 @@ The customer does this once, from their own dashboard. Send them these steps.
 
 <Step title="Open Members">
 
-In their project, they go to **Settings → Members** and find your agency's row.
+In their project, they go to [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) and find your agency's row.
 
 </Step>
 
@@ -55,7 +55,7 @@ For Web campaigns, they turn on **Edit** on the **Web campaigns** tab instead. S
 
 <Note>
 
-If the customer turns on **Only certain networks**, you can only create campaigns on the networks they pick, and every campaign must name one of them.
+If the customer turns on **Only certain networks**, you can create campaigns for the networks they pick, or with no ad channel.
 
 </Note>
 
@@ -79,7 +79,7 @@ Use the project picker at the top of the sidebar to open the customer's project.
 
 <Step title="Open All Campaigns">
 
-Select **All Campaigns**, then click **Create Link**.
+Select [**All Campaigns**](https://dashboard.linkrunner.io/dashboard/campaigns), then click **Create Link**.
 
 </Step>
 
@@ -157,7 +157,7 @@ Ask the customer to turn on **App campaigns → Edit** for your agency (step 1).
 
 <Accordion title="The customer's project does not appear" description="Your agency is not engaged on that project yet.">
 
-Ask the customer to invite your agency from **Settings → Members → Invite Agency**. A new agency also needs Linkrunner's approval before any project appears.
+Ask the customer to invite your agency from [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) **→ Invite Agency**. A new agency also needs Linkrunner's approval before any project appears.
 
 </Accordion>
 
@@ -167,9 +167,9 @@ Same fix as a missing **Create Link** button. Ask the customer to turn on **App 
 
 </Accordion>
 
-<Accordion title="&quot;Your access is limited to specific networks&quot;" description="The customer limited you to certain networks.">
+<Accordion title="&quot;You can only create campaigns for the networks this customer has given you access to&quot;" description="The customer limited you to certain networks.">
 
-Pick one of the networks shown under **Ad Channel**. If the network you need is not listed, ask the customer to add it under **Only certain networks**.
+Pick one of the networks shown under **Ad Channel**, or leave it empty. If the network you need is not listed, ask the customer to add it under **Only certain networks**.
 
 </Accordion>
 
@@ -181,7 +181,7 @@ Ask the customer to turn on **Manage integrations** for your agency, or to creat
 
 <Accordion title="&quot;Ads account required&quot;" description="The customer has not connected that ad network yet.">
 
-The customer's project has no connected account for that network. Ask them to connect it in **Integrations**, then try again.
+The customer's project has no connected account for that network. Ask them to connect it in [**Integrations**](https://dashboard.linkrunner.io/dashboard/integrations), then try again.
 
 </Accordion>
 
