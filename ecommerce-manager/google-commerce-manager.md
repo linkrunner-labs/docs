@@ -113,12 +113,11 @@ await linkrunner.trackEvent(
 ```
 
 ```json [API]
-// POST /capture-event
+// POST https://api.linkrunner.io/api/v1/capture-event
+// Header: linkrunner-key: YOUR-SERVER-KEY
 {
-  "token": "your_project_token",
   "event_name": "view_item",
   "user_id": "user_123",
-  "install_instance_id": "abc-123",
   "event_data": {
     "content_ids": ["sku_blue_tshirt"]   // Must match Merchant Center ID (offer_id)
   }
@@ -146,12 +145,11 @@ await linkrunner.trackEvent(
 ```
 
 ```json [API]
-// POST /capture-event
+// POST https://api.linkrunner.io/api/v1/capture-event
+// Header: linkrunner-key: YOUR-SERVER-KEY
 {
-  "token": "your_project_token",
   "event_name": "add_to_cart",
   "user_id": "user_123",
-  "install_instance_id": "abc-123",
   "event_data": {
     "content_ids": ["sku_blue_tshirt"],  // Must match Merchant Center ID (offer_id)
     "value": 1598,                       // Required: total value (Google uses this as revenue)
@@ -185,15 +183,14 @@ await linkrunner.trackEvent(
 ```
 
 ```json [API]
-// POST /capture-event
+// POST https://api.linkrunner.io/api/v1/capture-event
+// Header: linkrunner-key: YOUR-SERVER-KEY
 {
-  "token": "your_project_token",
   "event_name": "purchase_completed",
   "payment_id": "order_98765",
   "user_id": "user_456",
   "amount": 2298.00,
   "currency": "INR",
-  "install_instance_id": "abc-123",
   "event_data": {
     "content_ids": ["sku_blue_tshirt", "sku_red_shoes"], // Must match Merchant Center ID (offer_id)
     "value": 2298,
