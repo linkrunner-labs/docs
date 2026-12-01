@@ -42,14 +42,15 @@ GET s2s.linkrunner.io/v1/click/<app_id>     Linkrunner SDK reports the install
                     Install postback to your endpoint
 ```
 
-Linkrunner tries these matches in order, strongest first. Send as many as you have.
+Linkrunner tries these matches in this order. Send as many as you have.
 
-| Match              | What you send                                                                                              | Precision     |
-| ------------------ | ---------------------------------------------------------------------------------------------------------- | ------------- |
-| **Play referrer**  | Open Google Play with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from the S2S click response   | Exact         |
-| **Device ID**      | The raw `gaid` on Android, or `idfa` on iOS                                                                | Exact         |
-| **Hashed GAID**    | `sha1_advertising_id`: the SHA1 hash of the lower-case GAID, when you can't pass the raw one               | Exact         |
-| **IP address**     | The user's public device `ip`, when you have no device ID                                                  | Probabilistic |
+| Match             | What you send                                                                                                                         | Precision     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| **Device ID**     | The raw `gaid` on Android or `idfa` on iOS. If you can't pass the raw GAID, send `sha1_advertising_id`, the SHA1 hash of the lower-case GAID | Exact         |
+| **Play referrer** | Open Google Play with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from the S2S click response                              | Exact         |
+| **IP address**    | The user's public device `ip`                                                                                                         | Probabilistic |
+
+If the phone already has an earlier click with the same GAID, from you or another source, Linkrunner matches that earlier click first.
 
 What this means for OEM traffic:
 
@@ -129,7 +130,7 @@ If your ad server can't set headers, pass the token as the `lr_token` query para
 
 Call the URL from your server with `GET` when the user taps, and send the user straight to the store. The user doesn't wait for this call. A `200` with `"status":"accepted"` means the click is recorded.
 
-If the placement opens Google Play, add the `click_id` from the response to the store URL as `referrer=lr_ia_id%3D<click_id>`. This gives an exact match even when the GAID is missing.
+If the placement opens Google Play, add the `click_id` from the response to the store URL as `referrer=lr_ia_id%3D<click_id>`. This gives an exact match when the click has no GAID.
 
 <Warning>
 
@@ -141,15 +142,15 @@ Send each click as it happens. Linkrunner only credits an install to a click it 
 
 <Step title="Optional: report impressions">
 
-If your placement is shown without a tap, report it to `https://s2s.linkrunner.io/v1/impression/<app_id>` with the same `c`, a unique `tid` per impression, and the raw `gaid`. Use the **View-through URL** from your dashboard as the template. See [S2S impressions](/affiliate-partners/s2s-impressions) for every parameter.
+If your placement is shown without a tap, report it with the **View-through URL** from your dashboard. It sends the same `c` to `https://s2s.linkrunner.io/v1/impression` with the advertiser's link domain in `d`. `https://s2s.linkrunner.io/v1/impression/<app_id>` works too. Send a unique `tid` per impression and the raw `gaid`. See [S2S impressions](/affiliate-partners/s2s-impressions) for every parameter.
 
 </Step>
 
 <Step title="Test it end to end">
 
-Send one click with the GAID of a test Android phone. Install the app on that phone from the store your placement opens, then open the app. Check [Postback logs](/affiliate-partners/postback-logs) for the install postback with your `tid` in **Click ID**.
+Send one click with the GAID of a test Android phone. Install the app on that phone from the store your placement opens, then open the app. In [Postback logs](/affiliate-partners/postback-logs), find the `install` row for your campaign and expand it. **Click ID** shows your `tid`, and **Request sent** shows the URL Linkrunner called.
 
-![An expanded postback in Postback Logs with the request sent and the Click ID marked](/images/affiliate-partners/postback-log-detail.webp)
+![An expanded postback in Postback Logs, here a sale event, with the request sent and the Click ID marked](/images/affiliate-partners/postback-log-detail.webp)
 
 </Step>
 
@@ -191,7 +192,7 @@ Check, in this order:
 1. The click carries the real GAID of the installing phone, not a placeholder or your test value.
 2. The click reached Linkrunner before the user opened the app.
 3. With IP only, `ip` is the phone's public IP at the time of the tap, not your server's. A phone that switches from Wi-Fi to mobile data before installing gets a new IP and may not match.
-4. The phone has no other click, from you or another source, that Linkrunner credits instead.
+4. The phone has no earlier click with the same GAID, from you or another source. Linkrunner matches the earliest one.
 
 **Installs from phones without Google Play services are not credited.**
 These phones have no GAID, and OAID is not used for matching. Send `ip` on those clicks so Linkrunner can try an IP match.
