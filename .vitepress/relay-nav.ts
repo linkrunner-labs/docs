@@ -92,19 +92,20 @@ const guides: Group[] = [
   group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users")], true, "flag"),
   group(
     "Deep links",
-    links(
-      "/features/create-trackable-link",
-      "/features/deferred-deep-linking",
-      "/features/deep-link-management",
-      "/features/link-redirection",
-      "/features/deactivate-campaign-link",
-      "/features/referral-codes",
-      "/features/custom-store-listing",
-      "/features/social-media-intermediary-page",
-      "/features/custom-landing-page",
-      "/features/push-notification-tracking",
-      "/features/push-notification-providers"
-    ),
+    [
+      ...links("/features/create-trackable-link", "/features/deferred-deep-linking", "/features/deep-link-management"),
+      page("Default link parameters", "/features/default-link-parameters", "sliders"),
+      ...links(
+        "/features/link-redirection",
+        "/features/deactivate-campaign-link",
+        "/features/referral-codes",
+        "/features/custom-store-listing",
+        "/features/social-media-intermediary-page",
+        "/features/custom-landing-page",
+        "/features/push-notification-tracking",
+        "/features/push-notification-providers"
+      ),
+    ],
     false,
     "link-simple"
   ),
