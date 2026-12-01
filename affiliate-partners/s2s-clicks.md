@@ -11,7 +11,7 @@ description: "Report clicks from your server when the user never opens a trackin
 
 Normally the user taps your ad, opens the Linkrunner [tracking link](/affiliate-partners/tracking-links) in a browser, and is redirected to the store. Linkrunner records the click on the way through.
 
-Some placements never open a browser. OEM app-store icons on Xiaomi, OPPO and vivo, preloaded placements, and some in-app units send the user straight to the Play Store or App Store. Linkrunner never sees those clicks, so their installs look organic.
+Some placements never open a browser. OEM app-store icons and suggested apps on Xiaomi, OPPO and vivo, and some in-app units, send the user straight to the Play Store or App Store. Linkrunner never sees those clicks, so their installs look organic. For phone maker placements, see the [OEM integration](/affiliate-partners/oem-integration) guide.
 
 For this traffic, your **server** reports each click to Linkrunner, and the user goes directly to the store as before. It works like server-to-server clicks in AppsFlyer (`redirect=false`), and accepts the same parameter names.
 
@@ -171,6 +171,7 @@ If you already send S2S clicks to AppsFlyer, you can reuse that template. Linkru
 | `c` (campaign name)             | `c` (campaign code)                   | Use the `c` value from your Linkrunner tracking link, not a campaign name |
 | `clickid`                       | `tid`                                 | Either name works                                                         |
 | `advertising_id`                | `gaid`                                | Either name works                                                         |
+| `sha1_advertising_id`           | `sha1_advertising_id`                 | Same. The SHA1 hash of the lower-case GAID, when you can't send the raw one |
 | `idfa`                          | `idfa`                                | Same                                                                      |
 | `af_ip`                         | `ip`                                  | Either name works                                                         |
 | `af_ua`                         | `ua`                                  | Either name works. Optional. Not used for matching                        |

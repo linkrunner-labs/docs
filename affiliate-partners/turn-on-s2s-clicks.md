@@ -7,7 +7,7 @@ description: "Let a connected affiliate partner report clicks and impressions fr
 
 <p class="vp-lead">Let a connected affiliate partner report clicks and impressions from its own server</p>
 
-Some partners send users straight to the Play Store or App Store without opening a tracking link, for example OEM app-store placements on Xiaomi, OPPO and vivo. Linkrunner never sees those clicks. These partners report each click from their own server instead, using [S2S clicks](/affiliate-partners/s2s-clicks).
+Some partners send users straight to the Play Store or App Store without opening a tracking link, for example OEM app-store placements on Xiaomi, OPPO and vivo. Linkrunner never sees those clicks. These partners report each click from their own server instead, using [S2S clicks](/affiliate-partners/s2s-clicks). See the [OEM integration](/affiliate-partners/oem-integration) guide.
 
 Other partners call your tracking link from their own server rather than from the user's browser. Linkrunner then sees the partner's server, not the user's device, and can't match the click to an install. With this switch on, Linkrunner records the device IP and user agent the partner passes on the link instead. See [Calling the link from your server](/affiliate-partners/tracking-links#calling-the-link-from-your-server).
 
