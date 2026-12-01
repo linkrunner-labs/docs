@@ -34,7 +34,7 @@ A link the advertiser created without selecting your network does not send you p
 
 <Tip>
 
-Does your placement send the user straight to the store without opening a browser (OEM icons, preloads)? Report those clicks from your server instead. See [Server-to-Server Clicks](/affiliate-partners/s2s-clicks).
+Does your placement send the user straight to the store without opening a browser (OEM app-store icons and suggested apps)? Report those clicks from your server instead. See [Server-to-Server Clicks](/affiliate-partners/s2s-clicks).
 
 To get credit for users who see your ad but don't tap it, report impressions too. See [Server-to-Server Impressions](/affiliate-partners/s2s-impressions).
 

@@ -11,7 +11,7 @@ description: "Report clicks from your server when the user never opens a trackin
 
 Normally the user taps your ad, opens the Linkrunner [tracking link](/affiliate-partners/tracking-links) in a browser, and is redirected to the store. Linkrunner records the click on the way through.
 
-Some placements never open a browser. OEM app-store icons on Xiaomi, OPPO and vivo, preloaded placements, and some in-app units send the user straight to the Play Store or App Store. Linkrunner never sees those clicks, so their installs look organic.
+Some placements never open a browser. OEM app-store icons and suggested apps on Xiaomi, OPPO and vivo, and some in-app units, send the user straight to the Play Store or App Store. Linkrunner never sees those clicks, so their installs look organic. For phone maker placements, see the [OEM integration](/affiliate-partners/oem-integration) guide.
 
 For this traffic, your **server** reports each click to Linkrunner, and the user goes directly to the store as before. It works like server-to-server clicks in AppsFlyer (`redirect=false`), and accepts the same parameter names.
 
@@ -45,12 +45,12 @@ GET s2s.linkrunner.io/v1/click/<app_id>     Linkrunner SDK reports the install
                     ({click_id}, {tid}, {s2}..{s4}, {click_time}, ...)
 ```
 
-Linkrunner matches the install to your click in one of three ways, strongest first:
+Linkrunner matches the install to your click in one of three ways, in this order:
 
 | Match         | What you send                                                                                     | Precision     |
 | ------------- | ------------------------------------------------------------------------------------------------- | ------------- |
-| **Referrer**  | Open the Play Store with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from our response | Exact         |
 | **Device ID** | `gaid` (Android) or `idfa` (iOS) on the click                                                     | Exact         |
+| **Referrer**  | Open the Play Store with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from our response | Exact         |
 | **IP**        | The user's public device `ip`, when there is no device ID                                         | Probabilistic |
 
 Send a device ID whenever you have one. IP matching is a fallback: users behind the same public IP can be confused with each other. The user agent (`ua`) is optional and isn't used to match installs.
@@ -171,6 +171,7 @@ If you already send S2S clicks to AppsFlyer, you can reuse that template. Linkru
 | `c` (campaign name)             | `c` (campaign code)                   | Use the `c` value from your Linkrunner tracking link, not a campaign name |
 | `clickid`                       | `tid`                                 | Either name works                                                         |
 | `advertising_id`                | `gaid`                                | Either name works                                                         |
+| `sha1_advertising_id`           | `sha1_advertising_id`                 | Same. The SHA1 hash of the lower-case GAID, when you can't send the raw one |
 | `idfa`                          | `idfa`                                | Same                                                                      |
 | `af_ip`                         | `ip`                                  | Either name works                                                         |
 | `af_ua`                         | `ua`                                  | Either name works. Optional. Not used for matching                        |
@@ -230,7 +231,7 @@ The advertiser has more than one Linkrunner project for this app (for example te
 A value still contains a macro such as `{click_id}` or `%7Bgaid%7D`. Your platform must replace every macro before it sends the request.
 
 **Clicks are accepted but installs aren't attributed.**
-Check that the click carries the user's real GAID or IDFA, not a placeholder, and that it arrives before the install. With IP only, make sure `ip` is the user's device IP, not your server's. A device that clicked another source more recently may be credited to that click instead.
+Check that the click carries the user's real GAID or IDFA, not a placeholder, and that it arrives before the install. With IP only, make sure `ip` is the user's device IP, not your server's. If the device has an earlier click with the same device ID from another source, that earlier click is credited instead.
 
 **Postbacks arrive without your click ID.**
 Confirm the click had `tid` (or `clickid`) and the response was `accepted`.

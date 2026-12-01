@@ -23,7 +23,7 @@ Customers see your logo, name, and description in the agency directory when they
 
 ## Your team
 
-Open the **Members** tab to see everyone in your agency workspace.
+Open the [**Members**](https://dashboard.linkrunner.io/agency/settings?tab=members) tab to see everyone in your agency workspace.
 
 ![Agency Members tab](/images/agency-partners/settings-members.png)
 
@@ -63,11 +63,11 @@ Removing a member cuts their access to all of your customers' projects immediate
 
 Each customer that engages you appears in your project picker. Switch between them there, and the campaigns, installs, and events on screen follow the customer you have selected.
 
-You only see the campaigns your agency created. A customer's own campaigns, and those of their other partners, are not in your workspace.
+You only see the campaigns your agency created or that are credited to your agency. A customer's other campaigns, and those of their other partners, are not in your workspace.
 
 ## When an engagement ends
 
-A customer can end an engagement from their **Settings → Members** page. When they do:
+A customer can end an engagement from their [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) page. When they do:
 
 - The project disappears from your workspace, for everyone at your agency.
 - The campaigns you created stay with the customer.
@@ -76,7 +76,7 @@ A customer can end an engagement from their **Settings → Members** page. When 
 ## Troubleshooting
 
 **A teammate never got their invitation.**
-Open **Members**, find their **Invited** row, and click **Resend**. That sends a new link and invalidates the old one.
+Open [**Members**](https://dashboard.linkrunner.io/agency/settings?tab=members), find their **Invited** row, and click **Resend**. That sends a new link and invalidates the old one.
 
 **A customer's project is missing from the picker.**
 Either the engagement was ended, or your workspace is suspended. Check [dashboard.linkrunner.io/agency/settings](https://dashboard.linkrunner.io/agency/settings). If you land on a screen saying the workspace is suspended, contact support.

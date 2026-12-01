@@ -31,7 +31,7 @@ The customer does this once, from their own dashboard. Send them these steps.
 
 <Step title="Open your agency's access">
 
-In their project, they go to **Settings → Members** and click the sliders icon on your agency's row.
+In their project, they go to [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) and click the sliders icon on your agency's row.
 
 </Step>
 
@@ -39,7 +39,7 @@ In their project, they go to **Settings → Members** and click the sliders icon
 
 On the **Web campaigns** tab, they turn on **Edit** next to **Web campaigns**. This also turns on **Read**. Then they click **Save**.
 
-![The agency access window on the Web campaigns tab, with Read and Edit turned on](/images/agency-partners/agency-access-web-tab.webp)
+![The agency access window on the Web campaigns tab, with Read and Edit turned on](/images/agency-partners/agency-access-web-tab-edit-on.webp)
 
 </Step>
 
@@ -47,7 +47,7 @@ On the **Web campaigns** tab, they turn on **Edit** next to **Web campaigns**. T
 
 <Note>
 
-If the customer turns on **Only certain networks** on the Web campaigns tab, they must include your agency's own network. Otherwise you can see web campaigns but cannot create one.
+If the customer turns on **Only certain networks** on the Web campaigns tab, you can still create web campaigns. You can credit one to a partner they ticked or to no partner, but not to a partner they did not tick.
 
 </Note>
 
@@ -65,7 +65,7 @@ Open [Linkrunner Dashboard](https://dashboard.linkrunner.io), sign in with your 
 
 <Step title="Open Web Campaigns">
 
-Select **Web Campaigns** in the sidebar, then click **Create Campaign**.
+Select [**Web Campaigns**](https://dashboard.linkrunner.io/dashboard/web-events) in the sidebar, then click **Create Campaign**.
 
 </Step>
 
@@ -113,7 +113,7 @@ Ask the customer to turn on **Web campaigns → Edit** for your agency. You may 
 
 <Accordion title="&quot;The customer has turned off your access to this&quot;" description="Creating was refused when you clicked Create.">
 
-Either **Web campaigns → Edit** was turned off, or **Only certain networks** on the Web campaigns tab leaves out your agency's network. Ask the customer to check your agency's access in **Settings → Members**.
+**Web campaigns → Edit** was turned off for your agency. Ask the customer to check your agency's access in [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members).
 
 </Accordion>
 

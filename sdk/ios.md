@@ -44,7 +44,7 @@ Alternatively, you can add the package dependency to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.0.0")
+    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.1")
 ]
 ```
 
@@ -79,7 +79,7 @@ Use `import LinkrunnerKit` for v3.0.0 and later. The public API remains `Linkrun
 
 #### App Tracking Transparency
 
-If you plan to use IDFA (Identifier for Advertisers), you need to request permission from the user through App Tracking Transparency. Add the following to your `Info.plist` file:
+If you plan to use IDFA (Identifier for Advertisers), you need to request permission from the user through App Tracking Transparency. Add the following to your `Info.plist` file. Skip this key if you use [privacy mode](#privacy-mode):
 
 ```xml
 <key>NSUserTrackingUsageDescription</key>
@@ -88,7 +88,7 @@ If you plan to use IDFA (Identifier for Advertisers), you need to request permis
 
 #### SKAdNetwork Configuration
 
-To enable SKAdNetwork postback copies to be sent to Linkrunner, add the following keys to your `Info.plist` file:
+To enable SKAdNetwork postback copies to be sent to Linkrunner, add the following keys to your `Info.plist` file. You don't need them if you use [privacy mode](#privacy-mode):
 
 ```xml
 <key>NSAdvertisingAttributionReportEndpoint</key>
@@ -300,6 +300,7 @@ For enhanced security, the LinkRunner SDK requires the following signing paramet
 - **`secretKey`**: A unique secret key used for request signing and authentication
 - **`keyId`**: A unique identifier for the key pair used in the signing process
 - **`disableIdfa`** (optional): Boolean flag to disable IDFA collection (defaults to false)
+- **`privacyMode`** (optional): Stops collection of every device-level identifier. See [Privacy mode](#privacy-mode)
 - **`debug`** (optional): Boolean flag to enable debug mode for development (defaults to false)
 
 You can find your project token, secret key, and key ID [here](https://dashboard.linkrunner.io/settings?s=sdk-signing).
@@ -593,6 +594,30 @@ func setAdditionalData() async {
 }
 ```
 
+## Meta Anonymous ID
+
+If your app also has the Meta (Facebook) SDK, update to `LinkrunnerKit` 5.2.0. Linkrunner reads the Meta SDK's anonymous ID automatically and sends it with your events, and the Linkrunner backend passes it to Meta as `anon_id`. Meta then matches those events to the same device it already knows from its own SDK. There is no code for you to write.
+
+No set-up order is required. Linkrunner and the Meta SDK can start in either order, and if the Meta SDK only starts later, for example after a consent prompt, the ID is picked up on the next event. In apps without the Meta SDK nothing is read and nothing extra is sent.
+
+<Note>
+
+Finish the setup by removing your own Meta `logEvent` calls for the events you already send through Linkrunner, so each event reaches Meta from one source instead of two.
+
+</Note>
+
+**For a privacy review:** Linkrunner reads a single value, the Meta SDK's anonymous app ID. The Meta SDK creates it on the device, it is scoped to your app, and Linkrunner sends it only to Meta. Linkrunner creates no ID of its own and never writes to the Meta SDK's storage. Supported on Android and iOS.
+
+### Turning it off
+
+```xml
+<!-- ios/<YourApp>/Info.plist -->
+<key>LinkrunnerMetaAnonymousIdCollectionEnabled</key>
+<false/>
+```
+
+With the flag set, the SDK makes no lookup and sends no `meta_anonymous_id`.
+
 ## Revenue Tracking
 
 <Note>
@@ -666,11 +691,15 @@ How `trackEvent` decides:
 Linkrunner keeps one payment per `paymentId`, event name, and status, so a retry with the same values is recorded once. See [Payment status](/sdk/track-payments#payment-status) for a full lifecycle example.
 
 <Note>
-    The event name is stored exactly as you send it. If you used one of the old payment types, pass it in uppercase exactly as before, such as `FIRST_PAYMENT` or `DEFAULT`, so your existing mappings and reports keep working. A different spelling such as `first_payment` is a new payment type. Any other name, such as `purchase`, is also stored as sent, and you need to add a mapping for it in the dashboard before it reaches ad networks.
+
+The event name is stored exactly as you send it. If you used one of the old payment types, pass it in uppercase exactly as before, such as `FIRST_PAYMENT` or `DEFAULT`, so your existing mappings and reports keep working. A different spelling such as `first_payment` is a new payment type. Any other name, such as `purchase`, is also stored as sent, and you need to add a mapping for it in the dashboard before it reaches ad networks.
+
 </Note>
 
 <Note>
-    `capturePayment` and `removePayment` are deprecated. They still work in 5.0.0 and show a deprecation warning, and they will be removed in a future major version. Use `trackEvent` with the payment keys instead. Apps on LinkrunnerKit 4.x keep working unchanged. To move, see [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
+`capturePayment` and `removePayment` are deprecated. They still work in 5.0.0 and show a deprecation warning, and they will be removed in a future major version. Use `trackEvent` with the payment keys instead. Apps on LinkrunnerKit 4.x keep working unchanged. To move, see [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
 </Note>
 
 ## Tracking Custom Events
@@ -693,7 +722,7 @@ Track custom events in your app:
 func trackEvent() async {
     await LinkrunnerSDK.shared.trackEvent(
         eventName: "purchase_initiated", // Event name
-        eventData: [ // Optional: Event data
+        eventData: [ // Optional: event parameters
             "product_id": "12345",
             "category": "electronics"
         ],
@@ -706,8 +735,23 @@ func trackEvent() async {
 #### Parameters for `LinkrunnerSDK.shared.trackEvent`
 
 - `eventName`: `String` (required) - Name of the event to track
-- `eventData`: `[String: Any]` (optional) - Key-value pairs for additional event data, including Meta ecommerce properties. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
+- `eventData`: `[String: Any]` (optional) - [Event parameters](/features/event-parameters): key-value pairs that describe the event, including the Meta and Google ecommerce keys. Add `amount`, `paymentId`, `currency`, and `userId` to make it a payment. See [Tracking Payments](#tracking-payments).
 - `eventId`: `String` (optional) - Your own unique identifier for the event, useful for deduplication and correlating with your backend
+
+### Event parameters
+
+Put details that change from one event to the next, such as a plan or a product category, in `eventData` instead of creating one event per variant. Track `purchase` with a `plan` parameter, not `purchase_gold` and `purchase_silver`. You can then filter and break down the event by each parameter in the dashboard. See [Event parameters](/features/event-parameters) for value types, limits, and reserved keys.
+
+```swift
+await LinkrunnerSDK.shared.trackEvent(
+    eventName: "purchase",
+    eventData: [
+        "plan": "gold",
+        "billing_period": "yearly",
+        "is_trial": false
+    ]
+)
+```
 
 ### Revenue Sharing with Ad Networks
 
@@ -835,6 +879,32 @@ let isHashingEnabled = LinkrunnerSDK.shared.isPIIHashingEnabled()
 ```
 
 When PII hashing is enabled, sensitive user data like name, email, and phone number are hashed using SHA-256 before being sent to Linkrunner servers.
+
+## Privacy mode
+
+Use privacy mode for apps directed at children. It stops the SDK from collecting any device-level identifier: no IDFA, no IDFV, no Google on-device conversion value and no user-assigned device name. The SDK never shows the ATT prompt, and it does not register for SKAdNetwork or update conversion values. Only the SDK's install instance ID identifies the install. Requires LinkrunnerKit 5.1.0 or later.
+
+Pass `privacyMode: true` to `initialize`, inside the same `Task` as in [Initialization](#initialization-required):
+
+```swift
+await LinkrunnerSDK.shared.initialize(
+    token: "YOUR_PROJECT_TOKEN",
+    privacyMode: true
+)
+
+// Check whether privacy mode is on
+let isPrivacyMode = LinkrunnerSDK.shared.isPrivacyModeEnabled()
+```
+
+The SDK saves the setting. `true` stays on across launches until you call `initialize` with `privacyMode: false`. If you leave `privacyMode` out, the SDK keeps the saved value. While privacy mode is on, `requestTrackingAuthorization` reports the current status and does not show the prompt.
+
+Don't add `NSUserTrackingUsageDescription` to `Info.plist`. You don't need the SKAdNetwork keys either.
+
+For everything privacy mode removes, what is still sent, and how it changes your App Privacy answers, see [Privacy mode](/sdk/data-collection#privacy-mode).
+
+## Privacy manifest
+
+LinkrunnerKit 5.3.1 and later ship a privacy manifest (`PrivacyInfo.xcprivacy`), so you don't declare the SDK's data or `UserDefaults` use yourself. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
@@ -981,6 +1051,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 | [`LinkrunnerSDK.shared.setConsent`](/sdk/ios#consent) | Optional | App initialization or consent flow | Before `initialize`, and again when consent changes |
 | [`LinkrunnerSDK.shared.enablePIIHashing`](/sdk/ios#enhanced-privacy-controls) | Optional | Privacy settings | When you want to enable PII hashing |
 | [`LinkrunnerSDK.shared.isPIIHashingEnabled`](/sdk/ios#enhanced-privacy-controls) | Optional | Privacy settings or compliance checks | When you need to check PII hashing status |
+| [`LinkrunnerSDK.shared.isPrivacyModeEnabled`](/sdk/ios#privacy-mode) | Optional | Privacy settings or compliance checks | When you need to check whether privacy mode is on |
 
 ## Complete Example
 
@@ -1039,6 +1110,12 @@ struct ContentView: View {
     }
 }
 ```
+
+<Note>
+
+**Publishing to Google Play or the App Store?** See [Data the SDK collects](/sdk/data-collection) for what the SDK sends and the answers for the Play Data safety form and Apple's App Privacy questions.
+
+</Note>
 
 ## Next Steps
 

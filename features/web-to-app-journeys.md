@@ -68,6 +68,7 @@ These journeys go through the store. Deferred deep linking carries the original 
 | Journey | What Linkrunner tracks | Where in the dashboard | What to set up |
 | --- | --- | --- | --- |
 | **Website → Install** | Click → install, with the attributed campaign from `getAttributionData` | **Overview** stat cards (All / Attributed / Organic Installs); Campaigns → **Installs** | Linkrunner link as the store target; `init` + `getAttributionData` after first open |
+| **Meta or Google ad → Website → Install** | Ad click → install, credited to the ad the visitor clicked before reaching your website | Campaigns → **Installs** | Web SDK on your website; the download button opens the link from [`getAppDownloadURL`](/sdk/web#send-ad-visitors-from-your-website-to-your-app) |
 | **Website → Install → Signup** | Install + user registration | **Sign-ups** and **Conversion** (sign-ups / installs) columns; user list in the campaign drawer | Call [`signup`](/sdk/react-native#user-identification-required) with `user_data.id` |
 | **Website → Install → Purchase** | Install + revenue | **Revenue**, **ROAS**, **Paying Users**, **Daywise Revenue** columns | [`trackEvent` with a payment](/sdk/react-native) (amount, payment ID, currency); map the event for Meta/Google ROAS |
 | **Website → Install → Onboarding** | Install + activation event | Custom **event column**; [Events](https://dashboard.linkrunner.io/dashboard/events) | Define the activation event and fire it with [`trackEvent`](/sdk/react-native#tracking-custom-events) |
@@ -123,7 +124,7 @@ Website page views and channel breakdowns are attribution inputs that feed the c
 
 **App opens the store even though it is installed?** Deep linking is not verified. Check [Deep Linking Setup](/features/deep-linking-setup) and confirm your domain's `assetlinks.json` and `apple-app-site-association` are saved in Linkrunner.
 
-**Deep link is null after install?** Confirm deferred deep linking is enabled on the campaign, and that you read `deeplink` from `getAttributionData` after `init` completes. See [Deferred Deep Linking](/features/deferred-deep-linking).
+**Deep link is null after install?** Check that the install is credited to the campaign and not to Organic, and that you read `deeplink` from `getAttributionData` after `init` completes. If the campaign has no deep link destination, `deeplink` is the link the user tapped, so turn on deferred deep linking and set a destination. See [Deferred Deep Linking](/features/deferred-deep-linking).
 
 **Events or revenue not showing for a user?** They are only stored for users registered through [`signup`](/sdk/react-native#user-identification-required). Register the user, then re-send the event.
 
