@@ -7,7 +7,7 @@ description: "Upload your Android app and get a report of what the Linkrunner SD
 
 <p class="vp-lead">Upload your Android app and get a report of what the Linkrunner SDK sends, with a fix for each problem it finds.</p>
 
-SDK Health is the **Health** tab in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console). A test phone uses your build like a real person while the audit checks what the SDK sends. It's for project admins and members, and Android apps only. For iOS, use [SDK Console → Testing](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) ([guide](/testing/integration-testing#test-with-sdk-console-beta)).
+SDK Health is the **Health** tab in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console). A test phone uses your build like a real person while the audit checks what the SDK sends. It's for project admins and members, and for apps it covers Android only. For iOS, use [SDK Console → Testing](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) ([guide](/testing/integration-testing#test-with-sdk-console-beta)). For a website, see [Audit your website's SDK setup](/testing/website-sdk-audit).
 
 ## Before you start
 
