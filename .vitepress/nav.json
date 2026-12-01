@@ -18,7 +18,7 @@
     {
       "text": "Partners",
       "link": "/affiliate-partners/getting-started",
-      "activeMatch": "^/(affiliate-partners/getting-started|affiliate-partners/overview|affiliate-partners/create-account|affiliate-partners/add-agency-account|affiliate-partners/create-campaign-link|affiliate-partners/edit-campaign|affiliate-partners/web-campaigns|affiliate-partners/tracking-links|affiliate-partners/s2s-clicks|affiliate-partners/s2s-impressions|affiliate-partners/ctv-impressions|affiliate-partners/turn-on-s2s-clicks|affiliate-partners/hide-sign-ups|affiliate-partners/map-partner-events|affiliate-partners/postbacks|affiliate-partners/event-mapping|affiliate-partners/postback-logs|affiliate-partners/fraud-data|affiliate-partners/affiliate-apis|integrations/everflow|agency-partners/overview|agency-partners/sign-up|agency-partners/accept-invitation|agency-partners/add-affiliate-account|agency-partners/manage-workspace|agency-partners/create-campaign-link|agency-partners/create-web-campaign|agency-partners/edit-campaign|agency-partners/campaigns-for-affiliates|agency-partners/invite-an-agency|agency-partners/control-agency-access)$"
+      "activeMatch": "^/(affiliate-partners/getting-started|affiliate-partners/overview|affiliate-partners/create-account|affiliate-partners/add-agency-account|affiliate-partners/create-campaign-link|affiliate-partners/edit-campaign|affiliate-partners/web-campaigns|affiliate-partners/tracking-links|affiliate-partners/s2s-clicks|affiliate-partners/s2s-impressions|affiliate-partners/ctv-impressions|affiliate-partners/oem-integration|affiliate-partners/turn-on-s2s-clicks|affiliate-partners/hide-sign-ups|affiliate-partners/map-partner-events|affiliate-partners/postbacks|affiliate-partners/event-mapping|affiliate-partners/postback-logs|affiliate-partners/fraud-data|affiliate-partners/affiliate-apis|integrations/everflow|agency-partners/overview|agency-partners/sign-up|agency-partners/accept-invitation|agency-partners/add-affiliate-account|agency-partners/manage-workspace|agency-partners/create-campaign-link|agency-partners/create-web-campaign|agency-partners/edit-campaign|agency-partners/campaigns-for-affiliates|agency-partners/invite-an-agency|agency-partners/control-agency-access)$"
     },
     {
       "text": "Dashboard",
@@ -841,6 +841,11 @@
             "text": "<span class=\"sidebar-icon\"><svg viewBox=\"0 0 640 512\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M64 64v288h512V64zM0 64C0 28.7 28.7 0 64 0h512c35.3 0 64 28.7 64 64v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm128 384h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32-14.3-32-32s14.3-32 32-32\"/></svg></span>Connected TV (CTV) Impressions",
             "link": "/affiliate-partners/ctv-impressions",
             "icon": "tv"
+          },
+          {
+            "text": "<span class=\"sidebar-icon\"><svg viewBox=\"0 0 384 512\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16 64C16 28.7 44.7 0 80 0h224c35.3 0 64 28.7 64 64v384c0 35.3-28.7 64-64 64H80c-35.3 0-64-28.7-64-64zm208 384a32 32 0 1 0-64 0a32 32 0 1 0 64 0m80-384H80v320h224z\"/></svg></span>OEM Integration",
+            "link": "/affiliate-partners/oem-integration",
+            "icon": "mobile-screen"
           },
           {
             "text": "<span class=\"sidebar-icon\"><svg viewBox=\"0 0 576 512\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M192 64C86 64 0 150 0 256s86 192 192 192h192c106 0 192-86 192-192S490 64 384 64zm192 96a96 96 0 1 1 0 192a96 96 0 1 1 0-192\"/></svg></span>Turn On S2S Clicks for a Partner",
