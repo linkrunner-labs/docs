@@ -89,7 +89,7 @@ const sub = (text: string, items: Item[]): Item => {
 };
 
 const guides: Group[] = [
-  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users")], true, "flag"),
+  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
   group(
     "Deep links",
     links(
