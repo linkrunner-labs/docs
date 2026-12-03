@@ -10,7 +10,7 @@ Send a Linkrunner cohort to Google Ads or Meta as a custom audience. There are t
 | ---------------------------------- | -------------------- | ------------------------ |
 | Setup                              | Once per cohort      | Every time               |
 | Stays in step with the cohort      | Yes                  | No                       |
-| Removes people who stop matching   | Yes                  | No                       |
+| Removes people who stop matching   | Yes (on Google, when their membership ends) | No                       |
 
 <Note>
   A cohort is a live rule, not a fixed list of people. It is recalculated every time it is
@@ -19,14 +19,19 @@ Send a Linkrunner cohort to Google Ads or Meta as a custom audience. There are t
 
 ## Sync from Linkrunner
 
-Map a cohort to an audience once. Each sync recalculates the cohort and replaces the
-audience membership, so people who stop matching drop out.
+Map a cohort to an audience once. Each sync recalculates the cohort. On Meta it replaces the
+audience, so people who stop matching drop out. On Google it adds to the audience, and people
+drop out when their membership ends.
 
 ### Before you start
 
 <Steps>
   <Step title="Connect the ad account">
     Connect Google Ads or Meta from **Integrations**.
+
+    Google Ads also needs the Data Manager permission, which Linkrunner asks for only when you
+    set up a sync. If the account was connected earlier, the destination shows **Permission needed**.
+    Select **Reconnect with Data Manager access** and approve the permission in the Google window.
   </Step>
   <Step title="Create the audience">
     Linkrunner writes into an audience you already own. It does not create one for you.
@@ -86,7 +91,8 @@ audience membership, so people who stop matching drop out.
 | **Cohort unchanged**     | Nobody joined or left, so nothing was re-uploaded               |
 | **Last sync failed**     | The reason is shown underneath                                  |
 | **Paused**               | Syncing is off until you resume it                              |
-| **Reconnect ad account** | The ad account authorisation expired. Reconnect it in Integrations |
+| **Permission needed**    | Google Ads has not granted the Data Manager permission. Select **Reconnect with Data Manager access**, then sync again |
+| **Reconnect ad account** | The ad account authorisation expired. Reconnect it from the destination (Google Ads) or in Integrations (Meta) |
 
 ### How long it takes to reflect
 
@@ -245,9 +251,15 @@ Click on **"Save and continue"** to create the customer list.
     reason. Missing country codes on phone numbers are the usual cause, which
     **Default Country** fixes.
   </Accordion>
+  <Accordion title="The chip says Permission needed">
+    The Google Ads account was connected without the Data Manager permission, which is how
+    Linkrunner sends the audience. Select **Reconnect with Data Manager access**, approve the
+    permission in the Google window, then run the sync again. A Google window that you close
+    without approving leaves the chip as it was.
+  </Accordion>
   <Accordion title="The chip says Reconnect ad account">
-    The stored authorisation expired or is missing a permission. Reconnect the account from
-    **Integrations**, then run the sync again.
+    The stored authorisation expired. For Google Ads, select **Reconnect Google Ads** on the
+    destination. For Meta, reconnect the account from **Integrations**. Then run the sync again.
   </Accordion>
   <Accordion title="Nobody is ever removed from the Google audience">
     Members leave by expiring. Lower the audience's membership duration in Google Ads so it
