@@ -78,6 +78,8 @@ Optional parameters:
 
 No partner token or affiliate account is needed.
 
+Share the Impression URL only with the publisher running the ad. Like an AppsFlyer or DCM impression link, it works without a password, so anyone who has it can report views. Turn **Track impressions** off on the link when the campaign ends.
+
 ## Send this to the publisher
 
 Copy this message and replace the URL with your own Impression URL.
