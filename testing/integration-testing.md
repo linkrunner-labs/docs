@@ -89,6 +89,8 @@ Use this flow for most mobile SDK tests:
 4. Install and open your app on the same device.
 5. Continue through **Sign-up Tracking**, **Attribution Data Testing**, **Custom Events Tracking**, and **Revenue Event Tracking** as needed.
 
+**Revenue Event Tracking** lists each payment your app sends with `trackEvent` and the payment keys (`amount`, `paymentId`, and `currency`), with the event name shown as the type. It also lists payments from the deprecated `capturePayment` on older SDK versions. See [Migrate payments to in-app events](/sdk/migrate-to-track-event).
+
 If your app cannot collect GAID on Android or IDFA on iOS, set `debug = true` in SDK init before you use SDK Console.
 
 ## Test flow (click → install → signup)
