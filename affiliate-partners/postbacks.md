@@ -337,7 +337,7 @@ A customer can also ask Linkrunner to send all of an event's parameters at once 
 
 - **In-app events and payments.** The value holds the parameters the app sent with the event. For a payment sent without event parameters, it holds the payment's metadata.
 - **Installs, signups and rejected conversions.** The value is empty.
-- **Revenue fields.** When the postback does not share revenue with you, fields such as `amount`, `price`, `revenue` and `currency` are left out.
+- **Revenue fields.** When the postback does not share revenue with you, fields such as `amount`, `price`, `revenue` and `currency` are left out, including any field whose name contains `amount`, `price` or `revenue`.
 - **Size.** When the encoded value is longer than 2 KB, it is sent empty.
 
 For a `purchase` event sent with `{"plan":"gold","qty":2}`, the template `https://partner.example.com/postback?tid={click_id}&event={event_name}&data={event_data}` sends:
