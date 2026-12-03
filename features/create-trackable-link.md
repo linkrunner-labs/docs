@@ -114,6 +114,7 @@ Open **Advanced Options**:
 - **Landing page**. If your project uses custom landing pages, pick the one this link shows. See [Custom landing page](/features/custom-landing-page).
 - **Domain**. The link domain to use, if you have more than one.
 - **Store listing override**. Send this link to a custom store page. See [Custom store listing](/features/custom-store-listing).
+- **Track impressions**. Gives you an Impression URL that a publisher calls each time your banner is shown, so installs after a view are credited to this link. Only for links with no ad network partner. See [Track impressions on your links](/features/track-impressions).
 
 Click **Create Campaign**.
 

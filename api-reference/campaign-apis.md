@@ -107,6 +107,7 @@ POST /create-campaign
 | `domain`                 | string    | No       | The domain name to use for this campaign (e.g., "app.example.com"). Must belong to your project. If not provided, the project's primary domain will be used.                                                                                           |
 | `store_listing_ids`      | string\[] | No       | Array of store listing IDs to associate with this campaign. Get store listing IDs from your [dashboard settings](https://dashboard.linkrunner.io/dashboard/settings/store-listings). Allows targeting different store URLs per platform (iOS/Android). |
 | `custom_channel_names`   | string\[] | No       | Array containing one custom channel name to group this campaign under. If the active channel already exists for the project, the campaign is attached to it; otherwise, a new custom channel is created.                                               |
+| `impression_tracking_enabled` | boolean | No | Set to `true` to turn on impression tracking for this link. Only for links with no ad network partner. Returns an Impression URL a publisher can call. Defaults to `false`. See [Track impressions](/features/track-impressions). |
 
 ##### Note: If `android_web_redirect` or `ios_web_redirect` is provided, it will override the default store listing link for that platform within the campaign and redirect users to the specified URL instead.
 
@@ -323,6 +324,7 @@ To clear a web field, pass an empty string or `null`. Omitting a field leaves it
 | android_web_redirect | string\|null | **Optional**. Web URL that Android users are redirected to, overriding the campaign's store listing link for that platform. Must be an absolute `http(s)` URL. Pass an empty string or `null` to clear it.                                                     |
 | ios_web_redirect     | string\|null | **Optional**. Web URL that iOS users are redirected to, overriding the campaign's store listing link for that platform. Must be an absolute `http(s)` URL. Pass an empty string or `null` to clear it.                                                         |
 | custom_channel_names | string\[]    | **Optional**. Omit to leave unchanged, pass one name to set or replace the campaign custom channel, or pass an empty array to clear it. Linkrunner currently supports only one custom channel per campaign.                                                    |
+| impression_tracking_enabled | boolean | **Optional**. Turn impression tracking on or off for this link. Only links with no ad network partner can turn it on. Omit to leave unchanged. See [Track impressions](/features/track-impressions). |
 
 <Note>
 
