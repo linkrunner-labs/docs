@@ -333,6 +333,19 @@ Use `{event_time}` for the time of the event itself.
 
 A customer can ask Linkrunner to include one of their event parameters, such as a plan name, in your event postbacks. Linkrunner staff set this up for you; you cannot add it to your postback URL yourself.
 
+A customer can also ask Linkrunner to send all of an event's parameters at once with `{event_data}`. Linkrunner staff add it for you, in the same way. You get the parameters as one JSON object, URL-encoded, so read it by key:
+
+- **In-app events and payments.** The value holds the parameters the app sent with the event. For a payment sent without event parameters, it holds the payment's metadata.
+- **Installs, signups and rejected conversions.** The value is empty.
+- **Revenue fields.** When the postback does not share revenue with you, fields such as `amount`, `price`, `revenue` and `currency` are left out.
+- **Size.** When the encoded value is longer than 2 KB, it is sent empty.
+
+For a `purchase` event sent with `{"plan":"gold","qty":2}`, the template `https://partner.example.com/postback?tid={click_id}&event={event_name}&data={event_data}` sends:
+
+```
+https://partner.example.com/postback?tid=a1b2c3d4e5&event=purchase&data=%7B%22plan%22%3A%22gold%22%2C%22qty%22%3A2%7D
+```
+
 ### Time
 
 All three are Unix timestamps in seconds, UTC.
