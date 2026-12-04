@@ -31,7 +31,7 @@ The customer does this once, from their own dashboard. Send them these steps.
 
 <Step title="Open your agency's access">
 
-In their project, they go to [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) and click the sliders icon on your agency's row.
+In their project, they go to [**Integrations → Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies) and click **Configure** on your agency's card.
 
 </Step>
 
@@ -39,7 +39,7 @@ In their project, they go to [**Settings → Members**](https://dashboard.linkru
 
 On the **Web campaigns** tab, they turn on **Edit** next to **Web campaigns**. This also turns on **Read**. Then they click **Save**.
 
-![The agency access window on the Web campaigns tab, with Read and Edit turned on](/images/agency-partners/agency-access-web-tab-edit-on.webp)
+![The Web campaigns tab on the agency's page, with Read and Edit turned on](/images/agency-partners/agency-access-web-tab-edit-on.webp)
 
 </Step>
 
@@ -51,7 +51,7 @@ If the customer turns on **Only certain networks** on the Web campaigns tab, you
 
 </Note>
 
-[Control agency access](/agency-partners/control-agency-access) is the customer's own reference for that window. Send it with the steps above.
+[Control agency access](/agency-partners/control-agency-access) is the customer's own reference for that page. Send it with the steps above.
 
 ## 2. Open Web Campaigns
 
