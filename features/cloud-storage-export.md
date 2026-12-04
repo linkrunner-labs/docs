@@ -1,0 +1,168 @@
+---
+title: "Cloud Storage export: daily data to your Google Cloud Storage bucket"
+description: "Send your raw Linkrunner data to your own Google Cloud Storage bucket every day as Parquet files, and connect it without sharing a key."
+---
+
+# Cloud Storage export: daily data to your Google Cloud Storage bucket
+
+<p class="vp-lead">Send your raw Linkrunner data to your own Google Cloud Storage bucket every day as Parquet files, and connect it without sharing a key.</p>
+
+**Every day, Linkrunner writes the previous UTC day's data to your bucket.** Each dataset you pick (clicks, installs, in-app events and so on) gets its own folder per day, as Parquet files you can load into BigQuery, Snowflake, Databricks or any tool that reads Parquet.
+
+You keep full control. Linkrunner writes as a service account in your own Google Cloud project, can only create files (never delete or overwrite), and stops the moment you remove its access.
+
+## Before you start
+
+- You are an **Admin**, **Owner** or **Manager** on the Linkrunner project. Other roles cannot see or change destinations.
+- You have a Google Cloud Storage bucket, and permission to change IAM on it and to create a service account in its project.
+- You have the `gcloud` CLI installed and signed in, or you can make the same changes in the Google Cloud console.
+
+## How the connection works
+
+Linkrunner never asks for a key or password. Instead:
+
+1. You create a service account in your Google Cloud project, for example `linkrunner-writer@your-project.iam.gserviceaccount.com`, and give it write access to your bucket.
+2. You let Linkrunner's service account act as yours, with the **Service Account Token Creator** role.
+3. When it delivers data, Linkrunner asks Google for a token for your service account that lasts one hour, and writes with it.
+4. Before the first delivery, Linkrunner reads a small file you put in the bucket, `linkrunner-ownership.txt`, which holds a code unique to this destination. This proves the bucket and service account are yours, so nobody else can point Linkrunner at them.
+
+If you remove either role, the next write fails, the destination shows **Needs attention** with the reason, and Linkrunner stops sending until you fix it.
+
+## Connect a bucket
+
+### 1. Add the bucket in Linkrunner
+
+Go to **Settings → Data Export**, open the **Cloud Storage** tab and click **Add bucket**.
+
+<Frame>
+
+<img src="/images/cloud-storage-export/add-bucket.webp" alt="The Add Google Cloud Storage bucket form with bucket name, an optional folder, the customer's service account email and a list of datasets" />
+
+</Frame>
+
+| Field | What to enter |
+| --- | --- |
+| **Bucket name** | The bucket name only, without `gs://`, for example `acme-linkrunner-data`. |
+| **Folder** | Optional. A folder inside the bucket, for example `exports/linkrunner`. Leave it empty to write at the bucket root. |
+| **Your service account email** | The service account you created for Linkrunner in your project. |
+| **Datasets** | The data to send. You can change this later. |
+
+Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the exact commands for your bucket.
+
+### 2. Run the three setup commands
+
+Each command is filled in with your bucket, your service account, Linkrunner's service account and your verification code. Copy them from the dashboard.
+
+<Frame>
+
+<img src="/images/cloud-storage-export/setup-steps.webp" alt="A destination in Setup pending with three numbered gcloud commands and a Verify connection button" />
+
+</Frame>
+
+**Let your service account write to the bucket.** It needs to create files and read them back. It never needs to delete or overwrite.
+
+```bash
+gcloud storage buckets add-iam-policy-binding gs://YOUR_BUCKET \
+  --member=serviceAccount:YOUR_SERVICE_ACCOUNT --role=roles/storage.objectCreator
+
+gcloud storage buckets add-iam-policy-binding gs://YOUR_BUCKET \
+  --member=serviceAccount:YOUR_SERVICE_ACCOUNT --role=roles/storage.objectViewer
+```
+
+**Let Linkrunner act as your service account.** Use the Linkrunner service account shown in the dashboard.
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding YOUR_SERVICE_ACCOUNT \
+  --member=serviceAccount:LINKRUNNER_SERVICE_ACCOUNT \
+  --role=roles/iam.serviceAccountTokenCreator
+```
+
+**Prove the bucket is yours.** Upload the ownership file with your verification code, inside your folder if you set one.
+
+```bash
+echo -n "YOUR_VERIFICATION_CODE" | gcloud storage cp - gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner-ownership.txt
+```
+
+<Note>
+
+IAM changes can take a minute or two to apply. If verification fails right after you run the commands, wait and try again.
+
+</Note>
+
+### 3. Verify the connection
+
+Click **Verify connection**. Linkrunner reads `linkrunner-ownership.txt` as your service account, then writes one small check file under `linkrunner/_connection_check/`. If both work, the destination becomes **Active**.
+
+The first delivery has the data for the day after you connect, and arrives shortly after 02:00 UTC the following day. Earlier days are not sent.
+
+If verification fails, the dashboard tells you which step to fix, for example that the ownership file was not found or that a role is missing.
+
+## What lands in your bucket
+
+Each dataset and day is one folder:
+
+```text
+YOUR_FOLDER/linkrunner/v1/
+  project=1234/
+    table=installs/dt=2026-12-03/v=1/
+      part-00000.parquet
+      part-00001.parquet
+      _manifest.json
+      _SUCCESS
+```
+
+| Part | Meaning |
+| --- | --- |
+| `v1` | The folder layout version. It only changes if Linkrunner changes this layout. |
+| `project=` | Your Linkrunner project id. |
+| `table=` | The dataset. |
+| `dt=` | The UTC day the data reached Linkrunner. An event from 20 November that arrives on 3 December is in the `dt=2026-12-03` folder. Re-engagements are filed by the re-engagement time. |
+| `v=` | The delivery version. It starts at `1`. If a day is ever re-sent, the new files go in `v=2` next to `v=1`, so files you already read are never replaced. |
+| `part-*.parquet` | The rows. A large day is split into several files, and each row is in exactly one of them. |
+| `_manifest.json` | The columns, the total row count, and each file's row count and checksum. |
+| `_SUCCESS` | Written last. The folder is complete once this file exists. |
+
+**Read a folder only after `_SUCCESS` exists.** For each day, use the highest `v=` that has a `_SUCCESS` file.
+
+Rows can be updated after the day they arrived, for example when revenue is corrected. An updated row is sent again in the folder for the day the update arrived, so keep the latest row per id when you load the files.
+
+## Datasets
+
+| Dataset | One row per |
+| --- | --- |
+| **Clicks** | Click on a Linkrunner link |
+| **Impressions** | Ad impression Linkrunner recorded for your campaigns |
+| **Installs** | Install Linkrunner tracked, organic or attributed |
+| **In-app events** | Event your app sent through the SDK |
+| **Revenue** | Payment your app sent through the SDK |
+| **Re-engagements** | Re-engagement of an existing user |
+
+The columns for each dataset are listed in that folder's `_manifest.json`.
+
+## Pause, resume or delete
+
+Open the **⋮** menu on a destination.
+
+<Frame>
+
+<img src="/images/cloud-storage-export/destinations-list.webp" alt="The Cloud Storage tab with four destinations: Active, Setup pending, Needs attention with an access error, and Paused" />
+
+</Frame>
+
+- **Pause** stops deliveries. Days while it is paused are not sent later.
+- **Resume** starts again from the next day.
+- **Check connection** runs the same check as **Verify connection** on an active destination.
+- **Delete** stops deliveries for good. Files already in your bucket stay there.
+
+To cut access from your side at any time, remove the **Service Account Token Creator** role from Linkrunner's service account, or the bucket roles from your service account.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| `linkrunner-ownership.txt was not found` | Upload the file to the folder you entered, not the bucket root, if you set a folder. |
+| `does not contain this destination's verification code` | Copy the code again from the dashboard. Each destination has its own code. |
+| `Linkrunner could not read` or `could not write` | Check both bucket roles on your service account, and the Token Creator role for Linkrunner's service account. |
+| **Needs attention** on an active destination | Access was removed or changed. Fix the roles, then click **Verify connection**. |
+
+**Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
