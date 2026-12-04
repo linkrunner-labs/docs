@@ -95,6 +95,7 @@ const guides: Group[] = [
     [
       ...links("/features/create-trackable-link"),
       page("Track impressions on your links", "/features/track-impressions", "eye"),
+      page("Track WhatsApp broadcasts", "/features/whatsapp-broadcasts", "whatsapp"),
       ...links(
       "/features/deferred-deep-linking",
       "/features/deep-link-management",
@@ -215,7 +216,12 @@ const setup: Group[] = [
     false,
     "flask"
   ),
-  group("APIs", classicGroup(2, "API Reference"), false, "plugs-connected"),
+  group(
+    "APIs",
+    [...classicGroup(2, "API Reference"), page("Broadcasts reporting API", "/api-reference/reporting-broadcasts", "chart-mixed")],
+    false,
+    "plugs-connected"
+  ),
   group("Webhooks", links("/features/webhooks"), false, "webhooks-logo"),
 ];
 
@@ -227,6 +233,7 @@ const integrations: Group[] = [
     ...links("/ad-networks/apple-search-ads", "/ad-networks/tiktok", "/ad-networks/snapchat", "/ad-networks/reddit-ads", "/ad-networks/linkedin-ads", "/ad-networks/chatgpt-ads", "/ad-networks/sharechat-ads", "/ad-networks/x-ads"),
   ], true, "megaphone"),
   group("Analytics tools", classicGroup(1, "Analytics Integrations"), true, "chart-bar"),
+  group("Messaging", [page("WhatsApp Business", "/integrations/whatsapp-business", "whatsapp")], true, "whatsapp"),
   group("Product catalogues", classicGroup(1, "Ecommerce Manager"), true, "shopping-cart"),
 ];
 
