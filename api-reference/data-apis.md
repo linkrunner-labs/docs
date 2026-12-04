@@ -333,12 +333,13 @@ The two views overlap, because most returning users are also in the default view
 
 In the `retargeting` view, a `reengagement` user has the ad set and creative IDs of the ad that brought them back. Its `ad_set_name`, `ad_creative_name`, `publisher_platform` and `platform_position` are `null`, and its `link` is empty.
 
-#### Ad account and location
+#### Ad account, location and device IDs
 
 - `ad_account`: the ad account the campaign belongs to. It is `null` when the campaign has no ad account
 - `country` and `state`: the user's location, from their IP address. They are `null` when the location is unknown
+- `gaid` and `idfa`: the user's advertising ID on Android or iOS. They are `null` when the device did not share one
 
-These can differ. A campaign in your India ad account can bring a user whose IP address is in another country.
+Ad account and location can differ. A campaign in your India ad account can bring a user whose IP address is in another country.
 
 #### Sorting and sign-up time
 
@@ -436,6 +437,8 @@ GET /attributed-users?display_id=XYZ123&view=retargeting&filter_by=onboarded_at&
                 },
                 "country": "India",
                 "state": "Karnataka",
+                "gaid": "38400000-8cf0-11bd-b23e-10b96e40000d",
+                "idfa": null,
                 "user_data": {
                     "id": "user123456789",
                     "name": "John Smith",
@@ -536,6 +539,8 @@ interface AttributedUser {
     ad_account: { id: number; name: string | null } | null;
     country: string | null;
     state: string | null;
+    gaid: string | null;
+    idfa: string | null;
     user_data: UserData;
 }
 
