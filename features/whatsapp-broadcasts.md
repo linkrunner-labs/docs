@@ -30,7 +30,7 @@ Cost is optional. Without it, each broadcast still shows clicks, installs, sign-
 | Your business owns its WhatsApp Business account | **My business owns its WhatsApp account**, then **Connect with Meta** | The cost Meta reports for each template, labelled **Synced** |
 | A provider such as Gupshup, Interakt or WATI | **Through a provider like Gupshup, Interakt or WATI**, then **Use estimated cost** | Recipients multiplied by Meta's published rate, labelled **Estimated** |
 
-Connecting with Meta is read-only: Linkrunner can read cost and message counts, never send messages. Turn on template analytics for your WhatsApp Business Account in WhatsApp Manager once, so Meta can split cost by template. Turning it on can't be undone.
+Connecting with Meta is read-only: Linkrunner can read cost and message counts, never send messages. Turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/) once, so Meta can split cost by template. See [Meta's guide to template analytics](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics) and [Turn on template analytics](/integrations/whatsapp-business#turn-on-template-analytics). Turning it on can't be undone.
 
 Then set what you pay per message, under **Message cost**. Choose Meta's price, Meta's price plus a markup, or your provider's own price per message. See [WhatsApp Business](/integrations/whatsapp-business) for each step.
 
