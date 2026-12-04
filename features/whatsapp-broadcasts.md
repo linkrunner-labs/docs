@@ -30,7 +30,7 @@ Cost is optional. Without it, each broadcast still shows clicks, installs, sign-
 | Your business owns its WhatsApp Business account | **My business owns its WhatsApp account**, then **Connect with Meta** | The cost Meta reports for each template, labelled **Synced** |
 | A provider such as Gupshup, Interakt or WATI | **Through a provider like Gupshup, Interakt or WATI**, then **Use estimated cost** | Recipients multiplied by Meta's published rate, labelled **Estimated** |
 
-Connecting with Meta is read-only: Linkrunner can read cost and message counts, never send messages. Turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/) once, so Meta can split cost by template. See [Meta's guide to template analytics](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics) and [Turn on template analytics](/integrations/whatsapp-business#turn-on-template-analytics). Turning it on can't be undone.
+Connecting with Meta is read-only: Linkrunner can read cost and message counts, never send messages. Turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/) once, so Meta can split cost by template. See [Meta's guide to template analytics](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics) and [Turn on template analytics](/integrations/whatsapp-business#turn-on-template-analytics).
 
 Then set what you pay per message, under **Message cost**. Choose Meta's price, Meta's price plus a markup, or your provider's own price per message. See [WhatsApp Business](/integrations/whatsapp-business) for each step.
 
@@ -74,7 +74,11 @@ Do this for every send.
 
 <Step title="Open the campaign">
 
-In App Campaigns, open your WhatsApp campaign and find **Broadcasts**. Click **Create broadcast link**.
+In App Campaigns, open your WhatsApp campaign (1) and find **Broadcasts**. Click **Create broadcast link** (2).
+
+![App Campaigns list with the WhatsApp campaign row marked 1](/images/whatsapp-broadcasts/01-campaigns-list.webp)
+
+![Broadcasts section of the campaign with the Create broadcast link button marked 2](/images/whatsapp-broadcasts/02-create-broadcast-button.webp)
 
 </Step>
 
@@ -82,12 +86,14 @@ In App Campaigns, open your WhatsApp campaign and find **Broadcasts**. Click **C
 
 | Field | What to enter |
 | --- | --- |
-| **Name** | Required. A name you recognise, such as `Diwali sale 2`. Up to 120 characters. |
-| **Template** | The WhatsApp template you send it with. Linkrunner matches the template's cost to this broadcast by name. If WhatsApp Business is connected with Meta, you can pick from your templates. |
-| **Send date** | The day you send it. Defaults to today. Cost is matched to this day. |
-| **Recipients (optional)** | How many people you send to. Needed for estimated cost. |
+| **Name** (1) | Required. A name you recognise, such as `Diwali sale 2`. Up to 120 characters. |
+| **Template** (2) | The WhatsApp template you send it with. Linkrunner matches the template's cost to this broadcast by name. If WhatsApp Business is connected with Meta, you can pick from your templates. |
+| **Send date** (3) | The day you send it. Defaults to today. Cost is matched to this day. |
+| **Recipients (optional)** (3) | How many people you send to. Needed for estimated cost. |
 
 Click **Create link**.
+
+![Create broadcast link dialog with Name marked 1, Template marked 2, and Send date and Recipients marked 3](/images/whatsapp-broadcasts/03-create-broadcast-dialog.webp)
 
 </Step>
 
@@ -97,33 +103,39 @@ Click **Create link**.
 
 | Value | Use it for |
 | --- | --- |
-| **Template button URL** | The button URL of your template. Same for every broadcast on this campaign. |
-| **Button variable {{1}}** | The code for this send. Fill `{{1}}` with it when you send the template. |
-| **Link for message body** | The full link for this send. Paste it into the message text when you don't use a button, for example in bot replies, status updates or groups. |
+| **Template button URL** (1) | The button URL of your template. Same for every broadcast on this campaign. |
+| **Button variable {{1}}** (2) | The code for this send. Fill `{{1}}` with it when you send the template. |
+| **Link for message body** (3) | The full link for this send. Paste it into the message text when you don't use a button, for example in bot replies, status updates or groups. |
 
 Send your template and fill `{{1}}` with the **Button variable**. Taps on that send count under this broadcast.
+
+![Broadcast link ready dialog with Template button URL marked 1, Button variable marked 2 and Link for message body marked 3](/images/whatsapp-broadcasts/04-broadcast-link-ready.webp)
 
 </Step>
 
 </Steps>
 
-To get these values again, open a row's menu and choose **Show links**, **Copy link** or **Copy code**.
+To get these values again, open a row's menu and choose **Show links** (1), **Copy link** or **Copy code**.
+
+![Row menu of a broadcast with Show links marked 1 and Edit cost marked 2](/images/whatsapp-broadcasts/06-row-menu.webp)
 
 ## Read the results
 
-Open the campaign and look at **Broadcasts**. It follows the date range of the page, for up to 92 days at a time. Each row is one broadcast, newest first, with these columns:
+Open the campaign and look at **Broadcasts**. It follows the date range of the page, for up to 92 days at a time. Each row (1) is one broadcast, newest first, with these columns:
 
 | Column | What it shows |
 | --- | --- |
 | **Broadcast** | The name and its code |
 | **Template**, **Sent on** | The template and send date you entered |
 | **Clicks**, **Installs**, **Sign-ups**, **Revenue** | What came from taps on this broadcast's link |
-| **Cost**, **CPI**, **ROAS** | Message cost, cost per install, and revenue divided by cost. Shown once cost is set up. |
+| **Cost** (3), **CPI**, **ROAS** | Message cost, cost per install, and revenue divided by cost. Shown once cost is set up. |
 
 Below the broadcasts are two more rows:
 
-- **Untagged** counts taps on the campaign's link that carry no broadcast code. A tap with a code Linkrunner doesn't know, such as a typo, lands here too.
+- **Untagged** (2) counts taps on the campaign's link that carry no broadcast code. A tap with a code Linkrunner doesn't know, such as a typo, lands here too.
 - **Total** adds up everything for the campaign in the date range.
+
+![Broadcasts table with a broadcast row marked 1, the Untagged row marked 2 and the Cost column marked 3](/images/whatsapp-broadcasts/05-broadcasts-table.webp)
 
 Click **Download** to get the table as a CSV. Your WhatsApp channel shows the WhatsApp logo on the **Channels** tab, and its spend includes this message cost.
 
@@ -151,15 +163,19 @@ Each cost has a label that says where it came from. Hover over it to see the sam
 
 If a cost is wrong, for example because two broadcasts used the same template on the same day, set it by hand.
 
-1. Open the broadcast's row menu and choose **Edit cost**.
+1. Open the broadcast's row menu and choose **Edit cost**, marked 2 in the row menu image above.
 2. Enter the **Total cost** for that broadcast in your project's currency.
 3. Click **Save cost**.
+
+![Edit cost dialog with Total cost marked 2 and Save cost marked 3, matching steps 2 and 3](/images/whatsapp-broadcasts/07-edit-cost-dialog.webp)
 
 The figure replaces the synced one for this broadcast until you click **Clear edited cost**. It is labelled **Edited**. To change the price for every broadcast instead, set your provider's price under **Message cost** in [WhatsApp Business](/integrations/whatsapp-business#set-what-you-pay-per-message).
 
 ## Preview a template
 
-If WhatsApp Business is connected with Meta, click a template name in the table to see the template as WhatsApp shows it: header, body, footer and buttons. Linkrunner reads it from WhatsApp when you open it and doesn't store it. If it can't load, reconnect WhatsApp Business and try again.
+If WhatsApp Business is connected with Meta, click a template name (1) in the table to see the template as WhatsApp shows it: header, body, footer and buttons. Linkrunner reads it from WhatsApp when you open it and doesn't store it. If it can't load, reconnect WhatsApp Business and try again.
+
+![Template preview opened from the template name marked 1](/images/whatsapp-broadcasts/08-template-preview.webp)
 
 ## Limits
 

@@ -32,7 +32,7 @@ Linkrunner keeps the Meta login encrypted, and deletes it when you disconnect.
 
 ## Turn on template analytics {#turn-on-template-analytics}
 
-Skip this if you use the estimate. If you connect with Meta, turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/). Meta explains it in its [template analytics guide](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics). You do this once, and turning it on can't be undone.
+Skip this if you use the estimate. If you connect with Meta, turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/). Meta explains it in its [template analytics guide](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics). You do this once.
 
 Without it, Meta reports your total cost but not the cost of each template. Linkrunner can't tell which broadcast a cost belongs to, so all of it goes to the campaign you pick as **Channel cost goes to** instead of to each broadcast.
 
@@ -48,14 +48,18 @@ In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go t
 
 <Step title="Say how you send">
 
-Under **How do you send WhatsApp messages?**, pick one:
+Under **How do you send WhatsApp messages?** (2), pick one:
 
 - **My business owns its WhatsApp account** (recommended). Linkrunner imports the cost Meta reports for each template.
 - **Through a provider like Gupshup, Interakt or WATI**. Linkrunner estimates cost from Meta's rates. Skip to [estimate cost](#estimate-cost-without-meta).
 
+![WhatsApp Business Connection tab with the two sending options marked 2, the channel and campaign fields marked 3 and Connect with Meta marked 4](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
+
 </Step>
 
 <Step title="Pick where cost goes">
+
+Set both fields (3).
 
 - **Track under channel**: the custom channel your WhatsApp campaigns are in.
 - **Channel cost goes to**: the campaign that gets the cost no broadcast claims. Pick the campaign you use most for WhatsApp.
@@ -64,7 +68,7 @@ Under **How do you send WhatsApp messages?**, pick one:
 
 <Step title="Connect with Meta">
 
-Click **Connect with Meta**. A Meta window opens. Sign in and allow access to WhatsApp Business. If your login reaches more than one account, pick the **WhatsApp Business Account** to read cost from, and click **Connect account**.
+Click **Connect with Meta** (4). A Meta window opens. Sign in and allow access to WhatsApp Business. If your login reaches more than one account, pick the **WhatsApp Business Account** to read cost from, and click **Connect account**.
 
 </Step>
 
@@ -82,7 +86,7 @@ Providers bill Meta's price plus their own markup, so set [what you pay per mess
 
 ## Set what you pay per message {#set-what-you-pay-per-message}
 
-Meta's cost, and Meta's rates, are Meta's price. If a provider charges you more, tell Linkrunner once and it applies to every broadcast. Open the **Message cost** tab and answer **What do you pay per message?**:
+Meta's cost, and Meta's rates, are Meta's price. If a provider charges you more, tell Linkrunner once and it applies to every broadcast. Open the **Message cost** tab and answer **What do you pay per message?** (1):
 
 | Option | What happens |
 | --- | --- |
@@ -90,7 +94,9 @@ Meta's cost, and Meta's rates, are Meta's price. If a provider charges you more,
 | **Meta's price plus a markup** | Enter a **Markup** percentage, up to 500. Meta's price goes up by that percentage. |
 | **My provider's price per message** | Enter your provider's price for **Marketing**, **Utility** and **Authentication**, in your WhatsApp account's currency. |
 
-Service messages stay free, and international authentication keeps Meta's price. Click **Save price**. The new price also re-prices cost already shown. A cost you typed in with **Edit cost** never changes. Only a project admin or member can change the price.
+![Message cost tab with the three price options marked 1 and Save price marked 2](/images/whatsapp-broadcasts/10-whatsapp-business-message-cost.webp)
+
+Service messages stay free, and international authentication keeps Meta's price. Click **Save price** (2). The new price also re-prices cost already shown. A cost you typed in with **Edit cost** never changes. Only a project admin or member can change the price.
 
 ## Keep cost up to date
 
