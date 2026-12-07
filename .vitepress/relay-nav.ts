@@ -89,11 +89,13 @@ const sub = (text: string, items: Item[]): Item => {
 };
 
 const guides: Group[] = [
-  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users")], true, "flag"),
+  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
   group(
     "Deep links",
-    links(
-      "/features/create-trackable-link",
+    [
+      ...links("/features/create-trackable-link"),
+      page("Track impressions on your links", "/features/track-impressions", "eye"),
+      ...links(
       "/features/deferred-deep-linking",
       "/features/deep-link-management",
       "/features/link-redirection",
@@ -104,7 +106,8 @@ const guides: Group[] = [
       "/features/custom-landing-page",
       "/features/push-notification-tracking",
       "/features/push-notification-providers"
-    ),
+      ),
+    ],
     false,
     "link-simple"
   ),
@@ -206,6 +209,7 @@ const setup: Group[] = [
       "/testing/event-and-revenue-testing",
       "/testing/sdk-health",
       "/testing/web-sdk-testing",
+      "/testing/website-sdk-audit",
       "/testing/meta-android-attribution-testing"
     ),
     false,
