@@ -50,7 +50,7 @@ Without it, Meta reports your total cost but not the cost of each template. Link
 
 <Step title="Open the page">
 
-In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go to **Integrations**, open the **Messaging** category and click **WhatsApp Business**. You land on the **Connection** tab.
+In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go to **Integrations**, open the **Messaging** category and click **WhatsApp Business**.
 
 </Step>
 
@@ -58,7 +58,7 @@ In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go t
 
 **Track under channel** (1) starts on your WhatsApp custom channel, or on a new channel named WhatsApp if you don't have one. Change it if your WhatsApp campaigns are in another channel. When some WhatsApp cost isn't linked to a broadcast, Linkrunner adds the campaign **WhatsApp: not linked to a broadcast** in this channel and puts that cost on it.
 
-![WhatsApp Business Connection tab with the channel field marked 1 and Connect with Meta marked 2](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
+![WhatsApp Business page with the channel field marked 1 and Connect with Meta marked 2](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
 
 </Step>
 
@@ -74,24 +74,22 @@ When it works, the page shows your account name with a **Connected** badge and *
 
 ## Keep cost up to date
 
-The **Message cost** tab shows the Meta account cost comes from and when it **Last synced** (1). The first sync imports the last 90 days. After that Linkrunner refreshes the latest days about every 6 hours and re-reads the last 30 days daily, so late corrections from Meta land. Click **Sync now** (2) to refresh it yourself.
+Once connected, the WhatsApp Business page shows when cost **Last synced** (1). The first sync imports the last 90 days. After that Linkrunner refreshes the latest days about every 6 hours and re-reads the last 30 days daily, so late corrections from Meta land. Click **Sync now** (2) to refresh it yourself.
 
-![Message cost tab with the Meta account and Last synced marked 1 and Sync now marked 2](/images/whatsapp-broadcasts/10-whatsapp-business-message-cost.webp)
+![Connected WhatsApp Business account with Last synced marked 1 and Sync now marked 2](/images/whatsapp-broadcasts/10-whatsapp-business-connected.webp)
 
-Without a connected account, the tab shows **No cost yet** and a **Connect WhatsApp Business** button.
-
-Meta reports no cost for messages a provider pays Meta for, for example on a provider's credit line. The tab says so, and those broadcasts show cost as `-`.
+Meta reports no cost for messages a provider pays Meta for, for example on a provider's credit line. The page says so under your account, and those broadcasts show cost as `-`.
 
 Meta's cost for a template goes to the broadcast sent with that template that day, or up to 2 days earlier. If no broadcast matches, or two do, the cost goes to **WhatsApp: not linked to a broadcast**. That campaign only shows up when some WhatsApp cost isn't linked to a broadcast, and it keeps your WhatsApp channel's spend complete.
 
 ## Reconnect when Meta disconnects {#reconnect}
 
-Meta can stop Linkrunner's access, for example when the login expires or someone removes the permission. The **Connection** tab then shows **Reconnect needed**, and the campaign's **Broadcasts** section says "Meta disconnected Linkrunner from your WhatsApp account." Cost stops updating, and cost already imported stays.
+Meta can stop Linkrunner's access, for example when the login expires or someone removes the permission. The WhatsApp Business page then shows **Reconnect needed**, and the campaign's **Broadcasts** section says "Meta disconnected Linkrunner from your WhatsApp account." Cost stops updating, and cost already imported stays.
 
 Click **Reconnect** and sign in with a Meta login that can see the same WhatsApp Business Account. If the login can't reach it, Linkrunner says so. Sign in with another login, or disconnect and connect another account.
 
 ## Disconnect
 
-Click **Disconnect** on the **Connection** tab. Linkrunner stops importing message cost and deletes its saved Meta login. Cost already imported stays on your broadcasts. To end its access at Meta as well, remove Linkrunner in your Meta business settings.
+Click **Disconnect** on the WhatsApp Business page. Linkrunner stops importing message cost and deletes its saved Meta login. Cost already imported stays on your broadcasts. To end its access at Meta as well, remove Linkrunner in your Meta business settings.
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
