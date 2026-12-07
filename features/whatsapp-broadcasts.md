@@ -48,19 +48,39 @@ Open the campaign in App Campaigns, find **Broadcasts**, and [create a broadcast
 
 <Step title="Add the button in WhatsApp">
 
-In WhatsApp Manager, or in your provider's template editor, create a template and add a **Visit website** button. Choose **Dynamic** as the URL type and paste the Template button URL. Meta adds `{{1}}` at the end of it. Leave it there.
+Create the template in WhatsApp Manager, or in your provider's template editor, and give it a **Visit website** button with a **Dynamic** URL. These are the steps in WhatsApp Manager.
+
+Go to **Message templates** > **Manage templates** (1) and click **Create Template** (2). Pick **Marketing**, then **Default**.
+
+![WhatsApp Manager templates list with Manage templates marked 1 and Create Template marked 2](/images/whatsapp-broadcasts/11-wa-manager-templates.webp)
+
+Under **Buttons**, click **Add button** (3) and choose **Visit website** (4).
+
+![Add button menu with Add button marked 3 and Visit website marked 4](/images/whatsapp-broadcasts/12-wa-manager-add-button.webp)
+
+Set **URL type** to **Dynamic** (5). Paste the Template button URL, which ends in `lr_bc=`, into **Website URL** (6). Meta adds the grey `{{1}}` after it by itself. Leave it there.
+
+![Visit website button with URL type Dynamic marked 5 and the Website URL with the variable Meta adds marked 6](/images/whatsapp-broadcasts/13-wa-manager-dynamic-url.webp)
 
 </Step>
 
 <Step title="Give Meta a sample value">
 
-Meta asks for an example of `{{1}}`. Enter any code, such as the code of your first broadcast.
+Meta asks for a sample URL for `{{1}}`. Enter the full Template button URL with a code in place of `{{1}}`, for example `https://yourlink.lrttm.cloud/?c=ABC123&lr_bc=d6duAs`. A code on its own is rejected as not a valid website URL.
+
+Paste the full URL into the box under **Add sample URL** (1).
+
+![Add sample URL box with a full sample URL marked 1](/images/whatsapp-broadcasts/14-wa-manager-sample-url.webp)
 
 </Step>
 
 <Step title="Submit the template">
 
 Meta reviews the template once. Every later broadcast on this campaign uses the same template.
+
+Before you submit, check that the **Template preview** shows the **Visit website** button (1).
+
+![WhatsApp Manager template preview with the Visit website button marked 1](/images/whatsapp-broadcasts/15-wa-manager-template-preview.webp)
 
 </Step>
 

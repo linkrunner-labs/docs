@@ -34,6 +34,11 @@ Linkrunner keeps the Meta login encrypted, and deletes it when you disconnect.
 
 Skip this if you use the estimate. If you connect with Meta, turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/). Meta explains it in its [template analytics guide](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics). You do this once.
 
+1. In WhatsApp Manager, go to **Message templates** > **Manage templates** (1).
+2. On the **Start receiving message template insights** banner, click **Get insights** (2).
+
+![WhatsApp Manager templates page with Manage templates marked 1 and Get insights marked 2](/images/whatsapp-broadcasts/16-wa-manager-get-insights.webp)
+
 Without it, Meta reports your total cost but not the cost of each template. Linkrunner can't tell which broadcast a cost belongs to, so all of it goes to the campaign you pick as **Channel cost goes to** instead of to each broadcast.
 
 ## Connect WhatsApp Business
