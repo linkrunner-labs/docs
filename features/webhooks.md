@@ -74,7 +74,7 @@ If your endpoint sits behind a firewall or IP allowlist, allow inbound requests 
 
 <Warning>
 
-Add `4.213.10.200/30` now, and no later than **14 December 2026**. Linkrunner is moving webhook sending to this range, and a firewall that does not accept it will reject the webhooks. The two older addresses keep working for now: keep all three entries until Linkrunner tells you the older two are retired. The same range applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
+Add `4.213.10.200/30` by **14 December 2026**. From that date, Linkrunner sends webhooks only from this range, and a firewall that does not accept it will reject them. Until then, keep `8.234.94.188` and `8.234.80.204` too. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
 
 </Warning>
 
@@ -86,7 +86,7 @@ Add `4.213.10.200/30` now, and no later than **14 December 2026**. Linkrunner is
 
 <Note>
 
-These are static and change only with advance notice, as in the warning above. Allowlist all of them, because webhooks may be sent from any one.
+Allowlist all of them, because webhooks may be sent from any one.
 
 </Note>
 
