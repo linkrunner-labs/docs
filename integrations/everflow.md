@@ -169,7 +169,7 @@ In Everflow, open your offer, edit **Tracking**, and paste the link as the **Def
 
 <img src="/images/integrations/everflow/everflow-conversions.png" alt="Everflow Conversion Report with install and event conversions sent by Linkrunner" />
 
-If your Everflow network restricts postbacks by IP, allowlist `8.234.94.188`, `8.234.80.204` and the range `4.213.10.200/30` (`4.213.10.200` to `4.213.10.203`).
+If your Everflow network restricts postbacks by IP, allowlist `8.234.94.188`, `8.234.80.204` and the range `4.213.10.200/30` (`4.213.10.200` to `4.213.10.203`). Add the range now, and no later than 14 December 2026. Keep all three entries until Linkrunner tells you the two older addresses are retired. See [Allowlist Linkrunner postback IPs](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
 
 ### Postbacks Linkrunner sends
 
