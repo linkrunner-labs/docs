@@ -333,7 +333,7 @@ Use `{event_time}` for the time of the event itself.
 
 A customer can ask Linkrunner to include one of their event parameters, such as a plan name, in your event postbacks. Linkrunner staff set this up for you; you cannot add it to your postback URL yourself.
 
-A customer can also ask Linkrunner to send all of an event's parameters at once with `{event_data}`. Linkrunner staff add it for you, in the same way. You get the parameters as one JSON object, URL-encoded, so read it by key:
+To receive all of an event's parameters at once, add `{event_data}` to your postback URL yourself, like any other macro. Put it in the query string, for example `&data={event_data}`; it cannot go in the path. You get the parameters as one JSON object, URL-encoded, so read it by key:
 
 - **In-app events and payments.** The value holds the parameters the app sent with the event. For a payment sent without event parameters, it holds the payment's metadata.
 - **Website conversions.** The value holds the parameters the website sent with the event.
