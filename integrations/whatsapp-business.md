@@ -1,11 +1,11 @@
 ---
 title: "WhatsApp Business"
-description: "Connect your WhatsApp Business account, or estimate message cost from Meta's rates, so each broadcast link shows its cost, CPI and ROAS."
+description: "Connect your WhatsApp Business account so Linkrunner reads message cost from Meta and each broadcast link shows its cost, CPI and ROAS."
 ---
 
 # WhatsApp Business
 
-<p class="vp-lead">Connect your WhatsApp Business account, or estimate message cost from Meta's rates, so each broadcast link shows its cost, CPI and ROAS.</p>
+<p class="vp-lead">Connect your WhatsApp Business account so Linkrunner reads message cost from Meta and each broadcast link shows its cost, CPI and ROAS.</p>
 
 <Note>
 
@@ -13,7 +13,7 @@ Available to selected projects while it rolls out. If you don't see WhatsApp Bus
 
 </Note>
 
-This page sets up where message cost comes from. To tag each WhatsApp send with its own link, see [Track WhatsApp broadcasts](/features/whatsapp-broadcasts).
+Cost only comes from Meta. You never type it in, and Linkrunner never estimates it. Until you connect, cost, CPI and ROAS show `-` on your broadcasts. To tag each WhatsApp send with its own link, see [Track WhatsApp broadcasts](/features/whatsapp-broadcasts).
 
 ## What Linkrunner reads
 
@@ -28,11 +28,11 @@ Linkrunner keeps the Meta login encrypted, and deletes it when you disconnect.
 
 - You have a campaign in a WhatsApp custom channel. If you don't, the setup page links you to [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) to create one. See [Track WhatsApp broadcasts](/features/whatsapp-broadcasts#before-you-start).
 - You are a project admin or member. Limited members can't set up WhatsApp cost. An agency needs the **Manage integrations** permission.
-- To connect with Meta, you can sign in to the Meta account that manages your WhatsApp Business Account.
+- You can sign in to the Meta account that manages your WhatsApp Business Account.
 
 ## Turn on template analytics {#turn-on-template-analytics}
 
-Skip this if you use the estimate. If you connect with Meta, turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/). Meta explains it in its [template analytics guide](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics). You do this once.
+Turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/). Meta explains it in its [template analytics guide](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics). You do this once.
 
 1. In WhatsApp Manager, go to **Message templates** > **Manage templates** (1).
 2. On the **Start receiving message template insights** banner, click **Get insights** (2).
@@ -54,20 +54,11 @@ In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go t
 
 </Step>
 
-<Step title="Say how you send">
-
-Under **How do you send WhatsApp messages?** (2), pick one:
-
-- **My business owns its WhatsApp account** (recommended). Linkrunner imports the cost Meta reports for each template.
-- **Through a provider like Gupshup, Interakt or WATI**. Linkrunner estimates cost from Meta's rates. Skip to [estimate cost](#estimate-cost-without-meta).
-
-![WhatsApp Business Connection tab with the two sending options marked 2, the channel and campaign fields marked 3 and Connect with Meta marked 4](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
-
-</Step>
-
 <Step title="Pick where cost goes">
 
-Set both fields (3).
+Set both fields (1).
+
+![WhatsApp Business Connection tab with the channel and campaign fields marked 1 and Connect with Meta marked 2](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
 
 - **Track under channel**: the custom channel your WhatsApp campaigns are in.
 - **Channel cost goes to**: the campaign that gets the cost no broadcast claims. Pick the campaign you use most for WhatsApp.
@@ -76,7 +67,7 @@ Set both fields (3).
 
 <Step title="Connect with Meta">
 
-Click **Connect with Meta** (4). A Meta window opens. Sign in and allow access to WhatsApp Business. If your login reaches more than one account, pick the **WhatsApp Business Account** to read cost from, and click **Connect account**.
+Click **Connect with Meta** (2). A Meta window opens. Sign in and allow access to WhatsApp Business. If your login reaches more than one account, pick the **WhatsApp Business Account** to read cost from, and click **Connect account**.
 
 </Step>
 
@@ -84,33 +75,17 @@ Click **Connect with Meta** (4). A Meta window opens. Sign in and allow access t
 
 When it works, the page shows your account name with a **Connected** badge and **Last synced**. A project connects one WhatsApp Business Account. Connecting another replaces the first, and an admin or member has to do it.
 
-## Estimate cost without Meta {#estimate-cost-without-meta}
-
-If you send through a provider, pick **Through a provider like Gupshup, Interakt or WATI**, choose the channel and campaign, and click **Use estimated cost**.
-
-Each broadcast's cost is its **Recipients** multiplied by Meta's published rate for a marketing message, on its **Send date**, and it is labelled **Estimated**. A broadcast without recipients has no estimate. A broadcast with no country is priced at India's rate. The **Message cost** tab shows the rate card in use and the date it started, with a link to [Meta's rates](https://developers.facebook.com/docs/whatsapp/pricing).
-
-Providers bill Meta's price plus their own markup, so set [what you pay per message](#set-what-you-pay-per-message) too.
-
-## Set what you pay per message {#set-what-you-pay-per-message}
-
-Meta's cost, and Meta's rates, are Meta's price. If a provider charges you more, tell Linkrunner once and it applies to every broadcast. Open the **Message cost** tab and answer **What do you pay per message?** (1):
-
-| Option | What happens |
-| --- | --- |
-| **Meta's price** | Cost is Meta's price. This is the default. |
-| **Meta's price plus a markup** | Enter a **Markup** percentage, up to 500. Meta's price goes up by that percentage. |
-| **My provider's price per message** | Enter your provider's price for **Marketing**, **Utility** and **Authentication**, in your WhatsApp account's currency. |
-
-![Message cost tab with the three price options marked 1 and Save price marked 2](/images/whatsapp-broadcasts/10-whatsapp-business-message-cost.webp)
-
-Service messages stay free, and international authentication keeps Meta's price. Click **Save price** (2). The new price also re-prices cost already shown. A cost you typed in with **Edit cost** never changes. Only a project admin or member can change the price.
-
 ## Keep cost up to date
 
-The **Message cost** tab shows where cost comes from and when it **Last synced**. The first sync imports the last 90 days. After that Linkrunner refreshes the latest days about every 6 hours and re-reads the last 30 days daily, so late corrections from Meta land. Click **Sync now** to refresh it yourself.
+The **Message cost** tab shows the Meta account cost comes from and when it **Last synced** (1). The first sync imports the last 90 days. After that Linkrunner refreshes the latest days about every 6 hours and re-reads the last 30 days daily, so late corrections from Meta land. Click **Sync now** (2) to refresh it yourself.
 
-Meta's cost for a template goes to the broadcast sent with that template that day, or up to 2 days earlier. If no broadcast matches, or two do, the cost goes to the campaign you picked as **Channel cost goes to**. To set one by hand, use **Edit cost** on the broadcast.
+![Message cost tab with the Meta account and Last synced marked 1 and Sync now marked 2](/images/whatsapp-broadcasts/10-whatsapp-business-message-cost.webp)
+
+Without a connected account, the tab shows **No cost yet** and a **Connect WhatsApp Business** button.
+
+Meta reports no cost for messages a provider pays Meta for, for example on a provider's credit line. The tab says so, and those broadcasts show cost as `-`.
+
+Meta's cost for a template goes to the broadcast sent with that template that day, or up to 2 days earlier. If no broadcast matches, or two do, the cost goes to the campaign you picked as **Channel cost goes to**.
 
 ## Reconnect when Meta disconnects {#reconnect}
 

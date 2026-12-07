@@ -114,7 +114,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"name\": \"Diwali sale 2\",\n    \"template_name\": \"diwali_offer_v2\",\n    \"sent_on\": \"2026-12-05\",\n    \"recipients\": 40000\n}",
+          "raw": "{\n    \"name\": \"Diwali sale 2\",\n    \"template_name\": \"diwali_offer_v2\",\n    \"sent_on\": \"2026-12-05\"\n}",
           "options": {
             "raw": {
               "language": "json"

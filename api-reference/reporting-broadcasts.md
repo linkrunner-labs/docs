@@ -111,19 +111,16 @@ const data = JSON.parse(response.getContentText());
                 "template_name": "diwali_offer_v2",
                 "template_language": "en",
                 "sent_on": "2026-12-05",
-                "recipients": 40000,
-                "country": "IN",
                 "archived": false,
                 "created_at": "2026-12-05T09:30:00.000Z",
                 "link": "https://get.yourapp.com/?c=wa-promo&lr_bc=kR4mT9",
-                "cost_edited": false,
                 "clicks": 1840,
                 "installs": 212,
                 "ios_installs": 64,
                 "signups": 150,
                 "revenue": 48200.5,
                 "cost": 31384.0,
-                "cost_bases": ["ACTUAL"],
+                "cost_unavailable_reason": null,
                 "cpi": 148.04,
                 "roas": 1.54
             }
@@ -135,7 +132,7 @@ const data = JSON.parse(response.getContentText());
             "signups": 7,
             "revenue": 1200.0,
             "cost": 0,
-            "cost_bases": [],
+            "cost_unavailable_reason": null,
             "cpi": null,
             "roas": null
         },
@@ -146,7 +143,7 @@ const data = JSON.parse(response.getContentText());
             "signups": 157,
             "revenue": 49400.5,
             "cost": 31384.0,
-            "cost_bases": ["ACTUAL"],
+            "cost_unavailable_reason": null,
             "cpi": 140.74,
             "roas": 1.57
         }
@@ -171,11 +168,10 @@ Each entry in `broadcasts` has these fields:
 | Field | Description |
 | --- | --- |
 | `code` | The broadcast's code, the value of `lr_bc` in its link. |
-| `name`, `template_name`, `template_language`, `sent_on`, `recipients`, `country` | What you entered when you created the broadcast. `null` when empty. |
+| `name`, `template_name`, `template_language`, `sent_on` | What you entered when you created the broadcast. `null` when empty. |
 | `archived` | `true` for an archived broadcast. |
 | `created_at` | ISO 8601 timestamp. |
 | `link` | The full link for the message body, or `null` when the campaign has no domain. |
-| `cost_edited` | `true` when a person typed in this broadcast's cost. |
 
 The numbers are the same in `broadcasts`, `untagged` and `totals`:
 
@@ -186,8 +182,8 @@ The numbers are the same in `broadcasts`, `untagged` and `totals`:
 | `ios_installs` | iOS installs from those taps. They are matched by IP address, so they are estimates. |
 | `signups` | Sign-ups from those installs. |
 | `revenue` | Revenue from those users. |
-| `cost` | Message cost. `null` while the project has no WhatsApp cost set up and no cost was typed in. |
-| `cost_bases` | Where `cost` came from: `ACTUAL` is synced from Meta, `ESTIMATED` is estimated from Meta's rates, `OVERRIDE` is typed in. A list, because `untagged` and `totals` can mix kinds. Empty when `cost` is `null`. |
+| `cost` | Message cost, read from Meta. `null` until you connect your WhatsApp Business account, or while Meta hasn't reported cost yet. Linkrunner never estimates it. |
+| `cost_unavailable_reason` | Why `cost`, `cpi` and `roas` are `null`: `not_connected` (connect your WhatsApp Business account), `reconnect_needed` (reconnect it), `meta_cost_missing` (Meta hasn't reported cost for it yet) or `cost_read_failed` (cost couldn't be loaded, try again in a few minutes). `null` when there is a cost. |
 | `cpi` | `cost` divided by `installs`. `null` without cost or installs. |
 | `roas` | `revenue` divided by `cost`. `null` without cost. |
 
@@ -259,7 +255,7 @@ export interface BroadcastMetrics {
     signups: number;
     revenue: number;
     cost: number | null;
-    cost_bases: ("ACTUAL" | "ESTIMATED" | "OVERRIDE")[];
+    cost_unavailable_reason: "not_connected" | "reconnect_needed" | "meta_cost_missing" | "cost_read_failed" | null;
     cpi: number | null;
     roas: number | null;
 }
@@ -270,12 +266,9 @@ export interface Broadcast extends BroadcastMetrics {
     template_name: string | null;
     template_language: string | null;
     sent_on: string | null; // YYYY-MM-DD
-    recipients: number | null;
-    country: string | null; // ISO 3166-1 alpha-2
     archived: boolean;
     created_at: string;
     link: string | null;
-    cost_edited: boolean;
 }
 ```
 

@@ -23,16 +23,13 @@ A broadcast link tags one WhatsApp send. Every send gets its own row under your 
 
 ## Set up message cost
 
-Cost is optional. Without it, each broadcast still shows clicks, installs, sign-ups and revenue. To add cost, open **Integrations → Messaging → WhatsApp Business** and pick the option that matches how you send:
+Cost is optional. Without it, each broadcast still shows clicks, installs, sign-ups and revenue.
 
-| How you send | What to pick | What you see |
-| --- | --- | --- |
-| Your business owns its WhatsApp Business account | **My business owns its WhatsApp account**, then **Connect with Meta** | The cost Meta reports for each template, labelled **Synced** |
-| A provider such as Gupshup, Interakt or WATI | **Through a provider like Gupshup, Interakt or WATI**, then **Use estimated cost** | Recipients multiplied by Meta's published rate, labelled **Estimated** |
+To see cost, connect your WhatsApp Business account. Linkrunner reads the cost from Meta. You never type it in, and Linkrunner never estimates it. Open **Integrations → Messaging → WhatsApp Business** and click **Connect with Meta**. See [WhatsApp Business](/integrations/whatsapp-business) for each step.
 
 Connecting with Meta is read-only: Linkrunner can read cost and message counts, never send messages. Turn on template analytics for your WhatsApp Business Account in [WhatsApp Manager](https://business.facebook.com/wa/manage/home/) once, so Meta can split cost by template. See [Meta's guide to template analytics](https://developers.facebook.com/docs/whatsapp/business-management-api/analytics) and [Turn on template analytics](/integrations/whatsapp-business#turn-on-template-analytics).
 
-Then set what you pay per message, under **Message cost**. Choose Meta's price, Meta's price plus a markup, or your provider's own price per message. See [WhatsApp Business](/integrations/whatsapp-business) for each step.
+Until you connect, cost shows `-`.
 
 ## Create the WhatsApp template once
 
@@ -109,11 +106,10 @@ In App Campaigns, open your WhatsApp campaign (1) and find **Broadcasts**. Click
 | **Name** (1) | Required. A name you recognise, such as `Diwali sale 2`. Up to 120 characters. |
 | **Template** (2) | The WhatsApp template you send it with. Linkrunner matches the template's cost to this broadcast by name. If WhatsApp Business is connected with Meta, you can pick from your templates. |
 | **Send date** (3) | The day you send it. Defaults to today. Cost is matched to this day. |
-| **Recipients (optional)** (3) | How many people you send to. Needed for estimated cost. |
 
 Click **Create link**.
 
-![Create broadcast link dialog with Name marked 1, Template marked 2, and Send date and Recipients marked 3](/images/whatsapp-broadcasts/03-create-broadcast-dialog.webp)
+![Create broadcast link dialog with Name marked 1, Template marked 2 and Send date marked 3](/images/whatsapp-broadcasts/03-create-broadcast-dialog.webp)
 
 </Step>
 
@@ -137,7 +133,7 @@ Send your template and fill `{{1}}` with the **Button variable**. Taps on that s
 
 To get these values again, open a row's menu and choose **Show links** (1), **Copy link** or **Copy code**.
 
-![Row menu of a broadcast with Show links marked 1 and Edit cost marked 2](/images/whatsapp-broadcasts/06-row-menu.webp)
+![Row menu of a broadcast with Show links marked 1](/images/whatsapp-broadcasts/06-row-menu.webp)
 
 ## Read the results
 
@@ -148,7 +144,7 @@ Open the campaign and look at **Broadcasts**. It follows the date range of the p
 | **Broadcast** | The name and its code |
 | **Template**, **Sent on** | The template and send date you entered |
 | **Clicks**, **Installs**, **Sign-ups**, **Revenue** | What came from taps on this broadcast's link |
-| **Cost** (3), **CPI**, **ROAS** | Message cost, cost per install, and revenue divided by cost. Shown once cost is set up. |
+| **Cost** (3), **CPI**, **ROAS** | Message cost from Meta, cost per install, and revenue divided by cost. They show `-` until you connect WhatsApp Business. |
 
 Below the broadcasts are two more rows:
 
@@ -167,29 +163,18 @@ Android installs are matched with the Play install referrer. iOS installs from a
 
 Results show within minutes of the first tap. To read them in your own tools, use the [Broadcasts Reporting API](/api-reference/reporting-broadcasts). To create broadcast links from your own system, use [Create Broadcast Link](/api-reference/campaign-apis#5-create-broadcast-link).
 
-### What the cost labels mean
+### When cost shows -
 
-Each cost has a label that says where it came from. Hover over it to see the same text in the dashboard.
+Cost, CPI and ROAS show `-` when there is no cost from Meta. Hover over the `-` to see why.
 
-| Label | Meaning |
+| You see on hover | What to do |
 | --- | --- |
-| **Synced** | Meta's own cost for these messages, at your provider's price if you set one. |
-| **Estimated** | Messages multiplied by Meta's published rate, at your provider's price if you set one. |
-| **Edited** | Typed in by your team. It replaces synced cost for this broadcast. |
+| Connect your WhatsApp Business account to see cost. Linkrunner reads it from Meta. | [Connect WhatsApp Business](/integrations/whatsapp-business#connect-whatsapp-business). |
+| Meta hasn't reported cost for this yet. | Wait for the next sync. Linkrunner reads new cost from Meta about every 6 hours. |
+| Reconnect your WhatsApp Business account to update cost. | [Reconnect](/integrations/whatsapp-business#reconnect). |
+| Cost couldn't be loaded right now. Try again in a few minutes. | Reload the page in a few minutes. |
 
-**Untagged** and **Total** can mix kinds. They show the least certain label: **Estimated** if any part is an estimate, then **Edited**, then **Synced**.
-
-## Edit a broadcast's cost
-
-If a cost is wrong, for example because two broadcasts used the same template on the same day, set it by hand.
-
-1. Open the broadcast's row menu and choose **Edit cost**, marked 2 in the row menu image above.
-2. Enter the **Total cost** for that broadcast in your project's currency.
-3. Click **Save cost**.
-
-![Edit cost dialog with Total cost marked 2 and Save cost marked 3, matching steps 2 and 3](/images/whatsapp-broadcasts/07-edit-cost-dialog.webp)
-
-The figure replaces the synced one for this broadcast until you click **Clear edited cost**. It is labelled **Edited**. To change the price for every broadcast instead, set your provider's price under **Message cost** in [WhatsApp Business](/integrations/whatsapp-business#set-what-you-pay-per-message).
+A cost from Meta is labelled **Synced**.
 
 ## Preview a template
 
@@ -205,7 +190,7 @@ If WhatsApp Business is connected with Meta, click a template name (1) in the ta
 - **Broadcasts** shows your newest 100 broadcasts. Taps on older ones count as **Untagged**.
 - The date range is up to 92 days.
 - Broadcast links work on plain Linkrunner links, not on campaigns that belong to an ad network.
-- Admins and members can create links and edit cost. Limited members can create links but can't edit cost or download the CSV.
+- Admins and members can create links. Limited members can create links but can't download the CSV.
 - Codes are random. Linkrunner never stores phone numbers or message text.
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).

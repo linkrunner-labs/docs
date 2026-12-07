@@ -449,8 +449,7 @@ curl -X POST 'https://api.linkrunner.io/api/v1/campaigns/wa-promo/broadcasts' \
   -d '{
     "name": "Diwali sale 2",
     "template_name": "diwali_offer_v2",
-    "sent_on": "2026-12-05",
-    "recipients": 40000
+    "sent_on": "2026-12-05"
   }'
 ```
 
@@ -462,8 +461,6 @@ curl -X POST 'https://api.linkrunner.io/api/v1/campaigns/wa-promo/broadcasts' \
 | template_name     | string\|null   | **Optional**. The WhatsApp template you send it with, up to 512 characters. Linkrunner matches the template's cost to this broadcast by name.                       |
 | template_language | string\|null   | **Optional**. The template's language code, such as `en`, up to 15 characters.                                                                                      |
 | sent_on           | string\|null   | **Optional**. The send date as `YYYY-MM-DD`. Cost is matched to this day. If you leave it out, the day you create the link counts as the send date for cost.        |
-| recipients        | integer\|null  | **Optional**. How many people you send to, 0 or more. Needed for estimated cost.                                                                                    |
-| country           | string\|null   | **Optional**. Two-letter ISO 3166-1 country code, such as `IN`. Estimated cost uses this country's rate. Without it, estimated cost uses India's rate.             |
 
 Each call creates a new broadcast link with a new random code. Calling it twice creates two.
 
@@ -490,12 +487,9 @@ Each call creates a new broadcast link with a new random code. Calling it twice 
             "template_name": "diwali_offer_v2",
             "template_language": null,
             "sent_on": "2026-12-05",
-            "recipients": 40000,
-            "country": null,
             "archived": false,
             "created_at": "2026-12-05T09:30:00.000Z",
-            "link": "https://get.yourapp.com/?c=wa-promo&lr_bc=kR4mT9",
-            "cost_edited": false
+            "link": "https://get.yourapp.com/?c=wa-promo&lr_bc=kR4mT9"
         },
         "template_button_url": "https://get.yourapp.com/?c=wa-promo&lr_bc="
     }
