@@ -347,6 +347,14 @@ For a `purchase` event sent with `{"plan":"gold","qty":2}`, the template `https:
 https://partner.example.com/postback?tid=a1b2c3d4e5&event=purchase&data=%7B%22plan%22%3A%22gold%22%2C%22qty%22%3A2%7D
 ```
 
+To receive one parameter as its own value, use `{event_data.<key>}` with the parameter's name, for example `{event_data.loan_id}`. A text value is sent as it is, and a number, list or object as its JSON text, URL-encoded. The same rules apply as for `{event_data}`: it goes in the query string, it is empty on installs, signups and rejected conversions or when the event did not send that parameter, and a revenue field is empty when the postback does not share revenue with you. The parameter name is case-sensitive.
+
+For a `loan_disbursed` event sent with `{"loan_id":"L-123","payment_id":"pay_456"}`, the template `https://partner.example.com/postback?tid={click_id}&event={event_name}&loan={event_data.loan_id}&pay={event_data.payment_id}` sends:
+
+```
+https://partner.example.com/postback?tid=a1b2c3d4e5&event=loan_disbursed&loan=L-123&pay=pay_456
+```
+
 ### Time
 
 All three are Unix timestamps in seconds, UTC.
