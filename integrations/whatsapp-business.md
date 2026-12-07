@@ -36,6 +36,9 @@ Skip this if you use the estimate. If you connect with Meta, turn on template an
 
 1. In WhatsApp Manager, go to **Message templates** > **Manage templates** (1).
 2. On the **Start receiving message template insights** banner, click **Get insights** (2).
+3. In **Get advanced insights**, pick the WhatsApp accounts you send broadcasts from and click **Turn on insights**.
+
+Meta clears the old **Messages sent** counts in WhatsApp Manager and starts counting again from that day. Cost data shows up within about an hour.
 
 ![WhatsApp Manager templates page with Manage templates marked 1 and Get insights marked 2](/images/whatsapp-broadcasts/16-wa-manager-get-insights.webp)
 
