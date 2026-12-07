@@ -339,6 +339,28 @@ Use `{event_time}` for the time of the event itself.
 
 A customer can ask Linkrunner to include one of their event parameters, such as a plan name, in your event postbacks. Linkrunner staff set this up for you; you cannot add it to your postback URL yourself.
 
+To receive all of an event's parameters at once, add `{event_data}` to your postback URL yourself, like any other macro. Put it in the query string, for example `&data={event_data}`; it cannot go in the path. You get the parameters as one JSON object, URL-encoded, so read it by key:
+
+- **In-app events and payments.** The value holds the parameters the app sent with the event. For a payment sent without event parameters, it holds the payment's metadata.
+- **Website conversions.** The value holds the parameters the website sent with the event.
+- **Installs, signups and rejected conversions.** The value is empty.
+- **Revenue fields.** When the postback does not share revenue with you, these fields are left out, at any depth: `value`, `total`, `subtotal`, `tax`, `discount`, `mrp`, `gmv`, `cost`, `currency`, any field whose name contains `amount`, `price` or `revenue`, and any field whose name ends in `_value`. On a website conversion, these fields are also left out when the conversion has no revenue value.
+- **Size.** When the encoded value is longer than 4 KB, it is sent empty.
+
+For a `purchase` event sent with `{"plan":"gold","qty":2}`, the template `https://partner.example.com/postback?tid={click_id}&event={event_name}&data={event_data}` sends:
+
+```
+https://partner.example.com/postback?tid=a1b2c3d4e5&event=purchase&data=%7B%22plan%22%3A%22gold%22%2C%22qty%22%3A2%7D
+```
+
+To receive one parameter as its own value, use `{event_data.<key>}` with the parameter's name, for example `{event_data.loan_id}`. A text value is sent as it is, and a number, list or object as its JSON text, URL-encoded. The same rules apply as for `{event_data}`: it goes in the query string, it is empty on installs, signups and rejected conversions or when the event did not send that parameter, and a revenue field is empty when the postback does not share revenue with you. The parameter name is case-sensitive.
+
+For a `loan_disbursed` event sent with `{"loan_id":"L-123","payment_id":"pay_456"}`, the template `https://partner.example.com/postback?tid={click_id}&event={event_name}&loan={event_data.loan_id}&pay={event_data.payment_id}` sends:
+
+```
+https://partner.example.com/postback?tid=a1b2c3d4e5&event=loan_disbursed&loan=L-123&pay=pay_456
+```
+
 ### Time
 
 All three are Unix timestamps in seconds, UTC.
