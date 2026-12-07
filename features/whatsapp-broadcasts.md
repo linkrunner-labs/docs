@@ -153,7 +153,7 @@ Below the broadcasts are two more rows:
 
 ![Broadcasts table with a broadcast row marked 1, the Untagged row marked 2 and the Cost column marked 3](/images/whatsapp-broadcasts/05-broadcasts-table.webp)
 
-Click **Download** to get the table as a CSV. Your WhatsApp channel shows the WhatsApp logo on the **Channels** tab, and its spend includes this message cost.
+Click **Download** to get the table as a CSV. Your WhatsApp channel shows the WhatsApp logo on the **Channels** tab, and its spend includes this message cost. Cost not linked to a broadcast shows on the campaign **WhatsApp: not linked to a broadcast**, which Linkrunner adds to the channel only when there is such cost.
 
 <Note>
 

@@ -42,7 +42,7 @@ Meta clears the old **Messages sent** counts in WhatsApp Manager and starts coun
 
 ![WhatsApp Manager templates page with Manage templates marked 1 and Get insights marked 2](/images/whatsapp-broadcasts/16-wa-manager-get-insights.webp)
 
-Without it, Meta reports your total cost but not the cost of each template. Linkrunner can't tell which broadcast a cost belongs to, so all of it goes to the campaign you pick as **Channel cost goes to** instead of to each broadcast.
+Without it, Meta reports your total cost but not the cost of each template. Linkrunner can't tell which broadcast a cost belongs to, so all of it goes to **WhatsApp: not linked to a broadcast** instead of to each broadcast.
 
 ## Connect WhatsApp Business
 
@@ -54,14 +54,11 @@ In the [dashboard](https://dashboard.linkrunner.io/dashboard/integrations), go t
 
 </Step>
 
-<Step title="Pick where cost goes">
+<Step title="Check the channel">
 
-Set both fields (1).
+**Track under channel** (1) starts on your WhatsApp custom channel, or on a new channel named WhatsApp if you don't have one. Change it if your WhatsApp campaigns are in another channel. When some WhatsApp cost isn't linked to a broadcast, Linkrunner adds the campaign **WhatsApp: not linked to a broadcast** in this channel and puts that cost on it.
 
-![WhatsApp Business Connection tab with the channel and campaign fields marked 1 and Connect with Meta marked 2](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
-
-- **Track under channel**: the custom channel your WhatsApp campaigns are in.
-- **Channel cost goes to**: the campaign that gets the cost no broadcast claims. Pick the campaign you use most for WhatsApp.
+![WhatsApp Business Connection tab with the channel field marked 1 and Connect with Meta marked 2](/images/whatsapp-broadcasts/09-whatsapp-business-connection.webp)
 
 </Step>
 
@@ -85,7 +82,7 @@ Without a connected account, the tab shows **No cost yet** and a **Connect Whats
 
 Meta reports no cost for messages a provider pays Meta for, for example on a provider's credit line. The tab says so, and those broadcasts show cost as `-`.
 
-Meta's cost for a template goes to the broadcast sent with that template that day, or up to 2 days earlier. If no broadcast matches, or two do, the cost goes to the campaign you picked as **Channel cost goes to**.
+Meta's cost for a template goes to the broadcast sent with that template that day, or up to 2 days earlier. If no broadcast matches, or two do, the cost goes to **WhatsApp: not linked to a broadcast**. That campaign only shows up when some WhatsApp cost isn't linked to a broadcast, and it keeps your WhatsApp channel's spend complete.
 
 ## Reconnect when Meta disconnects {#reconnect}
 
