@@ -140,6 +140,8 @@ Limits:
 
 - These impressions can't credit installs. View-through attribution needs a device ID. Taps still credit installs through the campaign link.
 - If the publisher can send a unique value for each view, ask for it as `tid`. Retries with the same `tid` then count once. Without it, every call counts, including retries.
+- Don't put a fixed `tid` value in the URL. Calls with the same `tid` are counted once per day.
+- These impressions have no platform, so they don't show when you filter the Campaigns page by Android or iOS.
 - If the publisher can send `gaid` or `idfa`, use the normal [Impression URL](#the-impression-url) instead, so installs are credited.
 
 ## See the results
