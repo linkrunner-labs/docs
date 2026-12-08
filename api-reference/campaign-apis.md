@@ -422,6 +422,98 @@ DELETE /campaigns/:display_id
 | 404         | "Campaign not found!"                                                                                                          | If the campaign with the given display_id does not exist                          |
 | 500         | "Internal server error"                                                                                                        |                                                                                    |
 
+### 5. Create Broadcast Link
+
+Create a broadcast link on one of your campaigns. A broadcast link tags one WhatsApp send, so its clicks, installs, sign-ups, revenue and message cost get their own row under the campaign. See [Track WhatsApp broadcasts](/features/whatsapp-broadcasts) for how to use the link in a WhatsApp template, and the [Broadcasts Reporting API](/api-reference/reporting-broadcasts) to read the results.
+
+<Note>
+
+Available to selected projects while it rolls out. Until your project has it, this endpoint returns `404`.
+
+</Note>
+
+The campaign must be a plain Linkrunner link. A campaign that belongs to an ad network can't take broadcast links.
+
+#### Request
+
+```
+POST /campaigns/:display_id/broadcasts
+```
+
+`display_id` is the campaign's display ID.
+
+```bash
+curl -X POST 'https://api.linkrunner.io/api/v1/campaigns/wa-promo/broadcasts' \
+  -H 'linkrunner-key: YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "Diwali sale 2",
+    "template_name": "diwali_offer_v2",
+    "sent_on": "2026-12-05"
+  }'
+```
+
+#### Request Body
+
+| Parameter         | Type           | Description                                                                                                                                                         |
+| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name              | string         | **Required**. A name you recognise. Up to 120 characters.                                                                                                           |
+| template_name     | string\|null   | **Optional**. The WhatsApp template you send it with, up to 512 characters. Linkrunner matches the template's cost to this broadcast by name.                       |
+| template_language | string\|null   | **Optional**. The template's language code, such as `en`, up to 15 characters.                                                                                      |
+| sent_on           | string\|null   | **Optional**. The send date as `YYYY-MM-DD`. Cost is matched to this day. If you leave it out, the day you create the link counts as the send date for cost.        |
+
+Each call creates a new broadcast link with a new random code. Calling it twice creates two.
+
+#### Responses
+
+1. **201** Broadcast link created
+2. **400** Invalid request parameters
+3. **401** Missing or invalid API key
+4. **404** Broadcasts aren't on for your project yet, or the campaign wasn't found
+5. **409** The campaign already has 500 active broadcast links
+6. **422** The campaign belongs to an ad network
+7. **500** Internal server error
+
+#### Success Response
+
+```json
+{
+    "msg": "Broadcast link created",
+    "status": 201,
+    "data": {
+        "broadcast": {
+            "code": "kR4mT9",
+            "name": "Diwali sale 2",
+            "template_name": "diwali_offer_v2",
+            "template_language": null,
+            "sent_on": "2026-12-05",
+            "archived": false,
+            "created_at": "2026-12-05T09:30:00.000Z",
+            "link": "https://get.yourapp.com/?c=wa-promo&lr_bc=kR4mT9"
+        },
+        "template_button_url": "https://get.yourapp.com/?c=wa-promo&lr_bc="
+    }
+}
+```
+
+| Field               | Description                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| code                | The broadcast's code. Fill `{{1}}` in your WhatsApp template's button with it.                                                                                   |
+| link                | The full link for this broadcast. Paste it in the message text when you don't use a button. `null` when the campaign has no domain.                              |
+| template_button_url | The campaign link ending in `lr_bc=`. Use it as the dynamic URL of your template's button. It is the same for every broadcast on the campaign. `null` without a domain. |
+
+#### Error Responses
+
+| HTTP Status | Message                                                                                         | When/Why                                                    |
+| ----------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 400         | "Campaign display ID is invalid!"                                                               | If the display_id param has characters outside letters, numbers, `-`, `_` and `.` |
+| 400         | The field name and the reason, such as "name: name is required" for an empty name              | If a body field is missing or invalid                       |
+| 404         | "Not found"                                                                                     | If broadcasts aren't on for your project yet                |
+| 404         | "Campaign not found!"                                                                           | If the campaign with the given display_id does not exist    |
+| 409         | "A campaign can have up to 500 active broadcast links. Archive one first."                      | If the campaign is at its limit                             |
+| 422         | "Broadcast links work only on a plain Linkrunner link. This campaign belongs to an ad network." | If the campaign belongs to an ad network                    |
+| 500         | "Internal server error"                                                                         |                                                             |
+
 ## Best Practices
 
 1. **Campaign naming**: Use descriptive names that identify the purpose of the campaign
