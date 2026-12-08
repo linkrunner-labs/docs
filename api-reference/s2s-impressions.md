@@ -54,6 +54,8 @@ Send all parameters as URL-encoded query parameters. Each value is limited to 25
 
 Every impression needs a `gaid` or an `idfa`. This endpoint matches on device ID only, so unlike [S2S clicks](/api-reference/s2s-clicks), an IP address alone is rejected. For connected TV impressions that carry only an IP address, use the [CTV Impression API](/api-reference/ctv-impressions).
 
+Advertisers can also use this endpoint on their own links without `tid` or a device ID. For that, they turn on **Count impressions without a device ID** on the link. These impressions are counted but can't credit installs. See [Publishers that can only send a fixed URL](/features/track-impressions#publishers-that-can-only-send-a-fixed-url).
+
 If both a name and its alias are sent, the name wins. `click_time` is ignored on this endpoint; use `impression_time`. `pid`, `af_siteid` and `af_lang` are ignored, so an AppsFlyer impression template works once the host and `c` are changed and your token is added.
 
 ## Responses
