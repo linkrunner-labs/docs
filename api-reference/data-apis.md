@@ -288,8 +288,8 @@ GET /attributed-users
 | end_timestamp   | string | No       | End time in RFC 3339 format with a UTC or offset suffix (e.g., `2025-06-24T10:29:26Z` or `2025-06-24T10:29:26+05:30`)   |
 | page             | number | No       | The page number to retrieve. Must be a positive integer. (default: `1`)                                                 |
 | limit            | number | No       | The number of users to return per page. Must be between 1 and 1000. (default: `50`, max: `1000`)                        |
-| sort_by         | string | No       | Order of the users, newest first: `attributed_at` or `onboarded_at`. (default: `attributed_at`)                         |
-| filter_by       | string | No       | The time `start_timestamp` and `end_timestamp` filter on: `attributed_at` or `onboarded_at`. (default: `attributed_at`) |
+| sort_by         | string | No       | Order of the users, newest first: `attributed_at` or `onboarded_at`. (default: `attributed_at`, or `onboarded_at` with `view=retargeting`) |
+| filter_by       | string | No       | The time `start_timestamp` and `end_timestamp` filter on: `attributed_at` or `onboarded_at`. (default: `attributed_at`, or `onboarded_at` with `view=retargeting`) |
 | view            | string | No       | Which users to return: `user_acquisition` or `retargeting`. See [Views and attribution type](#views-and-attribution-type). (default: `user_acquisition`) |
 
 #### Pagination
@@ -306,7 +306,7 @@ Pagination is automatically applied to all requests with the following defaults:
 - **Offset is required**: Timestamps without a `Z` or offset suffix are rejected with a `400` error
 - **Timezone handling**: Express your local time window through the offset. For example, June 23 midnight to June 24 midnight IST is `2025-06-23T00:00:00+05:30` to `2025-06-24T00:00:00+05:30`
 - **Time Range**: Both start and end timestamps are optional; you can filter by start time only, end time only, or both
-- **Filtered field**: The time range filters on `attributed_at`, the user's install attribution time, unless you pass `filter_by=onboarded_at`
+- **Filtered field**: The time range filters on `attributed_at`, the user's install attribution time, unless you pass `filter_by=onboarded_at`. In the `retargeting` view it filters on `onboarded_at` unless you pass `filter_by=attributed_at`
 
 #### Views and attribution type
 
@@ -329,9 +329,13 @@ Pagination is automatically applied to all requests with the following defaults:
 
 The two views overlap, because most returning users are also in the default view. Do not add their totals together.
 
+In the default view, `attribution_type` describes how the user signed up, not the campaign they are listed under. A `reengagement` user there is listed under the campaign they first installed from.
+
 </Warning>
 
-In the `retargeting` view, a `reengagement` user has the ad set and creative IDs of the ad that brought them back. Its `ad_set_name`, `ad_creative_name`, `publisher_platform` and `platform_position` are `null`, and its `link` is empty.
+In the `retargeting` view, a `reengagement` user has the ad set and creative IDs of the ad that brought them back. Its `ad_set_name`, `ad_creative_name`, `publisher_platform`, `platform_position` and `store_click_at` are `null`, and its `link` is empty.
+
+A re-engaged user keeps the `attributed_at` and `installed_at` of their first install. That is why the `retargeting` view filters and sorts on `onboarded_at` by default: a range on `attributed_at` would leave out users who installed before it and came back during it.
 
 #### Ad account, location and device IDs
 
@@ -747,7 +751,7 @@ GET /paying-users
 | page | number | No | The page number to retrieve. Must be a positive integer. (default: `1`) |
 | limit | number | No | The number of users to return per page. Must be between 1 and 1000. (default: `50`, max: `1000`) |
 
-Users are sorted by their latest payment, newest first.
+Users are sorted by their first payment in the range, oldest first. A user who pays again while you page through the results keeps their place, and new payers are added on the last page, so paging never skips a user.
 
 #### What is counted
 
