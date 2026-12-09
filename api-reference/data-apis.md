@@ -288,8 +288,9 @@ GET /attributed-users
 | end_timestamp   | string | No       | End time in RFC 3339 format with a UTC or offset suffix (e.g., `2025-06-24T10:29:26Z` or `2025-06-24T10:29:26+05:30`)   |
 | page             | number | No       | The page number to retrieve. Must be a positive integer. (default: `1`)                                                 |
 | limit            | number | No       | The number of users to return per page. Must be between 1 and 1000. (default: `50`, max: `1000`)                        |
-| sort_by         | string | No       | Order of the users, newest first: `attributed_at` or `onboarded_at`. (default: `attributed_at`)                         |
-| filter_by       | string | No       | The time `start_timestamp` and `end_timestamp` filter on: `attributed_at` or `onboarded_at`. (default: `attributed_at`) |
+| sort_by         | string | No       | Order of the users, newest first: `attributed_at` or `onboarded_at`. (default: `attributed_at`, or `onboarded_at` with `view=retargeting`) |
+| filter_by       | string | No       | The time `start_timestamp` and `end_timestamp` filter on: `attributed_at` or `onboarded_at`. (default: `attributed_at`, or `onboarded_at` with `view=retargeting`) |
+| view            | string | No       | Which users to return: `user_acquisition` or `retargeting`. See [Views and attribution type](#views-and-attribution-type). (default: `user_acquisition`) |
 
 #### Pagination
 
@@ -305,7 +306,44 @@ Pagination is automatically applied to all requests with the following defaults:
 - **Offset is required**: Timestamps without a `Z` or offset suffix are rejected with a `400` error
 - **Timezone handling**: Express your local time window through the offset. For example, June 23 midnight to June 24 midnight IST is `2025-06-23T00:00:00+05:30` to `2025-06-24T00:00:00+05:30`
 - **Time Range**: Both start and end timestamps are optional; you can filter by start time only, end time only, or both
-- **Filtered field**: The time range filters on `attributed_at`, the user's install attribution time, unless you pass `filter_by=onboarded_at`
+- **Filtered field**: The time range filters on `attributed_at`, the user's install attribution time, unless you pass `filter_by=onboarded_at`. In the `retargeting` view it filters on `onboarded_at` unless you pass `filter_by=attributed_at`
+
+#### Views and attribution type
+
+`view` selects which users you get. It takes the same values as the [reporting API](/api-reference/reporting-campaigns):
+
+| `view` | Users returned |
+| --- | --- |
+| `user_acquisition` (default) | Everyone who signed up after an install from this campaign. This includes reinstalls |
+| `retargeting` | Returning users only, listed under the campaign that brought them back |
+
+`attribution_type` tells you how each user arrived:
+
+| `attribution_type` | Meaning |
+| --- | --- |
+| `install` | A new install |
+| `reinstall` | The user had your app before and installed it again through the campaign |
+| `reengagement` | The user already had your app and opened it through a campaign's deep link |
+
+<Warning>
+
+The two views overlap, because most returning users are also in the default view. Do not add their totals together.
+
+In the default view, `attribution_type` describes how the user signed up, not the campaign they are listed under. A `reengagement` user there is listed under the campaign they first installed from.
+
+</Warning>
+
+In the `retargeting` view, a `reengagement` user has the ad set and creative IDs of the ad that brought them back. Its `ad_set_name`, `ad_creative_name`, `publisher_platform`, `platform_position` and `store_click_at` are `null`, and its `link` is empty.
+
+A re-engaged user keeps the `attributed_at` and `installed_at` of their first install. That is why the `retargeting` view filters and sorts on `onboarded_at` by default: a range on `attributed_at` would leave out users who installed before it and came back during it. `onboarded_at` is the user's first sign-up in your project, so a returning user who signs up again during the range but first signed up before it is left out. This is rare.
+
+#### Ad account, location and device IDs
+
+- `ad_account`: the ad account the campaign belongs to. It is `null` when the campaign has no ad account
+- `country` and `state`: the user's location, from their IP address. They are `null` when the location is unknown
+- `gaid` and `idfa`: the user's advertising ID on Android or iOS. They are `null` when the device did not share one
+
+Ad account and location can differ. A campaign in your India ad account can bring a user whose IP address is in another country.
 
 #### Sorting and sign-up time
 
@@ -364,12 +402,19 @@ GET /attributed-users?display_id=XYZ123&sort_by=onboarded_at
 GET /attributed-users?display_id=XYZ123&filter_by=onboarded_at&start_timestamp=2025-06-23T00:00:00%2B05:30&end_timestamp=2025-06-29T23:59:59%2B05:30&sort_by=onboarded_at
 ```
 
+7. **Returning users who signed up in a week**:
+
+```
+GET /attributed-users?display_id=XYZ123&view=retargeting&filter_by=onboarded_at&start_timestamp=2025-06-23T00:00:00%2B05:30&end_timestamp=2025-06-29T23:59:59%2B05:30
+```
+
 #### Response
 
 ```json
 {
     "msg": "Successfully retrieved 123 attributed users for campaign XYZ123. Showing page 1 of 3.",
     "status": 200,
+    "processing_id": "0b6f6d0e-6a2c-4f0e-9d0b-3f1f6f1c2a47",
     "data": {
         "total_users": 50,
         "users": [
@@ -389,6 +434,15 @@ GET /attributed-users?display_id=XYZ123&filter_by=onboarded_at&start_timestamp=2
                 "ad_set_name": "Engagement",
                 "publisher_platform": "instagram",
                 "platform_position": null,
+                "attribution_type": "install",
+                "ad_account": {
+                    "id": 123,
+                    "name": "India"
+                },
+                "country": "India",
+                "state": "Karnataka",
+                "gaid": "38400000-8cf0-11bd-b23e-10b96e40000d",
+                "idfa": null,
                 "user_data": {
                     "id": "user123456789",
                     "name": "John Smith",
@@ -437,6 +491,7 @@ GET /attributed-users?display_id=XYZ123&filter_by=onboarded_at&start_timestamp=2
 | 422         | "Limit {limit} exceeds maximum allowed value of 1000..."                                | Limit exceeds 1000                                          |
 | 422         | "Invalid sort_by '{sort_by}'. sort_by must be attributed_at or onboarded_at."       | `sort_by` is not `attributed_at` or `onboarded_at`          |
 | 422         | "Invalid filter_by '{filter_by}'. filter_by must be attributed_at or onboarded_at." | `filter_by` is not `attributed_at` or `onboarded_at`        |
+| 422         | "Invalid view '{view}'. view must be user_acquisition or retargeting." | `view` is not `user_acquisition` or `retargeting` |
 
 #### TypeScript Types
 
@@ -484,6 +539,12 @@ interface AttributedUser {
     ad_set_name: string;
     publisher_platform: string | null;
     platform_position: string | null;
+    attribution_type: "install" | "reinstall" | "reengagement";
+    ad_account: { id: number; name: string | null } | null;
+    country: string | null;
+    state: string | null;
+    gaid: string | null;
+    idfa: string | null;
     user_data: UserData;
 }
 
@@ -497,6 +558,7 @@ interface PaginationInfo {
 interface AttributedUsersResponse {
     msg: string;
     status: number;
+    processing_id: string;
     data: {
         total_users: number;
         users: AttributedUser[];
@@ -665,6 +727,161 @@ interface AttributionResultResponse {
     msg: string;
     status: number;
     data: AttributionResult;
+}
+```
+
+### 4. Get Paying Users
+
+Retrieve a paginated list of the users who made a completed payment in a time range. Each user appears once, with their revenue split by currency.
+
+#### Request
+
+```
+GET /paying-users
+```
+
+#### Query Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| start_timestamp | string | Yes | Start of the payment time range, in RFC 3339 format with a UTC or offset suffix (e.g., `2025-06-01T00:00:00+05:30`) |
+| end_timestamp | string | Yes | End of the payment time range, in the same format. At most 3 calendar months after `start_timestamp`. From a month end, the limit is the end of the target month: from 30 November, 28 February |
+| display_id | string | No | The display ID of one campaign. Leave it out to get paying users from every campaign in the project |
+| view | string | No | `user_acquisition` or `retargeting`, as in [Get Attributed Users](#views-and-attribution-type). (default: `user_acquisition`) |
+| page | number | No | The page number to retrieve. Must be a positive integer. (default: `1`) |
+| limit | number | No | The number of users to return per page. Must be between 1 and 1000. (default: `50`, max: `1000`) |
+
+Users are sorted by their first payment in the range, oldest first. A user who pays again while you page through the results keeps their place, and new payers are added on the last page. A payment that is recorded late, or that later moves to another campaign, can still shift the pages. If you page through a range that is still receiving payments, remove duplicates on `user_id` and pull the most recent days again later.
+
+#### What is counted
+
+- The time range filters on **payment time**, not on install or sign-up time. A user who installed months ago and paid in the range is included
+- Only payments attributed to a campaign are counted. Organic users, failed payments and refunded payments are left out
+- A user who paid through several campaigns appears once, under the campaign of their **latest payment** in the range. To match one campaign's numbers on the dashboard, pass its `display_id` instead of grouping a project-wide list by campaign
+- As with attributed users, the two views overlap. Do not add their totals together
+
+#### Example Requests
+
+1. **Everyone who paid in June** (timestamps in IST, URL-encode `+` as `%2B`):
+
+```
+GET /paying-users?start_timestamp=2025-06-01T00:00:00%2B05:30&end_timestamp=2025-06-30T23:59:59%2B05:30&limit=1000
+```
+
+2. **One campaign, returning users only**:
+
+```
+GET /paying-users?display_id=XYZ123&view=retargeting&start_timestamp=2025-06-01T00:00:00%2B05:30&end_timestamp=2025-06-30T23:59:59%2B05:30
+```
+
+#### Response
+
+```json
+{
+    "msg": "Paying users retrieved successfully.",
+    "status": 200,
+    "processing_id": "5d0c9a3e-1b7f-4c55-8a53-0c2f3a6d9e18",
+    "data": {
+        "total_users": 1,
+        "users": [
+            {
+                "user_id": "user123456789",
+                "gaid": "38400000-8cf0-11bd-b23e-10b96e40000d",
+                "idfa": null,
+                "installed_at": "2025-05-28T09:12:44.000Z",
+                "onboarded_at": "2025-05-28T09:15:02.000Z",
+                "ad_channel": "GOOGLE",
+                "campaign_display_id": "XYZ123",
+                "campaign_name": "Summer_Promo_2025",
+                "ad_account": {
+                    "id": 123,
+                    "name": "India"
+                },
+                "country": "India",
+                "state": "Karnataka",
+                "payment_count": 3,
+                "first_payment_at": "2025-06-02T11:20:10.000Z",
+                "last_payment_at": "2025-06-21T18:04:37.000Z",
+                "revenue": [
+                    { "currency": "AED", "amount": 120.5, "payment_count": 1 },
+                    { "currency": "INR", "amount": 900, "payment_count": 2 }
+                ]
+            }
+        ],
+        "pagination": {
+            "total": 1,
+            "pages": 1,
+            "page": 1,
+            "limit": 50
+        }
+    }
+}
+```
+
+#### Response Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `user_id` | string | Your identifier for the user |
+| `gaid`, `idfa` | string\|null | The user's advertising ID on Android or iOS |
+| `installed_at` | string\|null | When the user installed the app, for the install behind their latest payment |
+| `onboarded_at` | string\|null | When the user first signed up in your project, on any campaign |
+| `ad_channel` | string\|null | The ad channel of the campaign: `GOOGLE`, `META`, `TIKTOK` or `SNAPCHAT` |
+| `campaign_display_id`, `campaign_name` | string | The campaign of the user's latest payment in the range |
+| `ad_account` | object\|null | The `id` and `name` of the campaign's ad account |
+| `country`, `state` | string\|null | The user's location, from their IP address |
+| `payment_count` | number | Completed payments in the range, across all currencies |
+| `first_payment_at`, `last_payment_at` | string | The user's first and latest payment in the range |
+| `revenue` | array | One entry per currency, with `currency`, `amount` and `payment_count`. Amounts are not converted, so do not add entries in different currencies. Payments sent without a currency are counted in your project's base currency, or under `null` if the project has none |
+
+#### Error Responses
+
+| Status Code | Error Message | Description |
+| --- | --- | --- |
+| 400 | "Invalid timestamp format." | A timestamp is not RFC 3339 or is missing a `Z`/offset suffix |
+| 401 | "Unauthorized access." | Missing, invalid or deactivated API key |
+| 404 | "Resource not found." | The campaign does not exist in the project |
+| 422 | "start_timestamp and end_timestamp are required." | One or both timestamps are missing |
+| 422 | "end_timestamp must not be before start_timestamp." | The time range is reversed |
+| 422 | "The time range must not be longer than 3 months." | The time range is too long. Split it into shorter requests |
+| 422 | "Invalid view '{view}'. view must be user_acquisition or retargeting." | `view` has another value |
+
+`page` and `limit` return the same `422` errors as [Get Attributed Users](#2-get-attributed-users).
+
+#### TypeScript Types
+
+```tsx
+interface PayingUser {
+    user_id: string;
+    gaid: string | null;
+    idfa: string | null;
+    installed_at: string | null;
+    onboarded_at: string | null;
+    ad_channel: "GOOGLE" | "META" | "TIKTOK" | "SNAPCHAT" | null;
+    campaign_display_id: string;
+    campaign_name: string;
+    ad_account: { id: number; name: string | null } | null;
+    country: string | null;
+    state: string | null;
+    payment_count: number;
+    first_payment_at: string;
+    last_payment_at: string;
+    revenue: {
+        currency: string | null;
+        amount: number;
+        payment_count: number;
+    }[];
+}
+
+interface PayingUsersResponse {
+    msg: string;
+    status: number;
+    processing_id: string;
+    data: {
+        total_users: number;
+        users: PayingUser[];
+        pagination: PaginationInfo;
+    };
 }
 ```
 
