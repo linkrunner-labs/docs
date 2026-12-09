@@ -61,6 +61,7 @@ The script:
 - creates the database and a managed access schema
 - lets the role use the warehouse and create tables and stages in that schema only
 - creates the `LINKRUNNER_SYNC` service user with workload identity for Linkrunner's service account
+- lets your `SYSADMIN` role read every table Linkrunner creates in that schema, now and later (`ACCOUNTADMIN` inherits it)
 - sets the schema comment to your verification code
 
 ### 3. Verify the connection
@@ -68,6 +69,64 @@ The script:
 Click **Verify connection**. Linkrunner signs in as `LINKRUNNER_SYNC`, reads the schema comment, then creates and drops one test table. If all of that works, the destination becomes **Active**.
 
 The first load has the data for the day after you connect, and runs shortly after 02:00 UTC the following day. Earlier days are not loaded.
+
+## See your data in Snowflake
+
+### Browse a table
+
+1. In Snowsight, open **Catalog** in the left menu (**Data → Databases** in older accounts).
+2. Expand **LINKRUNNER**, then your schema (`RAW` unless you changed it), then **Tables**.
+3. Click a table, for example `LINKRUNNER_INSTALLS`, and open the **Preview** tab.
+
+<Frame>
+
+<img src="/images/snowflake-export/snowsight-table-preview.webp" alt="Snowsight Database Explorer with the LINKRUNNER database open, six LINKRUNNER tables listed, and the Preview tab of LINKRUNNER_INSTALLS showing install ids, campaign ids, campaign names and display ids" />
+
+</Frame>
+
+Use a role that can read the tables, such as `ACCOUNTADMIN` or `SYSADMIN`. If the preview says **Insufficient privileges**, see [Troubleshooting](#troubleshooting).
+
+### Query it in a worksheet
+
+Open **Workspaces** in the left menu (**Projects → Worksheets** in older accounts), create a SQL file, pick your warehouse, and run a query. This one counts installs and revenue per campaign:
+
+```sql
+WITH rev AS (
+  SELECT INSTALL_INSTANCE_ID, SUM(AMOUNT) AS AMOUNT
+  FROM LINKRUNNER.RAW.LINKRUNNER_REVENUE
+  GROUP BY 1
+)
+SELECT i.CAMPAIGN_NAME,
+       i.CAMPAIGN_DISPLAY_ID,
+       COUNT(*) AS INSTALLS,
+       COALESCE(SUM(rev.AMOUNT), 0) AS REVENUE
+FROM LINKRUNNER.RAW.LINKRUNNER_INSTALLS i
+LEFT JOIN rev ON rev.INSTALL_INSTANCE_ID = i.INSTALL_INSTANCE_ID
+WHERE i.CAMPAIGN_ID > 0
+GROUP BY 1, 2
+ORDER BY INSTALLS DESC;
+```
+
+<Frame>
+
+<img src="/images/snowflake-export/snowsight-query.webp" alt="Worksheet results with one row per campaign: campaign name, display id, installs and revenue" />
+
+</Frame>
+
+Revenue stays in the currency each payment was made in, so group by `CURRENCY` when payments come in more than one currency.
+
+### Let your team read the tables
+
+The setup script gives `SYSADMIN` read access. To let another role read them, run this once as `ACCOUNTADMIN`:
+
+```sql
+GRANT USAGE ON DATABASE LINKRUNNER TO ROLE ANALYST;
+GRANT USAGE ON SCHEMA LINKRUNNER.RAW TO ROLE ANALYST;
+GRANT SELECT ON ALL TABLES IN SCHEMA LINKRUNNER.RAW TO ROLE ANALYST;
+GRANT SELECT ON FUTURE TABLES IN SCHEMA LINKRUNNER.RAW TO ROLE ANALYST;
+```
+
+BI tools such as Looker, Tableau, Power BI and Metabase can then connect with that role and read the tables directly. Build views, dbt models or dynamic tables on top of them instead of changing them, because Linkrunner rewrites rows on every load.
 
 ## What lands in your schema
 
@@ -86,9 +145,9 @@ How rows are written depends on the dataset:
 | **Installs**, **Revenue** | One row per id. When a row changes, for example a corrected revenue amount, it is updated in place. These tables declare a primary key, so incremental dynamic tables built on them work. |
 | **Clicks**, **Impressions**, **In-app events**, **Re-engagements** | Each day is added once. A re-sent day replaces that day's rows, so you never get duplicates. |
 
-Timestamps are UTC. Daily totals can differ from the dashboard, which uses your project timezone.
+Timestamps are UTC (`TIMESTAMP_NTZ`). Daily totals can differ from the dashboard, which uses your project timezone. To see local time, use `CONVERT_TIMEZONE('UTC', 'Asia/Kolkata', INSTALLED_AT)`.
 
-To let your analysts read the tables, grant your own role access, for example `GRANT SELECT ON FUTURE TABLES IN SCHEMA LINKRUNNER.RAW TO ROLE ANALYST;`.
+Join tables on `INSTALL_INSTANCE_ID` (installs to events, revenue and re-engagements) or on `CAMPAIGN_ID`. Every table has `CAMPAIGN_NAME` and `CAMPAIGN_DISPLAY_ID` next to `CAMPAIGN_ID`, the same name and display id the dashboard and CSV exports show. This covers Linkrunner links and ad network campaigns from Meta, Google and other networks. Rows with no campaign (organic) have `CAMPAIGN_ID` `0` and empty names. A row keeps the campaign name it had when it was loaded.
 
 ## Cost
 
@@ -117,5 +176,6 @@ Open the **⋮** menu on a destination.
 | `is not this destination's verification code` | Copy the script again from the dashboard and run its last line. Each destination has its own code. |
 | `Snowflake denied access` | Check that the `LINKRUNNER_SYNC` user exists, is not disabled, and has the role, and that the role can use the warehouse. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
+| `Insufficient privileges to operate on table` when you open a table | Your role cannot read the tables yet. Run the grants in [Let your team read the tables](#let-your-team-read-the-tables) for that role. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).

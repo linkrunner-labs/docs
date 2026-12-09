@@ -137,7 +137,50 @@ Rows can be updated after the day they arrived, for example when revenue is corr
 | **Revenue** | Payment your app sent through the SDK |
 | **Re-engagements** | Re-engagement of an existing user |
 
-The columns for each dataset are listed in that folder's `_manifest.json`.
+Every dataset has `campaign_id`, `campaign_name` and `campaign_display_id`. The name and display id are the same ones the dashboard and CSV exports show, for Linkrunner links and for Meta, Google and other ad network campaigns. Organic rows have `campaign_id` `0` and empty names. Timestamps are UTC.
+
+| Dataset | Main columns |
+| --- | --- |
+| **Clicks** | `click_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_id`, `ad_creative_id`, `ad_network_id`, `link`, `received_at`, `platform`, `os_version`, `device_model`, `country`, `city`, `gaid`, `idfa`, `gclid`, `ttclid`, `is_unique`, `is_fraud` |
+| **Impressions** | `impression_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_network_id`, `impression_at`, `platform`, `device_model`, `country`, `gaid`, `idfa` |
+| **Installs** | `install_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_id`, `ad_set_name`, `ad_creative_id`, `ad_creative_name`, `ad_network_id`, `attribution_type`, `attribution_source`, `click_instance_id`, `clicked_at`, `installed_at`, `platform`, `country`, `app_version`, `gaid`, `idfa`, `idfv`, `is_reinstall`, `is_fraud` |
+| **In-app events** | `event_id`, `event_name`, `install_instance_id`, `customer_user_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_name`, `ad_creative_name`, `event_timestamp`, `event_data`, `amount`, `currency`, `platform`, `country` |
+| **Revenue** | `payment_id`, `install_instance_id`, `customer_user_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_name`, `ad_creative_name`, `amount`, `currency`, `revenue_type`, `revenue_status`, `event_timestamp`, `days_since_click` |
+| **Re-engagements** | `reengagement_id`, `install_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_network_id`, `reengagement_event`, `reengaged_at`, `platform`, `country` |
+
+The full column list with types is in each folder's `_manifest.json`. Join datasets on `install_instance_id` or `campaign_id`.
+
+## See your files
+
+List what Linkrunner has delivered, then read a day once its `_SUCCESS` file exists:
+
+```bash
+gcloud storage ls "gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner/v1/project=*/table=installs/**"
+```
+
+To query the files in BigQuery, create an external table over a dataset's folders:
+
+```sql
+CREATE EXTERNAL TABLE `your_project.linkrunner.installs`
+WITH PARTITION COLUMNS
+OPTIONS (
+  format = 'PARQUET',
+  uris = ['gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner/v1/project=1234/table=installs/*.parquet'],
+  hive_partition_uri_prefix = 'gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner/v1/project=1234/table=installs'
+);
+```
+
+The `dt` and `v` folder names become columns, so you can filter on `dt` and keep the highest `v` per day:
+
+```sql
+SELECT campaign_name, COUNT(*) AS installs
+FROM `your_project.linkrunner.installs`
+WHERE dt = '2026-12-08'
+GROUP BY campaign_name
+ORDER BY installs DESC;
+```
+
+Keep `*.parquet` in the path, so BigQuery skips the `_manifest.json` and `_SUCCESS` files. You can also open the bucket in the Google Cloud console under **Cloud Storage → Buckets** and browse the same folders.
 
 ## Pause, resume or delete
 
