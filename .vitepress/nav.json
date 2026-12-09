@@ -315,6 +315,10 @@
           {
             "text": "Cloud Storage Export",
             "link": "/features/cloud-storage-export"
+          },
+          {
+            "text": "Snowflake Export",
+            "link": "/features/snowflake-export"
           }
         ]
       },
