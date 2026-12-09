@@ -75,7 +75,7 @@ POST: /set-user-data
 
 ### Rate limit
 
-Each server key can send up to 10 `set-user-data` requests per second. These also count toward the 30 requests per second your key has across all [Data APIs](/api-reference/data-apis#rate-limit-details), so a bulk profile sync leaves room for your event and payment capture. If you get a `429`, wait and retry.
+Each server key can send up to 10 `set-user-data` requests per second. Every `set-user-data` request, including one rejected with `429`, also counts toward the 30 requests per second your key has across all [Data APIs](/api-reference/data-apis#rate-limit-details). When you get a `429`, wait before retrying, so a bulk profile sync leaves room for your event and payment capture.
 
 ### Responses
 
