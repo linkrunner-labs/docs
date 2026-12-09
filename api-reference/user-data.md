@@ -73,6 +73,10 @@ POST: /set-user-data
 - **User not signed up yet.** If your app has not called `signup` for this `user_id`, the API still returns `200`. Linkrunner holds the data and applies it when that user signs up, or when the first event or payment arrives for them. Held data is kept for up to 30 days.
 - **Analytics attribution.** The SDK's `setUserData` also sends the install's attribution (`lr_campaign`, `lr_ad_network`) to the analytics tools whose IDs you pass. This API stores the IDs only and does not send that attribution, because a server call does not identify the install. Call `setUserData` from your app for that.
 
+### Rate limit
+
+Each server key can send up to 10 `set-user-data` requests per second. These also count toward the 30 requests per second your key has across all [Data APIs](/api-reference/data-apis#rate-limit-details), so a bulk profile sync leaves room for your event and payment capture. If you get a `429`, wait and retry.
+
 ### Responses
 
 `200` when the data is saved or held:
@@ -96,7 +100,7 @@ Quote `processing_id` when you contact support about a request.
 | 400 | `user_data.id must match user_id!` | `user_data.id` is set to a different value |
 | 400 | `Invalid request body` | The body is not valid JSON |
 | 401 | `Server key missing!` or `Server key invalid!` | The `linkrunner-key` header is missing or wrong |
-| 429 | | More than 30 requests per second. See [Data APIs](/api-reference/data-apis#rate-limit-details) |
+| 429 | | More than 10 `set-user-data` requests per second, or more than 30 requests per second across all Data APIs |
 
 ### Example
 
