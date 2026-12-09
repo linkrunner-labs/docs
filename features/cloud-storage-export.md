@@ -95,6 +95,12 @@ Click **Verify connection**. Linkrunner reads `linkrunner-ownership.txt` as your
 
 The first delivery has the data for the day after you connect, and arrives shortly after 02:00 UTC the following day. Earlier days are not sent.
 
+Until then the destination shows **Waiting for first delivery**, with the day that comes first and when it arrives in your time zone. After that, each destination shows:
+
+- **Last delivered**: the newest day written for every dataset, and when it finished.
+- **Next**: the next day to send, and roughly when.
+- A yellow note when a day is delayed and Linkrunner is retrying it, or a red note if a day could not be sent after several tries.
+
 If verification fails, the dashboard tells you which step to fix, for example that the ownership file was not found or that a role is missing.
 
 ## What lands in your bucket

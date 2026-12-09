@@ -70,6 +70,12 @@ Click **Verify connection**. Linkrunner signs in as `LINKRUNNER_SYNC`, reads the
 
 The first load has the data for the day after you connect, and runs shortly after 02:00 UTC the following day. Earlier days are not loaded.
 
+Until then the destination shows **Waiting for first delivery**, with the day that comes first and when it arrives in your time zone. After that, each destination shows:
+
+- **Last delivered**: the newest day loaded for every dataset, and when it finished.
+- **Next**: the next day to load, and roughly when.
+- A yellow note when a day is delayed and Linkrunner is retrying it, or a red note if a day could not be loaded after several tries.
+
 ## See your data in Snowflake
 
 ### Browse a table
