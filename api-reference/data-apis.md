@@ -335,7 +335,7 @@ In the default view, `attribution_type` describes how the user signed up, not th
 
 In the `retargeting` view, a `reengagement` user has the ad set and creative IDs of the ad that brought them back. Its `ad_set_name`, `ad_creative_name`, `publisher_platform`, `platform_position` and `store_click_at` are `null`, and its `link` is empty.
 
-A re-engaged user keeps the `attributed_at` and `installed_at` of their first install. That is why the `retargeting` view filters and sorts on `onboarded_at` by default: a range on `attributed_at` would leave out users who installed before it and came back during it.
+A re-engaged user keeps the `attributed_at` and `installed_at` of their first install. That is why the `retargeting` view filters and sorts on `onboarded_at` by default: a range on `attributed_at` would leave out users who installed before it and came back during it. `onboarded_at` is the user's first sign-up in your project, so a returning user who signs up again during the range but first signed up before it is left out. This is rare.
 
 #### Ad account, location and device IDs
 
@@ -745,13 +745,13 @@ GET /paying-users
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | start_timestamp | string | Yes | Start of the payment time range, in RFC 3339 format with a UTC or offset suffix (e.g., `2025-06-01T00:00:00+05:30`) |
-| end_timestamp | string | Yes | End of the payment time range, in the same format. At most 3 months after `start_timestamp` |
+| end_timestamp | string | Yes | End of the payment time range, in the same format. At most 3 calendar months after `start_timestamp`. From a month end, the limit is the end of the target month: from 30 November, 28 February |
 | display_id | string | No | The display ID of one campaign. Leave it out to get paying users from every campaign in the project |
 | view | string | No | `user_acquisition` or `retargeting`, as in [Get Attributed Users](#views-and-attribution-type). (default: `user_acquisition`) |
 | page | number | No | The page number to retrieve. Must be a positive integer. (default: `1`) |
 | limit | number | No | The number of users to return per page. Must be between 1 and 1000. (default: `50`, max: `1000`) |
 
-Users are sorted by their first payment in the range, oldest first. A user who pays again while you page through the results keeps their place, and new payers are added on the last page, so paging never skips a user.
+Users are sorted by their first payment in the range, oldest first. A user who pays again while you page through the results keeps their place, and new payers are added on the last page. A payment that is recorded late, or that later moves to another campaign, can still shift the pages. If you page through a range that is still receiving payments, remove duplicates on `user_id` and pull the most recent days again later.
 
 #### What is counted
 
