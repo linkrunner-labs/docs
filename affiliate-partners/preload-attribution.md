@@ -34,7 +34,7 @@ Who sets the marker decides how far Linkrunner trusts it.
 
 A system app is one installed on the phone's system image. It stays a system app after a store update. A system image marker on an app the user installed is weak.
 
-Phone makers and carriers should use the system image. A strong marker wins over every other source, and it survives a Google Play update of the app before its first open. A marker inside your APK is lost if the store replaces the APK with a build that doesn't carry it before the first open.
+Phone makers and carriers should use the system image. You can send them [Preload setup for phone makers](/affiliate-partners/preload-setup-for-phone-makers), which has their steps. A strong marker wins over every other source, and it survives a Google Play update of the app before its first open. A marker inside your APK is lost if the store replaces the APK with a build that doesn't carry it before the first open.
 
 ## Marker value
 
@@ -158,7 +158,9 @@ Then it compares that marker with the other ways the install could be credited:
 
 ## See preload installs
 
-Preload installs show under the **Preload** channel. Linkrunner creates one campaign for each partner and campaign pair, named `<partner> (<campaign>)`, for example `xiaomi (Preload)` or `xiaomi (diwali_2026)`. The partner name keeps the case it has in the marker.
+Preload installs show under the **Preload** channel. Linkrunner creates one campaign for each partner and campaign pair, named `<partner> (<campaign>)`, for example `xiaomi (Preload)` or `xiaomi (diwali_2026)`.
+
+You don't add partners or create these campaigns in Linkrunner. The partner name and campaign come from the marker on the device, so agree on them with each partner before they ship. The first install with a new pair creates its campaign, and every later install with the same pair goes to that campaign. Partner names are matched without case, so `Xiaomi` and `xiaomi` share one campaign. Campaign names must match exactly.
 
 Preload campaigns have no ad spend and no ad network account, so Linkrunner sends no ad network postbacks for them. Your own install webhooks still fire for these installs.
 

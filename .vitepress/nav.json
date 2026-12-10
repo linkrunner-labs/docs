@@ -18,7 +18,7 @@
     {
       "text": "Partners",
       "link": "/affiliate-partners/getting-started",
-      "activeMatch": "^/(affiliate-partners/getting-started|affiliate-partners/overview|affiliate-partners/create-account|affiliate-partners/add-agency-account|affiliate-partners/create-campaign-link|affiliate-partners/edit-campaign|affiliate-partners/web-campaigns|affiliate-partners/tracking-links|affiliate-partners/s2s-clicks|affiliate-partners/s2s-impressions|affiliate-partners/ctv-impressions|affiliate-partners/oem-integration|affiliate-partners/preload-attribution|affiliate-partners/turn-on-s2s-clicks|affiliate-partners/hide-sign-ups|affiliate-partners/map-partner-events|affiliate-partners/postbacks|affiliate-partners/event-mapping|affiliate-partners/postback-logs|affiliate-partners/fraud-data|affiliate-partners/affiliate-apis|integrations/everflow|agency-partners/overview|agency-partners/sign-up|agency-partners/accept-invitation|agency-partners/add-affiliate-account|agency-partners/manage-workspace|agency-partners/create-campaign-link|agency-partners/create-web-campaign|agency-partners/edit-campaign|agency-partners/campaigns-for-affiliates|agency-partners/invite-an-agency|agency-partners/control-agency-access)$"
+      "activeMatch": "^/(affiliate-partners/getting-started|affiliate-partners/overview|affiliate-partners/create-account|affiliate-partners/add-agency-account|affiliate-partners/create-campaign-link|affiliate-partners/edit-campaign|affiliate-partners/web-campaigns|affiliate-partners/tracking-links|affiliate-partners/s2s-clicks|affiliate-partners/s2s-impressions|affiliate-partners/ctv-impressions|affiliate-partners/oem-integration|affiliate-partners/preload-attribution|affiliate-partners/preload-setup-for-phone-makers|affiliate-partners/turn-on-s2s-clicks|affiliate-partners/hide-sign-ups|affiliate-partners/map-partner-events|affiliate-partners/postbacks|affiliate-partners/event-mapping|affiliate-partners/postback-logs|affiliate-partners/fraud-data|affiliate-partners/affiliate-apis|integrations/everflow|agency-partners/overview|agency-partners/sign-up|agency-partners/accept-invitation|agency-partners/add-affiliate-account|agency-partners/manage-workspace|agency-partners/create-campaign-link|agency-partners/create-web-campaign|agency-partners/edit-campaign|agency-partners/campaigns-for-affiliates|agency-partners/invite-an-agency|agency-partners/control-agency-access)$"
     },
     {
       "text": "Dashboard",
@@ -870,6 +870,11 @@
           {
             "text": "<span class=\"sidebar-icon\"><svg viewBox=\"0 0 576 512\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M420.55 301.93a24 24 0 1 1 24-24a24 24 0 0 1-24 24m-265.1 0a24 24 0 1 1 24-24a24 24 0 0 1-24 24m273.7-144.48l47.94-83a10 10 0 1 0-17.27-10l-48.54 84.07a301.25 301.25 0 0 0-246.56 0l-48.54-84.07a10 10 0 1 0-17.27 10l47.94 83C64.53 202.22 8.24 285.55 0 384h576c-8.24-98.45-64.54-181.78-146.85-226.55\"/></svg></span>Preload Attribution",
             "link": "/affiliate-partners/preload-attribution",
+            "icon": "android"
+          },
+          {
+            "text": "<span class=\"sidebar-icon\"><svg viewBox=\"0 0 576 512\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M420.55 301.93a24 24 0 1 1 24-24a24 24 0 0 1-24 24m-265.1 0a24 24 0 1 1 24-24a24 24 0 0 1-24 24m273.7-144.48l47.94-83a10 10 0 1 0-17.27-10l-48.54 84.07a301.25 301.25 0 0 0-246.56 0l-48.54-84.07a10 10 0 1 0-17.27 10l47.94 83C64.53 202.22 8.24 285.55 0 384h576c-8.24-98.45-64.54-181.78-146.85-226.55\"/></svg></span>Preload Setup for Phone Makers",
+            "link": "/affiliate-partners/preload-setup-for-phone-makers",
             "icon": "android"
           },
           {
