@@ -132,6 +132,16 @@ Your link now has its own row in [App Campaigns](https://dashboard.linkrunner.io
 2. When they install and open your app, Linkrunner credits the install to your link.
 3. If you set a deep link, your app opens on that page. If the app is already installed, it opens there straight away.
 
+## Change an existing link
+
+Open the link in [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) and click **Edit**. The link URL stays the same, and your changes apply as soon as you save.
+
+- **Group links under your own channel.** Open **Advanced Options** and pick or type a name under **Custom channel**, such as `Influencers`. Pick **None** to take a link out of its channel. Do this on each link you want in the group. Ad network and partner campaigns (Meta, Google, affiliates and others) keep their network and have no custom channel.
+- **You can also change** the name, the deep link destination, the link preview, Custom Redirection, Shorten link, Open in app, the landing page, the store listing override and Track impressions.
+- **Fixed after creation:** the **Ad Channel** you picked at step 4 and the **Domain**. Changing the domain would break every copy of the link already shared. To give links to an affiliate partner, create a new link for that partner. A link that already gets the partner's clicks can be assigned from the notice on App Campaigns, see [Assign a partner to a link](#assign-a-partner-to-a-link).
+
+You can also ask Ask AI in the dashboard to do it, for example "move my three Instagram links into an Influencers channel". It shows each change on a card for you to approve.
+
 ## Assign a partner to a link
 
 When a link gets clicks from a partner's tracking platform (a click ID such as `tid` or `click_id` on the click) but has no partner, [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) shows a notice above the campaign list. Click **Review links** to see each link, with its clicks and the installs that sent no postback.
