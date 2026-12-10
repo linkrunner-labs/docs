@@ -44,7 +44,7 @@ Alternatively, you can add the package dependency to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.1")
+    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.2")
 ]
 ```
 
@@ -60,6 +60,18 @@ targets: [
     )
 ]
 ```
+
+### CocoaPods
+
+LinkrunnerKit is no longer published to CocoaPods. CocoaPods trunk became read-only on 2 December 2026, so 5.3.1 is the last version there, and App Store Connect rejects 5.3.1 with `ITMS-91064` (see [Privacy manifest](/sdk/data-collection#privacy-manifest)).
+
+Install with Swift Package Manager as shown above. If your app has to stay on CocoaPods, point the pod at our GitHub tag instead of trunk:
+
+```ruby
+pod 'LinkrunnerKit', :git => 'https://github.com/linkrunner-labs/linkrunner-ios.git', :tag => '5.3.2'
+```
+
+Then run `pod install`. To move from CocoaPods to Swift Package Manager, remove the `pod 'LinkrunnerKit'` line, run `pod install`, and add the package as shown above. Your code doesn't change, and the install ID is kept.
 
 ### Importing in Swift
 
@@ -904,7 +916,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest
 
-LinkrunnerKit 5.3.1 and later ship a privacy manifest (`PrivacyInfo.xcprivacy`), so you don't declare the SDK's data or `UserDefaults` use yourself. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+LinkrunnerKit 5.3.2 and later ship a privacy manifest (`PrivacyInfo.xcprivacy`), so you don't declare the SDK's data or `UserDefaults` use yourself. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 

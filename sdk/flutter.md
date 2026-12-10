@@ -119,6 +119,8 @@ If you are upgrading from an earlier version, the SDK will transparently migrate
 
 #### iOS Configuration
 
+From 5.3.2, the plugin supports both Swift Package Manager and CocoaPods. With Swift Package Manager (the default from Flutter 3.44), the plugin pulls LinkrunnerKit from GitHub. With CocoaPods, it builds a copy of the iOS SDK bundled inside the plugin. Either way there's nothing to add for LinkrunnerKit. Don't add `pod 'LinkrunnerKit'` to your `Podfile`.
+
 1. Update your iOS deployment target to iOS 15.0 or higher in your `ios/Podfile`:
 
 ```ruby
@@ -999,7 +1001,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest (iOS)
 
-`linkrunner` 5.3.1 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+`linkrunner` 5.3.2 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
