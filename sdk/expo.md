@@ -345,7 +345,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest (iOS)
 
-Included with `rn-linkrunner` 4.3.1 and later. Run prebuild again after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+Included with `rn-linkrunner` 4.3.2 and later. Run prebuild again after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Function Placement Guide
 

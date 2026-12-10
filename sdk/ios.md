@@ -44,7 +44,7 @@ Alternatively, you can add the package dependency to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.1")
+    .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.2")
 ]
 ```
 
@@ -904,7 +904,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest
 
-LinkrunnerKit 5.3.1 and later ship a privacy manifest (`PrivacyInfo.xcprivacy`), so you don't declare the SDK's data or `UserDefaults` use yourself. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+LinkrunnerKit 5.3.2 and later ship a privacy manifest (`PrivacyInfo.xcprivacy`), so you don't declare the SDK's data or `UserDefaults` use yourself. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 

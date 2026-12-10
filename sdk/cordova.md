@@ -699,7 +699,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest (iOS)
 
-`cordova-linkrunner` 2.3.1 and later include it. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+`cordova-linkrunner` 2.3.2 and later include it. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
