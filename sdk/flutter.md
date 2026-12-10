@@ -1003,6 +1003,23 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 `linkrunner` 5.3.2 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
+## Preload attribution
+
+For apps that ship preloaded on Android phones. Call `setPreinstallAttribution` before `init` in the build you give one preload partner, never in your Google Play build. The partner is required, the campaign and site ID are optional. The SDK also reads preload markers that a phone maker sets on the device by itself, with no code. Requires `linkrunner` 5.4.0 or later. Android only. On iOS the call does nothing.
+
+```dart
+import 'package:linkrunner/linkrunner.dart';
+
+await LinkRunner().setPreinstallAttribution(
+  partner: 'xiaomi',
+  campaign: 'diwali_2026', // Optional
+  siteId: 'redmi_note_15', // Optional
+);
+await LinkRunner().init('YOUR_PROJECT_TOKEN');
+```
+
+For the markers, how they are credited and how to turn it on for your project, see [Preload attribution](/affiliate-partners/preload-attribution).
+
 ## Uninstall Tracking
 
 ### Before you begin
