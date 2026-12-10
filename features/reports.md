@@ -17,6 +17,25 @@ Reports are for project admins and members. Anyone with that access can see a pr
 
 </Note>
 
+## The Reports section
+
+**Reports** has its own menu on the left. Each item opens a page.
+
+| Menu item | What it is for |
+| --- | --- |
+| **All reports** and **Scheduled** | The reports on this project. **Scheduled** shows the ones that are running or paused. |
+| **Report builder** | Build a report from scratch, with a preview of your real numbers. |
+| **Templates** | Six ready reports to start from. |
+| **Raw data** | Download one row per install, event, re-engagement or click. See [Raw data](/features/raw-data). |
+| **Destinations** | Where reports can arrive, and which reports use each place. |
+| **Delivery history** | Every send on the project, where it went, and what did not arrive. |
+| **Pull API** and **Webhooks** | Your project key and the settings for reading your numbers into your own tools. |
+| **Cloud export** | Coming soon. |
+
+On **All reports**, the tabs are **All**, **Scheduled** and **Shared with me**, which shows reports that someone else made. You can **Search** and **Filter** the list. Each row shows the **Report**, its **Schedule**, **Delivers to**, **Last run**, **Next run** and **Owner**.
+
+The **Ask AI for a report** box at the top opens Ask AI with your sentence. **Attach CSV, Excel or a screenshot** opens Ask AI too, where you can attach the sheet you use today and ask for a report with the same columns. Nothing is saved until you approve it. See [Make a report in Ask AI](#make-a-report-in-ask-ai).
+
 ## Create a report
 
 <Steps>
@@ -25,15 +44,19 @@ Reports are for project admins and members. Anyone with that access can see a pr
 
 Click **New report**. Start from a template, such as **Weekly campaign performance**, or choose **Start from scratch**.
 
+In the **Report builder** you can also type a sentence into **Describe your report** and press **Enter**, for example "every Monday, last week's Google campaigns with spend and installs". The builder fills in the columns, rows, networks, sort and period, and the schedule step starts with the name and schedule it drafted. Check each choice before you continue.
+
 </Step>
 
 <Step title="Choose what the report holds">
 
-Pick **App campaigns** or **Web campaigns**, then choose the columns. Choose **One row per** campaign, channel or day.
+Under **What to report on**, pick **App campaigns** or **Web campaigns**, then choose **One row per** campaign, channel or day and the **Period**.
+
+Columns come in groups: **Campaign**, **Traffic**, **Installs and sign-ups**, **Attribution**, **Cost and revenue**, and your project's own **Events** and **Payments**.
 
 To narrow the table, filter by **Ad networks** or paste **Campaign IDs**. You can sort it and set **Up to this many rows**, from 1 to 500. A report can have up to 30 columns.
 
-The preview shows your real numbers for the period you chose. Nothing is sent while you preview.
+The preview shows your real numbers for the period you chose. Click **Refresh preview** after a change. Nothing is sent while you preview.
 
 </Step>
 
@@ -61,7 +84,15 @@ Click **Send a test to me** on the report to see what it looks like before the f
 
 </Steps>
 
-You can also make a report from Ask AI. Ask for one and say "send this every Monday". These reports show **Made in** Ask AI in the list. You can change their schedule and where they go, but their contents can only be changed in Ask AI.
+## Make a report in Ask AI
+
+Ask for a report in plain words, for example "send last week's Google campaigns every Monday". Ask AI prepares a draft, then shows a **Save this report?** card with what it will save: the name, the table, the schedule, the dates, the file and where it goes. Nothing is saved until you approve it.
+
+- **Approve** saves the report to Reports and runs it as set. The card changes to **Saved to Reports**, with an **Open in Reports** link.
+- **Don't save** keeps it out of Reports. The card shows **Not saved**.
+- Sending a new message in the chat also declines the draft.
+
+Only the person who asked can approve it, and the report runs with that person's access. Say "once" to get a one-time report. These reports show **Made in** Ask AI in the list. You can change their schedule and where they go, but their contents can only be changed in Ask AI.
 
 ## Where reports go
 
@@ -71,11 +102,13 @@ You can also make a report from Ask AI. Ask for one and say "send this every Mon
 | Slack | Channels in the Slack workspace connected to the project | A short post with the file uploaded to the channel |
 | WhatsApp | Your own connected number, or a group approved for the project | A short message, then the file as a document |
 
+Open **Destinations** under **Delivery** to see each place reports can arrive, whether it is connected, and how many reports use each person or channel.
+
 Each destination can have its own **Send only if** condition, so one report can go to a leadership channel every week and to a personal chat only when something changes.
 
 ### Slack
 
-Slack channels appear in the picker once the Linkrunner Slack app is connected to your project. A channel that Linkrunner cannot post to is shown as unavailable, with the reason.
+Slack channels appear in the picker once the Linkrunner Slack app is connected to your project. Until then the **Slack** card on **Destinations** says **Not connected**. Connect Slack in **Integrations**. A channel that Linkrunner cannot post to is shown as unavailable, with the reason.
 
 ### WhatsApp
 
@@ -138,6 +171,12 @@ Each run shows its status, the number of rows and what happened for every destin
 
 A **Not confirmed** send is never retried. We cannot tell whether it arrived, so sending it again could deliver it twice. Check the channel or chat before you run the report again.
 
+### Delivery history
+
+**Delivery history** under **Delivery** lists the sends of every report on the project in one place. Each row shows the **Report**, **When**, **Result**, **Delivered to** and **Rows**, and a row opens its report. It shows the latest runs of your 25 most recent reports.
+
+Filter it with **All**, **Sent** and **Needs attention**. **Needs attention** is a run that failed, was not confirmed or sent nothing.
+
 ## Who the report runs as
 
 A report reads your data with the access of the person who made it. Money columns that role cannot see are left empty, never shown as zero.
@@ -159,6 +198,13 @@ A problem with one place does not stop the report. Linkrunner pauses that destin
 
 After you fix the cause, open the report and use **Resume** on the destination. Linkrunner checks it again first, and tells you if it still cannot reach it.
 
+## Pull API and Webhooks
+
+**Pull API** and **Webhooks** are under **Data access**. They are the same sections as in **Settings → Data Export**.
+
+- **Pull API** shows your project key, which you send as the `linkrunner-key` header, and the endpoints you can call, such as `GET /reporting/web-campaigns`, `GET /campaigns` and `GET /attributed-users`. See the [Reporting API](/api-reference/reporting-campaigns) and the [Web Campaigns Reporting API](/api-reference/reporting-web-campaigns).
+- **Webhooks** sends installs, sign-ups and payments to your own server as they happen. Set the **Webhook URL**, and turn on **Send webhooks for organic users**, **Send web events** or **Send SKAN postbacks** if you want them. See [Webhooks](/features/webhooks).
+
 ## Troubleshooting
 
 **"Reports are not on for this project yet."**
@@ -169,6 +215,9 @@ The reason is shown under its name. For Slack, connect the Linkrunner Slack app 
 
 **The run says "Not sent: the condition was not met".**
 The table did not pass the **Send only if** condition for that run. Open the run to see the table it built, and change the condition if it is too strict.
+
+**Ask AI says "Not saved".**
+You clicked **Don't save**, or sent a new message before approving. Ask again to get a new draft.
 
 **The numbers differ from the dashboard.**
 Check the **Period** and the report's time zone. A report covers whole days in its own time zone, and **Yesterday** moves with the day it runs.
