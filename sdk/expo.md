@@ -349,6 +349,19 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 Included with `rn-linkrunner` 4.3.2 and later. Run prebuild again after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
+## Preload attribution
+
+For apps that ship preloaded on Android phones. Call `setPreinstallAttribution` before `init` in the build you give one preload partner, never in your Google Play build. The partner is required, the campaign and site ID are optional. The SDK also reads preload markers that a phone maker sets on the device by itself, with no code. Requires `expo-linkrunner` 4.4.0 with `rn-linkrunner` 4.4.0 or later. Run the prebuild step again after upgrading. Android only. On iOS the call does nothing.
+
+```javascript
+import linkrunner from "rn-linkrunner";
+
+linkrunner.setPreinstallAttribution("xiaomi", "diwali_2026", "redmi_note_15");
+await linkrunner.init("YOUR_PROJECT_TOKEN");
+```
+
+The last two arguments are optional. For the markers, how they are credited and how to turn it on for your project, see [Preload attribution](/affiliate-partners/preload-attribution).
+
 ## Function Placement Guide
 
 Expo uses the `rn-linkrunner` runtime. The function links below open the implementation details in the React Native guide.

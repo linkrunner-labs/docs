@@ -1486,6 +1486,40 @@ When privacy mode is on:
 
 For everything privacy mode removes, what is still sent, and how it changes your store privacy answers, see [Privacy mode](/sdk/data-collection#privacy-mode).
 
+### Preload attribution
+
+For apps that ship preloaded on Android phones. Call `SetPreinstallAttribution` before `Initialize` in the build you give one preload partner, never in your Google Play build. The partner is required, the campaign and site ID are optional. The SDK also reads preload markers that a phone maker sets on the device by itself, with no code. Requires Android SDK 5.4.0 or later. On iOS there is nothing to call.
+
+The Linkrunner Unity SDK 3.3.0 has `SetPreinstallAttribution` built in. With the reference bridges in this guide, add this method to `LinkrunnerBridge.java`:
+
+```java
+public static void setPreinstallAttribution(String partner, String campaign, String siteId) {
+    LinkrunnerJava.getInstance().setPreinstallAttribution(partner, campaign, siteId);
+}
+```
+
+And this one to `LinkrunnerSDK.cs`:
+
+```csharp
+public static void SetPreinstallAttribution(string partner, string campaign = null, string siteId = null)
+{
+#if UNITY_ANDROID && !UNITY_EDITOR
+    Bridge.CallStatic("setPreinstallAttribution", partner, campaign ?? "", siteId ?? "");
+#else
+    Debug.Log("[Linkrunner] SetPreinstallAttribution: " + partner);
+#endif
+}
+```
+
+Then call it before `Initialize`:
+
+```csharp
+LinkrunnerSDK.SetPreinstallAttribution("xiaomi", "diwali_2026", "redmi_note_15");
+LinkrunnerSDK.Initialize(token: "YOUR_PROJECT_TOKEN");
+```
+
+For the markers, how they are credited and how to turn it on for your project, see [Preload attribution](/affiliate-partners/preload-attribution).
+
 ---
 
 ## Meta Anonymous ID

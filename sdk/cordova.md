@@ -701,6 +701,19 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 `cordova-linkrunner` 2.3.2 and later include it. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
+## Preload attribution
+
+For apps that ship preloaded on Android phones. Call `setPreinstallAttribution` before `init` in the build you give one preload partner, never in your Google Play build. The partner is required, the campaign and site ID are optional. The SDK also reads preload markers that a phone maker sets on the device by itself, with no code. Requires `cordova-linkrunner` 2.4.0 or later. Android only. On iOS the call does nothing.
+
+```javascript
+document.addEventListener("deviceready", function () {
+    linkrunner.setPreinstallAttribution("xiaomi", "diwali_2026", "redmi_note_15");
+    linkrunner.init({ token: "YOUR_PROJECT_TOKEN" });
+});
+```
+
+The last two arguments are optional. An empty partner rejects the returned promise. For the markers, how they are credited and how to turn it on for your project, see [Preload attribution](/affiliate-partners/preload-attribution).
+
 ## Uninstall Tracking
 
 ### Before you begin
