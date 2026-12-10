@@ -1490,7 +1490,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 For apps that ship preloaded on Android phones. Call `SetPreinstallAttribution` before `Initialize` in the build you give one preload partner, never in your Google Play build. The partner is required, the campaign and site ID are optional. The SDK also reads preload markers that a phone maker sets on the device by itself, with no code. Requires Android SDK 5.4.0 or later. On iOS there is nothing to call.
 
-The Linkrunner Unity SDK 3.3.0 has `SetPreinstallAttribution` built in. With the reference bridges in this guide, add this method to `LinkrunnerBridge.java`:
+With the reference bridges in this guide, add this method to `LinkrunnerBridge.java`:
 
 ```java
 public static void setPreinstallAttribution(String partner, String campaign, String siteId) {

@@ -13,7 +13,7 @@ A marker is a small value on the device that names the partner, and optionally a
 
 <Note>
 
-Preload attribution is Android only. On iOS the SDK method accepts the call and does nothing.
+Preload attribution is Android only. On iOS, the wrapper SDKs accept the call and do nothing.
 
 </Note>
 
@@ -34,7 +34,7 @@ Who sets the marker decides how far Linkrunner trusts it.
 
 A system app is one installed on the phone's system image. It stays a system app after a store update. A system image marker on an app the user installed is weak.
 
-Phone makers and carriers should use the system image. You can send them [Preload setup for phone makers](/affiliate-partners/preload-setup-for-phone-makers), which has their steps. A strong marker wins over every other source, and it survives a Google Play update of the app before its first open. A marker inside your APK is lost if the store replaces the APK with a build that doesn't carry it before the first open.
+Phone makers and carriers should use the system image. You can send them [Preload setup for phone makers](/affiliate-partners/preload-setup-for-phone-makers), which has their steps. A strong marker wins over ad clicks and referrers, and it survives a Google Play update of the app before its first open. The `ro.linkrunner.preinstall.path` property is checked first, so it is the most reliable marker. See [Which source wins](#which-source-wins). A marker inside your APK is lost if the store replaces the APK with a build that doesn't carry it before the first open.
 
 ## Marker value
 
@@ -146,8 +146,8 @@ The SDK checks the markers in this order. Linkrunner uses the first one that nam
 
 Then it compares that marker with the other ways the install could be credited:
 
-- **A strong marker** wins over every other source, including ad clicks, ad network matches and the Google Play install referrer.
-- **A weak marker** wins only when nothing else credits the install. A click, an ad network match, or a store referrer or deep link that names an active Linkrunner campaign takes the install instead.
+- **A strong marker** wins over ad clicks, ad network matches and the Google Play install referrer. Only the marker picked above counts, so an `/etc` file is ignored when a `/data/local/tmp` file or `LR_PRE_INSTALL_PATH` marker is also on the phone.
+- **A weak marker** wins only when nothing else credits the install. A click, an ad network match, or a store referrer or deep link campaign that a click backs takes the install instead. A referrer campaign with no click behind it does not.
 
 ## When the install is counted
 
@@ -186,7 +186,7 @@ The install is then attributed as usual, even when the phone carries a marker.
 | Expo | `expo-linkrunner` 4.4.0 with `rn-linkrunner` 4.4.0 | [Expo](/sdk/expo#preload-attribution) |
 | Capacitor | `capacitor-linkrunner` 3.4.0 | [Capacitor](/sdk/capacitor#preload-attribution) |
 | Cordova | `cordova-linkrunner` 2.4.0 | [Cordova](/sdk/cordova#preload-attribution) |
-| Unity | Android SDK 5.4.0 in your bridge, or the Linkrunner Unity SDK 3.3.0 | [Unity](/sdk/unity#preload-attribution) |
+| Unity | Android SDK 5.4.0 in your bridge | [Unity](/sdk/unity#preload-attribution) |
 
 The SDK reads the system property, file and manifest markers on its own during `init`. Only the SDK call needs code.
 
@@ -197,7 +197,7 @@ The SDK reads the system property, file and manifest markers on its own during `
 3. Write a weak marker for your package name:
 
    ```bash
-   adb shell 'echo "com.example.app=test_partner" > /data/local/tmp/pre_install.linkrunner'
+   adb shell 'echo "com.example.app=test_partner" > /data/local/tmp/pre_install.linkrunner && chmod 644 /data/local/tmp/pre_install.linkrunner'
    ```
 
 4. Install a build with SDK 5.4.0 or later with adb, not from Google Play, and open it. Don't tap any Linkrunner link first.
@@ -217,6 +217,6 @@ Check, in this order:
 7. `LR_PREINSTALL_DISABLED` is not in the manifest.
 
 **The install went to another campaign.**
-The marker was weak, and a click, ad network match or campaign referrer credited the install. Use a system image marker on a system app if the partner should always win.
+The marker was weak, and a click, an ad network match, or a referrer campaign backed by a click credited the install. Use a system image marker on a system app if the partner should always win.
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io)

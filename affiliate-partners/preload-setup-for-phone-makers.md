@@ -37,7 +37,7 @@ com.example.shop={"pid":"xiaomi","c":"diwali_2026","site_id":"redmi_note_15"}
 | `c` | No | The campaign. Without it, the install goes to a campaign named `Preload` |
 | `site_id` | No | Your own model, region or placement ID. `af_siteid` is also accepted |
 
-Keep each value under 64 characters. One file can cover every app you preload with Linkrunner.
+Keep each value to 64 characters or fewer. One file can cover every app you preload with Linkrunner.
 
 ## Step 2: Put the file on the system image
 
@@ -53,13 +53,13 @@ ro.linkrunner.preinstall.path=/system/etc/linkrunner_preload.txt
 
 Use exactly `ro.linkrunner.preinstall.path`. Don't use a `ro.vendor.` or other vendor prefix: Android blocks apps from reading vendor properties, so the SDK would never see it.
 
-If you can't set a system property, name the file `/system/etc/pre_install.linkrunner` instead. The SDK reads it as `/etc/pre_install.linkrunner` on its own.
+If you can't set a system property, name the file `/system/etc/pre_install.linkrunner` instead. The SDK reads it as `/etc/pre_install.linkrunner` on its own, but only when there is no `/data/local/tmp/pre_install.linkrunner` file and the app has no `LR_PRE_INSTALL_PATH` marker, so the property is the more reliable option.
 
 ## Step 4: Install the app as a system app
 
 Preload the app in `/system/app` or `/system/priv-app`. Linkrunner fully trusts the marker only for a system app. With a system app and a system image marker:
 
-- Your marker wins over every other source, including ad clicks.
+- Your marker wins over ad clicks and store referrers.
 - It still counts if the app is updated from Google Play before its first open.
 
 A marker for an app the user installed from the store, or a file outside the system image, is treated as weak. A weak marker loses to an ad click or any other source that credits a campaign.
@@ -72,8 +72,11 @@ With adb on a test build of the phone:
 # The property points at your file
 adb shell getprop ro.linkrunner.preinstall.path
 
-# Apps can read the file, and it has a line for the app
+# The file has a line for the app
 adb shell cat /system/etc/linkrunner_preload.txt
+
+# Apps can read it (expect -rw-r--r--)
+adb shell ls -lZ /system/etc/linkrunner_preload.txt
 
 # The app is a system app (look for SYSTEM in pkgFlags)
 adb shell dumpsys package com.example.app | grep pkgFlags
