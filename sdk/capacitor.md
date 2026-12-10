@@ -41,11 +41,13 @@ npx cap sync
 
 If you're developing for iOS, follow these additional steps:
 
-1. Install pods for the package:
+1. If your iOS project uses CocoaPods, install pods for the package. Projects on Swift Package Manager (the default for new Capacitor 8 apps) skip this step, because `npx cap sync` adds the package.
 
 ```bash
 cd ios/App && pod install
 ```
+
+From 3.3.2, the plugin brings the iOS SDK with it in both setups: Swift Package Manager pulls LinkrunnerKit from GitHub, and CocoaPods builds a copy bundled inside the plugin. Don't add `pod 'LinkrunnerKit'` to your `Podfile`.
 
 2. Add the following code to your `Info.plist` file:
 

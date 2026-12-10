@@ -41,6 +41,8 @@ If you're developing for iOS, follow these additional steps:
 cd ios && pod install
 ```
 
+From 4.3.2, the iOS SDK is bundled inside `rn-linkrunner`, so `pod install` doesn't download LinkrunnerKit from CocoaPods. Don't add `pod 'LinkrunnerKit'` to your `Podfile`. If you added it before, remove it.
+
 2. Add the following code to your `info.plist` file:
 
 ```xml

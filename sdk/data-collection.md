@@ -248,7 +248,14 @@ The manifest doesn't fill in App Store Connect for you. You still answer the App
 
 The manifest sets `NSPrivacyTracking` to `false` and lists no tracking domains. iOS blocks every listed tracking domain when the user denies ATT, so listing the Linkrunner API would stop attribution and events for those users. This key doesn't change your App Privacy answers: still answer **Yes** for tracking in App Store Connect.
 
-If App Store Connect rejects your build with `ITMS-91064: Invalid tracking information` for `LinkrunnerKit_LinkrunnerKit.bundle/PrivacyInfo.xcprivacy`, your app uses iOS SDK 5.3.1. Update to 5.3.2 or later and build again.
+If App Store Connect rejects your build with `ITMS-91064: Invalid tracking information` for `LinkrunnerKit_LinkrunnerKit.bundle/PrivacyInfo.xcprivacy` or `LinkrunnerKit_Privacy.bundle/PrivacyInfo.xcprivacy`, your app uses iOS SDK 5.3.1. Update and build again:
+
+- Native iOS: LinkrunnerKit 5.3.2 or later through Swift Package Manager. CocoaPods trunk stops at 5.3.1, so see [CocoaPods](/sdk/ios#cocoapods) if you still use it.
+- React Native: `rn-linkrunner` 4.3.2 or later.
+- Expo: `expo-linkrunner` 4.3.2 or later.
+- Flutter: `linkrunner` 5.3.2 or later.
+- Capacitor: `capacitor-linkrunner` 3.3.2 or later.
+- Cordova: `cordova-linkrunner` 2.3.2 or later.
 
 ## Web
 

@@ -87,6 +87,8 @@ The `expo-linkrunner` package is a config plugin that automatically configures y
   npx expo prebuild
   ```
 
+From `rn-linkrunner` 4.3.2, the iOS SDK is bundled inside the package, so the iOS build doesn't download LinkrunnerKit from CocoaPods. Don't add `LinkrunnerKit` to `extraPods` or your `Podfile`.
+
 ### Step 4: Android Backup Configuration
 
 For Android apps, the SDK provides backup rules to exclude Shared Preferences data from backup. This prevents the retention of the Linkrunner install ID during reinstallation, ensuring accurate detection of new installs and re-installs.

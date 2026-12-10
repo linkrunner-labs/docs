@@ -57,7 +57,7 @@ This single command handles everything automatically:
 
 - Downloads the package from npm
 - Copies native Swift/Kotlin bridge code into your project
-- Adds iOS pod dependency (LinkrunnerKit)
+- Adds the iOS SDK (LinkrunnerKit): as a Swift package on cordova-ios 8, or as a pod from our GitHub tag on cordova-ios 6 and 7
 - Adds Android gradle dependency (Linkrunner android-sdk)
 - Injects iOS Info.plist entries (SKAN endpoints, tracking description)
 - Registers the JS module globally as `window.linkrunner`
@@ -79,7 +79,7 @@ The `cordova plugin add` command automatically configures the following native s
 <string>https://linkrunner-skan.com</string>
 ```
 
-- LinkrunnerKit pod dependency (iOS 15+)
+- LinkrunnerKit iOS SDK (iOS 15+), fetched from GitHub, not CocoaPods trunk
 
 **Android (auto-injected into build.gradle and AndroidManifest.xml):**
 
