@@ -80,7 +80,7 @@ pod 'LinkrunnerKit'
 
 ```kotlin
 // build.gradle.kts
-implementation("io.linkrunner:sdk:<latest>")
+implementation("io.linkrunner:android-sdk:5.3.0")
 ```
 
 [Full Android guide →](/sdk/android)
