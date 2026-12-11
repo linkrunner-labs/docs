@@ -21,6 +21,12 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 This guide will help you install, configure, and use the Linkrunner SDK in your Expo application.
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 <Info>
 
 **Migrating from an older version?** For instructions on upgrading from 1.x.x/2.x.x to version 3.x.x, see the
@@ -33,7 +39,7 @@ This guide will help you install, configure, and use the Linkrunner SDK in your 
 -   Expo SDK 52.0 or higher
 -   Node.js 18.0 or higher
 -   React Native 0.70 or higher
--   `rn-linkrunner` 4.0.0 or higher when you use `expo-linkrunner` 4.0.0 or higher
+-   `rn-linkrunner` 4.0.0 or higher when you use `expo-linkrunner` 4.0.0 or higher. `expo-linkrunner` 4.3.2 needs `rn-linkrunner` 4.3.2 or higher (its peer dependency)
 
 ## Installation
 
@@ -42,9 +48,7 @@ This guide will help you install, configure, and use the Linkrunner SDK in your 
 Install both the React Native and Expo packages:
 
 ```bash
-npm install rn-linkrunner
-
-npx expo install expo-linkrunner
+npx expo install expo-linkrunner@4.3.2 rn-linkrunner@4.3.2
 ```
 
 ### Step 2: Add Plugin to app.json
@@ -58,14 +62,15 @@ npx expo install expo-linkrunner
             [
                 "expo-linkrunner",
                 {
-                    "userTrackingPermission": "This identifier will be used to deliver personalized ads.",
-                    "debug": true
+                    "userTrackingPermission": "This identifier will be used to deliver personalized ads."
                 }
             ]
         ]
     }
 }
 ```
+
+The plugin also takes a `debug` option. It only prints the plugin's own logs during prebuild and does not turn on SDK debug mode, which is the `debug` argument of `init`.
 
 ## What the `expo-linkrunner` Plugin Does
 
@@ -227,8 +232,7 @@ With the flag set, the SDK makes no lookup and sends no `meta_anonymous_id`.
 
 <Note>
 
-The `expo-linkrunner` plugin handles the native configuration automatically. All SDK methods and APIs are provided
-by the `rn-linkrunner` package, which is why you'll use the React Native documentation for implementation details.
+The `expo-linkrunner` plugin handles the native configuration automatically. It exports only the config plugin, not the SDK methods: import `linkrunner` from `rn-linkrunner`, never from `expo-linkrunner`. That is why you'll use the React Native documentation for implementation details.
 
 </Note>
 
@@ -243,6 +247,68 @@ Since `expo-linkrunner` is a config plugin that prepares your project, the actua
 - Revenue tracking
 - Ecommerce Events
 - Enhanced privacy controls
+
+### Initialize and Handle Deep Links
+
+Call `init` once when the app starts, then read deferred deep links and pass direct opens to `handleDeeplink`. Pass `debug` as `false`: registering your device in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) is enough for testing. Set it to `true` only if GAID collection is turned off on Android or the ATT prompt is turned off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+
+```javascript
+import { useEffect } from "react";
+import { Linking } from "react-native";
+import linkrunner from "rn-linkrunner";
+
+// navigate() stands for your app's router
+const routeLink = async (url) => {
+    const result = await linkrunner.handleDeeplink(url);
+    if (result?.deeplink) {
+        navigate(result.deeplink);
+    }
+};
+
+export default function App() {
+    useEffect(() => {
+        let subscription;
+
+        const start = async () => {
+            await linkrunner.init(
+                "YOUR_PROJECT_TOKEN",
+                undefined, // secretKey (optional)
+                undefined, // keyId (optional)
+                false, // disableIdfa
+                false // debug: keep false; see /quickstart#verify-your-setup
+            );
+
+            // Deferred deep link: first open after install from a Linkrunner link
+            const attribution = await linkrunner.getAttributionData();
+            if (attribution?.deeplink) {
+                navigate(attribution.deeplink);
+            }
+
+            // Direct open, cold start: the link that launched the app
+            const initialUrl = await Linking.getInitialURL();
+            if (initialUrl) {
+                await routeLink(initialUrl);
+            }
+
+            // Direct open while the app is running
+            subscription = Linking.addEventListener("url", ({ url }) => routeLink(url));
+        };
+        start();
+
+        return () => subscription?.remove();
+    }, []);
+
+    // ...your app content
+}
+```
+
+#### Deferred Deep Linking
+
+A deferred deep link is the link a user clicked before installing, delivered on the first open after install. Read it with `getAttributionData` after `init` resolves, and route on its `deeplink` field when it is present. The same result also carries `campaignData`. If `deeplink` is empty on the first open, the install may be organic, or its attribution may not be processed yet. Calling `getAttributionData` again later in the session can return the attributed result. See [Deferred Deep Linking](/sdk/react-native#deferred-deep-linking).
+
+#### Direct Opens with `handleDeeplink`
+
+`handleDeeplink` is for links that open an app that is already installed (direct opens and re-engagement), not for deferred deep links. It returns nothing before `init` or for an empty URL. Otherwise it resolves to `deeplink` (the URL to route to: the resolved destination for a Linkrunner link, or the original URL if the call fails), `isLinkrunner` (whether the URL is a Linkrunner link), and `processing` (`true` while Linkrunner records the re-engagement in the background; the `deeplink` is already final, so there is nothing to wait for). See [Handle Deeplink](/sdk/react-native#handle-deeplink).
 
 <Note>
 
@@ -356,10 +422,10 @@ Expo uses the `rn-linkrunner` runtime. The function links below open the impleme
 | Function | Requirement | Where to Place | When to Call |
 | --- | --- | --- | --- |
 | [`linkrunner.init`](/sdk/react-native#initialization-required) | Required | `App.tsx` within `useEffect` | Once when app starts |
-| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`linkrunner.setCustomerUserId`](/sdk/react-native#setting-the-customer-user-id) | Required | After `init`, when your user ID is available | As early as the user's ID is available |
-| [`linkrunner.handleDeeplink`](/sdk/react-native#handle-deeplink) | Required | Deep link entry points | When app is opened via a deep link |
-| [`linkrunner.getAttributionData`](/sdk/react-native#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
+| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, the first time the user is identified on that install |
+| [`linkrunner.setCustomerUserId`](/sdk/react-native#setting-the-customer-user-id) | Optional | After `init`, when your user ID is known before or without `signup` | When the user ID is known, for example a different user logging in on the same install |
+| [`linkrunner.handleDeeplink`](/sdk/react-native#handle-deeplink) | Required | Deep link entry points | When an installed app is opened via a deep link (cold start and while running) |
+| [`linkrunner.getAttributionData`](/sdk/react-native#getting-attribution-data) | Optional | After `init` resolves | On first open for [deferred deep links](#deferred-deep-linking), and whenever attribution data is needed |
 | [`linkrunner.setAdditionalData`](/sdk/react-native#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |
 | [`linkrunner.setUserData`](/sdk/react-native#setting-user-data) | Optional | App start, authentication or profile update logic | Right after `init` with your analytics IDs, and when user details become available |
 | [`linkrunner.trackEvent`](/sdk/react-native#tracking-custom-events) | Optional | Throughout app, including ecommerce flows | When specific user actions occur, including AddToCart or ViewContent events |

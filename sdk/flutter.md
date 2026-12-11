@@ -19,6 +19,12 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 <div class="video-container" style="border-radius: 12px; overflow: hidden; width: 100%; max-width: 100%">
 
 <iframe style="width: 100%; height: min(410px, 50vh); display: block" src="https://www.youtube.com/embed/tX05ioHJ6bc" title="Flutter Installation Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -35,16 +41,15 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 ### Step 1: Add the Package
 
-Run the following command to add the latest version of the Linkrunner package to your project:
+Add the `linkrunner` package (current version 5.3.2):
 
 ```bash
-flutter pub add linkrunner
+flutter pub add linkrunner:^5.3.2
 ```
 
-This command will automatically:
+This adds `linkrunner: ^5.3.2` to the `dependencies` in your `pubspec.yaml` and downloads the package. You can also add that line yourself and run `flutter pub get`.
 
-- Add the latest version of `linkrunner` to your `pubspec.yaml`
-- Download and install the package and its dependencies
+Version numbers on this page, such as "`linkrunner` 3.5.0", are versions of the `linkrunner` plugin, not of the Flutter framework.
 
 ### Step 2: Platform Specific Setup
 
@@ -74,7 +79,7 @@ android {
 
 According to [Google's Policy](https://support.google.com/googleplay/android-developer/answer/11043825?hl=en), apps that target children must not transmit the Advertising ID.
 
-To revoke the AD_ID permission, use Flutter SDK version 3.5.0 and above. Children apps targeting Android 13 (API 33) and above must prevent the permission from getting merged into their app by adding a revoke declaration to their Manifest. Use the [`setDisableAaidCollection()`](#disabling-aaid-collection) and [`isAaidCollectionDisabled()`](#disabling-aaid-collection) functions to disable AAID collection programmatically:
+To revoke the AD_ID permission, use `linkrunner` plugin 3.5.0 or later. Children apps targeting Android 13 (API 33) and above must prevent the permission from getting merged into their app by adding a revoke declaration to their Manifest. Use the [`setDisableAaidCollection()`](#disabling-aaid-collection) and [`isAaidCollectionDisabled()`](#disabling-aaid-collection) functions to disable AAID collection programmatically:
 
 **android/app/src/main/AndroidManifest.xml**
 
@@ -210,8 +215,7 @@ CocoaPods adds the `-ObjC` and `-lc++` linker flags for you, so there are no Xco
 Set the values with `setConsent` before you call `init`, and again whenever the user changes their choice:
 
 ```dart
-import 'package:linkrunner/linkrunner.dart';
-import 'package:linkrunner/models/lr_consent.dart';
+import 'package:linkrunner/main.dart';
 
 await LinkRunner().setConsent(
   LRConsent(
@@ -262,35 +266,33 @@ Linkrunner: odm_available=true odm_fetch_result=success odm_fetch_latency_ms=124
 
 You'll need your [project token](https://dashboard.linkrunner.io/dashboard?m=documentation) to get started!
 
-Note: The initialization method doesn't return any value. To get attribution data and deeplink information, use the `getAttributionData` method.
+`init` returns nothing. To read attribution and the deferred deep link, call [`getAttributionData`](#getting-attribution-data) after `init` completes.
+
+<Note>
+
+The examples on this page import `package:linkrunner/main.dart`. It exports the `LinkRunner` class and the `LRUserData`, `LRConsent`, `ConsentStatus`, `DeeplinkData` and `PaymentStatus` types. `package:linkrunner/linkrunner.dart` exports only the `LinkRunner` class. `AttributionData` and `CampaignData` are exported by neither; import `package:linkrunner/models/attribution_data.dart` if you write those type names in your code.
+
+</Note>
+
+Call `init` once when the app starts, for example from your root widget's `initState`, and `await` it before any other Linkrunner call:
 
 ```dart
-import 'package:linkrunner/linkrunner.dart';
+import 'package:linkrunner/main.dart';
 
 Future<void> initLinkrunner() async {
-  try {
-    // Initialize with your project token
-    await LinkRunner().init(
-      'YOUR_PROJECT_TOKEN',
-      'YOUR_SECRET_KEY', // Optional: Required for SDK signing
-      'YOUR_KEY_ID', // Optional: Required for SDK signing
-      false, // Optional: Set to true to disable IDFA collection for iOS devices (defaults to false)
-      true // Optional: Enable debug mode for development (defaults to false)
-    );
-    print('LinkRunner initialized');
-  } catch (e) {
-    print('Error initializing LinkRunner: $e');
-  }
-}
-
-// Call this in your app's initialization
-@override
-void initState() {
-  WidgetsFlutterBinding.ensureInitialized(); // Make sure this is added!
-  super.initState();
-  initLinkrunner();
+  await LinkRunner().init(
+    'YOUR_PROJECT_TOKEN',
+    'YOUR_SECRET_KEY', // Optional: for SDK signing, pass null if you don't use it
+    'YOUR_KEY_ID', // Optional: for SDK signing, pass null if you don't use it
+    false, // Optional: true disables IDFA collection on iOS (default false)
+    false, // debug: leave false. See /quickstart#verify-your-setup for when to turn it on
+  );
 }
 ```
+
+Leave `debug` as `false`. Registering your device in SDK Console is enough for testing; set it to `true` only if GAID collection is off on Android or the ATT prompt is off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+
+`init` catches and logs its own errors, except a missing project token, which throws.
 
 ## SDK Signing Parameters (Optional)
 
@@ -307,7 +309,7 @@ For applications requiring different signing keys per platform:
 
 ```dart
 import 'dart:io' show Platform;
-import 'package:linkrunner/linkrunner.dart';
+import 'package:linkrunner/main.dart';
 
 Future<void> initLinkrunnerWithSigning() async {
   try {
@@ -316,7 +318,6 @@ Future<void> initLinkrunnerWithSigning() async {
       'YOUR_PROJECT_TOKEN',
       Platform.isIOS ? 'YOUR_IOS_SECRET_KEY' : 'YOUR_ANDROID_SECRET_KEY', // Platform-specific secret key
       Platform.isIOS ? 'YOUR_IOS_KEY_ID' : 'YOUR_ANDROID_KEY_ID', // Platform-specific key ID
-      true, // Optional: Enable debug mode for development (defaults to false)
     );
     print('LinkRunner initialized with SDK signing');
   } catch (e) {
@@ -327,13 +328,11 @@ Future<void> initLinkrunnerWithSigning() async {
 
 ## Setting the Customer User ID
 
-Use `setCustomerUserId` to attach your own user identifier to the device **right after `init`**. Once set, the identifier is stored securely on-device and automatically included in every event you track, so you never have to pass it on each `trackEvent` call.
-
-Call it as early as the user's ID is available. This guarantees every event carries a `user_id` from the very first event, and is especially useful for existing users who were already onboarded before this feature shipped.
+`setCustomerUserId` is optional. [`signup`](#user-identification-required) already sets the customer user ID. Use `setCustomerUserId` when your user ID is known before or without `signup`, for example an existing user who is already logged in when you add Linkrunner, or a different user logging in on the same install. Once set, the identifier is stored securely on-device and included in every event you track, so you don't pass it on each `trackEvent` call.
 
 <Note>
 
-Available from **Flutter SDK v3.10.0**.
+Available from `linkrunner` plugin 3.10.0.
 
 </Note>
 
@@ -360,7 +359,7 @@ The identifier is stored securely on-device and persists across app restarts. Ca
 
 ## User Identification (Required)
 
-Call the `signup` method as soon as the user is identified, whether through signup or login. This is the moment Linkrunner ties the install (and any future events) to a user identifier.
+Call `signup` once per user on each install, the first time the user is identified on that install: when they finish sign-up, or when they log in. This is the moment Linkrunner ties the install (and later events) to your user ID. It also sets the customer user ID.
 
 It is strongly recommended to use the integrated platform's identify function to set a persistent user_id once it becomes available (typically after signup or login).
 
@@ -374,13 +373,9 @@ If the platform's identifier function is not called, you must provide a user ide
 - amplitudeDeviceId for Amplitude
 - posthogDistinctId for PostHog
 
-<Note>
-
-The model classes (`LRUserData`, `LRConsent`, `PaymentStatus`) are not re-exported by `linkrunner.dart`. Import `package:linkrunner/main.dart`, which exports `linkrunner.dart` and all models, or import each model directly, for example `import 'package:linkrunner/models/lr_user_data.dart';`.
-
-</Note>
-
 ```dart
+import 'package:linkrunner/main.dart'; // exports LinkRunner and LRUserData
+
 Future<void> onSignup() async {
   try {
     await LinkRunner().signup(
@@ -405,61 +400,110 @@ Future<void> onSignup() async {
 }
 ```
 
-## Handle Deeplink
+## Deferred Deep Linking
 
-To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
+A deferred deep link is the destination of a Linkrunner link that a user clicked before installing the app. Read it on the first open after install with [`getAttributionData`](#getting-attribution-data), after `init` has completed, and route on its `deeplink` field when it is set. `campaignData` on the same object tells you which campaign the install came from.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:linkrunner/main.dart';
+
+Future<void> routeDeferredDeepLink(void Function(String) navigate) async {
+  // Call after `await LinkRunner().init(...)` has completed
+  try {
+    final attribution = await LinkRunner().getAttributionData();
+    final deeplink = attribution?.deeplink;
+    if (deeplink != null && deeplink.isNotEmpty) {
+      navigate(deeplink);
+    }
+  } catch (e) {
+    print('Error getting attribution data: $e');
+  }
+}
+```
+
+`getAttributionData` waits up to 5 seconds for the `init` request to be sent, then makes one request with no retry. If attribution for the install has not been processed yet, the result is organic with no `deeplink`. So an empty `deeplink` on the first open means the install is organic or not processed yet; calling `getAttributionData` again later in the session can return the attributed result. It throws a `PlatformException` if it is called before `init` has completed, or, on Android, if the request fails, so wrap it in `try`/`catch`.
+
+`handleDeeplink` (below) is not for deferred deep links. It handles links that open an app that is already installed.
+
+## Handle Deeplink
+
+Pass every link that opens the app to `handleDeeplink`: the link that launched the app, and links received while it is running. This records [remarketing and re-engagement](/features/remarketing) for returning users, and returns the destination to route to.
+
+These examples use the [`app_links`](https://pub.dev/packages/app_links) package to receive links. You only need it if your app handles links that open it. Add it with:
+
+```bash
+flutter pub add app_links
+```
+
+Use `app_links` 6.0.0 or later. From 6.0.0 its `uriLinkStream` delivers both the link that launched the app and later links, so you don't also need `getInitialLink`.
+
+```dart
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
-import 'package:linkrunner/linkrunner.dart';
+import 'package:flutter/material.dart';
+import 'package:linkrunner/main.dart';
 
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
   State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
   final _appLinks = AppLinks();
+  StreamSubscription<Uri>? _linkSubscription;
 
   @override
   void initState() {
     super.initState();
-    _initLinkRunner();
+    _initLinkrunner();
   }
 
-  Future<void> _initLinkRunner() async {
-    // Init SDK first
-    await LinkRunner().init('your_project_token');
+  Future<void> _initLinkrunner() async {
+    // Init first, then start listening for links
+    await LinkRunner().init('YOUR_PROJECT_TOKEN');
 
-    // Cold start — app was launched by a deeplink
-    final initialLink = await _appLinks.getInitialLink();
-    if (initialLink != null) {
-      LinkRunner().handleDeeplink(initialLink.toString());
-    }
-
-    // Warm start — app was in background, deeplink brought it to foreground
-    _appLinks.uriLinkStream.listen((Uri uri) {
-      LinkRunner().handleDeeplink(uri.toString());
+    _linkSubscription = _appLinks.uriLinkStream.listen((Uri uri) async {
+      String destination = uri.toString();
+      try {
+        final DeeplinkData? result = await LinkRunner().handleDeeplink(destination);
+        if (result?.deeplink != null) {
+          destination = result!.deeplink!; // Resolved destination for Linkrunner links
+        }
+      } catch (e) {
+        // Request failed (Android throws); keep the original URL
+      }
+      // Route to `destination` with your app's navigation
+      print('Navigate to $destination');
     });
   }
 
   @override
+  void dispose() {
+    _linkSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      // your app content
+    return const MaterialApp(
+      home: Placeholder(), // your app content
     );
   }
 }
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+`handleDeeplink` returns a `DeeplinkData?`. It returns `null` for a null or empty URL. If the request to Linkrunner fails, iOS returns the original URL as `deeplink` with `isLinkrunner: false`, while Android throws a `PlatformException`. Catch it and route on the original URL.
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
-}
-```
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `deeplink` | `String?` | The URL to route to. For a Linkrunner link this is the resolved destination, not the tracking URL. Route on it. |
+| `isLinkrunner` | `bool` | Whether the URL is a Linkrunner link. |
+| `processing` | `bool?` | `true` means Linkrunner is still recording the re-engagement in the background. The `deeplink` is already final, so there is nothing to wait for or poll. |
+
+Called before `init` has completed, `handleDeeplink` throws a `PlatformException`. That is why the example awaits `init` before listening.
 
 ## Getting Attribution Data
 
@@ -472,6 +516,8 @@ Using Amplitude for install or pre-login onboarding reports? [Send attribution f
 To get attribution data and deeplink information for the current installation, use the `getAttributionData` function:
 
 ```dart
+import 'package:linkrunner/main.dart';
+
 Future<void> getAttributionInfo() async {
   try {
     final attributionData = await LinkRunner().getAttributionData();
@@ -562,7 +608,7 @@ When you pass a tool's ID and that integration is configured in Linkrunner, Link
 
 <Note>
 
-Calling `setUserData` without `id` requires Flutter SDK 4.3.0 or later. On earlier versions `id` is required.
+Calling `setUserData` without `id` requires `linkrunner` plugin 4.3.0 or later. On earlier versions `id` is required.
 
 </Note>
 
@@ -846,7 +892,7 @@ Future<void> trackPurchase() async {
 
 <Note>
 
-From **Flutter SDK v3.10.0**, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. Events tracked before signup are sent without a `user_id`.
+From `linkrunner` plugin 3.10.0, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. Events tracked before signup are sent without a `user_id`.
 
 </Note>
 
@@ -941,7 +987,7 @@ When PII hashing is enabled, sensitive user data like name, email, and phone num
 
 <Note>
 
-**SDK Version Requirement:** The AAID collection disable functionality requires Flutter SDK version 3.5.0 or higher.
+**SDK Version Requirement:** The AAID collection disable functionality requires `linkrunner` plugin 3.5.0 or later.
 
 </Note>
 
@@ -961,8 +1007,8 @@ To disable AAID collection, call `setDisableAaidCollection` before SDK initializ
 // Disable AAID collection
 LinkRunner().setDisableAaidCollection(true);
 
-// Check if AAID collection is disabled
-bool isDisabled = LinkRunner().isAaidCollectionDisabled();
+// Check if AAID collection is disabled (returns a Future<bool>)
+final bool isDisabled = await LinkRunner().isAaidCollectionDisabled();
 ```
 
 When AAID collection is disabled, the SDK will not collect or send the Google Advertising ID (GAID) to Linkrunner servers.
@@ -1011,7 +1057,7 @@ Here's what you need to know before getting started:
 
 **Requirements:**
 
-- Flutter SDK 3.2.2 and later
+- `linkrunner` plugin 3.2.2 or later
 - [Firebase in your Flutter project (Android)](https://firebase.google.com/docs/flutter/setup)
 - [Registering your app with APNs (iOS)](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns)
 
@@ -1086,7 +1132,7 @@ Set up Firebase Cloud Messaging in your flutter app. See the [Firebase Cloud Mes
 
 ```dart
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:linkrunner/linkrunner.dart';
+import 'package:linkrunner/main.dart';
 
 class MyFirebaseMessagingService {
 
@@ -1172,7 +1218,7 @@ Set up Firebase Cloud Messaging in your flutter app if you haven't already. See 
 
 ```dart
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:linkrunner/linkrunner.dart';
+import 'package:linkrunner/main.dart';
 
 class MyFirebaseMessagingService {
 
@@ -1195,10 +1241,10 @@ class MyFirebaseMessagingService {
 | Function | Requirement | Where to Place | When to Call |
 | --- | --- | --- | --- |
 | [`LinkRunner().init`](/sdk/flutter#initialization-required) | Required | App initialization | Once when app starts |
-| [`LinkRunner().signup`](/sdk/flutter#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`LinkRunner().setCustomerUserId`](/sdk/flutter#setting-the-customer-user-id) | Required | App initialization or identification flow | After `init`, as soon as your user ID is available |
-| [`LinkRunner().handleDeeplink`](/sdk/flutter#handle-deeplink) | Required | Deep link entry points | When app is opened via a deep link |
-| [`LinkRunner().getAttributionData`](/sdk/flutter#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
+| [`LinkRunner().signup`](/sdk/flutter#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, the first time the user is identified on that install |
+| [`LinkRunner().setCustomerUserId`](/sdk/flutter#setting-the-customer-user-id) | Optional | App initialization or identification flow | After `init`, when your user ID is known before or without `signup` |
+| [`LinkRunner().handleDeeplink`](/sdk/flutter#handle-deeplink) | Required | Deep link entry points | When a link opens the installed app (launch and while running) |
+| [`LinkRunner().getAttributionData`](/sdk/flutter#getting-attribution-data) | Optional | Attribution data handling flow | After `init` on the first open, for [deferred deep linking](/sdk/flutter#deferred-deep-linking), and whenever attribution data is needed |
 | [`LinkRunner().setAdditionalData`](/sdk/flutter#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |
 | [`LinkRunner().setUserData`](/sdk/flutter#setting-user-data) | Optional | App start, authentication or profile update logic | Right after `init` with your analytics IDs, and when user details become available |
 | [`LinkRunner().trackEvent`](/sdk/flutter#tracking-custom-events) | Optional | Throughout app | When specific user actions occur, including [ecommerce events](/sdk/flutter#ecommerce-events) |
@@ -1211,72 +1257,128 @@ class MyFirebaseMessagingService {
 
 ## Complete Example
 
-Here's a simplified example showing how to integrate Linkrunner in a Flutter app:
-
-You can find your project token [here](https://dashboard.linkrunner.io/dashboard?s=members&m=documentation).
+A minimal `lib/main.dart` that initializes the SDK, routes a deferred deep link, handles links that open the app, identifies the user and tracks a payment. It needs the `linkrunner` and `app_links` packages (see [Step 1](#step-1-add-the-package) and [Handle Deeplink](#handle-deeplink)). Replace `YOUR_PROJECT_TOKEN` with your [project token](https://dashboard.linkrunner.io/dashboard?s=members&m=documentation).
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:linkrunner/linkrunner.dart';
+import 'dart:async';
 
-final linkrunner = LinkRunner();
+import 'package:app_links/app_links.dart';
+import 'package:flutter/material.dart';
+import 'package:linkrunner/main.dart';
 
 void main() {
-  runApp(MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Linkrunner Demo',
-      home: HomeScreen(),
-    );
-  }
+  State<MyApp> createState() => _MyAppState();
 }
 
-class HomeScreen extends StatefulWidget {
-  @override
-  _HomeScreenState createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  bool _initialized = false;
+class _MyAppState extends State<MyApp> {
+  final _appLinks = AppLinks();
+  StreamSubscription<Uri>? _linkSubscription;
+  String _status = 'Initializing...';
 
   @override
   void initState() {
     super.initState();
-    _initializeLinkrunner();
+    _setUpLinkrunner();
   }
 
-  Future<void> _initializeLinkrunner() async {
+  Future<void> _setUpLinkrunner() async {
+    // 1. Initialize once, and wait for it before any other Linkrunner call
+    await LinkRunner().init(
+      'YOUR_PROJECT_TOKEN',
+      null, // secretKey (SDK signing)
+      null, // keyId (SDK signing)
+      false, // disableIdfa
+      false, // debug: see /quickstart#verify-your-setup
+    );
+
+    // 2. Deferred deep link: first open after install from a Linkrunner link
     try {
-      await LinkRunner().init('YOUR_PROJECT_TOKEN');
-      setState(() {
-        _initialized = true;
-      });
+      final attribution = await LinkRunner().getAttributionData();
+      final deferred = attribution?.deeplink;
+      if (deferred != null && deferred.isNotEmpty) {
+        _navigate(deferred);
+      }
     } catch (e) {
-      print('Error initializing LinkRunner: $e');
+      debugPrint('getAttributionData failed: $e');
     }
+
+    // 3. Links that open the installed app (at launch and while running)
+    _linkSubscription = _appLinks.uriLinkStream.listen((Uri uri) async {
+      String destination = uri.toString();
+      try {
+        final DeeplinkData? result = await LinkRunner().handleDeeplink(destination);
+        if (result?.deeplink != null) {
+          destination = result!.deeplink!;
+        }
+      } catch (e) {
+        debugPrint('handleDeeplink failed: $e');
+      }
+      _navigate(destination);
+    });
+
+    if (mounted) setState(() => _status = 'Initialized');
+  }
+
+  // 4. Call when the user finishes sign-up or logs in on this install
+  Future<void> onUserIdentified(String userId, String email) async {
+    await LinkRunner().signup(
+      userData: LRUserData(id: userId, email: email),
+    );
+  }
+
+  // 5. Call when a payment succeeds
+  Future<void> onPaymentCompleted(String userId) async {
+    await LinkRunner().trackEvent(
+      eventName: 'purchase',
+      eventData: {
+        'amount': 1499.0,
+        'paymentId': 'order_123',
+        'currency': 'INR',
+        'userId': userId,
+        'status': PaymentStatus.PAYMENT_COMPLETED.name,
+      },
+    );
+  }
+
+  void _navigate(String url) {
+    // Replace with your router, for example parse the path and push a route
+    debugPrint('Navigate to $url');
+  }
+
+  @override
+  void dispose() {
+    _linkSubscription?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Linkrunner Demo')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('LinkRunner ${_initialized ? 'Initialized' : 'Initializing...'}'),
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () async {
-                await LinkRunner().trackEvent(eventName: 'button_clicked');
-              },
-              child: Text('Track Custom Event'),
-            ),
-          ],
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Linkrunner Demo')),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('Linkrunner: $_status'),
+              ElevatedButton(
+                onPressed: () => onUserIdentified('user_123', 'user@example.com'),
+                child: const Text('Sign up'),
+              ),
+              ElevatedButton(
+                onPressed: () => onPaymentCompleted('user_123'),
+                child: const Text('Pay'),
+              ),
+            ],
+          ),
         ),
       ),
     );

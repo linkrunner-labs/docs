@@ -19,6 +19,12 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 ## Installation
 
 ### Step 1: Add Prerequisites to config.xml
@@ -50,7 +56,7 @@ cordova platform add ios android
 ### Step 2: Install the Plugin
 
 ```bash
-cordova plugin add cordova-linkrunner
+cordova plugin add cordova-linkrunner@2.3.2
 ```
 
 This single command handles everything automatically:
@@ -94,7 +100,7 @@ For detailed Android backup configuration instructions, refer to the [Android SD
 
 <Note>
 
-**Google Integrated Conversion Measurement (ICM)** is not available in the Cordova plugin yet. `cordova-linkrunner` 1.2.0 pins LinkrunnerKit 4.0.x and `io.linkrunner:android-sdk:4.0.1`, and ICM needs 4.1.0 on both. If you run Google App Campaigns for your iOS app, contact <support@linkrunner.io>. See [Google ICM](/features/google-icm) for what it does.
+**Google Integrated Conversion Measurement (ICM):** `cordova-linkrunner` 2.3.2 uses LinkrunnerKit 5.3.2 and `io.linkrunner:android-sdk:5.3.0`. On iOS, the SDK reads Google's `odm_info` value when your app links Google's On-Device Measurement SDK (see the [iOS SDK](/sdk/ios#google-integrated-conversion-measurement-optional) for the package to add). The plugin does not expose `setConsent`. See [Google ICM](/features/google-icm) for what it does.
 
 </Note>
 
@@ -214,13 +220,9 @@ linkrunner.signup({
 
 To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
 
-### Cold Start
+`handleDeeplink` is for links that open an app that is already installed. Pass it every URL your app receives, including the one that launched it. It does not return deferred deep links: for the first open after install, read `deeplink` from [`getAttributionData`](#getting-attribution-data).
 
-Cold start deeplinks are automatically captured by the native SDK during `init()`. The deeplink URL is available via `getAttributionData()`.
-
-### Warm Start
-
-For warm start deeplinks (app is already running), use Cordova's `handleOpenURL`:
+For custom URL schemes, Cordova passes the URL to `window.handleOpenURL`. If you use a universal links plugin, call `handleDeeplink` from its callback in the same way.
 
 ```javascript
 // Initialize SDK first
@@ -228,14 +230,11 @@ document.addEventListener('deviceready', function () {
     linkrunner.init({ token: "YOUR_PROJECT_TOKEN" });
 }, false);
 
-// Handle warm start deeplinks
+// Handle deeplinks that open the app
 window.handleOpenURL = function (url) {
-    linkrunner.handleDeeplink(url).then(function (data) {
-        console.log("Deeplink data:", JSON.stringify(data));
-
-        if (data && data.deeplink) {
-            var deeplink = data.deeplink;
-            console.log("Navigate to:", deeplink);
+    linkrunner.handleDeeplink(url).then(function (result) {
+        if (result && result.data && result.data.deeplink) {
+            navigate(result.data.deeplink); // your app's router
         }
     }).catch(function (error) {
         console.error("Deeplink handling failed:", error);
@@ -243,17 +242,17 @@ window.handleOpenURL = function (url) {
 };
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+`handleDeeplink` resolves to `{ msg, status, data }`, and rejects for an empty URL or before `init`. `data` holds:
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
-}
-```
+- `deeplink`: the URL to route to. For a Linkrunner link it is the resolved destination, so route on it instead of the tracking URL.
+- `is_linkrunner`: whether the URL is a Linkrunner link.
+- `processing`: `true` while Linkrunner records the re-engagement in the background. The `deeplink` is already final, so there is nothing to wait for.
 
 ## Getting Attribution Data
 
-To get attribution data and deeplink information for the current installation, use the `getAttributionData` function:
+To get attribution data and deeplink information for the current installation, use the `getAttributionData` function.
+
+This is how you read a deferred deep link, the link a user clicked before installing the app. Call `getAttributionData` after `init` resolves, and route on `deeplink` when it is present. If `deeplink` is empty on the first open, the install may be organic or its attribution may not be processed yet; calling `getAttributionData` again later in the session can return the attributed result.
 
 ```javascript
 linkrunner.getAttributionData().then(function (attributionData) {
@@ -889,8 +888,8 @@ push.on('registration', function (data) {
 | --- | --- | --- | --- |
 | [`linkrunner.init`](/sdk/cordova#initialization-required) | Required | `deviceready` event handler | Once when app starts |
 | [`linkrunner.signup`](/sdk/cordova#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`linkrunner.setCustomerUserId`](/sdk/cordova#setting-the-customer-user-id) | Required | After `init`, when your user ID is available | As early as the user's ID is available |
-| [`linkrunner.handleDeeplink`](/sdk/cordova#handle-deeplink) | Required | `handleOpenURL` handler | When a deep link opens the already-running app |
+| [`linkrunner.setCustomerUserId`](/sdk/cordova#setting-the-customer-user-id) | Optional | After `init`, when your user ID is available | As early as the user's ID is available |
+| [`linkrunner.handleDeeplink`](/sdk/cordova#handle-deeplink) | Required | `handleOpenURL` handler or universal links callback | When a deep link opens the app |
 | [`linkrunner.getAttributionData`](/sdk/cordova#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
 | [`linkrunner.setAdditionalData`](/sdk/cordova#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |
 | [`linkrunner.setUserData`](/sdk/cordova#setting-user-data) | Optional | App start, authentication or profile update logic | Right after `init` with your analytics IDs, and when user details become available |

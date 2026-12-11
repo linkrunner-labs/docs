@@ -19,6 +19,12 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 ## Requirements
 
 - iOS 15.0 or higher
@@ -390,6 +396,8 @@ func onSignup() async {
 
 To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
 
+`handleDeeplink` is for links that open an app that is already installed: pass the URL that launched the app and every link received while it runs. It does not return deferred deep links. For the first open after install, read `deeplink` from [`getAttributionData`](#getting-attribution-data).
+
 Add the following to your `SceneDelegate.swift`:
 
 ```swift
@@ -403,16 +411,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let userActivity = connectionOptions.userActivities.first,
            userActivity.activityType == NSUserActivityTypeBrowsingWeb,
            let url = userActivity.webpageURL {
-            Task {
-                await LinkrunnerSDK.shared.handleDeeplink(url: url.absoluteString)
-            }
+            openLink(url)
         }
 
         // Check if app was launched via a custom URL scheme
         if let urlContext = connectionOptions.urlContexts.first {
-            Task {
-                await LinkrunnerSDK.shared.handleDeeplink(url: urlContext.url.absoluteString)
-            }
+            openLink(urlContext.url)
         }
     }
 
@@ -421,29 +425,32 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard userActivity.activityType == NSUserActivityTypeBrowsingWeb,
               let url = userActivity.webpageURL else { return }
 
-        Task {
-            await LinkrunnerSDK.shared.handleDeeplink(url: url.absoluteString)
-        }
+        openLink(url)
     }
 
     // Warm start — Custom URL schemes (app already running in background)
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let url = URLContexts.first?.url else { return }
 
+        openLink(url)
+    }
+
+    private func openLink(_ url: URL) {
         Task {
-            await LinkrunnerSDK.shared.handleDeeplink(url: url.absoluteString)
+            let result = await LinkrunnerSDK.shared.handleDeeplink(url: url.absoluteString)
+            if let deeplink = result.deeplink {
+                navigate(to: deeplink) // your app's router
+            }
         }
     }
 }
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+`handleDeeplink` returns an `LRDeeplinkResponse`:
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
-}
-```
+- `deeplink`: the URL to route to. For a Linkrunner link it is the resolved destination, so route on it instead of the tracking URL. If the request fails or the SDK is not initialized, it is the original URL. It is `nil` for an empty URL.
+- `isLinkrunner`: whether the URL is a Linkrunner link.
+- `processing`: `true` while Linkrunner records the re-engagement in the background. The `deeplink` is already final, so there is nothing to wait for.
 
 ## Getting Attribution Data
 
@@ -453,7 +460,9 @@ Using Amplitude for install or pre-login onboarding reports? [Send attribution f
 
 </Note>
 
-To get attribution data and deeplink information for the current installation, use the `getAttributionData` function:
+To get attribution data and deeplink information for the current installation, use the `getAttributionData` function.
+
+This is how you read a deferred deep link, the link a user clicked before installing the app. Call `getAttributionData` after `initialize` returns, and route on `deeplink` when it is present. If `deeplink` is empty on the first open, the install may be organic or its attribution may not be processed yet; calling `getAttributionData` again later in the session can return the attributed result.
 
 ```swift
 func getAttributionInfo() async {
@@ -461,7 +470,7 @@ func getAttributionInfo() async {
     print("Attribution data:", attributionData)
 
     // Attribution data includes:
-    // - deeplink: The deep link URL that led to app installation
+    // - deeplink: The deferred deep link from the link clicked before install
     // - campaignData: Campaign information
     if let deeplink = attributionData.deeplink {
         print("Deeplink:", deeplink)
@@ -1052,7 +1061,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 | --- | --- | --- | --- |
 | [`LinkrunnerSDK.shared.initialize`](/sdk/ios#initialization-required) | Required | App initialization | Once when app starts |
 | [`LinkrunnerSDK.shared.signup`](/sdk/ios#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`LinkrunnerSDK.shared.setCustomerUserId`](/sdk/ios#setting-the-customer-user-id) | Required | App initialization or identification flow | After `initialize`, as soon as your user ID is available |
+| [`LinkrunnerSDK.shared.setCustomerUserId`](/sdk/ios#setting-the-customer-user-id) | Optional | App initialization or identification flow | After `initialize`, as soon as your user ID is available |
 | [`LinkrunnerSDK.shared.handleDeeplink`](/sdk/ios#handle-deeplink) | Required | SceneDelegate deep link entry points | When app is opened via a deep link |
 | [`LinkrunnerSDK.shared.getAttributionData`](/sdk/ios#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
 | [`LinkrunnerSDK.shared.setAdditionalData`](/sdk/ios#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |

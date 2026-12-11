@@ -30,7 +30,7 @@ Initialize the SDK before you track payments. See your platform's SDK guide for 
 
 <Step title="Your app calls trackEvent with payment keys">
 
-You pass the event name, and in `eventData` the amount, payment ID, currency, user ID, and optionally a status and product details. Without `amount`, `paymentId`, and `currency` together, the call stays a normal custom event.
+You pass the event name, and in `eventData` the amount, payment ID, currency, user ID, and optionally a status and product details. `paymentId` is what makes the call a payment. Without it, the call stays a normal custom event, even if `amount` or `currency` is set. With it, `amount`, `currency`, and `userId` are required too.
 
 </Step>
 
@@ -76,7 +76,7 @@ So a payment can be accepted but not yet in reports, in reports but not sent to 
 | --- | --- | --- | --- | --- |
 | `eventName` | Yes | The first argument of `trackEvent`: the name of this payment, such as `purchase` or `SUBSCRIPTION_RENEWED`. | It becomes the payment type in reports, and Linkrunner matches it exactly against your ad network and affiliate mappings. No mapping means the payment never reaches that network. | `"purchase"` |
 | `paymentId` | Yes | Your order or transaction ID. Must not be blank. | Linkrunner uses it to recognize the same payment when it arrives again, so retries do not double your revenue. | `"order_8f2k1"` |
-| `userId` | Yes | Your ID for the user who paid. | It links the payment to your user, so paying users, cohorts, and user-level reports are correct. If you pass an empty string, the SDK uses the user saved by `signup`, `setUserData`, or `setCustomerUserId`. | `"user_123"` |
+| `userId` | Yes, the key must be present | Your ID for the user who paid. | It links the payment to your user, so paying users, cohorts, and user-level reports are correct. Pass an empty string to use the user ID already saved by `signup`, `setUserData`, or `setCustomerUserId`. Leaving the key out stops the payment. | `"user_123"` |
 | `amount` | Yes | The total the user paid. A finite number, 0 or greater. | This is the revenue in your reports and the value ad networks receive. Linkrunner does not add up item prices, so send the order total. | `499.0` |
 | `currency` | Yes | The 3-letter ISO 4217 code of `amount`. Case-insensitive, sent in uppercase. | Linkrunner stores the payment in this currency, and ad networks receive it with the value. A wrong code makes the revenue wrong everywhere. | `"INR"` |
 | `status` | No | Where the payment is in its lifecycle. Defaults to `PAYMENT_COMPLETED`. | Only completed payments count as revenue and reach ad networks. See [Payment status](#payment-status). | `PAYMENT_COMPLETED` |
@@ -992,7 +992,7 @@ public class Subscriptions : MonoBehaviour
 
 ### Handle invalid payments
 
-The SDK validates every payment before sending it. A `paymentId` sent without `amount` or `currency`, a blank `eventName` or `paymentId`, a negative or non-finite `amount`, a `currency` that is not a 3-letter code, or an unknown `status` stops the payment on the device, and nothing reaches Linkrunner. An `amount` or `currency` without `paymentId` is not an error: the event is sent as a normal custom event. How your code finds out depends on the SDK:
+The SDK validates every payment before sending it. A `paymentId` sent without `amount` or `currency`, a missing `userId` key, a blank `eventName` or `paymentId`, a negative or non-finite `amount`, a `currency` that is not a 3-letter code, or an unknown `status` stops the payment on the device, and nothing reaches Linkrunner. An `amount` or `currency` without `paymentId` is not an error: the event is sent as a normal custom event. How your code finds out depends on the SDK:
 
 | Platform | What happens on an invalid payment |
 | --- | --- |
@@ -1122,7 +1122,7 @@ Yes. Send them to `POST /api/v1/capture-event` with `amount`, `payment_id`, and 
 
 <Accordion title="Is there a separate payment method?">
 
-No. `trackEvent` is the only method. Add `amount`, `paymentId`, `currency`, and `userId` to `eventData` and the event is a payment. Leave them out and it is a custom event.
+No. `trackEvent` is the only method. Add `amount`, `paymentId`, `currency`, and `userId` to `eventData` and the event is a payment. Leave out `paymentId` and it is a custom event.
 
 </Accordion>
 
