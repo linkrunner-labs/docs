@@ -77,6 +77,7 @@ POST: /capture-event
 | user_id | string | **Required**. Links the payment to your user. Use the same ID your app passes to `signup` |
 | event_data | object | **Optional**. [Event parameters](/features/event-parameters) for the payment, such as `plan`, and ecommerce fields. You can filter and break down payments by them in the dashboard |
 | client_ip_address | string | **Optional**. See [End-user IP address](#end-user-ip-address) |
+| source | string | **Optional**. `app` or `web`. Leave it out for a payment that comes from neither, such as an offline sale, and Linkrunner follows your project setting (App campaign by default). See [Offline events and events without a source](/api-reference/event-capture#offline-events-and-events-without-a-source) |
 
 Send `amount`, `payment_id`, and `currency` together. If you send none of them, or only one or two, the request is stored as a custom event, not a payment. An `amount` inside `event_data` does not make the event a payment.
 
@@ -130,6 +131,7 @@ POST: /capture-payment
 - **Attribution.** Linkrunner credits the payment to the channel and campaign of that user's latest visit recorded by the Web SDK in the last 90 days. If the Web SDK has not recorded a visit from that user, the payment shows as Direct.
 - **No deduplication.** Unlike app payments, every website payment request is stored, including retries with the same `type` and `payment_id`. Avoid resending a payment that was already accepted.
 - **Send each purchase from one place.** If your website also calls `lr.track('purchase', …)` for the same order, the purchase is counted twice. Track it either in the browser or from your backend, not both.
+- **Payments without a source.** A payment sent without `source` as `app` or `web`, for example an offline sale, follows your project setting, the same as on `capture-event`. With **Settings → Attribution Windows → Events without a source** on **Website campaign**, it is recorded as a website payment, as if you sent `"source": "web"`. On **App campaign**, the default, it is recorded as an app payment, as before. Send `"source": "app"` or `"source": "web"` to always credit a payment to one side. See [Offline events and events without a source](/api-reference/event-capture#offline-events-and-events-without-a-source).
 
 ## Meta Ecommerce Events
 

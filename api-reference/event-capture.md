@@ -66,7 +66,7 @@ POST: /capture-event
   "user_id": "user_12345",
   "event_id": "evt_12345",
   "event_timestamp": "2026-01-31T10:15:30Z", // optional: when the event happened
-  "source": "app" // optional: "app" (default) or "web"
+  "source": "app" // optional: "app" or "web". Leave it out to follow your project setting
 }
 ```
 
@@ -77,7 +77,7 @@ POST: /capture-event
 | user_id    | string | **Required**. User identifier to associate with the event. Use the same ID your app passes to `signup` |
 | event_id   | string | **Optional**. Your own unique identifier for the event, useful for deduplication and correlating with your backend |
 | client_ip_address | string | **Optional**. Public IP of the user's device when the event happened. See [End-user IP address](#end-user-ip-address) |
-| source     | string | **Optional**. `app` (default) or `web`. Send `web` for a user of your website. See [Website events](#website-events) |
+| source     | string | **Optional**. `app` or `web`. Send `app` for a user of your app and `web` for a user of your website. Leave it out for an event that comes from neither, such as an offline sale, and Linkrunner follows your project setting (App campaign by default). See [Website events](#website-events) and [Offline events and events without a source](#offline-events-and-events-without-a-source) |
 | event_timestamp      | string | **Optional**. When the event happened, in ISO 8601 with a timezone. See [Event time](#event-time)                     |
 | amount | number | **Optional**. Payment amount. Send with `payment_id` and `currency` to record a payment. See [Payment fields](#payment-fields) |
 | payment_id | string | **Optional**. Your unique transaction ID. Send with `amount` and `currency` |
@@ -126,7 +126,7 @@ By default Linkrunner records an event at the time it receives the request. If y
 - Send it as a string in ISO 8601 (RFC 3339) format with a timezone, for example `2026-01-31T10:15:30Z` or `2026-01-31T15:45:30+05:30`. Fractional seconds are accepted; the time is stored to the second.
 - It can be at most 7 days in the past and at most 10 minutes in the future. Anything else is rejected with a 400.
 - Leave it out if the event is happening now. Linkrunner then uses the time it receives the request.
-- For website events (`"source": "web"`) the time is saved with the event, but Web Events reports and ad-network postbacks still use the time Linkrunner received it.
+- For website events (`"source": "web"`) the time is saved with the event, but Web Events reports and ad-network postbacks still use the time Linkrunner received it. The same applies to an event without a source that your project setting credits to the website campaign. See [Offline events and events without a source](#offline-events-and-events-without-a-source).
 
 ### End-user IP address
 
@@ -137,7 +137,7 @@ These calls come from your server, so Linkrunner never sends your server's IP to
 
 ### Website events
 
-If the event comes from a user of your website rather than your app, send `"source": "web"`. Your website must be tracked with the [Web SDK](/sdk/web), and the event then shows up on the [Web Events](https://dashboard.linkrunner.io/dashboard/web-events) page instead of the app dashboards. Leave `source` out, or send `app`, for app users. Existing integrations do not need to change.
+If the event comes from a user of your website rather than your app, send `"source": "web"`. Your website must be tracked with the [Web SDK](/sdk/web), and the event then shows up on the [Web Events](https://dashboard.linkrunner.io/dashboard/web-events) page instead of the app dashboards. Send `"source": "app"` for app users to always credit the event to your app. If you leave `source` out, Linkrunner follows your project setting, which is App campaign by default, so existing integrations do not need to change until you change the setting. See [Offline events and events without a source](#offline-events-and-events-without-a-source).
 
 ```json
 {
@@ -180,10 +180,39 @@ Send `amount`, `payment_id`, and `currency` at the top level with `"source": "we
 - **No deduplication.** Unlike app payments, every website payment request is stored, including retries with the same `payment_id`. Avoid resending a payment that was already accepted.
 - **Ad networks.** To send these payments to an ad network, map your event name in the network's **Web Event Mapping** tab, as for any website event.
 
+### Offline events and events without a source
+
+Some events come from neither your app nor your website, such as an in-store sale, a call-centre sale, or a CRM stage change. Send them with `user_id` and leave `source` out. A `source` that is anything other than `app` or `web`, for example `"source": "offline"`, is handled the same way as a `source` you left out.
+
+`"source": "app"` and `"source": "web"` always win. Your project setting never changes an event that sends one of them. For any other event, Linkrunner decides where to credit it:
+
+| Your project | Where an event without a source goes |
+| --- | --- |
+| Has an app and a website tracked with the [Web SDK](/sdk/web) | The side you choose in **Settings → Attribution Windows → Events without a source**. **App campaign** is the default |
+| Tracks only an app | The app, as if you sent `"source": "app"` |
+| Tracks only a website | The website, as if you sent `"source": "web"` |
+
+Only a project admin can change the setting, in the [dashboard](https://dashboard.linkrunner.io/dashboard/settings/attribution-windows). Every project starts on **App campaign**, so an event without a source behaves as it did before until an admin changes it. A change applies to events you send from then on, usually within a minute, and events already stored keep their campaign.
+
+| Setting | The event is credited to | If Linkrunner has no match | Time used for the event |
+| --- | --- | --- | --- |
+| **App campaign** (default) | The campaign that brought the user's app install | The event is held for up to 30 days until that user signs up in the app, then dropped | `event_timestamp` if you send it, otherwise the time Linkrunner receives the request |
+| **Website campaign** | The campaign of the user's latest website visit within your [web attribution window](/features/web-attribution-windows) | The event is stored right away as Direct | The time Linkrunner receives the request. Reports do not use `event_timestamp` |
+
+- **Pin an event to one side.** Send `"source": "app"` or `"source": "web"` on every event that must always go to the same side. With the setting on **Website campaign**, events your backend sends without a source go to the website, including events for your app users.
+- **Identify the user with `user_id`.** It is required either way. For the website campaign, use the same ID your website passes to `lr.identify`. Visits recorded before `lr.identify` was called have no user ID and are not matched.
+- **Event time.** `event_timestamp` can be at most 7 days in the past and at most 10 minutes in the future for every choice. See [Event time](#event-time).
+- **Postbacks.** An event follows the same ad-network rules as an event sent with that `source`.
+- **Where it went.** When your project setting decides where an event goes, the response has the header `lr-resolved-source` set to `app` or `web`. The header is not sent in any other case, and the response body does not change.
+
+```
+lr-resolved-source: app
+```
+
 ### Responses
 
 1. **200** Event or payment captured successfully
-2. **400** Missing required parameters, `user_id` was not sent, `event_timestamp` is not a valid time or is out of range, all three payment fields are sent but one is invalid, `source` is not `app` or `web`, or `source` is `web` and `user_id` is missing or website tracking is not enabled for the project
+2. **400** Missing required parameters, `user_id` was not sent, `event_timestamp` is not a valid time or is out of range, all three payment fields are sent but one is invalid, or `source` is `web` and `user_id` is missing or website tracking is not enabled for the project
 3. **401** Invalid server key
 
 #### Sample Response
@@ -237,6 +266,7 @@ Put each event, in the same format as the [Capture Event](#capture-event) reques
 - Send between 1 and 100 events. The whole request body must be at most 1 MB (1,048,576 bytes).
 - Events are processed in the order you send them.
 - Each event can carry its own `event_timestamp`. Events without one are recorded at the time the batch is received. See [Event time](#event-time).
+- Each event follows its own `source`. An event without one is credited to the app or the website by your project setting, as described in [Offline events and events without a source](#offline-events-and-events-without-a-source).
 - A batch counts as one request towards the API rate limit. Each server key can also send at most 5 batches per second, which is up to 500 events per second.
 
 ### Responses

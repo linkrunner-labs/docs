@@ -97,6 +97,16 @@ This matches AppsFlyer, where you turn on view-through and set its lookback wind
 
 </Note>
 
+## Events without a source
+
+On a project that has both an app and a website, the page also has an **Events without a source** setting. It decides which campaign gets the credit for events your backend sends without `source` set to `app` or `web`, such as an offline sale. Choose **App campaign**, the default, or **Website campaign**.
+
+- **Admins only.** Other members see the setting but can't change it.
+- **Going forward.** A change applies to events you send from then on, and events already stored keep their campaign.
+- **You can always pin an event.** A request that sends `source` as `app` or `web` is never affected by the setting.
+
+The setting does not appear on a project that tracks only an app or only a website, because there is nothing to choose between. See [Offline events and events without a source](/api-reference/event-capture#offline-events-and-events-without-a-source) for how each choice behaves.
+
 ## What this does not cover
 
 The click window governs **click matching only**. It does not change the view-through window above, or probabilistic attribution.
