@@ -71,6 +71,27 @@ Higher volume means a lower rate on **every** install, not just the ones above a
 
 For your exact rate card, visit the [billing page](https://dashboard.linkrunner.io/dashboard/billing) in your dashboard.
 
+## In-app events
+
+Custom events and completed payments your app sends are counted each calendar month.
+
+| Events in a month | Price |
+| --- | --- |
+| First 2,000,000 | Free |
+| Above 2,000,000 | $50 per million (₹5,000 per million on INR billing), charged pro rata |
+
+The free 2,000,000 resets every month. Unlike free installs, it is not a one-time pool. Accounts created before 3rd November 2026 are not charged for in-app events; their [usage page](https://dashboard.linkrunner.io/dashboard/usage) shows the count marked **Not charged**.
+
+## Web
+
+Web attribution is priced per monthly active web visitor: $10 per 10,000 visitors (₹1,000 per 10,000 on INR billing), charged pro rata. It is charged only when web attribution is on your rate card.
+
+## Taxes
+
+Prices are exclusive of taxes. Indian accounts get a GST tax invoice that carries Linkrunner's GSTIN.
+
+Your rate card on the [billing page](https://dashboard.linkrunner.io/dashboard/billing) shows the prices that apply to your account, for installs, in-app events and web.
+
 ## Pay After You Use, Not Before
 
 Unlike most attribution platforms that require upfront commitments or annual contracts, Linkrunner billing is **monthly** and **postpaid**. You only pay after the month is over for the installs you actually used.
