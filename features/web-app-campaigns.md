@@ -21,14 +21,16 @@ The page shows for projects that have both an app and a website with Web Campaig
 
 Each row is one campaign in an ad network. Linkrunner matches the two sides on the **ad-network campaign ID**: the Meta or Google campaign ID. It is the only ID that exists on both sides.
 
-| Row type | When it appears | What the other side shows |
-| --- | --- | --- |
-| **Both** | A Meta or Google campaign that has an app campaign and website traffic in the date range | Both sets of columns are filled |
-| **App only** | The campaign has no website traffic in the range, or it comes from another network, a custom channel or an affiliate | The web columns show `-` |
-| **Web only** | A campaign you built with a Linkrunner web link, other website traffic, or visits with no campaign ID | The app columns show `-` |
+Every campaign is one type, **App** or **Web**:
 
+| Type | Which campaigns | What the other side shows |
+| --- | --- | --- |
+| **Web** | A Meta or Google campaign that brought website visits in the date range and is not a web-to-app campaign, a campaign you built with a Linkrunner web link, other website traffic, and visits with no campaign ID | The app columns are filled when people from the campaign also installed your app, otherwise `-` |
+| **App** | Every other campaign: app campaigns, web-to-app campaigns, campaigns with no website visits in the range, and campaigns from other networks, custom channels and affiliates | The web columns are filled when the campaign also brought website visits, otherwise `-` |
+
+- Web-to-app campaigns are App campaigns, even when they bring website visits.
 - A campaign ID is on one row only. When an app campaign and a web-to-app campaign share one Meta campaign ID, they merge into one row and their counts are added.
-- The hidden web-to-app campaign that Linkrunner creates for web-only Meta campaigns never appears. Its spend comes from the web side.
+- The hidden web-to-app campaign that Linkrunner creates for web-only Meta campaigns never appears, so those campaigns are Web campaigns. Their spend comes from the web side.
 - The **Organic** row of App Campaigns is not shown here.
 - Web links you built in Linkrunner, other networks and traffic with no campaign ID have no ID that exists on both sides, so they stay on their own rows.
 
@@ -60,7 +62,7 @@ Point at a row to see its links, **Open in App Campaigns** and **Open in Web Cam
 - **Date range** applies to both sides.
 - **Search** matches the campaign name, the ad-network campaign ID and the link's `utm_id`.
 - **Channel** is **Meta**, **Google** or **Other**.
-- **Campaigns with** is **All campaigns**, **Both**, **App only** or **Web only**.
+- **Campaign type** is **All campaigns**, **App campaigns** or **Web campaigns**.
 - **Last-touch** or **First-touch** applies to the web side only. The app side always uses the Install Attribution view.
 
 The table sorts by **Spend**, largest first. A row with no value for the sorted column goes last in both directions, and ties sort by campaign ID.
@@ -117,6 +119,6 @@ Select the arrow at the start of a row to open that event's campaigns. Each camp
 
 The **Events** tab follows the same access as the page.
 
-Money columns need the permission for their own side. **Spend** follows the app permission on rows that have an app campaign, and the web permission on web-only rows. **Total revenue** and **ROAS** need both, so with only one of them they are hidden. **App sign-ups** and **Web sign-ups** each follow their own sign-up permission.
+Money columns need the permission for their own side. **Spend** follows the app permission on rows that have an app campaign, and the web permission on rows with no app campaign. **Total revenue** and **ROAS** need both, so with only one of them they are hidden. **App sign-ups** and **Web sign-ups** each follow their own sign-up permission.
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
