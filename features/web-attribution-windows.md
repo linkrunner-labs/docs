@@ -13,7 +13,7 @@ Like the [app windows](/features/attribution-windows), this is applied per chann
 
 ## Which conversions this applies to
 
-This window applies to **conversions your backend sends**, through `capture-event` and `capture-payment` with a web source. A server has no browser state, so such an event arrives with only your user ID: no visit, no UTMs and no click IDs. Linkrunner looks back for that user's most recent website visit and credits the conversion to the channel of that visit, and the window is how far back it is allowed to look.
+This window applies to **conversions your backend sends**, through `capture-event` and `capture-payment` with a web source. It also applies to events your backend sends without a source when your project's [Events without a source](/features/attribution-windows#events-without-a-source) setting is **Website campaign**. A server has no browser state, so such an event arrives with only your user ID: no visit, no UTMs and no click IDs. Linkrunner looks back for that user's most recent website visit and credits the conversion to the channel of that visit, and the window is how far back it is allowed to look.
 
 Events the Web SDK sends from the browser are **not** affected. They already carry the visit's own channel, UTMs and click IDs, so there is nothing to look back for.
 
