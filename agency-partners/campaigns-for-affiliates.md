@@ -35,9 +35,9 @@ Your affiliate is not listed? Click **Suggest Affiliate Partner** at the top of 
 
 Scroll down to [**Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies) and click **Connect** on your agency, or **Invite Agency** if they are not on Linkrunner yet. See [Invite an agency](/agency-partners/invite-an-agency).
 
-![Brightline Media engaged under Integrations → Agencies](/images/agency-partners/agency-engaged.webp)
+![Brightline Media connected under Integrations → Agencies, with Configure marked 1](/images/agency-partners/agency-access-open-configure.webp)
 
-The access panel opens as soon as you connect. Turn on **App campaigns → Edit** so the agency can create campaigns, then click **Save**. See [Control agency access](/agency-partners/control-agency-access) for every switch.
+The agency's page opens as soon as you connect, and **Configure** (1) opens it again later. Turn on **App campaigns → Edit** so the agency can create campaigns, then click **Save**. See [Control agency access](/agency-partners/control-agency-access) for every switch.
 
 ## 3. The agency creates a campaign for the affiliate
 
@@ -130,7 +130,7 @@ You have not connected that affiliate, or nobody from the affiliate has joined t
 Same cause as above. The agency can only pick affiliates you have connected.
 
 **The agency has no Create Link button.**
-Turn on **App campaigns → Edit** for the agency in [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members). See [Control agency access](/agency-partners/control-agency-access).
+Turn on **App campaigns → Edit** on the agency's page, which you open with **Configure** in [**Integrations → Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies). See [Control agency access](/agency-partners/control-agency-access).
 
 **The affiliate cannot see a campaign the agency made.**
 The agency left **Ad Channel** empty or picked another channel. The affiliate only sees campaigns attributed to them. Ask the agency to create a new campaign with the affiliate as **Ad Channel**.
