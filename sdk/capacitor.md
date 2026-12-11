@@ -19,16 +19,22 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 ## Installation
 
 ### Step 1: Install the Package
 
 ```bash
 # Using npm
-npm install capacitor-linkrunner
+npm install capacitor-linkrunner@3.3.2
 
 # Using yarn
-yarn add capacitor-linkrunner
+yarn add capacitor-linkrunner@3.3.2
 ```
 
 ### Step 2: Sync Native Projects
@@ -71,7 +77,7 @@ For complete SKAdNetwork integration details, see the [SKAdNetwork Integration G
 
 <Note>
 
-**Google Integrated Conversion Measurement (ICM)** is not available in the Capacitor plugin yet. `capacitor-linkrunner` 2.1.1 pins LinkrunnerKit 4.0.x and `io.linkrunner:android-sdk:4.0.1`, and ICM needs 4.1.0 on both. If you run Google App Campaigns for your iOS app, contact <support@linkrunner.io>. See [Google ICM](/features/google-icm) for what it does.
+**Google Integrated Conversion Measurement (ICM):** `capacitor-linkrunner` 3.3.2 bundles LinkrunnerKit 5.3.2 and `io.linkrunner:android-sdk:5.3.0`. On iOS, the SDK reads Google's `odm_info` value when your app links Google's On-Device Measurement SDK (see the [iOS SDK](/sdk/ios#google-integrated-conversion-measurement-optional) for the package to add). The plugin does not expose `setConsent`. See [Google ICM](/features/google-icm) for what it does.
 
 </Note>
 
@@ -221,6 +227,8 @@ const onSignup = async () => {
 
 To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
 
+`handleDeeplink` is for links that open an app that is already installed: pass the URL that opened the app on a cold start and every link received while it runs. It does not return deferred deep links. For the first open after install, read `deeplink` from [`getAttributionData`](#getting-attribution-data).
+
 ```typescript
 import { App } from '@capacitor/app';
 import linkrunner from 'capacitor-linkrunner';
@@ -228,29 +236,36 @@ import linkrunner from 'capacitor-linkrunner';
 // Init SDK first
 await linkrunner.init('your_project_token');
 
-// Cold start — app was launched by a deeplink
+const openLink = async (url: string) => {
+  const result = await linkrunner.handleDeeplink(url);
+  if (result?.deeplink) {
+    navigate(result.deeplink); // your app's router
+  }
+};
+
+// Cold start: app was launched by a deeplink
 const launchUrl = await App.getLaunchUrl();
 if (launchUrl?.url) {
-  linkrunner.handleDeeplink(launchUrl.url);
+  await openLink(launchUrl.url);
 }
 
-// Warm start — app was in background, deeplink brought it to foreground
+// Warm start: app was in background, deeplink brought it to foreground
 App.addListener('appUrlOpen', ({ url }) => {
-  linkrunner.handleDeeplink(url);
+  openLink(url);
 });
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+`handleDeeplink` resolves to `{ isLinkrunner, deeplink?, processing? }`, or `null` for an empty URL or before `init`:
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
-}
-```
+- `deeplink`: the URL to route to. For a Linkrunner link it is the resolved destination, so route on it instead of the tracking URL.
+- `isLinkrunner`: whether the URL is a Linkrunner link.
+- `processing`: `true` while Linkrunner records the re-engagement in the background. The `deeplink` is already final, so there is nothing to wait for.
 
 ## Getting Attribution Data
 
-To get attribution data and deeplink information for the current installation, use the `getAttributionData` function:
+To get attribution data and deeplink information for the current installation, use the `getAttributionData` function.
+
+This is how you read a deferred deep link, the link a user clicked before installing the app. Call `getAttributionData` after `init` resolves, and route on `deeplink` when it is present. If `deeplink` is empty on the first open, the install may be organic or its attribution may not be processed yet; calling `getAttributionData` again later in the session can return the attributed result.
 
 ```typescript
 import linkrunner from "capacitor-linkrunner";
@@ -819,7 +834,7 @@ PushNotifications.addListener('registration', async (token) => {
 | --- | --- | --- | --- |
 | [`linkrunner.init`](/sdk/capacitor#initialization-required) | Required | App initialization | Once when app starts |
 | [`linkrunner.signup`](/sdk/capacitor#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`linkrunner.setCustomerUserId`](/sdk/capacitor#setting-the-customer-user-id) | Required | After `init`, when your user ID is available | As early as the user's ID is available |
+| [`linkrunner.setCustomerUserId`](/sdk/capacitor#setting-the-customer-user-id) | Optional | After `init`, when your user ID is available | As early as the user's ID is available |
 | [`linkrunner.handleDeeplink`](/sdk/capacitor#handle-deeplink) | Required | Deep link entry points | When app is opened via a deep link |
 | [`linkrunner.getAttributionData`](/sdk/capacitor#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
 | [`linkrunner.setAdditionalData`](/sdk/capacitor#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |

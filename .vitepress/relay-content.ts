@@ -229,6 +229,8 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "parameters-for-linkrunner-capturepayment": "tracking-payments",
     "removing-payments": "tracking-payments",
     "parameters-for-linkrunner-removepayment": "tracking-payments",
+    "cold-start": "handle-deeplink",
+    "warm-start": "handle-deeplink",
   },
   "/sdk/react-native": {
     "capture-payment": "tracking-payments",
