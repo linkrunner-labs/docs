@@ -277,7 +277,9 @@ The identifier is stored securely on-device and persists across app restarts. Ca
 
 ## User Identification (Required)
 
-Call `signup` once per user on each install, the first time the user is identified on that install (finishing sign-up, or logging in). This is the moment Linkrunner ties the install (and any future events) to a user identifier. It also sets the customer user ID.
+Call `signup` once per user on each install when registration finishes or an existing user logs in. It sets the customer user ID and ties the install to that user. For a new user, it also triggers the default [Meta CompleteRegistration postback](/ad-networks/meta-ads#2-set-up-event-mapping) when eligible.
+
+If phone verification comes before registration, call [`setCustomerUserId`](#setting-the-customer-user-id) after verification with the ID from your backend. Call `signup` with that same ID when the user completes registration. This keeps the two milestones separate.
 
 It is strongly recommended to use the integrated platform's identify function to set a persistent user_id once it becomes available (typically after signup or login).
 
@@ -476,7 +478,7 @@ When you pass a tool's ID and that integration is configured in Linkrunner, Link
 
 <Note>
 
-**`setUserData` is not a replacement for `signup`.** Call `signup` once per user on each install, the first time the user is identified on that install (finishing sign-up, or logging in). `signup` still requires `id`.
+**`setUserData` is not a replacement for `signup`.** Call [`signup`](#user-identification-required) with `id` when registration finishes or an existing user logs in.
 
 </Note>
 
@@ -751,7 +753,7 @@ const trackPurchase = async () => {
 
 <Note>
 
-From **React Native SDK v2.11.0**, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. Events tracked before signup are sent without a `user_id`.
+From **React Native SDK v2.11.0**, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. If you know the ID before registration, you can set it with [`setCustomerUserId`](#setting-the-customer-user-id).
 
 </Note>
 
@@ -1055,7 +1057,7 @@ const initializeAPNsToken = async () => {
 | Function | Requirement | Where to Place | When to Call |
 | --- | --- | --- | --- |
 | [`linkrunner.init`](/sdk/react-native#initialization-required) | Required | `App.tsx` within `useEffect` | Once when app starts |
-| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, the first time the user is identified on that install |
+| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, on completed registration or login |
 | [`linkrunner.setCustomerUserId`](/sdk/react-native#setting-the-customer-user-id) | Optional | After `init`, when your user ID is known before or without `signup` | When the user ID is known, for example a different user logging in on the same install |
 | [`linkrunner.handleDeeplink`](/sdk/react-native#handle-deeplink) | Required | Deep link entry points | When an installed app is opened via a deep link (cold start and while running) |
 | [`linkrunner.getAttributionData`](/sdk/react-native#getting-attribution-data) | Optional | After `init` resolves | On first open for [deferred deep links](/sdk/react-native#deferred-deep-linking), and whenever attribution data is needed |
