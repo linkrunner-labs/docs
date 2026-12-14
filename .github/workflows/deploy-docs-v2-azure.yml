@@ -6,7 +6,9 @@
 # deploy-docs-v2.yml for push or workflow_dispatch (ops
 # terraform-gcp/prod/firebase-docs-v2-hosting-deployer). Azure credentials: the user-assigned
 # identity id-gh-docs-swa-deploy (ops terraform-azure/prod/docs-static-web-app) trusts this
-# repo's docs-v2 environment only, and its role reaches this one app. The deployment token is
+# repo's protected main branch only, and its role reaches this one app. The job declares no
+# environment on purpose: docs-v2 has no branch rule, so an environment subject would let any
+# branch sign in. The deployment token is
 # read at run time and masked. Runs once the repository variable AZURE_DOCS_SWA_CLIENT_ID is set.
 name: Deploy docs v2 to Azure Static Web Apps
 
@@ -17,10 +19,6 @@ on:
     branches: [main]
 
 permissions: {}
-
-concurrency:
-  group: docs-v2-azure
-  cancel-in-progress: false
 
 jobs:
   deploy-azure:
@@ -33,9 +31,11 @@ jobs:
       vars.AZURE_DOCS_SWA_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment:
-      name: docs-v2
-      url: https://docs.linkrunner.io
+    # On the job, so a trigger the gate above rejects never takes the pending slot from a real
+    # deploy. Uploads run one at a time, in order.
+    concurrency:
+      group: docs-v2-azure
+      cancel-in-progress: false
     permissions:
       contents: read
       actions: read
@@ -44,7 +44,10 @@ jobs:
       SWA_NAME: swa-lr-docs-prod
       SWA_RESOURCE_GROUP: rg-lr-prod-docs
       DIST: .vitepress/dist-relay
-      BUILD_ID: ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      # Upstream run and attempt plus this run and attempt, so a rerun of this job needs a fresh
+      # response too.
+      BUILD_ID: ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -82,8 +85,25 @@ jobs:
           test -n "$token"
           echo "::add-mask::$token"
           echo "token=$token" >> "$GITHUB_OUTPUT"
+      # A rerun of an older release keeps its old commit, so upload only while that commit is
+      # still the tip of main. Inside the job's concurrency group, so the check and the upload
+      # cannot interleave with another deploy.
+      - name: Check this release is still the tip of main
+        id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tip="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$tip" = "$HEAD_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping the upload: $HEAD_SHA is not the tip of main ($tip), a newer release deploys it."
+          fi
       - name: Deploy to Azure Static Web Apps
         id: deploy
+        if: steps.tip.outputs.current == 'true'
         uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
         with:
           azure_static_web_apps_api_token: ${{ steps.token.outputs.token }}
@@ -92,6 +112,7 @@ jobs:
           skip_app_build: true
           skip_api_build: true
       - name: Check the deployed copy answers like Firebase
+        if: steps.tip.outputs.current == 'true'
         env:
           SWA_URL: ${{ steps.deploy.outputs.static_web_app_url }}
         run: |
@@ -102,7 +123,8 @@ jobs:
           # error, a timeout or any other status.
           get() {
             local code
-            code="$(curl -sS --max-time 15 -o "$tmp/body" -D "$tmp/head" -w '%{http_code}' "$base$1")"
+            # "|| return": errexit is off inside an if condition, where the marker wait calls this.
+            code="$(curl -sS --max-time 15 -o "$tmp/body" -D "$tmp/head" -w '%{http_code}' "$base$1")" || return 1
             tr -d '\r' < "$tmp/head" > "$tmp/head.txt"
             [ "$code" = "$2" ] || { echo "GET $1 answered $code, expected $2"; return 1; }
           }
