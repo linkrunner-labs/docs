@@ -224,6 +224,7 @@ To cut access from your side at any time, remove the **Service Account Token Cre
 | `Could not read this destination's verification code from gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner-ownership.txt` | Linkrunner did not find your code. This one message covers a missing file, a wrong code and a missing role. Check that the file is at that path (inside your folder, if you set one) with the code from the dashboard, since each destination has its own code. Then check that your service account has Storage Object Viewer on the bucket, and that Linkrunner's service account has Service Account Token Creator on yours. |
 | `Linkrunner could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE` | Your code was found, but the check file could not be written. Check that your service account has Storage Object Creator on the bucket. |
 | `Could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
+| `Checking the connection took too long. Try again in a few minutes.` | The check did not finish within 50 seconds. Wait a few minutes, then click **Verify connection** again. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix the roles, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
