@@ -101,7 +101,13 @@ Until then the destination shows **Waiting for first delivery**, with the day th
 - **Next**: the next day to send, and roughly when.
 - A yellow note when a day is delayed and Linkrunner is retrying it, or a red note if a day could not be sent after several tries.
 
-If verification fails, the dashboard tells you which step to fix, for example that the ownership file was not found or that a role is missing.
+If verification fails before Linkrunner finds your code, you get one message whatever the cause: a missing ownership file, a wrong code and a missing role look the same, so the message never shows whether a bucket is already connected to Linkrunner. Check every setup step:
+
+- `linkrunner-ownership.txt` is uploaded to the path the dashboard shows (inside your folder, if you set one) and contains only this destination's verification code.
+- Your service account has **Storage Object Viewer** and **Storage Object Creator** on the bucket.
+- Linkrunner's service account has **Service Account Token Creator** on your service account.
+
+See [Troubleshooting](#troubleshooting) for each message.
 
 ## What lands in your bucket
 
@@ -130,7 +136,13 @@ YOUR_FOLDER/linkrunner/v1/
 
 **Read a folder only after `_SUCCESS` exists.** For each day, use the highest `v=` that has a `_SUCCESS` file.
 
-Rows can be updated after the day they arrived, for example when revenue is corrected. An updated row is sent again in the folder for the day the update arrived, so keep the latest row per id when you load the files.
+Installs and revenue rows can be updated after the day they arrived, for example when revenue is corrected. An updated row is sent again in the folder for the day the update arrived. When you load the files, keep the row from the newest `dt` for each key:
+
+| Dataset | Key |
+| --- | --- |
+| **Installs** | `install_instance_id` |
+| **Revenue** | `payment_id`, `revenue_type`, `revenue_status` and `customer_user_id` together. A refund or renewal can share a `payment_id` with the original payment. |
+| **Clicks**, **Impressions**, **In-app events**, **Re-engagements** | No key. These rows are not sent again after their day. |
 
 ## Datasets
 
@@ -209,9 +221,9 @@ To cut access from your side at any time, remove the **Service Account Token Cre
 
 | What you see | What to do |
 | --- | --- |
-| `linkrunner-ownership.txt was not found` | Upload the file to the folder you entered, not the bucket root, if you set a folder. |
-| `does not contain this destination's verification code` | Copy the code again from the dashboard. Each destination has its own code. |
-| `Linkrunner could not read` or `could not write` | Check both bucket roles on your service account, and the Token Creator role for Linkrunner's service account. |
+| `Could not read this destination's verification code from gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner-ownership.txt` | Linkrunner did not find your code. This one message covers a missing file, a wrong code and a missing role. Check that the file is at that path (inside your folder, if you set one) with the code from the dashboard, since each destination has its own code. Then check that your service account has Storage Object Viewer on the bucket, and that Linkrunner's service account has Service Account Token Creator on yours. |
+| `Linkrunner could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE` | Your code was found, but the check file could not be written. Check that your service account has Storage Object Creator on the bucket. |
+| `Could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix the roles, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).

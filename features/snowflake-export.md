@@ -148,8 +148,11 @@ How rows are written depends on the dataset:
 
 | Dataset | How it is loaded |
 | --- | --- |
-| **Installs**, **Revenue** | One row per id. When a row changes, for example a corrected revenue amount, it is updated in place. These tables declare a primary key, so incremental dynamic tables built on them work. |
-| **Clicks**, **Impressions**, **In-app events**, **Re-engagements** | Each day is added once. A re-sent day replaces that day's rows, so you never get duplicates. |
+| **Installs** | One row per `INSTALL_INSTANCE_ID`. When a row changes, it is updated in place. |
+| **Revenue** | One row per `PAYMENT_ID`, `REVENUE_TYPE`, `REVENUE_STATUS` and `CUSTOMER_USER_ID` together, because a refund or renewal can share a `PAYMENT_ID` with the original payment. When a row changes, for example a corrected amount, it is updated in place. |
+| **Clicks**, **Impressions**, **In-app events**, **Re-engagements** | No key. Each day is added once. A re-sent day replaces that day's rows, so you never get duplicates. |
+
+The Installs and Revenue tables declare a primary key on `PROJECT_ID` and the columns above, so incremental dynamic tables built on them work.
 
 Timestamps are UTC (`TIMESTAMP_NTZ`). Daily totals can differ from the dashboard, which uses your project timezone. To see local time, use `CONVERT_TIMEZONE('UTC', 'Asia/Kolkata', INSTALLED_AT)`.
 
@@ -176,11 +179,13 @@ Open the **⋮** menu on a destination.
 
 ## Troubleshooting
 
+The messages show the names you entered. The default names are used here.
+
 | What you see | What to do |
 | --- | --- |
-| `was not found, or role LINKRUNNER_ROLE cannot use it` | Run the setup script again, and check the database and schema names match what you entered. |
-| `is not this destination's verification code` | Copy the script again from the dashboard and run its last line. Each destination has its own code. |
-| `Snowflake denied access` | Check that the `LINKRUNNER_SYNC` user exists, is not disabled, and has the role, and that the role can use the warehouse. |
+| `Could not sign in as LINKRUNNER_SYNC with role LINKRUNNER_ROLE and find this destination's verification code as the comment on schema LINKRUNNER.RAW` | Linkrunner did not find your code. Until it does, every problem gets this one message, so check each setup step: you ran the setup script from the dashboard as `ACCOUNTADMIN` without changing it, so the user, role, warehouse, database and schema names match the ones you entered in Linkrunner, and the schema comment is this destination's verification code (each destination has its own, so copy the script again if unsure). |
+| `Snowflake denied access while checking LINKRUNNER.RAW` | Your code was found, but Snowflake refused a later step. Check that the role can use the warehouse and create tables and stages in the schema. Running the setup script again restores these grants. |
+| `Could not check LINKRUNNER.RAW. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 | `Insufficient privileges to operate on table` when you open a table | Your role cannot read the tables yet. Run the grants in [Let your team read the tables](#let-your-team-read-the-tables) for that role. |
 
