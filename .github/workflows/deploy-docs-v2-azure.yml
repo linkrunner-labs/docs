@@ -31,9 +31,11 @@ jobs:
       vars.AZURE_DOCS_SWA_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # On the job, so a trigger the gate above rejects never takes the pending slot from a real
-    # deploy. Uploads run one at a time, in order.
+    # On the job, so a trigger the gate above rejects never queues. queue: max keeps every
+    # pending deploy (the default keeps one), so a stale rerun cannot evict the tip's deploy.
+    # Uploads run one at a time, in order.
     concurrency:
+      queue: max
       group: docs-v2-azure
       cancel-in-progress: false
     permissions:
@@ -99,7 +101,7 @@ jobs:
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
             echo "current=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Skipping the upload: $HEAD_SHA is not the tip of main ($tip), a newer release deploys it."
+            echo "::notice::Upload skipped: $HEAD_SHA is not the tip of main ($tip)."
           fi
       - name: Deploy to Azure Static Web Apps
         id: deploy
