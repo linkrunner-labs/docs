@@ -9,7 +9,7 @@
 # repo's protected main branch only, and its role reaches this one app. The job declares no
 # environment on purpose: docs-v2 has no branch rule, so an environment subject would let any
 # branch sign in. The deployment token is
-# read at run time and masked. Runs once the repository variable AZURE_DOCS_SWA_CLIENT_ID is set.
+# read at run time and masked. Non-secret OIDC IDs are inlined in workflow env (LIN-5357).
 name: Deploy docs v2 to Azure Static Web Apps
 
 on:
@@ -20,6 +20,12 @@ on:
 
 permissions: {}
 
+# non-secret OIDC IDs, repo vars need admin (LIN-5357)
+env:
+  AZURE_DOCS_SWA_CLIENT_ID: e117351f-5cca-409f-981e-dc68ce8915f9
+  AZURE_TENANT_ID: 6b89a3e6-86e0-4f60-8b85-c510f955eb6b
+  AZURE_SUBSCRIPTION_ID: 7221ced8-bd0d-4071-b6e3-18008a7ba1d5
+
 jobs:
   deploy-azure:
     # Only a successful main push or dispatch run of this repo, never a pull request run.
@@ -27,8 +33,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
-      vars.AZURE_DOCS_SWA_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # On the job, so a trigger the gate above rejects never queues. queue: max keeps every
@@ -76,9 +81,9 @@ jobs:
       - name: Azure login (OIDC)
         uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
-          client-id: ${{ vars.AZURE_DOCS_SWA_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ env.AZURE_DOCS_SWA_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
       - name: Read the deployment token
         id: token
         run: |
