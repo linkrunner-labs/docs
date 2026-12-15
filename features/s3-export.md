@@ -214,7 +214,29 @@ Installs and revenue rows can change after the day they arrived. A changed row i
 | **Revenue** | `payment_id`, `revenue_type`, `revenue_status` and `customer_user_id` together |
 | **Clicks**, **Impressions**, **In-app events**, **Re-engagements** | No key. These rows are not sent again after their day. |
 
-The files and columns are the same as in the Cloud Storage export. See [Datasets](/features/cloud-storage-export#datasets) for the main columns of each one.
+## Datasets
+
+| Dataset | One row per |
+| --- | --- |
+| **Clicks** | Click on a Linkrunner link |
+| **Impressions** | Ad impression Linkrunner recorded for your campaigns |
+| **Installs** | Install Linkrunner tracked, organic or attributed |
+| **In-app events** | Event your app sent through the SDK |
+| **Revenue** | Payment your app sent through the SDK |
+| **Re-engagements** | Re-engagement of an existing user |
+
+Every dataset has `campaign_id`, `campaign_name` and `campaign_display_id`. The name and display id are the same ones the dashboard and CSV exports show, for Linkrunner links and for Meta, Google and other ad network campaigns. Organic rows have `campaign_id` `0` and empty names. Timestamps are UTC.
+
+| Dataset | Main columns |
+| --- | --- |
+| **Clicks** | `click_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_id`, `ad_creative_id`, `ad_network_id`, `link`, `received_at`, `platform`, `os_version`, `device_model`, `country`, `city`, `gaid`, `idfa`, `gclid`, `ttclid`, `is_unique`, `is_fraud` |
+| **Impressions** | `impression_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_network_id`, `impression_at`, `platform`, `device_model`, `country`, `gaid`, `idfa` |
+| **Installs** | `install_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_id`, `ad_set_name`, `ad_creative_id`, `ad_creative_name`, `ad_network_id`, `attribution_type`, `attribution_source`, `click_instance_id`, `clicked_at`, `installed_at`, `platform`, `country`, `app_version`, `gaid`, `idfa`, `idfv`, `is_reinstall`, `is_fraud` |
+| **In-app events** | `event_id`, `event_name`, `install_instance_id`, `customer_user_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_name`, `ad_creative_name`, `event_timestamp`, `event_data`, `amount`, `currency`, `platform`, `country` |
+| **Revenue** | `payment_id`, `install_instance_id`, `customer_user_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_name`, `ad_creative_name`, `amount`, `currency`, `revenue_type`, `revenue_status`, `event_timestamp`, `days_since_click` |
+| **Re-engagements** | `reengagement_id`, `install_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_network_id`, `reengagement_event`, `reengaged_at`, `platform`, `country` |
+
+Every column name is in each folder's `_manifest.json`. Join datasets on `install_instance_id` or `campaign_id`.
 
 ## Query the files with Athena
 

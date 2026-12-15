@@ -150,7 +150,7 @@ Build views or dbt models in another schema instead of changing these tables, be
 
 ## What lands in your schema
 
-Each dataset gets one table, named `linkrunner_<dataset>`: `linkrunner_clicks`, `linkrunner_impressions`, `linkrunner_installs`, `linkrunner_events`, `linkrunner_revenue` and `linkrunner_reengagements`. The columns match the [Cloud Storage export](/features/cloud-storage-export#datasets) files. Linkrunner adds three columns to every table:
+Each dataset gets one table, named `linkrunner_<dataset>`: `linkrunner_clicks`, `linkrunner_impressions`, `linkrunner_installs`, `linkrunner_events`, `linkrunner_revenue` and `linkrunner_reengagements`. The columns match the [Amazon S3 export](/features/s3-export#datasets) files. Linkrunner adds three columns to every table:
 
 | Column | Meaning |
 | --- | --- |

@@ -9,7 +9,7 @@ description: "Load your raw Linkrunner data into tables in your own BigQuery dat
 
 **Every day, Linkrunner loads the previous UTC day into one table per dataset**, for example `LINKRUNNER_INSTALLS` and `LINKRUNNER_EVENTS`. Linkrunner creates the tables and adds new columns when they appear. Loads run in your Google Cloud project.
 
-To get files instead of tables, use the [Cloud Storage export](/features/cloud-storage-export).
+To get files instead of tables, use the [Amazon S3 export](/features/s3-export).
 
 ## Before you start
 
@@ -165,7 +165,7 @@ To let your team or a BI tool read the tables, grant **BigQuery Data Viewer** on
 
 ## What lands in your dataset
 
-Each dataset gets one table, named `LINKRUNNER_<DATASET>`: `LINKRUNNER_CLICKS`, `LINKRUNNER_IMPRESSIONS`, `LINKRUNNER_INSTALLS`, `LINKRUNNER_EVENTS`, `LINKRUNNER_REVENUE` and `LINKRUNNER_REENGAGEMENTS`. Table names are case-sensitive. The columns match the [Cloud Storage export](/features/cloud-storage-export#datasets) files. Linkrunner adds three columns to every table:
+Each dataset gets one table, named `LINKRUNNER_<DATASET>`: `LINKRUNNER_CLICKS`, `LINKRUNNER_IMPRESSIONS`, `LINKRUNNER_INSTALLS`, `LINKRUNNER_EVENTS`, `LINKRUNNER_REVENUE` and `LINKRUNNER_REENGAGEMENTS`. Table names are case-sensitive. The columns match the [Amazon S3 export](/features/s3-export#datasets) files. Linkrunner adds three columns to every table:
 
 | Column | Meaning |
 | --- | --- |
