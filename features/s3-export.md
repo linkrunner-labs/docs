@@ -12,6 +12,7 @@ description: "Send your raw Linkrunner data to your own Amazon S3 bucket every d
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
+- The export is turned on for your project. If you do not see the **Amazon S3** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You have an S3 bucket. We recommend one made only for Linkrunner data.
 - You can create an IAM identity provider and an IAM role in the AWS account that owns the bucket.
 - You have the AWS CLI installed and signed in to that account, or you can make the same changes in the AWS console.
@@ -33,15 +34,27 @@ Linkrunner never deletes or overwrites a file. To cut access at any time, delete
 
 Go to **Settings → Data Export**, open the **Amazon S3** tab and click **Add bucket**.
 
+<Frame>
+
+<img src="/images/s3-export/connect.webp" alt="The Add Amazon S3 bucket form with the bucket name, Region, an optional folder, the IAM role ARN and a list of datasets" />
+
+</Frame>
+
 | Field | What to enter |
 | --- | --- |
 | **Bucket name** | The bucket name only, without `s3://`, for example `acme-linkrunner-data`. |
 | **Region** | The bucket's AWS Region, for example `ap-south-1`. |
 | **Folder** | Optional. A folder inside the bucket, for example `exports`. Leave it empty to write at the bucket root. |
 | **IAM role ARN** | The role you create in step 3, for example `arn:aws:iam::123456789012:role/linkrunner-writer`. It must be in the account that owns the bucket. |
-| **Datasets** | The data to send. You can change this later. |
+| **Datasets** | The data to send. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the commands below filled in with your values. Copy them from the dashboard.
+
+<Frame>
+
+<img src="/images/s3-export/setup-steps.webp" alt="An Amazon S3 destination in Setup pending, with the first setup step and its AWS commands to copy" />
+
+</Frame>
 
 In the examples on this page, `LINKRUNNER_ISSUER` is Linkrunner's identity address without `https://`, and `YOUR_AUDIENCE` is a value unique to this destination. The dashboard shows both.
 
@@ -238,6 +251,12 @@ ORDER BY installs DESC;
 ## Pause, resume or delete
 
 Open the **⋮** menu on a destination.
+
+<Frame>
+
+<img src="/images/s3-export/destinations-list.webp" alt="The Amazon S3 tab with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+
+</Frame>
 
 - **Pause** stops deliveries. Days while it is paused are not sent later.
 - **Resume** starts again from the next day.

@@ -14,6 +14,7 @@ To get files instead of tables, use the [Cloud Storage export](/features/cloud-s
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
+- The export is turned on for your project. If you do not see the **BigQuery** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You have a Google Cloud project with **billing turned on**. The BigQuery sandbox does not work, because it blocks the statements that update tables.
 - In that project, you can create service accounts, workload identity pools and BigQuery datasets, and grant IAM roles.
 - You have the `gcloud` and `bq` command-line tools signed in to that project. [Cloud Shell](https://shell.cloud.google.com) has both.
@@ -35,16 +36,29 @@ To cut access at any time, disable the service account.
 
 Go to **Settings → Data Export**, open the **BigQuery** tab and click **Connect BigQuery**.
 
+<Frame>
+
+<img src="/images/bigquery-export/connect.webp" alt="The Connect BigQuery form with the project ID and number, dataset and its location, service account email, pool and provider IDs, and a list of datasets" />
+
+</Frame>
+
 | Field | What to enter |
 | --- | --- |
 | **Project ID** | Your Google Cloud project, for example `acme-analytics`. |
 | **Project number** | Shown next to the project ID on the Google Cloud console's home page. |
 | **Dataset** | A dataset only for Linkrunner, for example `linkrunner`. You create it in step 4. |
+| **Dataset location** | Where BigQuery keeps the data, for example `asia-south1`, `US` or `EU`. You cannot change a dataset's location later. |
 | **Service account email** | The service account you create in step 2, for example `linkrunner-sync@acme-analytics.iam.gserviceaccount.com`. |
 | **Pool ID** and **Provider ID** | The names used in step 3. Keep the defaults unless you already use them. |
-| **Datasets to load** | The data to load. You can change this later. |
+| **Datasets** | The data to load. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the commands below filled in with your values. Copy them from the dashboard.
+
+<Frame>
+
+<img src="/images/bigquery-export/setup-steps.webp" alt="A BigQuery destination in Setup pending, with three numbered steps of gcloud and bq commands and a Verify connection button" />
+
+</Frame>
 
 In the examples on this page, `LINKRUNNER_ISSUER` is Linkrunner's identity address without `https://`, and `YOUR_AUDIENCE` is a value unique to this destination. The dashboard shows both.
 
@@ -90,7 +104,7 @@ Use a pool only for Linkrunner, and keep `--allowed-audiences`. It makes Google 
 
 ### 4. Create the dataset and prove it is yours
 
-Create the dataset with your verification code as a label. Replace `YOUR_LOCATION` with where you want the data, for example `asia-south1`, `US` or `EU`. You cannot change the location later.
+Create the dataset with your verification code as a label. `YOUR_LOCATION` is the dataset location you entered.
 
 ```bash
 bq --location=YOUR_LOCATION mk --dataset \
@@ -180,6 +194,12 @@ Tables are partitioned by `_lr_day`. To scan less data in your own queries on cl
 ## Pause, resume or delete
 
 Open the **⋮** menu on a destination.
+
+<Frame>
+
+<img src="/images/bigquery-export/destinations-list.webp" alt="The BigQuery tab with three datasets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+
+</Frame>
 
 - **Pause** stops loads. Days while it is paused are not loaded later.
 - **Resume** starts again from the next day.

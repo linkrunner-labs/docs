@@ -12,6 +12,7 @@ description: "Load your raw Linkrunner data into tables in your own PostgreSQL d
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
+- The export is turned on for your project. If you do not see the **PostgreSQL** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You can run SQL in the database as its owner or an admin user that can create roles and schemas.
 - The database meets these requirements:
 
@@ -39,6 +40,12 @@ To cut access at any time, run `ALTER ROLE "linkrunner_sync" NOLOGIN;`.
 
 Go to **Settings → Data Export**, open the **PostgreSQL** tab and click **Connect PostgreSQL**.
 
+<Frame>
+
+<img src="/images/postgresql-export/connect.webp" alt="The Connect PostgreSQL form with the host, port, database, schema, user, password, an optional CA certificate and a list of datasets" />
+
+</Frame>
+
 | Field | What to enter |
 | --- | --- |
 | **Host** | The public host name of the primary database. |
@@ -48,9 +55,15 @@ Go to **Settings → Data Export**, open the **PostgreSQL** tab and click **Conn
 | **Password** | A new password for that user, 12 to 256 characters, without single quotes (`'`), tabs or line breaks. |
 | **Schema** | A new schema only for Linkrunner. The default is `linkrunner`. You cannot use `public`. |
 | **CA certificate** | Only if your provider signs certificates with its own CA. Paste it in PEM format. |
-| **Datasets** | The data to load. You can change this later. |
+| **Datasets** | The data to load. |
 
-Click **Save and continue**. The destination is saved as **Setup pending**.
+Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the next two steps filled in with your values.
+
+<Frame>
+
+<img src="/images/postgresql-export/setup-steps.webp" alt="A PostgreSQL destination in Setup pending, with the IP address to allow, the setup script and a Verify connection button" />
+
+</Frame>
 
 ### 2. Allow Linkrunner's IP address
 
@@ -174,6 +187,12 @@ Loads start again with the data for the day after you verify. Days in between ar
 ## Pause, resume or delete
 
 Open the **⋮** menu on a destination.
+
+<Frame>
+
+<img src="/images/postgresql-export/destinations-list.webp" alt="The PostgreSQL tab with three databases: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+
+</Frame>
 
 - **Pause** stops loads. Days while it is paused are not loaded later.
 - **Resume** starts again from the next day.
