@@ -273,6 +273,8 @@ interface CampaignsResponse {
 
 Retrieve a paginated list of users attributed to a specific campaign with optional time range filtering.
 
+By default this endpoint returns app users only. To list people who signed up on your website from a web campaign, send `source=web`. Web requests take different parameters and return different fields. See [Web users](#web-users).
+
 #### Request
 
 ```
@@ -564,6 +566,113 @@ interface AttributedUsersResponse {
         users: AttributedUser[];
         pagination: PaginationInfo;
     };
+}
+```
+
+#### Web users
+
+Send `source=web` to list the people who signed up on your website from one web campaign. They are the users that **Unique Users** counts for that campaign on the [Web Campaigns](/features/web-campaigns-report) page.
+
+Your project needs **Web Campaigns** turned on. Otherwise the request returns `403`.
+
+```bash
+curl -G 'https://api.linkrunner.io/api/v1/attributed-users' \
+  -H 'linkrunner-key: YOUR_API_KEY' \
+  --data-urlencode 'source=web' \
+  --data-urlencode 'campaign_id=summer_sale_fb' \
+  --data-urlencode 'from=2026-12-01' \
+  --data-urlencode 'to=2026-12-07'
+```
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| source | string | Yes | `web` |
+| campaign_id | string | Yes | The **Campaign ID** shown on the Web Campaigns page: the `utm_id`, or the Meta or Google campaign ID for ad traffic. A campaign with no ID is listed by its `utm_campaign`. Send it exactly as shown |
+| from | string | Yes | First sign-up day, as `YYYY-MM-DD` |
+| to | string | No | Last sign-up day, as `YYYY-MM-DD`, inclusive. The range can cover at most 92 days. (default: today) |
+| attribution | string | No | `last_touch` or `first_touch`. (default: `last_touch`) |
+| page | number | No | The page number to retrieve. (default: `1`, max: `10000`) |
+| limit | number | No | The number of users to return per page. (default: `50`, max: `1000`) |
+
+Days are counted in India Standard Time (`Asia/Kolkata`), whatever your project timezone.
+
+Keep web requests to 60 per minute per API key.
+
+The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, `filter_by` and `view` return `422` with `source=web`.
+
+```json
+{
+    "msg": "Web attributed users fetched successfully",
+    "status": 200,
+    "processing_id": "0b6f6d0e-6a2c-4f0e-9d0b-3f1f6f1c2a47",
+    "data": {
+        "total_users": 1,
+        "users": [
+            {
+                "user_id": "user123456789",
+                "name": "John Smith",
+                "email": "john.smith@example.com",
+                "phone": "+1234567890",
+                "signed_up_at": "2026-12-03T08:14:02.000Z",
+                "channel": "meta",
+                "campaign_id": "summer_sale_fb",
+                "campaign_name": "Summer Sale",
+                "campaign_link": "https://example.com/?utm_id=summer_sale_fb&utm_source=facebook",
+                "utm_source": "facebook",
+                "utm_medium": "paid",
+                "utm_campaign": "summer_sale",
+                "utm_id": "summer_sale_fb",
+                "utm_content": null,
+                "utm_term": null
+            }
+        ],
+        "pagination": {
+            "total": 1,
+            "pages": 1,
+            "page": 1,
+            "limit": 50
+        },
+        "attribution": "last_touch",
+        "from": "2026-12-01",
+        "to": "2026-12-07"
+    }
+}
+```
+
+- `signed_up_at` is the user's first sign-up in the date range, in UTC. Users are sorted by it, newest first
+- `total_users` is the number of users on this page. `pagination.total` is the number across all pages
+- Every field except `user_id` and `signed_up_at` is `null` when the value is unknown
+- Only users your website identified with a user ID are listed
+
+| Status Code | When |
+| --- | --- |
+| 400 | `attribution` is not `last_touch` or `first_touch`, or a parameter is sent more than once |
+| 401 | Invalid or missing API key |
+| 402 | Billing account suspended. The body includes `payment_link` |
+| 403 | Web Campaigns is not enabled for this project |
+| 422 | `campaign_id` or `from` is missing, a date is not `YYYY-MM-DD`, `from` is after `to`, the range is longer than 92 days, `page` or `limit` is out of range, or an app parameter was sent |
+| 429 | Too many requests. Wait for the number of seconds in the `Retry-After` header |
+| 504 | The request took too long. Use a shorter date range |
+
+A campaign with no sign-ups in the range, or a `campaign_id` that does not exist, returns `200` with an empty `users` list.
+
+```ts
+interface WebAttributedUser {
+    user_id: string;
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    signed_up_at: string;
+    channel: string | null;
+    campaign_id: string | null;
+    campaign_name: string | null;
+    campaign_link: string | null;
+    utm_source: string | null;
+    utm_medium: string | null;
+    utm_campaign: string | null;
+    utm_id: string | null;
+    utm_content: string | null;
+    utm_term: string | null;
 }
 ```
 
