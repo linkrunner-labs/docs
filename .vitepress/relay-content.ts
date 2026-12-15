@@ -229,6 +229,8 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "parameters-for-linkrunner-capturepayment": "tracking-payments",
     "removing-payments": "tracking-payments",
     "parameters-for-linkrunner-removepayment": "tracking-payments",
+    "cold-start": "handle-deeplink",
+    "warm-start": "handle-deeplink",
   },
   "/sdk/react-native": {
     "capture-payment": "tracking-payments",
@@ -312,6 +314,8 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/features/events-tab": { title: "Events" },
   "/features/event-parameters": { title: "Event parameters" },
   "/features/data-export": { title: "Export data as CSV", label: "Export data" },
+  "/features/reports": { title: "Send reports by email, Slack and WhatsApp", label: "Scheduled reports" },
+  "/features/raw-data": { title: "Download raw data", label: "Raw data" },
 
   "/features/uninstall-tracking": { title: "Track uninstalls" },
   "/features/retention": { title: "How retention is counted", label: "Retention" },
@@ -347,6 +351,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
 
   "/api-reference/revenue-tracking": { title: "Revenue tracking API" },
   "/api-reference/event-capture": { title: "Event capture API" },
+  "/api-reference/user-data": { title: "User data API" },
   "/api-reference/reporting-web-campaigns": { title: "Web campaigns reporting API" },
   "/api-reference/s2s-clicks": { title: "S2S click API" },
   "/api-reference/s2s-impressions": { title: "S2S impression API" },

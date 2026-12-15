@@ -46,9 +46,9 @@ Pick your platform and follow the install steps in the corresponding SDK guide.
 <Tab title="React Native">
 
 ```bash
-npm install rn-linkrunner
+npm install rn-linkrunner@4.3.2
 # or
-yarn add rn-linkrunner
+yarn add rn-linkrunner@4.3.2
 ```
 
 [Full React Native guide →](/sdk/react-native)
@@ -58,7 +58,7 @@ yarn add rn-linkrunner
 <Tab title="Flutter">
 
 ```bash
-flutter pub add linkrunner
+flutter pub add linkrunner:^5.3.2
 ```
 
 [Full Flutter guide →](/sdk/flutter)
@@ -67,10 +67,13 @@ flutter pub add linkrunner
 
 <Tab title="iOS">
 
-```ruby
-# Podfile
-pod 'LinkrunnerKit'
+Add the package with Swift Package Manager (**File → Add Package Dependencies**), version 5.3.2 or later, and choose the **LinkrunnerKitStatic** library:
+
 ```
+https://github.com/linkrunner-labs/linkrunner-ios.git
+```
+
+LinkrunnerKit is no longer published to CocoaPods trunk. To stay on CocoaPods, use the GitHub tag: `pod 'LinkrunnerKit', :git => 'https://github.com/linkrunner-labs/linkrunner-ios.git', :tag => '5.3.2'`.
 
 [Full iOS guide →](/sdk/ios)
 
@@ -79,8 +82,13 @@ pod 'LinkrunnerKit'
 <Tab title="Android">
 
 ```kotlin
-// build.gradle.kts
-implementation("io.linkrunner:sdk:<latest>")
+// app/build.gradle.kts
+implementation("io.linkrunner:android-sdk:5.3.0")
+```
+
+```groovy
+// app/build.gradle
+implementation 'io.linkrunner:android-sdk:5.3.0'
 ```
 
 [Full Android guide →](/sdk/android)
@@ -90,7 +98,7 @@ implementation("io.linkrunner:sdk:<latest>")
 <Tab title="Expo">
 
 ```bash
-npx expo install expo-linkrunner rn-linkrunner
+npx expo install expo-linkrunner@4.3.2 rn-linkrunner@4.3.2
 ```
 
 [Full Expo guide →](/sdk/expo)
@@ -100,7 +108,7 @@ npx expo install expo-linkrunner rn-linkrunner
 <Tab title="Capacitor">
 
 ```bash
-npm install capacitor-linkrunner
+npm install capacitor-linkrunner@3.3.2
 npx cap sync
 ```
 
@@ -111,7 +119,7 @@ npx cap sync
 <Tab title="Cordova">
 
 ```bash
-cordova plugin add cordova-plugin-linkrunner
+cordova plugin add cordova-linkrunner@2.3.2
 ```
 
 [Full Cordova guide →](/sdk/cordova)
@@ -137,6 +145,7 @@ Call `init` as early as possible in your app's startup, typically in your root c
 ```javascript
 import linkrunner from "rn-linkrunner";
 
+// debug is the fifth argument and defaults to false. Leave it off; see /quickstart#verify-your-setup
 await linkrunner.init(
     "YOUR_PROJECT_TOKEN",
     "YOUR_SECRET_KEY", // Optional
@@ -151,6 +160,7 @@ await linkrunner.init(
 ```dart
 import 'package:linkrunner/linkrunner.dart';
 
+// debug is the fifth argument and defaults to false. Leave it off; see /quickstart#verify-your-setup
 await LinkRunner().init(
   'YOUR_PROJECT_TOKEN',
   'YOUR_SECRET_KEY', // Optional
@@ -165,10 +175,11 @@ await LinkRunner().init(
 ```swift
 import LinkrunnerKit
 
-try await LinkrunnerSDK.shared.initialize(
+await LinkrunnerSDK.shared.initialize(
     token: "YOUR_PROJECT_TOKEN",
     secretKey: "YOUR_SECRET_KEY", // Optional
-    keyId: "YOUR_KEY_ID"          // Optional
+    keyId: "YOUR_KEY_ID",         // Optional
+    debug: false                  // Leave false; see /quickstart#verify-your-setup
 )
 ```
 
@@ -177,11 +188,13 @@ try await LinkrunnerSDK.shared.initialize(
 <Tab title="Android">
 
 ```kotlin
+// init is a suspend function: call it from a coroutine, for example in Application.onCreate
 LinkRunner.getInstance().init(
     context = applicationContext,
     token = "YOUR_PROJECT_TOKEN",
     secretKey = "YOUR_SECRET_KEY", // Optional
-    keyId = "YOUR_KEY_ID"          // Optional
+    keyId = "YOUR_KEY_ID",         // Optional
+    debug = false                  // Leave false; see /quickstart#verify-your-setup
 )
 ```
 
@@ -199,7 +212,7 @@ linkrunner.init({ token: "YOUR_WEB_SDK_TOKEN" });
 
 ## 4. Identify the User (Required)
 
-Call `signup` **once**, as soon as the user is identified, whether through signup or login. This is what ties the install (and any future events) to a user identifier and powers revenue and lifecycle attribution.
+Call `signup` **once per user on each install**, the first time the user is identified on that install: when they finish sign-up, or when they log in. `signup` also sets the customer user ID. This is what ties the install (and any future events) to a user identifier and powers revenue and lifecycle attribution.
 
 <Tabs>
 
@@ -236,8 +249,8 @@ await LinkRunner().signup(
 <Tab title="iOS">
 
 ```swift
-try await LinkrunnerSDK.shared.signup(
-    userData: LinkrunnerUserData(
+await LinkrunnerSDK.shared.signup(
+    userData: UserData(
         id: "user_123",
         name: "Jane Doe",
         email: "jane@example.com"
@@ -250,6 +263,7 @@ try await LinkrunnerSDK.shared.signup(
 <Tab title="Android">
 
 ```kotlin
+// signup is a suspend function: call it from a coroutine
 LinkRunner.getInstance().signup(
     userData = UserDataRequest(
         id = "user_123",
@@ -265,13 +279,21 @@ LinkRunner.getInstance().signup(
 
 <Note>
 
-**`signup` is required.** `setUserData` is optional and is **not** a replacement for `signup`. Use it to send your product analytics IDs (you can call it right after `init`, without `id`) or user details that become available later, such as a phone number.
+**`signup` is required.** Two optional calls cover the other cases:
+
+- `setCustomerUserId`: attaches your user ID when you know it before or without `signup`, for example when a different user logs in on the same install. Passing the same ID again does nothing. `signup`, and `setUserData` with an `id`, also update it.
+- `setUserData`: any time after `init`. `id` is optional, so you can send only your product analytics IDs, or user details that become available later, such as a phone number. It does **not** replace `signup`.
 
 </Note>
 
 ## 5. Handle Deep Links
 
-To unlock [remarketing](/features/remarketing) and deferred deep linking, forward incoming deep link URLs to Linkrunner. Each SDK exposes a `handleDeeplink` (or equivalent) method. See the SDK guide for the cold-start and warm-start hooks specific to your platform.
+Deep links reach your app in two ways, and each uses a different call:
+
+- **Deferred deep link** (the first open after an install from a Linkrunner link): call `getAttributionData()` after `init` has finished, and route to its `deeplink` field when it is present.
+- **Link that opens an installed app** (direct opens and [remarketing](/features/remarketing)): pass the URL that opened the app to `handleDeeplink`, both the initial URL on a cold start and links received while the app is running. Route to the `deeplink` it returns, which is the resolved destination for a Linkrunner link.
+
+See your SDK guide for the cold-start and warm-start hooks on your platform.
 
 <CardGroup :cols="2">
 

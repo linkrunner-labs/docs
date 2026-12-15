@@ -102,8 +102,9 @@ Map your app events to Meta events so Linkrunner can send postback conversions.
 
 <Note>
 
-**MobileAppInstall** and **CompleteRegistration** are sent to Meta by default. You do not need mappings for these
-events.
+Linkrunner maps **MobileAppInstall** and **CompleteRegistration** by default. The app SDK's `signup` call triggers the registration postback for an eligible new user.
+
+If registration ends when a user completes their profile, wait until then to call `signup`. If you already know their user ID after phone verification, use `setCustomerUserId` at that point to identify them without reporting a registration. See the [React Native example](/sdk/react-native#user-identification-required).
 
 </Note>
 
