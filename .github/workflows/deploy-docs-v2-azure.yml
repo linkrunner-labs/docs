@@ -1,22 +1,20 @@
-# Deploys the docs build that "Deploy docs v2 to Firebase Hosting" made on main to Azure Static
-# Web Apps (LIN-5357, D273 M1). It serves only the app's default host until docs.linkrunner.io
-# moves (Batch B); Firebase stays the live site and the rollback.
+# Build the docs (DOCS_THEME=relay) and deploy them to Azure Static Web Apps
+# (swa-lr-docs-prod, serving docs.linkrunner.io, LIN-5357).
 #
-# A separate workflow so its OIDC token never matches the Google provider, which only accepts
-# deploy-docs-v2.yml for push or workflow_dispatch (ops
-# terraform-gcp/prod/firebase-docs-v2-hosting-deployer). Azure credentials: the user-assigned
-# identity id-gh-docs-swa-deploy (ops terraform-azure/prod/docs-static-web-app) trusts this
-# repo's protected main branch only, and its role reaches this one app. The job declares no
-# environment on purpose: docs-v2 has no branch rule, so an environment subject would let any
-# branch sign in. The deployment token is
-# read at run time and masked. Non-secret OIDC IDs are inlined in workflow env (LIN-5357).
+# Pull requests run Docs build only and never request cloud credentials.
+# Azure credentials: the user-assigned identity id-gh-docs-swa-deploy
+# (ops terraform-azure/prod/docs-static-web-app) trusts this repo's protected
+# main branch only, and its role reaches this one app. The job declares no
+# environment on purpose: docs-v2 has no branch rule, so an environment subject
+# would let any branch sign in. The deployment token is read at run time and
+# masked. Non-secret OIDC IDs are inlined in workflow env (LIN-5357).
 name: Deploy docs v2 to Azure Static Web Apps
 
 on:
-  workflow_run:
-    workflows: ["Deploy docs v2 to Firebase Hosting"]
-    types: [completed]
+  push:
     branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions: {}
 
@@ -27,13 +25,55 @@ env:
   AZURE_SUBSCRIPTION_ID: 7221ced8-bd0d-4071-b6e3-18008a7ba1d5
 
 jobs:
+  build:
+    # "Docs build" is the required check on main (ruleset).
+    name: Docs build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: docs-v2-build-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # full history so "Last updated" dates are accurate
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.3.14"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck, lint, agent files and page rules (bun run check)
+        run: bun run check
+      - name: Build Relay docs (checks sidebar coverage first, page rules last)
+        run: bun run build:relay
+      - name: Check the build output
+        run: |
+          test -s .vitepress/dist-relay/index.html
+          test -s .vitepress/dist-relay/quickstart.html
+          test -s .vitepress/dist-relay/404.html
+          test ! -e .vitepress/dist-relay/CNAME
+          test -s .vitepress/dist-relay/llms.txt
+          test -s .vitepress/dist-relay/.well-known/llms.txt
+          # firebase.json no longer ignores dotfiles, so .well-known deploys:
+          # nothing else may start with a dot.
+          test -z "$(find .vitepress/dist-relay -name '.*' ! -path '.vitepress/dist-relay/.well-known' ! -path '.vitepress/dist-relay/.well-known/*')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: docs-v2-dist
+          path: .vitepress/dist-relay
+          # .well-known/ (llms.txt, skills) is hidden; v4 skips it by default.
+          include-hidden-files: true
+          retention-days: 7
+
   deploy-azure:
-    # Only a successful main push or dispatch run of this repo, never a pull request run.
+    needs: build
+    # Only a main push or workflow_dispatch run, never a pull request run.
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # On the job, so a trigger the gate above rejects never queues. queue: max keeps every
@@ -45,20 +85,17 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
-      actions: read
       id-token: write
     env:
       SWA_NAME: swa-lr-docs-prod
       SWA_RESOURCE_GROUP: rg-lr-prod-docs
       DIST: .vitepress/dist-relay
-      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-      # Upstream run and attempt plus this run and attempt, so a rerun of this job needs a fresh
-      # response too.
-      BUILD_ID: ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}-${{ github.run_id }}-${{ github.run_attempt }}
+      HEAD_SHA: ${{ github.sha }}
+      BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
             firebase.json
@@ -68,14 +105,12 @@ jobs:
         with:
           name: docs-v2-dist
           path: ${{ env.DIST }}
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
       - name: Check the agent files made it into the artifact
         run: test -s "$DIST/.well-known/llms.txt" && test -s "$DIST/llms-full.txt"
       - name: Write staticwebapp.config.json from firebase.json
         run: node scripts/firebase-to-swa.mjs "$DIST"
       # A page can be byte-identical to the last release, so the wait below needs a marker that
-      # changes with every upstream run.
+      # changes with every run.
       - name: Write the build marker
         run: printf '%s\n' "$BUILD_ID" > "$DIST/swa-build.txt"
       - name: Azure login (OIDC)
@@ -118,7 +153,7 @@ jobs:
           app_location: ${{ env.DIST }}
           skip_app_build: true
           skip_api_build: true
-      - name: Check the deployed copy answers like Firebase
+      - name: Check the deployed site headers, clean URLs, 404 and agent files
         if: steps.tip.outputs.current == 'true'
         env:
           SWA_URL: ${{ steps.deploy.outputs.static_web_app_url }}
@@ -140,16 +175,15 @@ jobs:
           # An older release also answers 200, so wait for this run's marker.
           for i in $(seq 1 18); do
             if get /swa-build.txt 200 2>/dev/null && [ "$(cat "$tmp/body")" = "$BUILD_ID" ]; then break; fi
-            if [ "$i" = 18 ]; then echo "The Azure copy does not serve build $BUILD_ID"; exit 1; fi
+            if [ "$i" = 18 ]; then echo "The Azure site does not serve build $BUILD_ID"; exit 1; fi
             sleep 10
           done
           get /quickstart 200
           cmp -s "$tmp/body" "$DIST/quickstart.html"
-          # Firebase's headers, value for value.
           for h in 'strict-transport-security: max-age=31556926' 'cache-control: no-cache' \
             'content-type: text/html; charset=utf-8' 'x-frame-options: DENY' \
             'x-content-type-options: nosniff' 'referrer-policy: strict-origin-when-cross-origin'; do
-            grep -qixF "$h" "$tmp/head.txt" || { echo "Header differs from Firebase: $h"; exit 1; }
+            grep -qixF "$h" "$tmp/head.txt" || { echo "Header differs from expected: $h"; exit 1; }
           done
           # Clean URLs: the .html form and the trailing slash both 301 to /quickstart.
           r="$(redirect /quickstart.html)"; test "$r" = "301 $base/quickstart"
@@ -160,4 +194,4 @@ jobs:
           cmp -s "$tmp/body" "$DIST/.well-known/llms.txt"
           get /quickstart.md 200
           grep -qixF 'content-type: text/markdown; charset=utf-8' "$tmp/head.txt"
-          echo "Azure Static Web Apps copy: ${SWA_URL}, build $BUILD_ID (Firebase stays live until the DNS switch)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Azure Static Web Apps: ${SWA_URL}, build $BUILD_ID" >> "$GITHUB_STEP_SUMMARY"
