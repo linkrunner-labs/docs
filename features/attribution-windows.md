@@ -99,7 +99,7 @@ This matches AppsFlyer, where you turn on view-through and set its lookback wind
 
 ## Events without a source
 
-On a project that has both an app and a website, the page also has an **Events without a source** setting. It decides which campaign gets the credit for events your backend sends without `source` set to `app` or `web`, such as an offline sale. Choose **App campaign**, the default, or **Website campaign**.
+On a project that has both an app and a website, the page also has an **Events without a source** setting. It decides which campaign gets the credit for events your backend sends without a `source`, such as an offline sale. Choose **App campaign**, the default, or **Website campaign**.
 
 - **Admins only.** Other members see the setting but can't change it.
 - **Going forward.** A change applies to events you send from then on, and events already stored keep their campaign.

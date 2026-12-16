@@ -77,7 +77,7 @@ POST: /capture-event
 | user_id    | string | **Required**. User identifier to associate with the event. Use the same ID your app passes to `signup` |
 | event_id   | string | **Optional**. Your own unique identifier for the event, useful for deduplication and correlating with your backend |
 | client_ip_address | string | **Optional**. Public IP of the user's device when the event happened. See [End-user IP address](#end-user-ip-address) |
-| source     | string | **Optional**. `app` or `web`. Send `app` for a user of your app and `web` for a user of your website. Leave it out for an event that comes from neither, such as an offline sale, and Linkrunner follows your project setting (App campaign by default). See [Website events](#website-events) and [Offline events and events without a source](#offline-events-and-events-without-a-source) |
+| source     | string | **Optional**. `app` or `web`. Send `app` for a user of your app and `web` for a user of your website. Leave it out for an event that comes from neither, such as an offline sale, and Linkrunner follows your project setting (App campaign by default). Any other value is rejected with a 400. See [Website events](#website-events) and [Offline events and events without a source](#offline-events-and-events-without-a-source) |
 | event_timestamp      | string | **Optional**. When the event happened, in ISO 8601 with a timezone. See [Event time](#event-time)                     |
 | amount | number | **Optional**. Payment amount. Send with `payment_id` and `currency` to record a payment. See [Payment fields](#payment-fields) |
 | payment_id | string | **Optional**. Your unique transaction ID. Send with `amount` and `currency` |
@@ -182,9 +182,9 @@ Send `amount`, `payment_id`, and `currency` at the top level with `"source": "we
 
 ### Offline events and events without a source
 
-Some events come from neither your app nor your website, such as an in-store sale, a call-centre sale, or a CRM stage change. Send them with `user_id` and leave `source` out. A `source` that is anything other than `app` or `web`, for example `"source": "offline"`, is handled the same way as a `source` you left out.
+Some events come from neither your app nor your website, such as an in-store sale, a call-centre sale, or a CRM stage change. Send them with `user_id` and leave `source` out, or send it empty or `null`. Any other value, for example `"source": "offline"`, is rejected with a 400, so a typo never sends an event to the wrong side.
 
-`"source": "app"` and `"source": "web"` always win. Your project setting never changes an event that sends one of them. For any other event, Linkrunner decides where to credit it:
+`"source": "app"` and `"source": "web"` always win. Your project setting never changes an event that sends one of them. For an event without a source, Linkrunner decides where to credit it:
 
 | Your project | Where an event without a source goes |
 | --- | --- |
@@ -203,6 +203,7 @@ Only a project admin can change the setting, in the [dashboard](https://dashboar
 - **Identify the user with `user_id`.** It is required either way. For the website campaign, use the same ID your website passes to `lr.identify`. Visits recorded before `lr.identify` was called have no user ID and are not matched.
 - **Event time.** `event_timestamp` can be at most 7 days in the past and at most 10 minutes in the future for every choice. See [Event time](#event-time).
 - **Postbacks.** An event follows the same ad-network rules as an event sent with that `source`.
+- **Resending after a change.** For about a minute after the setting changes, Linkrunner may still credit an event without a source to the side it used before. A resent event in that minute can land on the other side and be counted on both, because the app and the website do not deduplicate each other. Send `"source": "app"` or `"source": "web"` on events you may resend.
 - **Where it went.** When your project setting decides where an event goes, the response has the header `lr-resolved-source` set to `app` or `web`. The header is not sent in any other case, and the response body does not change.
 
 ```
@@ -212,7 +213,7 @@ lr-resolved-source: app
 ### Responses
 
 1. **200** Event or payment captured successfully
-2. **400** Missing required parameters, `user_id` was not sent, `event_timestamp` is not a valid time or is out of range, all three payment fields are sent but one is invalid, or `source` is `web` and `user_id` is missing or website tracking is not enabled for the project
+2. **400** Missing required parameters, `user_id` was not sent, `event_timestamp` is not a valid time or is out of range, all three payment fields are sent but one is invalid, `source` is set to a value other than `app` or `web`, or `source` is `web` and `user_id` is missing or website tracking is not enabled for the project
 3. **401** Invalid server key
 
 #### Sample Response
