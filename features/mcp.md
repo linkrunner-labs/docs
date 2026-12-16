@@ -293,7 +293,9 @@ turn on **Read connected ad accounts** when you generate it.
 
 These tools read from the Meta Marketing API and the Google Ads API using the
 ad accounts already connected to the project under Settings, and nothing else.
-They cannot change anything on Meta or Google.
+They cannot change anything on Meta or Google. To let your assistant ask for
+changes in your Meta ad accounts, see
+[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 
 | Tool                               | Use it for                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -399,7 +401,8 @@ its own.
 - The [AI change tool reference](/features/mcp-tools) lists every change the
   assistant can ask for: campaigns, links, funnels, cohorts, postbacks,
   attribution settings, integrations, project settings, fraud rules, Signals,
-  team, partners, agencies, landing pages, setup and exports.
+  team, partners, agencies, landing pages, setup, exports and Meta ad
+  accounts.
 
 The sections below cover the changes with side effects you should know about
 before you approve.
@@ -506,6 +509,11 @@ fixed to one project.
    - **Read connected ad accounts** lets the assistant read your connected
      Meta and Google accounts. See
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
+   - **Change connected ad accounts** lets the assistant ask for changes in
+     Meta ad accounts that allow them. It turns on **Read connected ad
+     accounts** too. Each change waits for approval, and deletes are approved
+     only on the review page. See
+     [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 4. Click **Generate Token**.
 5. The dashboard shows a one-time **Server URL** with the token already
    embedded as a query parameter. Copy it now. The full URL will not be shown
