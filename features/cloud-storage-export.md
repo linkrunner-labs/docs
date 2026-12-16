@@ -9,24 +9,29 @@ description: "Send your raw Linkrunner data to your own Google Cloud Storage buc
 
 **Every day, Linkrunner writes the previous UTC day's data to your bucket.** Each dataset you pick (clicks, installs, in-app events and so on) gets its own folder per day, as Parquet files you can load into BigQuery, Snowflake, Databricks or any tool that reads Parquet.
 
-You keep full control. Linkrunner writes as a service account in your own Google Cloud project, can only create files (never delete or overwrite), and stops the moment you remove its access.
+You keep full control. Linkrunner writes as a service account in your own Google Cloud project, can only create files (never delete or overwrite), and stops when you remove its access.
+
+For files in Amazon S3 instead, use the [Amazon S3 export](/features/s3-export). To get BigQuery tables without loading files yourself, use the [BigQuery export](/features/bigquery-export).
 
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project. Other roles cannot see or change destinations.
-- You have a Google Cloud Storage bucket, and permission to change IAM on it and to create a service account in its project.
+- The export is turned on for your project. If you do not see the **Cloud Storage** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- You have a Google Cloud Storage bucket, and permission to change IAM on it.
+- You have a service account for Linkrunner in your Google Cloud project, for example `linkrunner-writer@your-project.iam.gserviceaccount.com`, or permission to create one.
+- In the service account's project, you can turn on APIs, create workload identity pools and change IAM on the service account.
 - You have the `gcloud` CLI installed and signed in, or you can make the same changes in the Google Cloud console.
 
 ## How the connection works
 
 Linkrunner never asks for a key or password. Instead:
 
-1. You create a service account in your Google Cloud project, for example `linkrunner-writer@your-project.iam.gserviceaccount.com`, and give it write access to your bucket.
-2. You let Linkrunner's service account act as yours, with the **Service Account Token Creator** role.
-3. When it delivers data, Linkrunner asks Google for a token for your service account that lasts one hour, and writes with it.
+1. You create a service account in your Google Cloud project and give it write access to your bucket.
+2. You add Linkrunner to a **workload identity pool**. This lets Google check that a sign-in token really comes from Linkrunner, and only for this destination.
+3. When it delivers data, Linkrunner exchanges its token for short-lived access as your service account.
 4. Before the first delivery, Linkrunner reads a small file you put in the bucket, `linkrunner-ownership.txt`, which holds a code unique to this destination. This proves the bucket and service account are yours, so nobody else can point Linkrunner at them.
 
-If you remove either role, the next write fails, the destination shows **Needs attention** with the reason, and Linkrunner stops sending until you fix it.
+If you remove this access, the next delivery fails, the destination shows **Needs attention** with the reason, and Linkrunner stops sending until you fix it.
 
 ## Connect a bucket
 
@@ -36,7 +41,7 @@ Go to **Settings → Data Export**, open the **Cloud Storage** tab and click **A
 
 <Frame>
 
-<img src="/images/cloud-storage-export/add-bucket.webp" alt="The Add Google Cloud Storage bucket form with bucket name, an optional folder, the customer's service account email and a list of datasets" />
+<img src="/images/cloud-storage-export/add-bucket.webp" alt="The Add Google Cloud Storage bucket form with the bucket name, an optional folder, the service account email, project number, pool and provider IDs, and a list of datasets" />
 
 </Frame>
 
@@ -45,19 +50,23 @@ Go to **Settings → Data Export**, open the **Cloud Storage** tab and click **A
 | **Bucket name** | The bucket name only, without `gs://`, for example `acme-linkrunner-data`. |
 | **Folder** | Optional. A folder inside the bucket, for example `exports/linkrunner`. Leave it empty to write at the bucket root. |
 | **Your service account email** | The service account you created for Linkrunner in your project. |
-| **Datasets** | The data to send. You can change this later. |
+| **Project number** | The number of the project the service account is in. It is on the Google Cloud console's home page. |
+| **Pool ID** and **Provider ID** | The names used in step 2. Keep the defaults for your first bucket. Use a different provider ID for each bucket. |
+| **Datasets** | The data to send. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the exact commands for your bucket.
 
-### 2. Run the three setup commands
+### 2. Run the setup commands
 
-Each command is filled in with your bucket, your service account, Linkrunner's service account and your verification code. Copy them from the dashboard.
+The dashboard shows three steps, filled in with your values. Copy the commands from there.
 
 <Frame>
 
-<img src="/images/cloud-storage-export/setup-steps.webp" alt="A destination in Setup pending with three numbered gcloud commands and a Verify connection button" />
+<img src="/images/cloud-storage-export/setup-steps.webp" alt="A destination in Setup pending with three numbered steps of gcloud commands and a Verify connection button" />
 
 </Frame>
+
+In the examples on this page, `LINKRUNNER_ISSUER` is Linkrunner's identity address without `https://`, and `YOUR_AUDIENCE` is a value unique to this destination. The dashboard shows both.
 
 **Let your service account write to the bucket.** It needs to create files and read them back. It never needs to delete or overwrite.
 
@@ -69,13 +78,30 @@ gcloud storage buckets add-iam-policy-binding gs://YOUR_BUCKET \
   --member=serviceAccount:YOUR_SERVICE_ACCOUNT --role=roles/storage.objectViewer
 ```
 
-**Let Linkrunner act as your service account.** Use the Linkrunner service account shown in the dashboard.
+**Let Linkrunner use your service account.** Turn on the APIs, create a workload identity pool and add Linkrunner as a provider. Then let Linkrunner act as the service account. `YOUR_PROJECT_ID` is the project the service account is in. If the pool already exists, skip the command that creates it.
 
 ```bash
-gcloud iam service-accounts add-iam-policy-binding YOUR_SERVICE_ACCOUNT \
-  --member=serviceAccount:LINKRUNNER_SERVICE_ACCOUNT \
-  --role=roles/iam.serviceAccountTokenCreator
+gcloud services enable iam.googleapis.com \
+  iamcredentials.googleapis.com sts.googleapis.com --project=YOUR_PROJECT_ID
+
+gcloud iam workload-identity-pools create linkrunner \
+  --project=YOUR_PROJECT_ID --location=global
+
+gcloud iam workload-identity-pools providers create-oidc linkrunner-gcs \
+  --project=YOUR_PROJECT_ID --location=global \
+  --workload-identity-pool=linkrunner \
+  --issuer-uri="https://LINKRUNNER_ISSUER" \
+  --allowed-audiences="YOUR_AUDIENCE" \
+  --attribute-mapping="google.subject=assertion.sub"
+
+gcloud iam service-accounts add-iam-policy-binding \
+  YOUR_SERVICE_ACCOUNT \
+  --project=YOUR_PROJECT_ID \
+  --role=roles/iam.workloadIdentityUser \
+  --member="principal://iam.googleapis.com/projects/YOUR_PROJECT_NUMBER/locations/global/workloadIdentityPools/linkrunner/subject/destination-sync"
 ```
+
+Use a pool only for Linkrunner, and keep `--allowed-audiences`. It makes Google refuse a token made for any other Linkrunner destination.
 
 **Prove the bucket is yours.** Upload the ownership file with your verification code, inside your folder if you set one.
 
@@ -85,7 +111,7 @@ echo -n "YOUR_VERIFICATION_CODE" | gcloud storage cp - gs://YOUR_BUCKET/YOUR_FOL
 
 <Note>
 
-IAM changes can take a minute or two to apply. If verification fails right after you run the commands, wait and try again.
+IAM changes can take a few minutes to apply. If verification fails right after you run the commands, wait and try again.
 
 </Note>
 
@@ -101,11 +127,13 @@ Until then the destination shows **Waiting for first delivery**, with the day th
 - **Next**: the next day to send, and roughly when.
 - A yellow note when a day is delayed and Linkrunner is retrying it, or a red note if a day could not be sent after several tries.
 
-If verification fails before Linkrunner finds your code, you get one message whatever the cause: a missing ownership file, a wrong code and a missing role look the same, so the message never shows whether a bucket is already connected to Linkrunner. Check every setup step:
+If verification fails before Linkrunner finds your code, you get one message whatever the cause: a missing ownership file, a wrong code and a sign-in or role problem look the same, so the message never shows whether a bucket is already connected to Linkrunner. Check every setup step:
 
 - `linkrunner-ownership.txt` is uploaded to the path the dashboard shows (inside your folder, if you set one) and contains only this destination's verification code.
 - Your service account has **Storage Object Viewer** and **Storage Object Creator** on the bucket.
-- Linkrunner's service account has **Service Account Token Creator** on your service account.
+- The project number, pool ID and provider ID match the ones you entered in Linkrunner.
+- The provider has the issuer and audience the dashboard shows.
+- Linkrunner has **Workload Identity User** on your service account.
 
 See [Troubleshooting](#troubleshooting) for each message.
 
@@ -166,7 +194,7 @@ Every dataset has `campaign_id`, `campaign_name` and `campaign_display_id`. The 
 | **Revenue** | `payment_id`, `install_instance_id`, `customer_user_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_set_name`, `ad_creative_name`, `amount`, `currency`, `revenue_type`, `revenue_status`, `event_timestamp`, `days_since_click` |
 | **Re-engagements** | `reengagement_id`, `install_instance_id`, `campaign_id`, `campaign_name`, `campaign_display_id`, `ad_network_id`, `reengagement_event`, `reengaged_at`, `platform`, `country` |
 
-The full column list with types is in each folder's `_manifest.json`. Join datasets on `install_instance_id` or `campaign_id`.
+The full list of column names is in each folder's `_manifest.json`, and the types are in the Parquet files. Join datasets on `install_instance_id` or `campaign_id`.
 
 ## See your files
 
@@ -206,7 +234,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/cloud-storage-export/destinations-list.webp" alt="The Cloud Storage tab with four destinations: Active, Setup pending, Needs attention with an access error, and Paused" />
+<img src="/images/cloud-storage-export/destinations-list.webp" alt="The Cloud Storage tab with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
 
 </Frame>
 
@@ -215,16 +243,18 @@ Open the **⋮** menu on a destination.
 - **Check connection** runs the same check as **Verify connection** on an active destination.
 - **Delete** stops deliveries for good. Files already in your bucket stay there.
 
-To cut access from your side at any time, remove the **Service Account Token Creator** role from Linkrunner's service account, or the bucket roles from your service account.
+To cut access from your side at any time, disable the service account, or remove its roles on the bucket.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
-| `Could not read this destination's verification code from gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner-ownership.txt` | Linkrunner did not find your code. This one message covers a missing file, a wrong code and a missing role. Check that the file is at that path (inside your folder, if you set one) with the code from the dashboard, since each destination has its own code. Then check that your service account has Storage Object Viewer on the bucket, and that Linkrunner's service account has Service Account Token Creator on yours. |
-| `Linkrunner could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE` | Your code was found, but the check file could not be written. Check that your service account has Storage Object Creator on the bucket. |
+| `Could not read this destination's verification code from gs://YOUR_BUCKET/YOUR_FOLDER/linkrunner-ownership.txt` | Linkrunner did not find your code. This one message covers a missing file, a wrong code and a sign-in or role problem. Check that the file is at that path (inside your folder, if you set one) with the code from the dashboard, since each destination has its own code. Then check that your service account has Storage Object Viewer on the bucket, that Linkrunner has Workload Identity User on your service account, and that the provider has the issuer and audience the dashboard shows. |
+| `Linkrunner could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE` | Your code was found, but the check file could not be written. Check that your service account has Storage Object Creator and Storage Object Viewer on the bucket. |
+| `Could not check the connection. Try again in a few minutes.` | A temporary error, not a problem with your setup. Wait a few minutes, then click **Verify connection** again. |
 | `Could not write YOUR_FOLDER/linkrunner/_connection_check/CHECK_FILE. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
 | `Checking the connection took too long. Try again in a few minutes.` | The check did not finish within 50 seconds. Wait a few minutes, then click **Verify connection** again. |
-| **Needs attention** on an active destination | Access was removed or changed. Fix the roles, then click **Verify connection**. |
+| `ALREADY_EXISTS` when you create the pool | The pool was created before. Skip that command. For another Linkrunner destination, create another provider in the same pool with a different provider ID. |
+| **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).

@@ -12,6 +12,7 @@ description: "Load your raw Linkrunner data into tables in your own Snowflake ac
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
+- The export is turned on for your project. If you do not see the **Snowflake** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You can run SQL as `ACCOUNTADMIN` in your Snowflake account, or ask someone who can.
 - You know your account identifier, in the form `orgname-accountname`. In Snowflake, open your account menu and copy it.
 
@@ -19,11 +20,11 @@ description: "Load your raw Linkrunner data into tables in your own Snowflake ac
 
 Linkrunner never asks for a Snowflake password or key. Instead:
 
-1. You create a Snowflake service user for Linkrunner with **workload identity**. That user trusts only Linkrunner's Google Cloud service account, so only Linkrunner can sign in as it, and it has no password.
+1. You create a Snowflake service user for Linkrunner with **workload identity**. It accepts only sign-in tokens that Linkrunner issues for this destination, and it has no password.
 2. The user's role can use one warehouse and create tables and stages in one schema. It cannot see the rest of your account.
 3. You put a code unique to this destination in the schema comment. Linkrunner reads it before loading anything, which proves the schema is yours.
 
-To cut access at any time, run `ALTER USER LINKRUNNER_SYNC SET DISABLED = TRUE` or `DROP USER LINKRUNNER_SYNC`.
+To cut access at any time, run `ALTER USER YOUR_USER SET DISABLED = TRUE` or `DROP USER YOUR_USER`. `YOUR_USER` is the user name in your setup script.
 
 ## Connect Snowflake
 
@@ -40,14 +41,15 @@ Go to **Settings → Data Export**, open the **Snowflake** tab and click **Conne
 | Field | What to enter |
 | --- | --- |
 | **Account identifier** | For example `acme-xy12345`. A full URL also works. |
-| **Database, Schema, Warehouse, Role, User** | The names the setup script creates. Keep the defaults unless you already use these names. |
-| **Datasets** | The data to load. You can change this later. |
+| **Database, Schema, Warehouse, Role** | The names the setup script creates. Keep the defaults unless you already use these names. |
+| **User** | Optional. Leave it empty and Linkrunner picks a name such as `LINKRUNNER_SYNC_7C2E41D0`. If you enter one, use a name that does not exist in Snowflake yet. Each connection needs its own new user. |
+| **Datasets** | The data to load. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**.
 
 ### 2. Run the setup script
 
-Linkrunner shows a script filled in with your names, Linkrunner's service account and your verification code. Copy it and run it in a Snowflake worksheet as `ACCOUNTADMIN`.
+Linkrunner shows a script filled in with your names, Linkrunner's sign-in details and your verification code. Copy it and run it in a Snowflake worksheet as `ACCOUNTADMIN`.
 
 <Frame>
 
@@ -60,13 +62,13 @@ The script:
 - creates the `LINKRUNNER_ROLE` role and an X-Small `LINKRUNNER_WH` warehouse that suspends after 60 seconds idle
 - creates the database and a managed access schema
 - lets the role use the warehouse and create tables and stages in that schema only
-- creates the `LINKRUNNER_SYNC` service user with workload identity for Linkrunner's service account
+- creates a service user that only Linkrunner can sign in as, for this connection only
 - lets your `SYSADMIN` role read every table Linkrunner creates in that schema, now and later (`ACCOUNTADMIN` inherits it)
 - sets the schema comment to your verification code
 
 ### 3. Verify the connection
 
-Click **Verify connection**. Linkrunner signs in as `LINKRUNNER_SYNC`, reads the schema comment, then creates and drops one test table. If all of that works, the destination becomes **Active**.
+Click **Verify connection**. Linkrunner signs in as the new user, reads the schema comment, then creates and drops one test table. If all of that works, the destination becomes **Active**.
 
 The first load has the data for the day after you connect, and runs shortly after 02:00 UTC the following day. Earlier days are not loaded.
 
@@ -168,7 +170,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/snowflake-export/destinations-list.webp" alt="The Snowflake tab with four destinations: Active, Setup pending, Needs attention with an access error, and Paused" />
+<img src="/images/snowflake-export/destinations-list.webp" alt="The Snowflake tab with two accounts: one Active with its last and next load, and one waiting for its first load" />
 
 </Frame>
 
@@ -179,13 +181,13 @@ Open the **⋮** menu on a destination.
 
 ## Troubleshooting
 
-The messages show the names you entered. The default names are used here.
+The messages show the names you entered. The default names are used here, and `YOUR_USER` is the user name in your setup script.
 
 | What you see | What to do |
 | --- | --- |
-| `Could not sign in as LINKRUNNER_SYNC with role LINKRUNNER_ROLE and find this destination's verification code as the comment on schema LINKRUNNER.RAW` | Linkrunner did not find your code. Until it does, every problem gets this one message, so check each setup step: you ran the setup script from the dashboard as `ACCOUNTADMIN` without changing it, so the user, role, warehouse, database and schema names match the ones you entered in Linkrunner, and the schema comment is this destination's verification code (each destination has its own, so copy the script again if unsure). |
+| `Could not sign in as YOUR_USER with role LINKRUNNER_ROLE and find this destination's verification code as the comment on schema LINKRUNNER.RAW` | Linkrunner did not find your code. Until it does, every problem gets this one message, so check each setup step: you ran the setup script from the dashboard as `ACCOUNTADMIN` without changing it, so the user, role, warehouse, database and schema names match the ones you entered in Linkrunner, and the schema comment is this destination's verification code (each destination has its own, so copy the script again if unsure). If the user was there before you ran the script, the script did not change it. Add the destination again with a new user name. |
 | `Snowflake denied access while checking LINKRUNNER.RAW` | Your code was found, but Snowflake refused a later step. Check that the role can use the warehouse and create tables and stages in the schema. Running the setup script again restores these grants. |
-| `Could not check LINKRUNNER.RAW. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
+| `Could not check LINKRUNNER.RAW. Try again in a few minutes.` or `Could not check the connection. Try again in a few minutes.` | A temporary error. Wait a few minutes, then click **Verify connection** again. |
 | `Checking the connection took too long. Try again in a few minutes.` | The check did not finish within 50 seconds. Wait a few minutes, then click **Verify connection** again. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 | `Insufficient privileges to operate on table` when you open a table | Your role cannot read the tables yet. Run the grants in [Let your team read the tables](#let-your-team-read-the-tables) for that role. |
