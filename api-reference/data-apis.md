@@ -579,7 +579,7 @@ Your project needs **Web Campaigns** turned on. Otherwise the request returns `4
 curl -G 'https://api.linkrunner.io/api/v1/attributed-users' \
   -H 'linkrunner-key: YOUR_API_KEY' \
   --data-urlencode 'source=web' \
-  --data-urlencode 'campaign_id=summer_sale_fb' \
+  --data-urlencode 'campaign_id=120210000000000999' \
   --data-urlencode 'from=2026-12-01' \
   --data-urlencode 'to=2026-12-07'
 ```
@@ -609,21 +609,28 @@ The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, 
         "total_users": 1,
         "users": [
             {
-                "user_id": "user123456789",
-                "name": "John Smith",
-                "email": "john.smith@example.com",
-                "phone": "+1234567890",
-                "signed_up_at": "2026-12-03T08:14:02.000Z",
-                "channel": "meta",
-                "campaign_id": "summer_sale_fb",
+                "onboarded_at": "2026-12-03T08:14:02.000Z",
+                "ad_channel": "META",
+                "channel": "paid_social",
+                "campaign_id": "120210000000000999",
                 "campaign_name": "Summer Sale",
-                "campaign_link": "https://example.com/?utm_id=summer_sale_fb&utm_source=facebook",
+                "link": null,
+                "ad_set_id": "120210000000000001",
+                "ad_set_name": "Engagement",
+                "ad_creative_id": "120210000000000555",
+                "ad_creative_name": "Variation 8",
                 "utm_source": "facebook",
                 "utm_medium": "paid",
-                "utm_campaign": "summer_sale",
-                "utm_id": "summer_sale_fb",
-                "utm_content": null,
-                "utm_term": null
+                "utm_campaign": "120210000000000999",
+                "utm_id": "120210000000000001_v2_s04",
+                "utm_content": "120210000000000555",
+                "utm_term": "120210000000000001",
+                "user_data": {
+                    "id": "user123",
+                    "name": "John Smith",
+                    "email": "john@example.com",
+                    "phone": "+1234567890"
+                }
             }
         ],
         "pagination": {
@@ -639,9 +646,13 @@ The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, 
 }
 ```
 
-- `signed_up_at` is the user's first sign-up in the date range, in UTC. Users are sorted by it, newest first
+- `onboarded_at` is the user's first website sign-up in your project, in UTC, from any date and any campaign. Logins do not count, so it is `null` for a user who has only logged in
+- `from` and `to` choose the same users as **Unique Users**, which counts sign-up and login events in the date range. So a returning user can be listed, and their `onboarded_at` can be before `from`
+- Users are sorted by their first sign-up in the date range, newest first. For a returning user this can differ from `onboarded_at`
+- `ad_channel` is `META` or `GOOGLE` for traffic from those ads, and `null` for all other traffic. `channel` is the traffic type, such as `paid_social`
+- `ad_set_id` and `ad_creative_id` are the Meta ad set and ad, or the Google ad group and ad. They are `null` when the link did not carry a real ID, for example when `utm_content` is a text label
 - `total_users` is the number of users on this page. `pagination.total` is the number across all pages
-- Every field except `user_id` and `signed_up_at` is `null` when the value is unknown
+- Every field except `user_data.id` is `null` when the value is unknown
 - Only users your website identified with a user ID are listed
 
 | Status Code | When |
@@ -658,21 +669,28 @@ A campaign with no sign-ups in the range, or a `campaign_id` that does not exist
 
 ```ts
 interface WebAttributedUser {
-    user_id: string;
-    name: string | null;
-    email: string | null;
-    phone: string | null;
-    signed_up_at: string;
+    onboarded_at: string | null;
+    ad_channel: "META" | "GOOGLE" | null;
     channel: string | null;
     campaign_id: string | null;
     campaign_name: string | null;
-    campaign_link: string | null;
+    link: string | null;
+    ad_set_id: string | null;
+    ad_set_name: string | null;
+    ad_creative_id: string | null;
+    ad_creative_name: string | null;
     utm_source: string | null;
     utm_medium: string | null;
     utm_campaign: string | null;
     utm_id: string | null;
     utm_content: string | null;
     utm_term: string | null;
+    user_data: {
+        id: string;
+        name: string | null;
+        email: string | null;
+        phone: string | null;
+    };
 }
 ```
 
