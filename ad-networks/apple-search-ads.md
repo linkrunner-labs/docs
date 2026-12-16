@@ -100,7 +100,7 @@ Linkrunner syncs the last 2 days of Apple data every 3 hours, so late adjustment
 
 ## Let your AI assistant change campaigns
 
-Ask AI and AI apps connected through the [Linkrunner MCP server](/features/mcp) can read your connected Apple Search Ads accounts. They can also ask to build new campaigns, ad groups, keywords, creatives and ads (created paused), pause or turn things on, change budgets and bids, manage negative keywords, and delete items. Every change waits for a person to approve it. Changes need an Apple ID with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and a project admin has to allow changes on the account. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+Ask AI and AI apps connected through the [Linkrunner MCP server](/features/mcp) can read your connected Apple Search Ads accounts. They can also ask to build new campaigns, ad groups, keywords, creatives and ads (created paused), pause or turn things on, change budgets and bids, manage negative keywords, and delete items. Every change waits for a person to approve it. Changes need an Apple ID with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and a project admin has to click **Allow changes** on the account in the **AI access** column of the account table. **Turn off** makes it read only again. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
 
 ## Remove an account
 

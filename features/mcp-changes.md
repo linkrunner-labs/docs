@@ -278,7 +278,15 @@ If the role changes in Apple Ads, sign in again: in [Integrations → Apple Sear
 
 <Step title="Allow changes on the account">
 
-A project admin allows AI changes on each Apple Search Ads account in [Integrations → Apple Search Ads](https://dashboard.linkrunner.io/dashboard/integrations/apple-search-ads). Until then the account stays read only for your assistant. Ask your assistant which Apple Search Ads accounts it can change: it says why for each one it can't.
+In [Integrations → Apple Search Ads](https://dashboard.linkrunner.io/dashboard/integrations/apple-search-ads), the **AI access** column shows **Can change** or **Read only** for each account. Every account is **Read only** until a project admin allows changes on it.
+
+To allow changes, a project admin clicks **Allow changes** on the account's row, reads what the assistant can then ask for, and clicks **Allow changes** again to confirm. Only that account changes. Your other Apple Search Ads accounts stay read only.
+
+To stop changes, a project admin clicks **Turn off** on the row. The account goes back to **Read only** straight away. Changes already waiting for approval on that account can no longer run.
+
+An account connected with the **API Read Only** role shows **Read only** with no button. Sign in again with a role that can make changes first (step above). Members see the column but can't change it. Every switch is recorded in the project's change history.
+
+Ask your assistant which Apple Search Ads accounts it can change: it says why for each one it can't.
 
 </Step>
 
