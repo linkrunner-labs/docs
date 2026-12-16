@@ -649,6 +649,7 @@ The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, 
 - `onboarded_at` is the user's first website sign-up in your project, in UTC, from any date and any campaign. Logins do not count, so it is `null` for a user who has only logged in
 - `from` and `to` choose the same users as **Unique Users**, which counts sign-up and login events in the date range. So a returning user can be listed, and their `onboarded_at` can be before `from`
 - Users are sorted by their first sign-up in the date range, newest first. For a returning user this can differ from `onboarded_at`
+- To read every page without repeated or missed users, set `to` to yesterday or earlier. While the range includes today, new sign-ups are added at the top and move other users to later pages
 - `ad_channel` is `META` or `GOOGLE` for traffic from those ads, and `null` for all other traffic. `channel` is the traffic type, such as `paid_social`
 - `ad_set_id` and `ad_creative_id` are the Meta ad set and ad, or the Google ad group and ad. They are `null` when the link did not carry a real ID, for example when `utm_content` is a text label
 - `total_users` is the number of users on this page. `pagination.total` is the number across all pages
