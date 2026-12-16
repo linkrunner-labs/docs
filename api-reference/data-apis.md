@@ -664,7 +664,7 @@ The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, 
 | 403 | Web Campaigns is not enabled for this project |
 | 422 | `campaign_id` or `from` is missing, a date is not `YYYY-MM-DD`, `from` is after `to`, the range is longer than 92 days, `page` or `limit` is out of range, or an app parameter was sent |
 | 429 | Too many requests. Wait for the number of seconds in the `Retry-After` header |
-| 504 | The request took too long. Use a shorter date range |
+| 504 | The request took too long. Use a shorter date range or a smaller `limit` |
 
 A campaign with no sign-ups in the range, or a `campaign_id` that does not exist, returns `200` with an empty `users` list.
 
