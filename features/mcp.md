@@ -291,9 +291,13 @@ Ad-account tools are not available on a sign-in connection yet. To use them,
 [connect with a token](#connect-with-a-token-existing-setups-and-chatgpt) and
 turn on **Read connected ad accounts** when you generate it.
 
-These tools read from the Meta Marketing API and the Google Ads API using the
-ad accounts already connected to the project under Settings, and nothing else.
-They cannot change anything on Meta or Google.
+These tools read from the Meta Marketing API, the Google Ads API and the Apple
+Ads API using the ad accounts already connected to the project under Settings,
+and nothing else. They cannot change anything in those accounts. To let your
+assistant ask for changes, see
+[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts)
+and
+[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
 
 | Tool                               | Use it for                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -303,7 +307,7 @@ They cannot change anything on Meta or Google.
 | `get_ad_entity`                    | Every readable field of one object, such as an ad set's targeting or a campaign's bidding strategy.                                                                                                                                                                                                                                                               |
 | `get_ad_recommendations`           | The recommendations Meta shows for one connected Meta ad account, such as creative fatigue or limited budget, plus the account's opportunity score.                                                                                                                                                                                                               |
 | `query_ad_network`                 | Anything the tools above cannot express, using the network's own field names: video metrics, impression share, quality rankings, placements, hourly and search-term reports, country, age and gender on Google, attribution-window comparisons on Meta, filters on any field, sorting, and object types such as pixels, labels, saved audiences and asset groups. |
-| `ad_network_reference`             | Searches the field catalogs of both networks. Your assistant uses it to find exact names before a `query_ad_network` call, and to explain what a metric means.                                                                                                                                                                                                    |
+| `ad_network_reference`             | Searches the field catalogs of each network. Your assistant uses it to find exact names before a `query_ad_network` call, and to explain what a metric means.                                                                                                                                                                                                    |
 
 The catalogs behind these tools come from the networks themselves: Google's
 own field schema and Meta's official Marketing API field lists. Every name the
@@ -376,8 +380,14 @@ A few things to know when you read network numbers:
 - **Meta connections expire** roughly every 60 days. If your assistant reports that
   the connection has expired, reconnect Meta under Settings.
 
-Only Meta and Google are covered. Accounts on other networks still appear in
-`list_ad_accounts` for campaign setup but cannot be queried.
+Meta, Google and Apple Search Ads are covered. Accounts on other networks
+still appear in `list_ad_accounts` for campaign setup but cannot be queried.
+
+For Apple Search Ads, the assistant can read campaigns, ad groups, keywords
+and negative keywords, and the campaign, ad group, keyword and search term
+reports. Apple reports spend, impressions and taps (its word for clicks), with
+a breakdown by date, country or device. `list_ad_accounts` shows whether each
+Apple account allows changes (`read_write`) or only reads (`read_only`).
 
 A few Google reports need a specific resource rather than a breakdown. Country
 uses `geographic_view`, age and gender use `age_range_view` and `gender_view`,
@@ -399,7 +409,8 @@ its own.
 - The [AI change tool reference](/features/mcp-tools) lists every change the
   assistant can ask for: campaigns, links, funnels, cohorts, postbacks,
   attribution settings, integrations, project settings, fraud rules, Signals,
-  team, partners, agencies, landing pages, setup and exports.
+  team, partners, agencies, landing pages, setup, exports and Meta ad
+  accounts.
 
 The sections below cover the changes with side effects you should know about
 before you approve.
@@ -504,8 +515,13 @@ fixed to one project.
    - **Team and settings** lets it also ask for team, sharing, webhook and
      project settings changes.
    - **Read connected ad accounts** lets the assistant read your connected
-     Meta and Google accounts. See
+     Meta, Google and Apple Search Ads accounts. See
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
+   - **Change connected ad accounts** lets the assistant ask for changes in
+     Meta ad accounts that allow them. It turns on **Read connected ad
+     accounts** too. Each change waits for approval, and deletes are approved
+     only on the review page. See
+     [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 4. Click **Generate Token**.
 5. The dashboard shows a one-time **Server URL** with the token already
    embedded as a query parameter. Copy it now. The full URL will not be shown
@@ -672,7 +688,7 @@ revoke an unused token before creating a new one.
   in which app, and who approved it. Every ad-account read is recorded with
   the account, the query type and the date range, but never the returned
   data.
-- Ad-account access is read-only and opt-in per token. The Meta and Google
+- Ad-account access is read-only and opt-in per token. The ad network
   credentials stay on Linkrunner's servers; the connector never receives them,
   and they are removed from every response and log.
 - An ad-account token can only reach accounts connected to its own project.

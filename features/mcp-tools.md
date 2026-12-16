@@ -31,10 +31,11 @@ Tools are grouped into toolsets. An assistant works better with fewer tools, so 
 | `fraud` | Fraud rules | No |
 | `signals` | Signals cards and detector mutes | No |
 | `team` | Members, affiliate partners and agencies | No |
-| `integrations` | Webhook, ad network connections, Google Ads conversions, Everflow, analytics re-syncs | No |
+| `integrations` | Webhook, ad network connections, Google Ads conversions, Apple Search Ads campaigns, Everflow, analytics re-syncs | No |
 | `landing_pages` | Custom landing pages | No |
 | `setup` | Get Started answers, SDK test devices and the test link | No |
 | `exports` | Data exports by email | No |
+| `ads_write` | Changes in connected Meta ad accounts. Listed only when your token has **Change connected ad accounts** | Yes |
 
 The [change management tools](#change-management-tools) are listed whatever toolsets you pick. A toolset also lists the read tools its changes need to find ids, so `toolsets=fraud` works without `reads`.
 
@@ -151,6 +152,40 @@ Creating or updating a mapping for Meta, Google, TikTok, Snapchat, LinkedIn or R
 
 Saving a webhook sends a real payload to the new URL, because Linkrunner only saves an endpoint that answers `200` or `201`. `create_google_conversion_action`, `set_google_conversion_category` and `update_google_app_conversion_goals` change your Google Ads account when applied.
 
+## Meta ad accounts
+
+These tools change the Meta ad accounts connected to your project. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, and an ad account that shows **Can change** in Integrations. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
+
+| Tool | What it asks for | Type | Who can approve | In the chat |
+| --- | --- | --- | --- | --- |
+| `meta_update_items` | Turn campaigns, ad sets or ads on or off, or change budgets, bid caps, schedule, targeting, placements, names or an ad's creative | Edit live ads | Admin or member | Code |
+| `meta_create_campaign` | Create a campaign, paused | Create | Admin or member | Yes |
+| `meta_create_ad_set` | Create an ad set in a campaign, paused | Create | Admin or member | Yes |
+| `meta_create_creative` | Create a creative from an image or video | Create | Admin or member | Yes |
+| `meta_create_ad` | Create an ad in an ad set, paused | Create | Admin or member | Yes |
+| `meta_copy_item` | Copy a campaign, ad set or ad, paused | Create | Admin or member | Yes |
+| `meta_create_audience` | Create a custom or lookalike audience | Create | Admin or member | Yes |
+| `meta_delete_item` | Delete a campaign, ad set, ad, audience or automated rule | Delete | Admin or member | No, review page only |
+| `meta_set_spend_cap` | Set the ad account's spending limit | Account settings | Admin or member | Code |
+| `meta_create_ad_rule` | Create a Meta automated rule, switched off | Account settings | Admin or member | Code |
+| `meta_set_ad_rule_status` | Turn an automated rule on or off | Account settings | Admin or member | Code |
+
+Members can also approve these changes when a teammate asked for them, on the review page. Money is in whole units of the ad account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
+
+## Apple Search Ads accounts
+
+These tools change the Apple Search Ads accounts connected to your project. They need an account connected with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and they are in the `integrations` toolset. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+
+| Tool | What it asks for | Type | Who can approve | In the chat |
+| --- | --- | --- | --- | --- |
+| `update_apple_ads_campaign` | Pause or turn on a campaign, or change its daily budget | Change | Admin or member | Code |
+| `update_apple_ads_ad_group` | Pause or turn on an ad group, or change its default max bid | Change | Admin or member | Code |
+| `update_apple_ads_keyword` | Pause or turn on a keyword, or change its bid | Change | Admin or member | Code |
+| `add_apple_ads_negative_keyword` | Add a negative keyword to a campaign or an ad group | Change | Admin or member | Code |
+| `delete_apple_ads_negative_keyword` | Remove a negative keyword | Delete | Admin or member | Code |
+
+Money is in the account's currency. None of these changes can be undone by the assistant: ask for the opposite change instead.
+
 ## Settings
 
 | Tool | What it asks for | Type | Who can approve | In the chat |
@@ -257,5 +292,7 @@ These read tools help the assistant find the right ids before it proposes a chan
 | `list_google_conversion_actions` | A Google Ads account's conversion actions |
 | `list_landing_pages` | Landing pages, their versions and where each shows |
 | `list_test_devices` | Registered SDK console test devices |
+| `list_ad_accounts` | Connected ad accounts, whether each can be changed, and which kinds of change the project allows |
+| `list_ad_entities`, `get_ad_entity` | Campaigns, ad sets, ads and their current values in a Meta ad account |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io)
