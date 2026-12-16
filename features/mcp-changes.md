@@ -196,7 +196,7 @@ For example: "Pause the Diwali retargeting ad set" or "Copy the Summer Sale camp
 | --- | --- | --- |
 | **Edit live ads** | Turn campaigns, ad sets and ads on or off, and change budgets, bid caps, schedule, targeting, placements, names, or an ad's creative | On |
 | **Create** | New campaigns, ad sets, ads, creatives from images or videos, copies of existing ones, and custom and lookalike audiences | On |
-| **Delete** | Delete campaigns, ad sets, ads and audiences | Off |
+| **Delete** | Delete campaigns, ad sets, ads, audiences and automated rules | Off |
 | **Account settings** | The ad account's spending limit, and Meta automated rules | Off |
 
 ### Set it up
