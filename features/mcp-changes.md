@@ -284,7 +284,7 @@ To allow changes, a project admin clicks **Allow changes** on the account's row,
 
 To stop changes, a project admin clicks **Turn off** on the row. The account goes back to **Read only** straight away. Changes already waiting for approval on that account can no longer run.
 
-An account connected with the **API Read Only** role shows **Read only** with no button. Sign in again with a role that can make changes first (step above). Members see the column but can't change it. Every switch is recorded in the project's change history.
+An account connected with the **API Read Only** role shows **Read only** with no button. Sign in again with a role that can make changes first (step above). Members see the column but can't change it, and the Linkrunner team can turn it off but never on. Every switch is recorded in the project's change history.
 
 Ask your assistant which Apple Search Ads accounts it can change: it says why for each one it can't.
 
