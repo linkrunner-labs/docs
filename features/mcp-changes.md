@@ -256,8 +256,8 @@ These changes use the same **Ad account changes** switches in **Settings → MCP
 
 | Kind | What the assistant can ask for |
 | --- | --- |
-| **Edit live ads** | Pause or turn on a campaign, ad group or keyword. Change a campaign's daily budget, an ad group's default max bid or a keyword's bid. Add negative keywords |
-| **Create** | New campaigns, ad groups, keywords, creatives and ads |
+| **Edit live ads** | Pause or turn on a campaign, ad group or keyword. Change a campaign's daily budget, an ad group's default max bid or a keyword's bid. Add keywords, which run as soon as their ad group and campaign are on, and negative keywords |
+| **Create** | New campaigns, ad groups, creatives and ads |
 | **Delete** | Delete a campaign, ad group, keyword or ad, and remove negative keywords |
 
 New campaigns, ad groups and ads are created **paused**, so they spend nothing until someone turns them on. A new campaign promotes your project's iOS app and runs on Search results, Search tab or Product pages. Today tab campaigns are not available. Keywords start running as soon as their ad group and campaign are on.

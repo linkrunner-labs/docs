@@ -185,7 +185,7 @@ These tools change the Apple Search Ads accounts connected to your project. They
 | `delete_apple_ads_negative_keyword` | Remove a negative keyword | Delete | Admin or member | Code |
 | `create_apple_ads_campaign` | Create a campaign for your iOS app, paused | Create | Admin or member | Yes |
 | `create_apple_ads_ad_group` | Create an ad group in a campaign, paused | Create | Admin or member | Yes |
-| `add_apple_ads_keywords` | Add up to 100 keywords to an ad group, all or none | Create | Admin or member | Code |
+| `add_apple_ads_keywords` | Add up to 100 keywords to an ad group, all or none | Edit live ads | Admin or member | Code |
 | `create_apple_ads_creative` | Create a creative from your default or a custom product page | Create | Admin or member | Yes |
 | `create_apple_ads_ad` | Create an ad from an approved creative, paused | Create | Admin or member | Yes |
 | `delete_apple_ads_item` | Delete a campaign, ad group, keyword or ad | Delete | Admin or member | No, review page only |
