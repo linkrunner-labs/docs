@@ -211,9 +211,9 @@ To allow changes on an account that is already connected, a project admin clicks
 
 </Step>
 
-<Step title="Turn on Ad account changes">
+<Step title="Check which kinds are on">
 
-In **Settings → MCP**, a project admin turns on **Ad account changes**, then picks which of the four kinds are on. The section is off until an admin turns it on. Members can see the switches but not change them.
+**Ad account changes** in **Settings → MCP** is on for every project, with **Edit live ads** and **Create** on. A project admin can turn on **Delete** or **Account settings**, turn kinds off, or turn the whole section off. Members can see the switches but not change them.
 
 </Step>
 

@@ -84,7 +84,7 @@ Linkrunner connects through your Meta business portfolio. Do this step with a Me
 
 <img src="/images/meta/ad-account-integration.png" alt="Meta Ad Account Integration tab in Linkrunner" />
 
-The **AI access** column shows **Can change** or **Read only** for each account. To allow changes later, a project admin clicks **Allow changes** next to the account. You need admin access to the ad account in Meta Business Manager. Then turn on **Ad account changes** in **Settings → MCP**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
+The **AI access** column shows **Can change** or **Read only** for each account. To allow changes later, a project admin clicks **Allow changes** next to the account. You need admin access to the ad account in Meta Business Manager. To choose which kinds of change AI apps can ask for, open **Ad account changes** in **Settings → MCP**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 
 If Meta stops the login with **The following business assets were not granted the requested permissions**, see [Meta login fails](/ad-networks/meta-ads-discrepancies#q-meta-login-fails-business-assets-were-not-granted-the-requested-permissions) in the FAQ.
 
