@@ -248,19 +248,21 @@ The [tool reference](/features/mcp-tools#meta-ad-accounts) lists each ad account
 
 ## Changes in your Apple Search Ads accounts
 
-Your assistant can also ask to change the Apple Search Ads accounts connected to your project. This works from Ask AI in the dashboard and from Claude, ChatGPT, Codex and other AI apps. Each change follows the same flow as any other: a preview, then a person approves it, then Linkrunner makes the change in Apple Ads.
+Your assistant can also ask to change the Apple Search Ads accounts connected to your project, including building new campaigns from scratch. This works from Ask AI in the dashboard and from Claude, ChatGPT, Codex and other AI apps. Each change follows the same flow as any other: a preview, then a person approves it, then Linkrunner makes the change in Apple Ads.
 
-For example: "Pause the keyword *budget planner* in the Brand campaign" or "Set the Discovery campaign's daily budget to 200".
+For example: "Set up a Search results campaign for the US with a daily budget of 100 and add these five keywords", "Pause the keyword *budget planner* in the Brand campaign" or "Delete the old Discovery ad group".
 
-| What the assistant can ask for | Type |
+These changes use the same **Ad account changes** switches in **Settings → MCP** as [Meta ad accounts](#changes-in-your-meta-ad-accounts):
+
+| Kind | What the assistant can ask for |
 | --- | --- |
-| Pause or turn on a campaign, or change its daily budget | Changes |
-| Pause or turn on an ad group, or change its default max bid | Changes |
-| Pause or turn on a keyword, or change its bid | Changes |
-| Add a negative keyword to a campaign or an ad group, exact or broad match | Changes |
-| Remove a negative keyword | Deletes |
+| **Edit live ads** | Pause or turn on a campaign, ad group or keyword. Change a campaign's daily budget, an ad group's default max bid or a keyword's bid. Add keywords, which run as soon as their ad group and campaign are on, and negative keywords |
+| **Create** | New campaigns, ad groups, creatives and ads |
+| **Delete** | Delete a campaign, ad group, keyword or ad, and remove negative keywords |
 
-Creating campaigns, ad groups or keywords is not available.
+New campaigns, ad groups and ads are created **paused**, so they spend nothing until someone turns them on. A new campaign promotes your project's iOS app and runs on Search results, Search tab or Product pages. Today tab campaigns are not available. Keywords start running as soon as their ad group and campaign are on.
+
+A new ad needs a creative that Apple has approved. Apple reviews every new creative first, which can take some time, so ask for the creative before the ad.
 
 ### Set it up
 
@@ -268,24 +270,35 @@ Creating campaigns, ad groups or keywords is not available.
 
 <Step title="Connect with an Apple Ads role that can make changes">
 
-The Apple ID you connect with needs the **API Campaign Manager** or **API Account Manager** role in Apple Ads. With **API Read Only**, your assistant can still read the account, but every change is refused before it reaches Apple. Ask your assistant which Apple Search Ads accounts it can change: it shows **read_write** or **read_only** for each one.
+The Apple ID you connect with needs the **API Campaign Manager** or **API Account Manager** role in Apple Ads. With **API Read Only**, your assistant can still read the account, but every change is refused before it reaches Apple.
 
 If the role changes in Apple Ads, sign in again: in [Integrations → Apple Search Ads](https://dashboard.linkrunner.io/dashboard/integrations/apple-search-ads), click **Add Apple Search Ads Account** and sign in with that Apple ID. Linkrunner stores the new role. Signing in again needs full access to the project. See [Connect your Apple Ads account](/ad-networks/apple-search-ads#_2-connect-your-apple-ads-account).
 
 </Step>
 
-<Step title="Check the change types">
+<Step title="Allow changes on the account">
 
-**Changes** must be on in **Settings → MCP → AI changes**. To remove negative keywords, **Deletes** must be on too. See [Turn change types on or off](#turn-change-types-on-or-off).
+In [Integrations → Apple Search Ads](https://dashboard.linkrunner.io/dashboard/integrations/apple-search-ads), the **AI access** column shows **Can change** or **Read only** for each account. Every account is **Read only** until a project admin allows changes on it.
+
+To allow changes, a project admin clicks **Allow changes** on the account's row, reads what the assistant can then ask for, and clicks **Allow changes** again to confirm. Only that account changes. Your other Apple Search Ads accounts stay read only.
+
+To stop changes, a project admin clicks **Turn off** on the row. The account goes back to **Read only** straight away. Changes already waiting for approval on that account can no longer run.
+
+An account connected with the **API Read Only** role shows **Read only** with no button. Sign in again with a role that can make changes first (step above). Members see the column but can't change it, and the Linkrunner team can turn it off but never on. Every switch is recorded in the project's change history.
+
+Ask your assistant which Apple Search Ads accounts it can change: it says why for each one it can't.
+
+</Step>
+
+<Step title="Check which kinds are on">
+
+**Ad account changes** in **Settings → MCP** is on for every project, with **Edit live ads** and **Create** on. A project admin turns on **Delete** to let the assistant ask for deletes. See [Changes in your Meta ad accounts](#changes-in-your-meta-ad-accounts) for the switches.
 
 </Step>
 
 <Step title="Connect your AI app">
 
-Ask AI in the dashboard works once the two steps above are done. For Claude, ChatGPT, Codex and other AI apps:
-
-- On a token connection, the token needs **Make changes in Linkrunner**, and **Deletes** to remove negative keywords. **Change connected ad accounts** is only for Meta.
-- Add the `integrations` toolset to the connector address, for example `https://mcp.linkrunner.io/mcp?toolsets=integrations`. It is not listed by default. See [Choose which tools your assistant sees](/features/mcp-tools#choose-which-tools-your-assistant-sees).
+Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Apple tools are in the `ads_write` toolset, which is on by default when your token allows it. Sign-in connections cannot ask for ad account changes yet.
 
 </Step>
 
@@ -293,14 +306,20 @@ Ask AI in the dashboard works once the two steps above are done. For Claude, Cha
 
 ### Approve a change in an Apple Search Ads account
 
-Project admins and members can approve. In the chat, the person who asked types the change's code. Removing a negative keyword is a delete, so it is approved the same way as other deletes.
+Project admins and members can approve, also when a teammate asked, on the review page. In the chat:
+
+- New campaigns, ad groups, creatives and ads are confirmed with a yes, because they are created paused.
+- Keywords, edits and negative keywords need the change's code, because they can change spend right away.
+- Deleting a campaign, ad group, keyword or ad is approved only on the review page, never in the chat. Removing a negative keyword needs the code.
 
 Things to know before you approve:
 
 - **Money is in the account's currency**, for example a daily budget of 200 on a USD account is $200. Linkrunner sets no budget limit of its own, so check the amount in the preview.
-- **These changes cannot be undone by the assistant.** To reverse one, ask for the opposite change, for example turn the keyword back on or set the old budget. The preview shows the value before the change.
+- **Deletes cannot be undone.** Deleting a campaign also deletes its ad groups, keywords and ads. Pausing is the reversible choice.
+- **Edits cannot be undone by the assistant.** To reverse one, ask for the opposite change, for example turn the keyword back on or set the old budget. The preview shows the value before the change.
 - **The preview is read live from Apple Ads.** If someone changes the item in Apple Ads before you approve, the change ends as [Out of date](#out-of-date-changes) and nothing runs.
 - Apple still checks the permission on every change. If your role was lowered in Apple Ads after you connected, the change fails and nothing changes in Apple Ads.
+- If Apple does not answer a change in time, Linkrunner says so instead of saying nothing changed. Check Apple Ads before asking again, so nothing is created twice.
 
 The [tool reference](/features/mcp-tools#apple-search-ads-accounts) lists each tool.
 

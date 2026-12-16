@@ -31,11 +31,11 @@ Tools are grouped into toolsets. An assistant works better with fewer tools, so 
 | `fraud` | Fraud rules | No |
 | `signals` | Signals cards and detector mutes | No |
 | `team` | Members, affiliate partners and agencies | No |
-| `integrations` | Webhook, ad network connections, Google Ads conversions, Apple Search Ads campaigns, Everflow, analytics re-syncs | No |
+| `integrations` | Webhook, ad network connections, Google Ads conversions, Everflow, analytics re-syncs | No |
 | `landing_pages` | Custom landing pages | No |
 | `setup` | Get Started answers, SDK test devices and the test link | No |
 | `exports` | Data exports by email | No |
-| `ads_write` | Changes in connected Meta ad accounts. Listed only when your token has **Change connected ad accounts** | Yes |
+| `ads_write` | Changes in connected Meta ad accounts and Apple Search Ads accounts. Listed only when your token has **Change connected ad accounts** | Yes |
 
 The [change management tools](#change-management-tools) are listed whatever toolsets you pick. A toolset also lists the read tools its changes need to find ids, so `toolsets=fraud` works without `reads`.
 
@@ -174,17 +174,23 @@ Members can also approve these changes when a teammate asked for them, on the re
 
 ## Apple Search Ads accounts
 
-These tools change the Apple Search Ads accounts connected to your project. They need an account connected with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and they are in the `integrations` toolset. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+These tools change the Apple Search Ads accounts connected to your project. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, an account connected with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
 
 | Tool | What it asks for | Type | Who can approve | In the chat |
 | --- | --- | --- | --- | --- |
-| `update_apple_ads_campaign` | Pause or turn on a campaign, or change its daily budget | Change | Admin or member | Code |
-| `update_apple_ads_ad_group` | Pause or turn on an ad group, or change its default max bid | Change | Admin or member | Code |
-| `update_apple_ads_keyword` | Pause or turn on a keyword, or change its bid | Change | Admin or member | Code |
-| `add_apple_ads_negative_keyword` | Add a negative keyword to a campaign or an ad group | Change | Admin or member | Code |
+| `update_apple_ads_campaign` | Pause or turn on a campaign, or change its daily budget | Edit live ads | Admin or member | Code |
+| `update_apple_ads_ad_group` | Pause or turn on an ad group, or change its default max bid | Edit live ads | Admin or member | Code |
+| `update_apple_ads_keyword` | Pause or turn on a keyword, or change its bid | Edit live ads | Admin or member | Code |
+| `add_apple_ads_negative_keyword` | Add a negative keyword to a campaign or an ad group | Edit live ads | Admin or member | Code |
 | `delete_apple_ads_negative_keyword` | Remove a negative keyword | Delete | Admin or member | Code |
+| `create_apple_ads_campaign` | Create a campaign for your iOS app, paused | Create | Admin or member | Yes |
+| `create_apple_ads_ad_group` | Create an ad group in a campaign, paused | Create | Admin or member | Yes |
+| `add_apple_ads_keywords` | Add up to 100 keywords to an ad group, all or none | Edit live ads | Admin or member | Code |
+| `create_apple_ads_creative` | Create a creative from your default or a custom product page | Create | Admin or member | Yes |
+| `create_apple_ads_ad` | Create an ad from an approved creative, paused | Create | Admin or member | Yes |
+| `delete_apple_ads_item` | Delete a campaign, ad group, keyword or ad | Delete | Admin or member | No, review page only |
 
-Money is in the account's currency. None of these changes can be undone by the assistant: ask for the opposite change instead.
+Money is in whole units of the account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
 
 ## Settings
 
