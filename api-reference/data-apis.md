@@ -596,7 +596,7 @@ curl -G 'https://api.linkrunner.io/api/v1/attributed-users' \
 
 Days are counted in India Standard Time (`Asia/Kolkata`), whatever your project timezone.
 
-Keep web requests to 60 per minute per API key.
+Keep web requests to 60 per minute and 2 at a time per API key.
 
 The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, `filter_by` and `view` return `422` with `source=web`.
 
