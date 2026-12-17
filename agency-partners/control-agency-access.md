@@ -157,9 +157,11 @@ The change applies straight away, though an agency with the screen already open 
 
 ## Share events with an agency
 
-An agency sees none of your events until you share them. Each event you share becomes a column in the agency's campaign tables, with how many times it happened on the campaigns they can open.
+An agency you connect sees none of your events until you share them. Each event you share becomes a column in the agency's campaign tables, with how many times it happened on the campaigns they can open.
 
-1. On the agency's page, click **Share events**, marked 1 below and next to **Disconnect**. Once some events are shared, the button reads **Shared events** with a count.
+An agency that was already connected before you could share events still sees all your events, as before, and its button reads **Shared events (all)**. They keep the event columns they chose in **Edit Columns**. When you save a list for them, they see only the events on it. An event you create later is added only when you share it.
+
+1. On the agency's page, click **Share events**, marked 1 below and next to **Disconnect**. Once some events are shared, the button reads **Shared events** with a count. For an agency that still sees all your events, every event starts ticked.
 
    ![Shared events marked 1 at the top of an example agency's page, next to Disconnect](/images/agency-partners/agency-share-events-button.webp)
 
