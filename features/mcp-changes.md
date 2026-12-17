@@ -323,6 +323,74 @@ Things to know before you approve:
 
 The [tool reference](/features/mcp-tools#apple-search-ads-accounts) lists each tool.
 
+## Changes in your Google Ads accounts
+
+Your assistant can also ask to change the Google Ads accounts connected to your project, including building new Search campaigns from scratch. This works from Ask AI in the dashboard and from Claude, ChatGPT, Codex and other AI apps. Each change follows the same flow as any other: a preview, then a person approves it, then Linkrunner makes the change in Google Ads.
+
+For example: "Create a Search campaign for India with a daily budget of 1,500 and these ten keywords", "Lower the max CPC on the Brand exact ad group to 12" or "Remove the old Generic campaign".
+
+Only **Search** campaigns can be created, changed or removed. App, Performance Max, Display and other campaign types are refused with a reason, so change those in Google Ads.
+
+These changes use the same **Ad account changes** switches in **Settings → MCP** as [Meta ad accounts](#changes-in-your-meta-ad-accounts):
+
+| Kind | What the assistant can ask for |
+| --- | --- |
+| **Edit live ads** | Pause or turn on a campaign, ad group, keyword or ad. Change a campaign's name, daily budget or target CPA, and an ad group's or keyword's max CPC. Add keywords, which run as soon as their ad group and campaign are on, and negative keywords |
+| **Create** | New Search campaigns, ad groups and responsive search ads |
+| **Delete** | Remove a campaign, ad group, keyword, ad or negative keyword |
+
+New campaigns, ad groups and ads are created **paused**, so they spend nothing until someone turns them on. Build a campaign in this order: the campaign, an ad group, its keywords, a responsive search ad, then turn the campaign on.
+
+### Set it up
+
+<Steps>
+
+<Step title="Allow changes on the account">
+
+In [Integrations → Google Ads](https://dashboard.linkrunner.io/dashboard/integrations/google-ads), the **AI access** column shows **Can change** or **Read only** for each account. Every account is **Read only** until a project admin allows changes on it.
+
+To allow changes, a project admin clicks **Allow changes** on the account's row, reads what the assistant can then ask for, and clicks **Allow changes** again to confirm. Only that account changes. Your other Google Ads accounts stay read only.
+
+To stop changes, a project admin clicks **Turn off** on the row. The account goes back to **Read only** straight away. Changes already waiting for approval on that account can no longer run.
+
+A manager account shows **Manager account** with no button, because it has no campaigns of its own: allow changes on the client accounts under it instead. An account that needs a new sign-in shows **Reconnect first**. Members see the column but can't change it, and the Linkrunner team can turn it off but never on. Every switch is recorded in the project's change history.
+
+Ask your assistant which Google Ads accounts it can change: it says why for each one it can't.
+
+</Step>
+
+<Step title="Check which kinds are on">
+
+**Ad account changes** in **Settings → MCP** is on for every project, with **Edit live ads** and **Create** on. A project admin turns on **Delete** to let the assistant ask for removes. See [Changes in your Meta ad accounts](#changes-in-your-meta-ad-accounts) for the switches.
+
+</Step>
+
+<Step title="Connect your AI app">
+
+Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Google tools are in the `ads_write` toolset, which is on by default when your token allows it. Sign-in connections cannot ask for ad account changes yet.
+
+</Step>
+
+</Steps>
+
+### Approve a change in a Google Ads account
+
+Project admins and members can approve, also when a teammate asked, on the review page. In the chat:
+
+- New campaigns, ad groups and ads are confirmed with a yes, because they are created paused.
+- Keywords, edits and negative keywords need the change's code, because they can change spend right away.
+- Removing anything is approved only on the review page, never in the chat.
+
+Things to know before you approve:
+
+- **Money is in the account's currency**, for example a daily budget of 1,500 on an INR account is ₹1,500. Linkrunner sets no budget limit of its own, so check the amount in the preview.
+- **Removes cannot be undone.** Google cannot turn a removed item back on, and removing a campaign or ad group stops everything inside it. Pausing is the reversible choice. Past results stay in your reports.
+- **Edits cannot be undone by the assistant.** To reverse one, ask for the opposite change, for example turn the keyword back on or set the old budget. The preview shows the value before the change.
+- **The preview is read live from Google Ads.** If someone changes the item in Google Ads before you approve, the change ends as [Out of date](#out-of-date-changes) and nothing runs.
+- A change that Google refuses says why, and nothing changes in Google Ads. If Google does not answer in time, Linkrunner says so instead of saying nothing changed. Check Google Ads before asking again, so nothing is created twice.
+
+The [tool reference](/features/mcp-tools#google-ads-accounts) lists each tool.
+
 ## Undo a change
 
 The preview tells you whether a change can be undone. Many edits and switches can, such as a paused link, a renamed funnel, or a changed attribution window. Deletes, test sends, emails and most creates cannot.
