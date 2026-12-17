@@ -18,12 +18,13 @@ To get credit for this traffic, your server reports each click, and optionally e
 | The user taps an icon or suggested app and lands in an app store     | [S2S clicks](/affiliate-partners/s2s-clicks)                   | Installs after a tap, within the advertiser's click window   |
 | The app is shown to the user, who doesn't tap it                     | [S2S impressions](/affiliate-partners/s2s-impressions)         | Installs with no click, within the view-through window       |
 | The placement opens a web page or a browser before the store         | [Tracking links](/affiliate-partners/tracking-links)           | Installs after a tap, recorded when the link loads           |
+| The app ships preloaded on the phone                                 | [Preload attribution](/affiliate-partners/preload-attribution) | The first open of the preloaded app                          |
 
 Most OEM partners use S2S clicks for taps and add S2S impressions for views. You can send both for the same campaign. A click always wins over an impression, so the same install is never credited twice.
 
 <Note>
 
-**Factory pre-installs are not supported.** An app that ships already installed on the phone has no click or impression to report. Linkrunner records its first open as organic.
+**Apps preloaded on the phone** have no click or impression to report. The phone maker or partner sets a preload marker on the device instead. See [Preload attribution](/affiliate-partners/preload-attribution).
 
 </Note>
 
