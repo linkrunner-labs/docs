@@ -155,6 +155,34 @@ Click **Save** at the bottom of the page. Both tabs are saved together. **Discar
 
 The change applies straight away, though an agency with the screen already open needs to refresh it, and a change can take up to 30 seconds to reach every Linkrunner server.
 
+## Share events with an agency
+
+An agency sees none of your events until you share them. Each event you share becomes a column in the agency's campaign tables, with how many times it happened on the campaigns they can open.
+
+1. On the agency's page, click **Share events**, marked 1 below and next to **Disconnect**. Once some events are shared, the button reads **Shared events** with a count.
+
+   ![Shared events marked 1 at the top of an example agency's page, next to Disconnect](/images/agency-partners/agency-share-events-button.webp)
+
+2. Pick the events. When your project has web events, the list is grouped into **App events** and **Web events**. **App and web events** holds the names you send from both.
+
+   ![The list of events to share, grouped into App events and Web events](/images/agency-partners/agency-share-events-picker.webp)
+
+3. Click **Save** in the dialog. A message says **Shared events updated**. It saves on its own, separately from the switches on the page.
+
+The agency sees the columns the next time they load the page, without opening **Edit Columns**:
+
+| Event          | Where the agency sees it                                        |
+| -------------- | --------------------------------------------------------------- |
+| **App events** | App campaigns, and the App **Channels** tab if you turned it on |
+| **Web events** | Web campaigns, and the Web **Channels** tab if you turned it on |
+
+- **Read comes first.** The agency sees an event only on a side where **Read** is on.
+- **Payment amounts need Revenue & spend.** Without it, a payment event shows how many payments there were and no amount. App and Web each have their own **Revenue & spend** switch.
+- **Files too.** With **Export data** on, the campaigns table they download includes the events you share.
+- **They can hide a column.** The agency can switch a shared event off in **Edit Columns**. You still share it.
+
+To stop sharing an event, open **Shared events**, clear it and click **Save**. Its column goes away the next time the agency loads the page. If you disconnect the agency and connect them again later, the events you shared come back with them.
+
 ## What the agency sees when a switch is off
 
 Nothing is hidden silently. A screen you have not granted tells the agency that the customer has not given them access to it, so they know to ask you. The same holds for a campaign outside the scope you set and for a network you did not tick.
@@ -214,6 +242,15 @@ Check **Read**, **User lists** and **Sign-ups** for that side. All three need to
 
 **A drawer file has no GAID or IDFA, or there is no Paying Users option.**
 Turn on **Include device IDs** for GAID and IDFA, and **Revenue & spend** for **Paying Users**.
+
+**The agency cannot see an event you shared.**
+Ask them to refresh, then check that **Read** is on for that side and that the event is on in their **Edit Columns**. On Web campaigns, a sign-up event also needs **Sign-ups** on.
+
+**An event is missing from the list of events to share.**
+It shows there once your app or website has sent it at least once.
+
+**The agency sees a payment event but no amount.**
+**Revenue & spend** is off for that side. Turn it on if they should see amounts.
 
 **The agency cannot see Attribution Windows.**
 **Attribution windows** is off, or **Read** is off on both tabs. Turn on **Attribution windows**, and **Read** on at least one tab.
