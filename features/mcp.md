@@ -236,33 +236,26 @@ token decides the project, and the overview and account tools are not offered.
 
 ### Project data
 
-| Tool                       | Use it for                                                                                                                                                                                                                                                                  |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_project_info`         | Project name, timezone, display currency.                                                                                                                                                                                                                                   |
-| `get_project_stats`        | Headline KPIs (clicks, installs, sign-ups, revenue) as lifetime and current-month totals.                                                                                                                                                                                   |
-| `get_metrics_trend`        | Day-by-day trend for clicks, organic installs, sign-ups, and revenue. Current calendar month only.                                                                                                                                                                          |
-| `list_campaigns`           | One row per campaign, with filters (date range, network, platform, search) and selectable metrics.                                                                                                                                                                          |
-| `find_campaign`            | Resolve a campaign name to its `display_id`, with no metrics computed.                                                                                                                                                                                                      |
-| `get_campaign_details`     | One named campaign day by day, over any date range.                                                                                                                                                                                                                         |
-| `get_channel_performance`  | One row per acquisition channel (Meta, Google, TikTok, Snapchat, Apple Search Ads, Linkrunner Links, Organic).                                                                                                                                                              |
-| `get_organic_performance`  | Installs, sign-ups, and revenue carrying no campaign, as a single organic total.                                                                                                                                                                                            |
-| `get_cohort_ltv`           | LTV, ROAS, and payback day for a cohort of installs at day-since-install marks (D0, D1, D7, D14, D30 by default), for all installs or only those that did an event, in total or by campaign. A mark the cohort has not reached yet is reported as not reached, not as zero. |
-| `list_event_names`         | Custom and revenue event names you've defined.                                                                                                                                                                                                                              |
-| `search_event_log`         | Individual event rows with timestamp, user, campaign, platform, and device.                                                                                                                                                                                                 |
-| `list_funnels`             | Names and step definitions of the funnels saved in your dashboard.                                                                                                                                                                                                          |
-| `run_funnel`               | Step-to-step conversion and drop-off, for a saved funnel or an ad-hoc one you describe in chat.                                                                                                                                                                             |
-| `lookup_attribution`       | Attribution result for a single user or device: campaign, ad network, ad set, creative, keyword (Apple Search Ads), organic vs inorganic flag, device IDs (gaid/idfa), and click/install timestamps.                                                                        |
-| `get_billing_usage`        | Free-install allowance and current-month usage. Only fetched when you explicitly ask about billing.                                                                                                                                                                         |
-| `list_domains`             | Tracking domains on the project, and which one is primary.                                                                                                                                                                                                                  |
-| `list_store_listings`      | Custom App Store and Play Store listings you can attach to a campaign.                                                                                                                                                                                                      |
-| `list_ad_accounts`         | Ad-network accounts connected to the project.                                                                                                                                                                                                                               |
-| `list_postback_event_maps` | Event mappings sent to each ad network, and which are network defaults.                                                                                                                                                                                                     |
-| `get_webhook`              | Whether a webhook is configured, its host, and its organic setting.                                                                                                                                                                                                         |
+| Tool                       | Use it for                                                                                                                                                                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_project_info`         | Project name, timezone, display currency.                                                                                                                                                                                                                                     |
+| `get_metrics`              | App performance, grouped by `group_by`: `total` (lifetime and current-month KPIs), `day` (daily trend, or one campaign day by day with `display_id`), `channel`, `campaign` (one row per campaign, or a fast name-to-`display_id` lookup with `identity_only`), or `organic`. |
+| `get_cohort_ltv`           | LTV, ROAS, and payback day for a cohort of installs at day-since-install marks (D0, D1, D7, D14, D30 by default), for all installs or only those that did an event, in total or by campaign. A mark the cohort has not reached yet is reported as not reached, not as zero.   |
+| `list_event_names`         | Custom and revenue event names you've defined. With `source: web`, the Web SDK's custom event names.                                                                                                                                                                          |
+| `search_event_log`         | Individual event rows with timestamp, user, campaign, platform, and device.                                                                                                                                                                                                   |
+| `list_funnels`             | Names and step definitions of the funnels saved in your dashboard.                                                                                                                                                                                                            |
+| `run_funnel`               | Step-to-step conversion and drop-off, for a saved funnel or an ad-hoc one you describe in chat.                                                                                                                                                                               |
+| `lookup_attribution`       | Attribution result for a single user or device: campaign, ad network, ad set, creative, keyword (Apple Search Ads), organic vs inorganic flag, device IDs (gaid/idfa), and click/install timestamps.                                                                          |
+| `get_billing_usage`        | Free-install allowance and current-month usage. Only fetched when you explicitly ask about billing.                                                                                                                                                                           |
+| `list_domains`             | Tracking domains on the project, and which one is primary.                                                                                                                                                                                                                    |
+| `list_store_listings`      | Custom App Store and Play Store listings you can attach to a campaign.                                                                                                                                                                                                        |
+| `list_ad_accounts`         | Ad-network accounts connected to the project.                                                                                                                                                                                                                                 |
+| `list_postback_event_maps` | Event mappings sent to each ad network, and which are network defaults.                                                                                                                                                                                                       |
+| `get_webhook`              | Whether a webhook is configured, its host, and its organic setting.                                                                                                                                                                                                           |
 
 <Note>
 
-`list_campaigns`, `get_channel_performance`, and `get_organic_performance`
-return only the metric groups your assistant asks for (installs, spend,
+`get_metrics` returns only the metric groups your assistant asks for (installs, spend,
 retention, custom events, and so on). A group that wasn't requested is absent
 from the response rather than reported as zero, so the assistant never
 mistakes "not fetched" for "measured zero". Ask for a metric by name and it
@@ -274,13 +267,10 @@ will fetch it.
 
 These answer about your **website**, from the Web SDK. A project that runs an app and a website has both sets, and they are never mixed: a visitor is not an install, and no cross-device identity joins them.
 
-| Tool                   | Use it for                                                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `get_web_overview`     | Website totals for a range plus a point per day: visitors, sessions, page views, identified users, sign-ups, purchases, revenue and conversion rate, with lifetime totals. |
-| `get_web_totals`       | The same totals with ad spend joined, so ROAS and cost per visitor. The only website tool that carries spend.                                                            |
-| `get_web_performance`  | One row per channel, campaign, source, referrer or Meta ad, sorted and paged. The Web Events table itself.                                                              |
-| `get_web_details`      | The users and events behind one row, read from raw events: exact visitor and session counts, top pages, and a sign-up to purchase funnel.                               |
-| `list_web_event_names` | Custom event names the Web SDK has recorded, most frequent first, so your assistant can name a real event instead of guessing one.                                       |
+| Tool               | Use it for                                                                                                                                                                                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_web_metrics`  | Website totals for a range (`include`: `daily` for a point per day, `spend` for ad spend, ROAS and cost per visitor, `users` for the exact users and events behind one row), or one row per channel, campaign, source, referrer or Meta ad (`group_by`). |
+| `list_event_names` | With `source: web`: custom event names the Web SDK has recorded, most frequent first.                                                                                                                                                                    |
 
 <Note>
 
@@ -301,9 +291,14 @@ Ad-account tools are not available on a sign-in connection yet. To use them,
 [connect with a token](#connect-with-a-token-existing-setups-and-chatgpt) and
 turn on **Read connected ad accounts** when you generate it.
 
-These tools read from the Meta Marketing API and the Google Ads API using the
-ad accounts already connected to the project under Settings, and nothing else.
-They cannot change anything on Meta or Google.
+These tools read from the Meta Marketing API, the Google Ads API and the Apple
+Ads API using the ad accounts already connected to the project under Settings,
+and nothing else. They cannot change anything in those accounts. To let your
+assistant ask for changes, see
+[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts),
+[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts)
+and
+[Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
 
 | Tool                               | Use it for                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -313,7 +308,7 @@ They cannot change anything on Meta or Google.
 | `get_ad_entity`                    | Every readable field of one object, such as an ad set's targeting or a campaign's bidding strategy.                                                                                                                                                                                                                                                               |
 | `get_ad_recommendations`           | The recommendations Meta shows for one connected Meta ad account, such as creative fatigue or limited budget, plus the account's opportunity score.                                                                                                                                                                                                               |
 | `query_ad_network`                 | Anything the tools above cannot express, using the network's own field names: video metrics, impression share, quality rankings, placements, hourly and search-term reports, country, age and gender on Google, attribution-window comparisons on Meta, filters on any field, sorting, and object types such as pixels, labels, saved audiences and asset groups. |
-| `ad_network_reference`             | Searches the field catalogs of both networks. Your assistant uses it to find exact names before a `query_ad_network` call, and to explain what a metric means.                                                                                                                                                                                                    |
+| `ad_network_reference`             | Searches the field catalogs of each network. Your assistant uses it to find exact names before a `query_ad_network` call, and to explain what a metric means.                                                                                                                                                                                                    |
 
 The catalogs behind these tools come from the networks themselves: Google's
 own field schema and Meta's official Marketing API field lists. Every name the
@@ -330,11 +325,11 @@ Every tool that counts app installs and app SDK events says so in a `data_scope`
 "data_scope": {
   "source": "app",
   "covers": "app installs and app SDK events only",
-  "website_data": "website visitors and conversions are counted by the web tools, never by this one: get_web_overview, get_web_totals, get_web_performance, list_web_event_names, get_web_details"
+  "website_data": "website visitors and conversions are counted by the web tools, never by this one"
 }
 ```
 
-It exists because the failure it prevents is silent. For a customer who runs both, `get_project_stats` alone is the **app's** answer, and presenting it as the project's looks complete while leaving the website out. The marker lets your assistant notice that and fetch both sides, labelled.
+It exists because the failure it prevents is silent. For a customer who runs both, `get_metrics` alone is the **app's** answer, and presenting it as the project's looks complete while leaving the website out. The marker lets your assistant notice that and fetch both sides, labelled.
 
 `search_event_log` deliberately carries no marker: it answers from either source depending on what you ask for.
 
@@ -386,8 +381,14 @@ A few things to know when you read network numbers:
 - **Meta connections expire** roughly every 60 days. If your assistant reports that
   the connection has expired, reconnect Meta under Settings.
 
-Only Meta and Google are covered. Accounts on other networks still appear in
-`list_ad_accounts` for campaign setup but cannot be queried.
+Meta, Google and Apple Search Ads are covered. Accounts on other networks
+still appear in `list_ad_accounts` for campaign setup but cannot be queried.
+
+For Apple Search Ads, the assistant can read campaigns, ad groups, keywords
+and negative keywords, and the campaign, ad group, keyword and search term
+reports. Apple reports spend, impressions and taps (its word for clicks), with
+a breakdown by date, country or device. `list_ad_accounts` shows whether each
+Apple account allows changes (`read_write`) or only reads (`read_only`).
 
 A few Google reports need a specific resource rather than a breakdown. Country
 uses `geographic_view`, age and gender use `age_range_view` and `gender_view`,
@@ -409,7 +410,8 @@ its own.
 - The [AI change tool reference](/features/mcp-tools) lists every change the
   assistant can ask for: campaigns, links, funnels, cohorts, postbacks,
   attribution settings, integrations, project settings, fraud rules, Signals,
-  team, partners, agencies, landing pages, setup and exports.
+  team, partners, agencies, landing pages, setup, exports and Meta ad
+  accounts.
 
 The sections below cover the changes with side effects you should know about
 before you approve.
@@ -514,8 +516,13 @@ fixed to one project.
    - **Team and settings** lets it also ask for team, sharing, webhook and
      project settings changes.
    - **Read connected ad accounts** lets the assistant read your connected
-     Meta and Google accounts. See
+     Meta, Google and Apple Search Ads accounts. See
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
+   - **Change connected ad accounts** lets the assistant ask for changes in
+     Meta, Apple Search Ads and Google Ads accounts that allow them. It turns on **Read connected ad
+     accounts** too. Each change waits for approval, and deletes are approved
+     only on the review page. See
+     [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 4. Click **Generate Token**.
 5. The dashboard shows a one-time **Server URL** with the token already
    embedded as a query parameter. Copy it now. The full URL will not be shown
@@ -682,7 +689,7 @@ revoke an unused token before creating a new one.
   in which app, and who approved it. Every ad-account read is recorded with
   the account, the query type and the date range, but never the returned
   data.
-- Ad-account access is read-only and opt-in per token. The Meta and Google
+- Ad-account access is read-only and opt-in per token. The ad network
   credentials stay on Linkrunner's servers; the connector never receives them,
   and they are removed from every response and log.
 - An ad-account token can only reach accounts connected to its own project.

@@ -77,13 +77,20 @@ Linkrunner connects through your Meta business portfolio. Do this step with a Me
 
 1. Go to [Ad Account Integration](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=ad_account)
 2. Click **Add Meta Account**
-3. Log in with Meta and connect your ad account
+3. Choose what AI apps may do with the account:
+   - **Read only** (default): dashboards, reports, Ask AI, Claude and ChatGPT can read your ads. Nothing in Meta can be changed.
+   - **Read and allow changes**: AI apps can also ask to edit, create or delete ads. Each change runs only after an admin or member approves it. Only project admins see this option.
+4. Log in with Meta and connect your ad account. If you chose **Read and allow changes**, tick every ad account you want changed in Meta's window. The rest stay read only.
 
 <img src="/images/meta/ad-account-integration.png" alt="Meta Ad Account Integration tab in Linkrunner" />
+
+The **AI access** column shows **Can change** or **Read only** for each account. To allow changes later, a project admin clicks **Allow changes** next to the account. You need admin access to the ad account in Meta Business Manager. To choose which kinds of change AI apps can ask for, open **Ad account changes** in **Settings → MCP**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 
 If Meta stops the login with **The following business assets were not granted the requested permissions**, see [Meta login fails](/ad-networks/meta-ads-discrepancies#q-meta-login-fails-business-assets-were-not-granted-the-requested-permissions) in the FAQ.
 
 ### Step 5: Configure CAPI
+
+If your app's page in Meta Events Manager shows **Link to dataset**, [link a dataset to your app](#link-a-dataset-to-your-app) first.
 
 1. Click **Configure Now** for the connected ad account
 2. In Meta Events Manager, open the dataset that should receive your events, go to **Settings → Conversions API**, generate an access token, and paste it into **CAPI access token** in Linkrunner
@@ -102,8 +109,9 @@ Map your app events to Meta events so Linkrunner can send postback conversions.
 
 <Note>
 
-**MobileAppInstall** and **CompleteRegistration** are sent to Meta by default. You do not need mappings for these
-events.
+Linkrunner maps **MobileAppInstall** and **CompleteRegistration** by default. The app SDK's `signup` call triggers the registration postback for an eligible new user.
+
+If registration ends when a user completes their profile, wait until then to call `signup`. If you already know their user ID after phone verification, use `setCustomerUserId` at that point to identify them without reporting a registration. See the [React Native example](/sdk/react-native#user-identification-required).
 
 </Note>
 
@@ -159,7 +167,7 @@ Use Meta Events Manager to verify that Meta receives events from Linkrunner.
 
 1. Go to [Meta Ads Dashboard](https://business.facebook.com/)
 2. Open **Events Manager** → **Datasets**
-3. Select your app dataset, or click **Create Dataset**
+3. Select your app's dataset. If your app has none yet, see [Link a dataset to your app](#link-a-dataset-to-your-app)
 4. Go to **Settings** → **Conversions API** and confirm the dataset can receive Conversions API events
 5. Open the **Events** tab to view events from Linkrunner
 6. Create custom conversion events for the events you want to optimize campaigns on
@@ -431,6 +439,20 @@ Your SDK page also covers how to turn the collection off, and what the ID is for
 For answers to common questions and an explanation of why numbers in Meta Ads Manager may not exactly match Linkrunner, see [Meta Ads FAQ and Discrepancies](/ad-networks/meta-ads-discrepancies).
 
 ## Troubleshooting
+
+### Link a dataset to your app
+
+Linkrunner sends your events to a dataset linked to your Meta app. If the app's page in Events Manager shows **Link to dataset**, create one:
+
+1. In [Events Manager](https://business.facebook.com/events_manager2), open the account menu at the top left and choose the **business portfolio** that owns your app, not an ad account. The page URL should show `business_id=`, not `act=`
+2. Under **Datasets**, open your app and click **Link to dataset**
+3. Choose **Create new** to make a dataset for the app, or **Create from a pixel ID** to reuse a website pixel, then follow Meta's steps
+4. Copy the new **Dataset ID** and continue with [Configure CAPI](#step-5-configure-capi)
+
+If **Create new** is greyed out, or **Create from a pixel ID** shows **No results found**, you are usually still in the ad account view, which only lists that ad account's datasets. Switch to the business portfolio as in step 1. If it is still greyed out, check in [Business Settings](https://business.facebook.com/settings):
+
+- **Accounts → Apps** lists your app. If not, add it with its App ID. If another business (for example your developer or agency) owns the app, create the dataset from that business
+- You have **full control** of the business portfolio. With partial access you may not be able to create a dataset
 
 ### CAPI dataset access errors
 

@@ -206,6 +206,8 @@ For more details, see the [official Apple documentation](https://developer.apple
 
 ### Step 4: Configure Navigation
 
+This step maps link paths to screens and does not call the Linkrunner SDK. For Linkrunner links that open an installed app, also pass the URL to `handleDeeplink` and route to the `deeplink` it returns: see Handle Deeplink in the [React Native](/sdk/react-native#handle-deeplink) and [Flutter](/sdk/flutter#handle-deeplink) guides. Deferred deep links come from `getAttributionData()` instead, see [Deferred deep linking](/features/deferred-deep-linking).
+
 <Tabs>
 
 <Tab title="React Native">
@@ -216,7 +218,6 @@ React Native uses [React Navigation](https://reactnavigation.org/) for handling 
 // App.js or your navigation configuration file
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import linkrunner from "rn-linkrunner";
 
 const Stack = createStackNavigator();
 
@@ -270,7 +271,6 @@ Flutter uses [go_router](https://pub.dev/packages/go_router) or its own navigati
 ```dart
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:linkrunner/linkrunner.dart';
 
 void main() {
   runApp(MyApp());

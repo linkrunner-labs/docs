@@ -104,6 +104,46 @@ Your publisher should also put the normal campaign link on the banner. Taps use 
 - **Inside the window.** The install happens within 24 hours of the view, or within the shorter `vt_lookback` the publisher sent.
 - **Clicks win.** If the user also clicked a link that can be credited, the click gets the install, not the view.
 
+## Publishers that can only send a fixed URL
+
+Some publishers can't fill in a unique ID or a device ID for each view. They can only call one fixed URL. Turn on **Count impressions without a device ID** for these. Every call counts as one impression on the Campaigns page.
+
+<Steps>
+
+<Step title="Turn on the switch">
+
+Under **Track impressions**, turn on **Count impressions without a device ID**. It is off by default. You can find it in **Advanced Options** when you create a link, and in **Edit campaign**.
+
+</Step>
+
+<Step title="Send the fixed URL">
+
+Give the publisher this URL. It has no placeholders to fill in.
+
+```text wrap
+https://s2s.linkrunner.io/v1/impression?d=<your link domain>&c=<link code>
+```
+
+</Step>
+
+<Step title="Keep the normal campaign link on the banner">
+
+Taps on the banner still use your campaign link, so they are tracked as clicks and can credit installs.
+
+</Step>
+
+</Steps>
+
+Links with this switch on show a **Count only** badge on the Campaigns page.
+
+Limits:
+
+- These impressions can't credit installs. View-through attribution needs a device ID. Taps still credit installs through the campaign link.
+- If the publisher can send a unique value for each view, ask for it as `tid`. Retries with the same `tid` then count once. Without it, every call counts, including retries.
+- Don't put a fixed `tid` value in the URL. Calls with the same `tid` are counted once per day.
+- These impressions have no platform, so they don't show when you filter the Campaigns page by Android or iOS.
+- If the publisher can send `gaid` or `idfa`, use the normal [Impression URL](#the-impression-url) instead, so installs are credited.
+
 ## See the results
 
 Impressions and view-through installs for the link show on the Campaigns page. See [What the Campaigns columns mean](/features/campaign-metrics).

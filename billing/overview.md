@@ -69,7 +69,26 @@ On the Growth plan, your per-install cost decreases as your volume increases. Al
 
 Higher volume means a lower rate on **every** install, not just the ones above a threshold. Combined with postpaid billing, this means you never overpay: your rate automatically adjusts to your actual usage each month.
 
-For your exact rate card, visit the [billing page](https://dashboard.linkrunner.io/dashboard/billing) in your dashboard.
+For your exact rate card, for installs, in-app events and web, visit the [billing page](https://dashboard.linkrunner.io/dashboard/billing) in your dashboard. Project admins and finance members see the prices.
+
+## In-app events
+
+Custom events and completed payments your app sends are counted each calendar month.
+
+| Events in a month | Price |
+| --- | --- |
+| First 2,000,000 | Free |
+| Above 2,000,000 | $50 per million (₹5,000 per million on INR billing), charged pro rata |
+
+The free 2,000,000 resets every month. Unlike free installs, it is not a one-time pool. Accounts with a project created before 3rd November 2026 are not charged for in-app events unless their rate card says otherwise; their [billing page](https://dashboard.linkrunner.io/dashboard/billing) shows the count marked **Not charged**.
+
+## Web
+
+Web attribution is priced per monthly active web visitor: $10 per 10,000 visitors (₹1,000 per 10,000 on INR billing), charged pro rata. It is charged only when web attribution is on your rate card.
+
+## Taxes
+
+Prices are exclusive of taxes. Indian accounts get a GST tax invoice that carries Linkrunner's GSTIN.
 
 ## Pay After You Use, Not Before
 

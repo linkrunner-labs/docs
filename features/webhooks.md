@@ -72,6 +72,12 @@ Your endpoint must be publicly accessible. Linkrunner retries failed requests up
 
 If your endpoint sits behind a firewall or IP allowlist, allow inbound requests from these addresses. All Linkrunner webhooks are sent from one of them:
 
+<Warning>
+
+Add `4.213.10.200/30` by **14 December 2026**. From that date, Linkrunner sends webhooks only from this range, and a firewall that does not accept it will reject them. Until then, keep `8.234.94.188` and `8.234.80.204` too. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
+
+</Warning>
+
 | IP address or range | Addresses                          |
 | ------------------- | ---------------------------------- |
 | `8.234.94.188`      | 1                                  |
@@ -80,7 +86,7 @@ If your endpoint sits behind a firewall or IP allowlist, allow inbound requests 
 
 <Note>
 
-These are static and will not change without advance notice. Allowlist all of them, because webhooks may be sent from any one.
+Allowlist all of them, because webhooks may be sent from any one.
 
 </Note>
 

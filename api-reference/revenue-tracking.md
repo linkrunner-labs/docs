@@ -106,7 +106,7 @@ These calls come from your server, so Linkrunner never sends your server's IP to
 
 ## Website payments
 
-If the payment comes from a user of your website rather than your app, send it to `POST /capture-payment` with `"source": "web"`. The [capture-event](/api-reference/event-capture) payment fields apply to app users only. Your website must be tracked with the [Web SDK](/sdk/web), and the payment then shows up on the [Web Events](https://dashboard.linkrunner.io/dashboard/web-events) page instead of the app dashboards.
+If the payment comes from a user of your website rather than your app, send it to `POST /capture-payment` with `"source": "web"`. To keep your own event name, as on app payments sent with capture-event, use [capture-event with the payment fields and `"source": "web"`](/api-reference/event-capture#website-payments-with-capture-event) instead. Your website must be tracked with the [Web SDK](/sdk/web), and the payment then shows up on the [Web Events](https://dashboard.linkrunner.io/dashboard/web-events) page instead of the app dashboards.
 
 ```
 POST: /capture-payment

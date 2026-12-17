@@ -89,7 +89,7 @@ const sub = (text: string, items: Item[]): Item => {
 };
 
 const guides: Group[] = [
-  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
+  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Sign-in and security", "/features/sign-in-security", "shield"), page("Single sign-on (SSO)", "/features/single-sign-on", "user-check"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
   group(
     "Deep links",
     [
@@ -128,7 +128,7 @@ const guides: Group[] = [
     false,
     "globe"
   ),
-  group("Users and events", links("/features/users-tab", "/features/events-tab", "/features/event-parameters", "/features/retention", "/features/data-export"), false, "users-three"),
+  group("Users and events", links("/features/users-tab", "/features/events-tab", "/features/event-parameters", "/features/retention", "/features/data-export", "/features/reports", "/features/raw-data", "/features/s3-export", "/features/bigquery-export", "/features/postgresql-export"), false, "users-three"),
   group(
     "Measurement",
     [

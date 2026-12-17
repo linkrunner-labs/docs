@@ -19,16 +19,22 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event). The `trigger` method from 0.x releases has already been removed.
+
+</Warning>
+
 ## Installation
 
 ### Step 1: Install the Package
 
 ```bash
 # Using npm
-npm install rn-linkrunner
+npm install rn-linkrunner@4.3.2
 
 # Using yarn
-yarn add rn-linkrunner
+yarn add rn-linkrunner@4.3.2
 ```
 
 ### Step 2: iOS Configuration
@@ -40,6 +46,8 @@ If you're developing for iOS, follow these additional steps:
 ```bash
 cd ios && pod install
 ```
+
+From 4.3.2, the iOS SDK is bundled inside `rn-linkrunner`, so `pod install` doesn't download LinkrunnerKit from CocoaPods. Don't add `pod 'LinkrunnerKit'` to your `Podfile`. If you added it before, remove it.
 
 2. Add the following code to your `info.plist` file:
 
@@ -215,11 +223,13 @@ const init = async () => {
         "YOUR_SECRET_KEY", // Optional: Required for SDK signing
         "YOUR_KEY_ID", // Optional: Required for SDK signing
         false, // Optional: Set to true to disable IDFA collection for iOS devices (defaults to false)
-        true // Optional: Enable debug mode for development (defaults to false)
+        false // Optional: debug mode. Keep false; see /quickstart#verify-your-setup for when to turn it on
     );
     console.log("Linkrunner initialized");
 };
 ```
+
+For testing, registering your device in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) is enough. Set `debug` to `true` only if GAID collection is turned off on Android or the ATT prompt is turned off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
 
 ## SDK Signing Parameters (Optional)
 
@@ -232,7 +242,7 @@ You can find your project token, secret key, and key ID [here](https://dashboard
 
 ## Setting the Customer User ID
 
-Use `setCustomerUserId` to attach your own user identifier to the device **right after `init`**. Once set, the identifier is stored securely on-device and automatically included in every event you track, so you never have to pass it on each `trackEvent` call.
+Optional. Use `setCustomerUserId` to attach your own user identifier when you know it before or without `signup`, for example when a different user logs in on the same install. Once set, the identifier is stored securely on-device and automatically included in every event you track, so you never have to pass it on each `trackEvent` call.
 
 Call it as early as the user's ID is available. This guarantees every event carries a `user_id` from the very first event, and is especially useful for existing users who were already onboarded before this feature shipped.
 
@@ -267,7 +277,9 @@ The identifier is stored securely on-device and persists across app restarts. Ca
 
 ## User Identification (Required)
 
-Call the `signup` method as soon as the user is identified, whether through signup or login. This is the moment Linkrunner ties the install (and any future events) to a user identifier.
+Call `signup` once per user on each install when registration finishes or an existing user logs in. It sets the customer user ID and ties the install to that user. For a new user, it also triggers the default [Meta CompleteRegistration postback](/ad-networks/meta-ads#2-set-up-event-mapping) when eligible.
+
+If phone verification comes before registration, call [`setCustomerUserId`](#setting-the-customer-user-id) after verification with the ID from your backend. Call `signup` with that same ID when the user completes registration. This keeps the two milestones separate.
 
 It is strongly recommended to use the integrated platform's identify function to set a persistent user_id once it becomes available (typically after signup or login).
 
@@ -308,43 +320,70 @@ const onSignup = async () => {
 
 ## Handle Deeplink
 
-To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
+Use `handleDeeplink` for links that open an app that is already installed: direct opens and [remarketing and reattribution](/features/remarketing). Pass it the URL that opened the app, both the initial URL on a cold start and links received while the app is running. It is not for deferred deep links on the first open after install; see [Deferred Deep Linking](#deferred-deep-linking).
+
+Call it after `init` resolves. Before `init`, or with an empty URL, it returns nothing. It resolves to:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `deeplink` | `string` (optional) | The URL to route to. For a Linkrunner link this is the resolved destination. If the call fails, it is the original URL with `isLinkrunner: false`. |
+| `isLinkrunner` | `boolean` | Whether the URL is a Linkrunner link. |
+| `processing` | `boolean` (optional) | `true` while Linkrunner records the re-engagement in the background. The `deeplink` is already final, so there is nothing to wait for. |
 
 ```javascript
-import { useEffect } from 'react';
-import { Linking } from 'react-native';
-import linkrunner from 'rn-linkrunner';
+import { useEffect } from "react";
+import { Linking } from "react-native";
+import linkrunner from "rn-linkrunner";
+
+// navigate() stands for your app's router
+const routeLink = async (url) => {
+    const result = await linkrunner.handleDeeplink(url);
+    if (result?.deeplink) {
+        navigate(result.deeplink);
+    }
+};
 
 function App() {
-  useEffect(() => {
-    // Cold start — app was launched by a deeplink
-    Linking.getInitialURL().then((url) => {
-      if (url) {
-        linkrunner.handleDeeplink(url);
-      }
-    });
+    useEffect(() => {
+        let subscription;
 
-    // Warm start — app was in background, deeplink brought it to foreground
-    const subscription = Linking.addEventListener('url', ({ url }) => {
-      linkrunner.handleDeeplink(url);
-    });
+        const start = async () => {
+            await linkrunner.init("YOUR_PROJECT_TOKEN"); // The init call from Initialization
 
-    return () => subscription.remove();
-  }, []);
+            // Cold start: the link that launched the app
+            const initialUrl = await Linking.getInitialURL();
+            if (initialUrl) {
+                await routeLink(initialUrl);
+            }
 
-  return (
-    // your app content
-  );
+            // Links received while the app is running
+            subscription = Linking.addEventListener("url", ({ url }) => routeLink(url));
+        };
+        start();
+
+        return () => subscription?.remove();
+    }, []);
+
+    return (
+        // your app content
+    );
 }
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+## Deferred Deep Linking
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
+A deferred deep link is the link a user clicked before installing, delivered on the first open after install. Read it with `getAttributionData` after `init` resolves, and route on its `deeplink` field when it is present. The same result also carries `campaignData`.
+
+```javascript
+await linkrunner.init("YOUR_PROJECT_TOKEN"); // The init call from Initialization
+
+const attribution = await linkrunner.getAttributionData();
+if (attribution?.deeplink) {
+    navigate(attribution.deeplink); // navigate() stands for your app's router
 }
 ```
+
+Call it after `init` resolves, so the install has been sent first. If `deeplink` is empty on the first open, the install may be organic, or its attribution may not be processed yet. Calling `getAttributionData` again later in the session can return the attributed result.
 
 ## Getting Attribution Data
 
@@ -439,7 +478,7 @@ When you pass a tool's ID and that integration is configured in Linkrunner, Link
 
 <Note>
 
-**`setUserData` is not a replacement for `signup`.** Call `signup` as soon as the user is identified (signup or login). `signup` still requires `id`.
+**`setUserData` is not a replacement for `signup`.** Call [`signup`](#user-identification-required) with `id` when registration finishes or an existing user logs in.
 
 </Note>
 
@@ -714,7 +753,7 @@ const trackPurchase = async () => {
 
 <Note>
 
-From **React Native SDK v2.11.0**, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. Events tracked before signup are sent without a `user_id`.
+From **React Native SDK v2.11.0**, custom events automatically include the `user_id` you set during `signup()` / `setUserData()`. The SDK stores this identifier securely on-device and attaches it to every `trackEvent` call, so you no longer need to pass it manually. If you know the ID before registration, you can set it with [`setCustomerUserId`](#setting-the-customer-user-id).
 
 </Note>
 
@@ -831,7 +870,7 @@ For everything privacy mode removes, what is still sent, and how it changes your
 
 ## Privacy manifest (iOS)
 
-`rn-linkrunner` 4.3.1 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
+`rn-linkrunner` 4.3.2 and later include it. Run `pod install` after upgrading. See [Privacy manifest](/sdk/data-collection#privacy-manifest).
 
 ## Uninstall Tracking
 
@@ -1018,10 +1057,10 @@ const initializeAPNsToken = async () => {
 | Function | Requirement | Where to Place | When to Call |
 | --- | --- | --- | --- |
 | [`linkrunner.init`](/sdk/react-native#initialization-required) | Required | `App.tsx` within `useEffect` | Once when app starts |
-| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`linkrunner.setCustomerUserId`](/sdk/react-native#setting-the-customer-user-id) | Required | After `init`, when your user ID is available | As early as the user's ID is available |
-| [`linkrunner.handleDeeplink`](/sdk/react-native#handle-deeplink) | Required | Deep link entry points | When app is opened via a deep link |
-| [`linkrunner.getAttributionData`](/sdk/react-native#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
+| [`linkrunner.signup`](/sdk/react-native#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, on completed registration or login |
+| [`linkrunner.setCustomerUserId`](/sdk/react-native#setting-the-customer-user-id) | Optional | After `init`, when your user ID is known before or without `signup` | When the user ID is known, for example a different user logging in on the same install |
+| [`linkrunner.handleDeeplink`](/sdk/react-native#handle-deeplink) | Required | Deep link entry points | When an installed app is opened via a deep link (cold start and while running) |
+| [`linkrunner.getAttributionData`](/sdk/react-native#getting-attribution-data) | Optional | After `init` resolves | On first open for [deferred deep links](/sdk/react-native#deferred-deep-linking), and whenever attribution data is needed |
 | [`linkrunner.setAdditionalData`](/sdk/react-native#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |
 | [`linkrunner.setUserData`](/sdk/react-native#setting-user-data) | Optional | App start, authentication or profile update logic | Right after `init` with your analytics IDs, and when user details become available |
 | [`linkrunner.trackEvent`](/sdk/react-native#tracking-custom-events) | Optional | Throughout app, including ecommerce flows | When specific user actions occur, including AddToCart or ViewContent events |
