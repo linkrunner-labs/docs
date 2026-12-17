@@ -7,7 +7,7 @@ description: "Approve once with your bank and pay each invoice automatically, up
 
 <p class="vp-lead">Approve once with your bank and pay each invoice automatically, up to a monthly limit you set</p>
 
-With auto-pay on, each invoice is charged to your bank account 3 days after we email it. You still get the invoice email first, so you have time to check it or pay it another way. An invoice that would take the month over your limit is never charged automatically.
+With auto-pay on, each invoice is charged 3 days after we email it, to the bank account, UPI or card you approved. You still get the invoice email first, so you have time to check it or pay it another way. An invoice that would take the month over your limit is never charged automatically.
 
 <Note>
 
@@ -19,13 +19,13 @@ Auto-pay is for **INR invoices**. It is being rolled out account by account. If 
 
 ## 1. Set up auto-pay
 
-Open your [billing page](https://dashboard.linkrunner.io/dashboard/usage) and click **Set up auto-pay**. Nothing is charged during setup.
+Open your [billing page](https://dashboard.linkrunner.io/dashboard/usage) and click **Set up auto-pay**. Nothing is charged during setup. UPI and cards may show a ₹1 check that is refunded.
 
 <Steps>
 
 <Step title="Choose a monthly limit">
 
-This is the most auto-pay will charge in a calendar month. We suggest a limit based on your highest invoice so far, or you can enter your own.
+This is the most auto-pay will charge for invoices dated in one calendar month. We suggest a limit based on your highest invoice so far, or you can enter your own, from ₹1,000 up to ₹1 crore.
 
 </Step>
 
@@ -33,7 +33,7 @@ This is the most auto-pay will charge in a calendar month. We suggest a limit ba
 
 | Method | Limit |
 | --- | --- |
-| **Bank account (eNACH)**, recommended | Any |
+| **Bank account (eNACH)**, recommended | Up to ₹1 crore |
 | **UPI AutoPay** | Up to ₹15,000 |
 | **Credit or debit card** | Up to ₹15,000 |
 
@@ -61,7 +61,7 @@ Review the summary, tick the authorisation, and click **Approve with my bank**. 
 
 <img src="/images/billing/auto-pay-setup-limit.webp" alt="Step 1 of the Set up auto-pay dialog, with the monthly limit, how to pay, the mobile number, and the TDS switch" />
 
-The summary also shows the **mandate ceiling**. This is the amount your bank approves, and it is set higher than your limit so you can raise the limit later without approving again.
+The summary also shows the **mandate ceiling**. This is the amount your bank approves. For a bank account it is at least ₹5,00,000, so you can raise the limit later without approving again. For UPI and cards it is ₹15,000.
 
 <img src="/images/billing/auto-pay-setup-review.webp" alt="Step 2 of the Set up auto-pay dialog, showing the limit, payment method, timing, TDS, mandate ceiling, and the authorisation checkbox" />
 
@@ -83,7 +83,7 @@ For each new invoice:
 
 1. We email the invoice as usual.
 2. Your billing page shows when it will be charged.
-3. Three days after the invoice email, the amount is debited from your account, and you get the usual payment confirmation and receipt.
+3. Three days after the invoice email, the amount is debited, and you get the usual payment confirmation and receipt.
 
 <img src="/images/billing/auto-pay-invoice-banner.webp" alt="A banner on the billing page saying the November 2026 invoice will be auto-paid on 19th December 2026" />
 
@@ -103,7 +103,7 @@ Want to pay an invoice yourself? Click **Pay Now** and pay by card, UPI, or netb
 
 ### When an invoice is over your limit
 
-If an invoice would take the month over your limit, it is not charged. The card tells you which invoice it is. Pay it from the invoices table, or click **Raise limit**.
+If an invoice would take its month over your limit, it is never charged automatically, not even after the month ends. The card tells you which invoice it is. Pay it from the invoices table, or click **Raise limit** so the next invoices fit.
 
 <img src="/images/billing/auto-pay-over-limit.webp" alt="The Auto-pay card with a warning that an invoice is above what is left of the monthly limit, and a Raise limit button" />
 
@@ -113,7 +113,7 @@ Click **Manage** on the Auto-pay card.
 
 - **Change the limit.** Pick a new limit up to your mandate ceiling and click **Save**. It applies from the next charge. A limit above the ceiling needs a new mandate: turn auto-pay off and set it up again.
 - **Change TDS.** Turn **We deduct TDS** on or off and click **Save**.
-- **Turn off.** Click **Turn off auto-pay**. New charges stop straight away and the bank mandate is cancelled. A charge your bank is already processing may still go through.
+- **Turn off.** Click **Turn off auto-pay**, then **Turn off** to confirm. New charges stop straight away and the bank mandate is cancelled. A charge your bank is already processing may still go through.
 
 <img src="/images/billing/auto-pay-manage.webp" alt="The Manage auto-pay dialog, with the monthly limit options, the TDS switch, the mandate ceiling, and the Turn off auto-pay button" />
 
@@ -127,6 +127,12 @@ Linkrunner does not retry a failed charge. The invoice stays pending, so pay it 
 
 </Accordion>
 
+<Accordion title="The card shows Paused">
+
+Your bank or Cashfree has put the mandate on hold, so nothing is charged. Pay invoices from the invoices table until it is active again, or contact <support@linkrunner.io>.
+
+</Accordion>
+
 <Accordion title="I closed the bank page without approving">
 
 Nothing was set up and nothing is charged. Click **Set up again** on the Auto-pay card.
@@ -135,7 +141,16 @@ Nothing was set up and nothing is charged. Click **Set up again** on the Auto-pa
 
 <Accordion title="An invoice was not charged automatically">
 
-It was issued before auto-pay was on, it was over your monthly limit, or you already paid it another way. The card and the banner on your billing page show which applies.
+Auto-pay skips an invoice when:
+
+- it was issued before auto-pay was on
+- it would take its month over your limit (the card shows this)
+- your wallet balance already covered it
+- an earlier charge for it failed
+- the invoice is more than 7 days old
+- auto-pay is paused, or you already paid it another way
+
+Pay a skipped invoice from the invoices table as usual.
 
 </Accordion>
 

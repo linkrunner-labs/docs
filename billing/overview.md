@@ -165,7 +165,7 @@ If your account has the wallet enabled, a pending invoice is settled from your b
 
 ### Pay automatically
 
-Approve one bank mandate and each invoice is charged 3 days after we email it, up to a monthly limit you set. See [Auto-pay](/billing/auto-pay).
+Approve once with your bank, UPI or card, and each invoice is charged 3 days after we email it, up to a monthly limit you set. See [Auto-pay](/billing/auto-pay).
 
 ### Download an invoice or receipt
 
