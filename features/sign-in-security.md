@@ -29,7 +29,7 @@ If the page says **This browser can't create passkeys**, use another browser. If
 
 ### Sign in with a passkey
 
-On the Linkrunner sign-in page, click **Sign in with a passkey** and confirm with your fingerprint, face or PIN. The button shows only in browsers that support passkeys.
+On the sign-in page for the Linkrunner dashboard or Glaze, click **Sign in with a passkey** and confirm with your fingerprint, face or PIN. The button shows only in browsers that support passkeys.
 
 ### Remove a passkey
 
@@ -52,7 +52,7 @@ If the code does not work, check that the time on your phone is set automaticall
 
 When two-step verification turns on, Linkrunner shows you a set of backup codes. Save them somewhere safe, such as your password manager. Click **Copy codes** to copy them.
 
-A backup code signs you in when you do not have your phone. Each code works once.
+A backup code signs you in when you do not have your phone. Each code works once. Also [add a passkey](#add-a-passkey), so you can still sign in if you lose your phone and your codes.
 
 To get new codes, click **Make new codes**. Your old codes stop working as soon as the new ones are made.
 
