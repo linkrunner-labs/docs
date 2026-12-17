@@ -273,6 +273,8 @@ interface CampaignsResponse {
 
 Retrieve a paginated list of users attributed to a specific campaign with optional time range filtering.
 
+By default this endpoint returns app users only. To list people who signed up on your website from a web campaign, send `source=web`. Web requests take different parameters and return different fields. See [Web users](#web-users).
+
 #### Request
 
 ```
@@ -563,6 +565,132 @@ interface AttributedUsersResponse {
         total_users: number;
         users: AttributedUser[];
         pagination: PaginationInfo;
+    };
+}
+```
+
+#### Web users
+
+Send `source=web` to list the people who signed up on your website from one web campaign. They are the users that **Unique Users** counts for that campaign on the [Web Campaigns](/features/web-campaigns-report) page.
+
+Your project needs **Web Campaigns** turned on. Otherwise the request returns `403`.
+
+```bash
+curl -G 'https://api.linkrunner.io/api/v1/attributed-users' \
+  -H 'linkrunner-key: YOUR_API_KEY' \
+  --data-urlencode 'source=web' \
+  --data-urlencode 'campaign_id=120210000000000999' \
+  --data-urlencode 'from=2026-12-01' \
+  --data-urlencode 'to=2026-12-07'
+```
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| source | string | Yes | `web` |
+| campaign_id | string | Yes | The **Campaign ID** shown on the Web Campaigns page: the `utm_id`, or the Meta or Google campaign ID for ad traffic. A campaign with no ID is listed by its `utm_campaign`. Send it exactly as shown |
+| from | string | Yes | First sign-up day, as `YYYY-MM-DD` |
+| to | string | No | Last sign-up day, as `YYYY-MM-DD`, inclusive. The range can cover at most 92 days. (default: today) |
+| attribution | string | No | `last_touch` or `first_touch`. (default: `last_touch`) |
+| page | number | No | The page number to retrieve. (default: `1`, max: `10000`) |
+| limit | number | No | The number of users to return per page. (default: `50`, max: `1000`) |
+
+Days are counted in India Standard Time (`Asia/Kolkata`), whatever your project timezone.
+
+Keep web requests to 60 per minute and 2 at a time per API key.
+
+The app parameters `display_id`, `start_timestamp`, `end_timestamp`, `sort_by`, `filter_by` and `view` return `422` with `source=web`.
+
+```json
+{
+    "msg": "Web attributed users fetched successfully",
+    "status": 200,
+    "processing_id": "0b6f6d0e-6a2c-4f0e-9d0b-3f1f6f1c2a47",
+    "data": {
+        "total_users": 1,
+        "users": [
+            {
+                "onboarded_at": "2026-12-03T08:14:02.000Z",
+                "ad_channel": "META",
+                "channel": "paid_social",
+                "campaign_id": "120210000000000999",
+                "campaign_name": "Summer Sale",
+                "link": null,
+                "ad_set_id": "120210000000000001",
+                "ad_set_name": "Engagement",
+                "ad_creative_id": "120210000000000555",
+                "ad_creative_name": "Variation 8",
+                "utm_source": "facebook",
+                "utm_medium": "paid",
+                "utm_campaign": "120210000000000999",
+                "utm_id": "120210000000000001_v2_s04",
+                "utm_content": "120210000000000555",
+                "utm_term": "120210000000000001",
+                "user_data": {
+                    "id": "user123",
+                    "name": "John Smith",
+                    "email": "john@example.com",
+                    "phone": "+1234567890"
+                }
+            }
+        ],
+        "pagination": {
+            "total": 1,
+            "pages": 1,
+            "page": 1,
+            "limit": 50
+        },
+        "attribution": "last_touch",
+        "from": "2026-12-01",
+        "to": "2026-12-07"
+    }
+}
+```
+
+- `onboarded_at` is the user's first website sign-up in your project, in UTC, from any date and any campaign. Logins do not count, so it is `null` for a user who has only logged in
+- `from` and `to` choose the same users as **Unique Users**, which counts sign-up and login events in the date range. So a returning user can be listed, and their `onboarded_at` can be before `from`
+- Users are sorted by their first sign-up in the date range, newest first. For a returning user this can differ from `onboarded_at`
+- To read every page without repeated or missed users, set `to` to yesterday or earlier. While the range includes today, new sign-ups are added at the top and move other users to later pages
+- `ad_channel` is `META` or `GOOGLE` for traffic from those ads, and `null` for all other traffic. `channel` is the traffic type, such as `paid_social`
+- `ad_set_id` and `ad_creative_id` are the Meta ad set and ad, or the Google ad group and ad. They are `null` when the link did not carry a real ID, for example when `utm_content` is a text label
+- `total_users` is the number of users on this page. `pagination.total` is the number across all pages
+- Every field except `user_data.id` is `null` when the value is unknown
+- Only users your website identified with a user ID are listed
+
+| Status Code | When |
+| --- | --- |
+| 400 | `attribution` is not `last_touch` or `first_touch`, or a parameter is sent more than once |
+| 401 | Invalid or missing API key |
+| 402 | Billing account suspended. The body includes `payment_link` |
+| 403 | Web Campaigns is not enabled for this project |
+| 422 | `campaign_id` or `from` is missing, a date is not `YYYY-MM-DD`, `from` is after `to`, the range is longer than 92 days, `page` or `limit` is out of range, or an app parameter was sent |
+| 429 | Too many requests. Wait for the number of seconds in the `Retry-After` header |
+| 504 | The request took too long. Use a shorter date range or a smaller `limit` |
+
+A campaign with no sign-ups in the range, or a `campaign_id` that does not exist, returns `200` with an empty `users` list.
+
+```ts
+interface WebAttributedUser {
+    onboarded_at: string | null;
+    ad_channel: "META" | "GOOGLE" | null;
+    channel: string | null;
+    campaign_id: string | null;
+    campaign_name: string | null;
+    link: string | null;
+    ad_set_id: string | null;
+    ad_set_name: string | null;
+    ad_creative_id: string | null;
+    ad_creative_name: string | null;
+    utm_source: string | null;
+    utm_medium: string | null;
+    utm_campaign: string | null;
+    utm_id: string | null;
+    utm_content: string | null;
+    utm_term: string | null;
+    user_data: {
+        id: string;
+        name: string | null;
+        email: string | null;
+        phone: string | null;
     };
 }
 ```
