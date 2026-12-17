@@ -7,16 +7,218 @@ description: "Choose which past users see your remarketing ads by building an au
 
 <p class="vp-lead">Choose which past users see your remarketing ads by building an audience on Meta or Google.</p>
 
-Before running [remarketing campaigns](/features/remarketing), you need to create audience segments on your ad platform. An audience segment is a group of users the ad platform can target, and it defines who sees your remarketing ads. There are two ways to create one:
+Before running [remarketing campaigns](/features/remarketing), you need to create audience segments on your ad platform. An audience segment is a group of users the ad platform can target, and it defines who sees your remarketing ads. There are three ways to create one:
 
 | Method | When to use it |
 | --- | --- |
+| [Sync a cohort from Linkrunner](#sync-a-cohort) | You want a Google or Meta audience to stay in step with a Linkrunner cohort, so people who stop matching drop out. |
 | [Upload a customer list](#upload-a-customer-list) | You want to upload a list of customers directly to the ad platform, for example a segment you built in Linkrunner. |
 | [Create an audience from tracked events](#create-an-audience-from-tracked-events) | You want to build an audience from events already being sent to the ad platform, such as `Purchase` or `AddToCart`. |
 
+## Sync a cohort from Linkrunner {#sync-a-cohort}
+
+Map a cohort to an audience once. Each sync recalculates the cohort. On Meta it replaces the
+audience, so people who stop matching drop out. On Google it adds to the audience, and people
+drop out when their membership ends.
+
+### Before you start {#sync-before-you-start}
+
+<Steps>
+
+<Step title="Connect the ad account">
+
+Connect Google Ads or Meta from **Integrations**.
+
+Google Ads also needs the Data Manager permission, which Linkrunner asks for only when you
+set up a sync. If the account was connected earlier, the destination shows **Permission needed**.
+Select **Reconnect with Data Manager access** and approve the permission in the Google window.
+
+</Step>
+<Step title="Create the audience">
+
+Linkrunner writes into an audience you already own. It does not create one for you.
+
+In Google Ads, create a **Customer list** in **Audience manager** and leave it empty.
+In Meta, create a **Custom Audience** with **Customer list** as the source.
+
+<Warning>
+
+On Google this must be a **Customer list**. Audiences that Google builds from rules
+(for example "All converters") cannot receive uploads, and a sync pointed at one
+always fails.
+
+</Warning>
+
+</Step>
+
+</Steps>
+
+### Set up the sync {#sync-set-up}
+
+<Steps>
+
+<Step title="Open the cohort">
+
+Go to **Users → Cohorts** and click the cohort.
+
+<img src="/images/audience_sync/cohorts-tab.png" alt="Cohorts tab listing each cohort with its member count" />
+
+</Step>
+<Step title="Add a destination">
+
+Scroll to **Ad network sync**, choose the ad network and ad account, then paste the
+audience ID.
+
+In Google Ads, go to **Tools → Shared library → Audience manager**, open the segment,
+and read **List ID** on its detail page. It also appears in the URL as `userListId`.
+In Meta, the **Custom Audience ID** is in the ID column in **Ads Manager → Audiences**.
+
+<img src="/images/audience_sync/google-list-id.png" alt="List ID shown on a segment detail page in Google Ads Audience manager" />
+
+<Note>
+
+The segment above is rule based. It is shown only because **List ID** appears in the
+same place on every segment. The ID you paste must belong to a Customer list.
+
+</Note>
+
+Set **Default Country** if your phone numbers are stored without a country code. See
+[Match rate](#sync-match-rate).
+
+</Step>
+<Step title="Run a sync">
+
+Click **Sync now**. The chip on the destination shows the result, and the line beneath
+it explains anyone who was left out.
+
+<img src="/images/audience_sync/ad-network-sync.png" alt="Ad network sync panel showing a Google Ads destination, its status and the add destination form" />
+
+</Step>
+
+</Steps>
+
+### Status {#sync-status}
+
+| Chip                     | Meaning                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| **Never synced**         | Mapped, but nothing has been sent yet                           |
+| **Syncing...**           | A sync is running                                               |
+| **Up to date**           | The last sync succeeded                                         |
+| **Cohort unchanged**     | Nobody joined or left, so nothing was re-uploaded               |
+| **Last sync failed**     | The reason is shown underneath                                  |
+| **Paused**               | Syncing is off until you resume it                              |
+| **Permission needed**    | Google Ads has not granted the Data Manager permission. Select **Reconnect with Data Manager access**, then sync again |
+| **Reconnect ad account** | The ad account authorisation expired. Reconnect it from the destination (Google Ads) or in Integrations (Meta) |
+
+### How long it takes to reflect {#sync-how-long}
+
+The sync finishes in seconds. The wait is on the ad platform.
+
+<Tabs>
+
+<Tab title="Google Ads">
+
+Google accepts the upload straight away but applies it in the background. Allow up to
+48 hours for membership to appear.
+
+Google also hides audiences that are too small. A list needs roughly 100 matched members
+before it can be used for Display, and around 1,000 for Search and YouTube. Below that it
+shows a size of 0 even though the upload succeeded, which is the most common reason a
+working sync looks like it did nothing.
+
+<Warning>
+
+Set the membership duration deliberately. People leave a Google audience by expiring,
+not by being deleted. Each sync refreshes everyone who still matches, so anyone who
+stops matching drops out when their membership ends. Left at the 540 day maximum,
+nobody is ever removed. Set it close to how often you sync (30 days is a reasonable
+default).
+
+</Warning>
+
+</Tab>
+<Tab title="Meta">
+
+Meta usually reflects a replaced audience within an hour. It needs roughly 1,000 matched
+people before the audience can be targeted.
+
+</Tab>
+
+</Tabs>
+
+### Match rate {#sync-match-rate}
+
+Only people carrying an identifier the ad platform can match are uploaded. The cohort preview
+shows how much of the cohort is matchable, split by email, phone, GAID and IDFA.
+
+- Email and phone are hashed with SHA-256 before they leave Linkrunner. Advertising IDs (GAID
+and IDFA) are sent unhashed, which is what both platforms require.
+- Phone numbers need a country code. A number stored as `9876543210` cannot be matched,
+because there is no way to tell which country it belongs to. **Default Country** fixes those.
+- People who opted out of ad tracking are never uploaded.
+- People with no identifier at all are skipped.
+
+### Pausing and removing {#sync-pausing-and-removing}
+
+**Pause** stops syncing and leaves the mapping in place. **Remove** deletes the mapping only.
+The audience in the ad platform is left untouched.
+
+### Troubleshooting {#sync-troubleshooting}
+
+<AccordionGroup>
+
+<Accordion title="The audience shows 0 members after a successful sync">
+
+Google applies uploads in the background and hides audiences below roughly 100 matched
+members. Wait up to 48 hours, then check the cohort is large enough. See
+[How long it takes to reflect](#sync-how-long).
+
+</Accordion>
+<Accordion title="The sync fails on a Google audience">
+
+Check the audience is a **Customer list**. Audiences Google builds from rules cannot
+receive uploads.
+
+</Accordion>
+<Accordion title="Most of the cohort is not uploaded">
+
+Open the cohort and read the line under the destination. It breaks the drop down by
+reason. Missing country codes on phone numbers are the usual cause, which
+**Default Country** fixes.
+
+</Accordion>
+<Accordion title="The chip says Permission needed">
+
+The Google Ads account was connected without the Data Manager permission, which is how
+Linkrunner sends the audience. Select **Reconnect with Data Manager access**, approve the
+permission in the Google window, then run the sync again. A Google window that you close
+without approving leaves the chip as it was.
+
+</Accordion>
+<Accordion title="The chip says Reconnect ad account">
+
+The stored authorisation expired. For Google Ads, select **Reconnect Google Ads** on the
+destination. For Meta, reconnect the account from **Integrations**. Then run the sync again.
+
+</Accordion>
+<Accordion title="Nobody is ever removed from the Google audience">
+
+Members leave by expiring. Lower the audience's membership duration in Google Ads so it
+is close to how often you sync.
+
+</Accordion>
+
+</AccordionGroup>
+
 ## Upload a customer list {#upload-a-customer-list}
 
-Upload a list of customers directly to the ad platform to create a custom audience for remarketing.
+Upload a list of customers directly to the ad platform to create a custom audience for remarketing. Use this for a one-off audience, or when you would rather not connect the ad account.
+
+<Note>
+
+A manual upload is a snapshot. It does not update as the cohort changes, and people who stop matching are not removed. Uploading a fresh file only adds to the audience.
+
+</Note>
 
 ### Prepare your data {#upload-prepare-your-data}
 
