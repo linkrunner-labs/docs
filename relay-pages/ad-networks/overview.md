@@ -80,6 +80,10 @@ tools:
   - text: WebEngage
     link: /analytics-integrations/webengage
     logo: /images/logos/webengage.webp
+messaging:
+  - text: WhatsApp Business
+    detail: Message cost for each WhatsApp broadcast link
+    link: /integrations/whatsapp-business
 catalogues:
   - text: Meta Commerce Manager
     detail: Ecommerce events for Meta
@@ -106,6 +110,12 @@ Connect each channel you spend on. Linkrunner then credits installs and in-app e
 Send attribution data to the tools your team already uses, so every user profile shows which campaign brought them in.
 
 <LinkGrid :items="$frontmatter.tools" compact />
+
+## Messaging
+
+Import WhatsApp message cost, so each broadcast link shows its cost, CPI and ROAS.
+
+<LinkGrid :items="$frontmatter.messaging" />
 
 ## Product catalogues
 
