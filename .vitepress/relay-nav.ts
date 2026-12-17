@@ -118,6 +118,7 @@ const guides: Group[] = [
       "/features/web-campaign-link",
       "/features/web-partner-link",
       "/features/web-campaigns-report",
+      "/features/web-app-campaigns",
       "/features/web-creatives",
       "/features/meta-web-conversions",
       "/features/google-ads-web-conversions",
