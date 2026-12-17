@@ -35,7 +35,7 @@ Tools are grouped into toolsets. An assistant works better with fewer tools, so 
 | `landing_pages` | Custom landing pages | No |
 | `setup` | Get Started answers, SDK test devices and the test link | No |
 | `exports` | Data exports by email | No |
-| `ads_write` | Changes in connected Meta ad accounts and Apple Search Ads accounts. Listed only when your token has **Change connected ad accounts** | Yes |
+| `ads_write` | Changes in connected Meta ad accounts, Apple Search Ads accounts and Google Ads accounts. Listed only when your token has **Change connected ad accounts** | Yes |
 
 The [change management tools](#change-management-tools) are listed whatever toolsets you pick. A toolset also lists the read tools its changes need to find ids, so `toolsets=fraud` works without `reads`.
 
@@ -189,6 +189,25 @@ These tools change the Apple Search Ads accounts connected to your project. They
 | `create_apple_ads_creative` | Create a creative from your default or a custom product page | Create | Admin or member | Yes |
 | `create_apple_ads_ad` | Create an ad from an approved creative, paused | Create | Admin or member | Yes |
 | `delete_apple_ads_item` | Delete a campaign, ad group, keyword or ad | Delete | Admin or member | No, review page only |
+
+Money is in whole units of the account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
+
+## Google Ads accounts
+
+These tools change the Google Ads accounts connected to your project. They work on **Search** campaigns only. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
+
+| Tool | What it asks for | Type | Who can approve | In the chat |
+| --- | --- | --- | --- | --- |
+| `create_google_ads_search_campaign` | Create a Search campaign with its daily budget, bidding, countries and languages, paused | Create | Admin or member | Yes |
+| `create_google_ads_ad_group` | Create an ad group in a Search campaign, paused | Create | Admin or member | Yes |
+| `add_google_ads_keywords` | Add up to 100 keywords to an ad group, all or none | Edit live ads | Admin or member | Code |
+| `create_google_ads_search_ad` | Create a responsive search ad (3 to 15 headlines, 2 to 4 descriptions), paused | Create | Admin or member | Yes |
+| `update_google_ads_campaign` | Pause or turn on a campaign, or change its name, daily budget or target CPA | Edit live ads | Admin or member | Code |
+| `update_google_ads_ad_group` | Pause or turn on an ad group, or change its name or max CPC | Edit live ads | Admin or member | Code |
+| `update_google_ads_keyword` | Pause or turn on a keyword, or change its max CPC | Edit live ads | Admin or member | Code |
+| `update_google_ads_ad` | Pause or turn on an ad | Edit live ads | Admin or member | Code |
+| `add_google_ads_negative_keywords` | Add negative keywords to a campaign or an ad group | Edit live ads | Admin or member | Code |
+| `delete_google_ads_item` | Remove a campaign, ad group, keyword, ad or negative keyword | Delete | Admin or member | No, review page only |
 
 Money is in whole units of the account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
 

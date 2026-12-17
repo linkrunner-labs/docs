@@ -295,9 +295,10 @@ These tools read from the Meta Marketing API, the Google Ads API and the Apple
 Ads API using the ad accounts already connected to the project under Settings,
 and nothing else. They cannot change anything in those accounts. To let your
 assistant ask for changes, see
-[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts)
+[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts),
+[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts)
 and
-[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+[Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
 
 | Tool                               | Use it for                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -518,7 +519,7 @@ fixed to one project.
      Meta, Google and Apple Search Ads accounts. See
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
    - **Change connected ad accounts** lets the assistant ask for changes in
-     Meta ad accounts that allow them. It turns on **Read connected ad
+     Meta, Apple Search Ads and Google Ads accounts that allow them. It turns on **Read connected ad
      accounts** too. Each change waits for approval, and deletes are approved
      only on the review page. See
      [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
