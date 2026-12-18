@@ -158,7 +158,7 @@ const guides: Group[] = [
     page("Run remarketing campaigns", "/features/remarketing", classic.get("/features/remarketing-guide")?.icon),
     page("Build an audience", "/features/remarketing-audiences", classic.get("/features/remarketing-audience-segments")?.icon),
   ], false, "arrows-clockwise"),
-  group("Billing", links("/billing/overview", "/billing/wallet", "/billing/finance-role"), false, "credit-card"),
+  group("Billing", links("/billing/overview", "/billing/wallet", "/billing/auto-pay", "/billing/finance-role"), false, "credit-card"),
 ];
 
 // Setup: for whoever wires Linkrunner into the app (SDKs, deep link

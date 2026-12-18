@@ -113,6 +113,7 @@ View and pay invoices from your [dashboard billing page](https://dashboard.linkr
 
 - Bank transfer (INR invoices)
 - [Linkrunner Wallet](/billing/wallet)
+- [Auto-pay](/billing/auto-pay) (INR invoices, up to a monthly limit you set)
 - Razorpay (cards, UPI, netbanking)
 - Cashfree (cards, UPI, netbanking, for INR invoices)
 - Stripe (cards, for USD invoices)
@@ -161,6 +162,10 @@ Click the payment link in the **Pay Now** dialog. It opens a hosted payment page
 ### Pay from your wallet
 
 If your account has the wallet enabled, a pending invoice is settled from your balance automatically. See [Linkrunner Wallet](/billing/wallet).
+
+### Pay automatically
+
+Approve once with your bank, UPI or card, and each invoice is charged 3 days after we email it, up to a monthly limit you set. See [Auto-pay](/billing/auto-pay).
 
 ### Download an invoice or receipt
 
