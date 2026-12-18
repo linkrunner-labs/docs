@@ -192,6 +192,7 @@ const setup: Group[] = [
       "/sdk/web",
       "/sdk/shopify",
       "/sdk/appbrew",
+      "/sdk/lovable",
       "/sdk/track-payments",
       "/sdk/migrate-to-track-event",
       "/sdk/data-collection"
