@@ -22,7 +22,7 @@ The code is the same [Expo SDK](/sdk/expo) setup that runs in any Expo app. The 
 
 - A Lovable app that targets Android, iOS or both
 - A Linkrunner project for the app. Create one in the [dashboard](https://dashboard.linkrunner.io) or [from a chat with Claude](/features/mcp#set-up-a-new-app-from-a-chat)
-- Admin access to the Linkrunner project if a setup item needs fixing
+- Admin or member access to the Linkrunner project, to approve fixes
 - A real Android or iOS phone for testing
 
 ## 1. Add the Linkrunner connector
@@ -49,7 +49,7 @@ Select **Add & authorize**. A window opens at `auth.linkrunner.io`. Sign in with
 Lovable's defaults are the right ones:
 
 - **Read-only tools** run without asking. They read your projects, campaigns and setup.
-- **Write/delete tools** ask each time. Changes made through the connector are proposals that a project admin approves in Linkrunner before they apply. See [AI changes](/features/mcp-changes).
+- **Write/delete tools** ask each time. Linkrunner also holds every change until you confirm or approve it. See [Approve AI changes](/features/mcp-changes).
 
 <Note>
 
@@ -61,7 +61,7 @@ With **Share setup with workspace**, other members see the connector in their ca
 
 Open your app in Lovable, switch the chat to **Chat** mode, and send:
 
-> Use the Linkrunner connector's get_app_builder_setup tool for my Linkrunner project. Pass android_package and ios_bundle_id from expo/app.json. Show me the checklist and don't change any code yet.
+> Use the Linkrunner connector's get_app_builder_setup tool for my Linkrunner project. Pass android_package and ios_bundle_id from app.json. Show me the checklist and don't change any code yet.
 
 Lovable calls `get_app_builder_setup` and shows a checklist for your project.
 
@@ -83,17 +83,19 @@ If you have more than one Linkrunner project, name the project in your message.
 
 ## 3. Fix what the checklist flags
 
-Each missing item comes with the change that fixes it. Ask Lovable to make the change, or make it in the dashboard.
+Each missing item comes with the change that fixes it.
 
-- **Android package mismatch.** Lovable picks its own package name, such as `app.p0a1b2c3…`. That is the one Linkrunner needs. Update the Play Store link in **Settings → Project Details** to `https://play.google.com/store/apps/details?id=<your package>`. You can save it before the app is published.
-- **Referral campaign missing.** Create a campaign named "Referral invites" with the custom link ID `invite` on your link domain. See [Create a trackable link](/features/create-trackable-link).
-- **App Links or Universal Links file missing.** The Android file needs the SHA-256 from **Play Console → Test and release → App integrity → App signing key certificate**. The iOS file needs your Apple Team ID. Lovable asks you for them; it never guesses. See [Deep linking setup](/features/deep-linking-setup).
+- **Android package missing or mismatched.** Lovable picks its own package name, such as `app.p0a1b2c3…`, and that is the one Linkrunner needs. Ask Lovable to update the Play Store link, or set it yourself in [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details) as `https://play.google.com/store/apps/details?id=<your package>`. You can save it before the app is published.
+- **Referral campaign missing.** Ask Lovable to create it, or create a campaign named "Referral invites" with the custom link ID `invite` on your link domain yourself. See [Create a trackable link](/features/create-trackable-link). If the ID is taken, a deleted campaign holds it: pick another ID and ask Lovable to use it in the invite link.
+- **App Links or Universal Links file missing.** Save these in [Settings → Deeplinks](https://dashboard.linkrunner.io/dashboard/settings/deeplinks). Lovable can't change them for you, because a sign-in connection can't ask for settings changes. The Android file needs the SHA-256 from **Play Console → Test and release → App integrity → App signing key certificate**, and the iOS file needs your Apple Team ID. See [Deep linking setup](/features/deep-linking-setup#step-2-save-verification-config-in-linkrunner).
 
-Changes Lovable makes through the connector wait for a project admin's approval in Linkrunner. Run the check again after approving to confirm the list is clear.
+When Lovable asks for a change, Linkrunner doesn't apply it straight away. You confirm it in the chat by typing the short code shown with the change, or approve it on the review page. You need to be an admin or member of the project. See [Approve AI changes](/features/mcp-changes#who-can-approve).
+
+Run the check again after the fixes to confirm the list is clear.
 
 ## 4. Add the code
 
-Switch the chat back to build mode and ask:
+Switch the chat back to **Build** mode and ask:
 
 > Add Linkrunner to the app using the code from get_app_builder_setup. Add the invite-a-friend screen and track sign-ups and purchases.
 
@@ -101,9 +103,9 @@ The tool returns tested code with your token and link domain filled in. Lovable 
 
 | Part                               | What it does                                                                                       |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `rn-linkrunner`, `expo-linkrunner` | The SDK and its Expo config plugin, version 4.3.3 or higher.                                       |
+| `rn-linkrunner`, `expo-linkrunner` | The SDK and its Expo config plugin, version 4.3.3 or a later 4.x. Also `@react-native-async-storage/async-storage` and `expo-linking` if the app lacks them. |
 | `app.json`                         | The plugin, plus link settings for your domain (`associatedDomains`, `intentFilters`).             |
-| `lib/linkrunner.ts`                | The only file that calls the SDK. Every call does nothing in Lovable's web preview, so the preview keeps working. |
+| `lib/linkrunner.ts`, `lib/linkrunner-sdk.ts` | The only files that touch the SDK. Every call does nothing in Lovable's web preview, so the preview keeps working. |
 | `components/linkrunner-links.tsx`  | Starts the SDK, opens the deferred deep link once after a fresh install, and handles links that open the installed app. |
 | `lib/referrals.ts`                 | Builds each user's invite link and sends the inviter with the sign-up.                            |
 | Events                             | Sign-up and log-in, key actions as snake_case events, and one payment call per successful purchase. |
@@ -139,7 +141,7 @@ The install also appears on the campaign in the [dashboard](https://dashboard.li
 
 ## Lovable credits
 
-Checking the project in **Chat** mode uses a few percent of Lovable's free daily chat allowance. Adding the code in build mode costs about 10 Lovable credits; a whole new app build costs more. Linkrunner charges nothing extra for connector use.
+Checking the project in **Chat** mode uses a small part of Lovable's free chat allowance (about 4% in our test). Adding the code in **Build** mode uses Lovable credits like any other build change. Linkrunner charges nothing extra for connector use.
 
 ## Troubleshooting
 
@@ -147,9 +149,9 @@ Checking the project in **Chat** mode uses a few percent of Lovable's free daily
 
 **Lovable says it can't find the tool.** Check that Linkrunner shows **Connected** under **Connectors**, then send the message again in **Chat** mode.
 
-**No SDK token in the checklist.** The project may be set up for a website only. A project admin can create an app token in **Settings → SDK** in the dashboard.
+**No SDK token in the checklist.** The project may be set up for a website only. Check the project token in the [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device).
 
-**The app crashes on an Android emulator.** Lovable builds for real phones (arm64). Use a real phone.
+**The app won't install or crashes on an Android emulator.** The build we tested was made for real phones (arm64) only. Use a real phone, which you need for attribution testing anyway.
 
 **The install shows as organic.** The test ran over Wi-Fi, a VPN or an emulator, or the link was tapped after the app was installed. Uninstall and repeat step 5 on mobile data.
 
