@@ -74,6 +74,15 @@
     ],
     "time": "About 30 minutes"
   },
+  "/sdk/lovable": {
+    "for": "App builders",
+    "needs": [
+      "A Lovable app that targets Android, iOS or both",
+      "A Linkrunner project for the app, with admin access to fix setup items",
+      "A real Android or iOS phone and mobile data for testing"
+    ],
+    "time": "About 30 minutes"
+  },
   "/sdk/web": {
     "for": "App developers",
     "needs": [

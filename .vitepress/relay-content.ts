@@ -274,6 +274,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/sdk/android": { label: "Android" },
   "/sdk/expo": { label: "Expo" },
   "/sdk/appbrew": { label: "Appbrew" },
+  "/sdk/lovable": { label: "Lovable" },
   "/sdk/web": { label: "Web" },
   "/sdk/unity": { title: "Unity SDK", label: "Unity" },
   "/sdk/shopify": { title: "Shopify app", label: "Shopify" },
