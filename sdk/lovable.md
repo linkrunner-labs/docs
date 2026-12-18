@@ -7,6 +7,34 @@ description: "Add Linkrunner attribution, deep links and referrals to a mobile a
 
 <p class="vp-lead">Add Linkrunner attribution, deep links and referrals to a mobile app built with Lovable, by connecting the Linkrunner MCP server to Lovable's chat.</p>
 
+## Quick start
+
+**1. Connect Linkrunner.** In Lovable, open **Connectors** → **Add custom** → **MCP server**. Name it `Linkrunner`, set the URL to `https://mcp.linkrunner.io/mcp`, keep **OAuth**, then select **Add & authorize** and sign in.
+
+**2. Paste this prompt** into your app's chat in Lovable, in **Chat** mode:
+
+```text
+Add Linkrunner to my mobile app.
+
+1. Call the Linkrunner connector's get_app_builder_setup tool for my
+   Linkrunner project (if I have more than one, ask me which). Pass
+   android_package and ios_bundle_id from app.json.
+2. Show me the checklist in plain words. For anything I need to change
+   in the Linkrunner dashboard, tell me exactly what and where. If the
+   referral campaign is missing, offer to create it.
+3. Skip the iOS items if the app is Android only. The App Links and
+   Universal Links files can come later, they don't block the code.
+4. Then plan the changes using the code the tool returns: the SDK,
+   deferred deep links, an invite-a-friend screen, and tracking for
+   sign-ups, log-ins and purchases. Tell me how to test it on a real phone.
+```
+
+**3. Select Implement the plan** (or switch to **Build** mode and say "Go ahead") to add the code.
+
+Lovable checks your Linkrunner project and lists anything to fix. It can create the referral campaign for you; the Play Store link and link files you set in the dashboard. Then it adds tested code with your token and link domain filled in. Changes to your Linkrunner project wait for your OK. The rest of this page covers each step in detail.
+
+## How it works
+
 [Lovable](https://lovable.dev) builds Expo (React Native) apps that publish to the App Store and Play Store. Connect Linkrunner to Lovable's chat once, and Lovable's agent can check your Linkrunner project and get tested setup code with your own token and link domain already filled in.
 
 You get:
@@ -91,7 +119,7 @@ Each missing item comes with the change that fixes it.
 
 The referral campaign is the one fix Lovable can make for you. When Lovable asks for a change, Linkrunner doesn't apply it straight away. You confirm it in the chat by typing the short code shown with the change, or approve it on the review page. You need to be an admin or member of the project. See [Approve AI changes](/features/mcp-changes#who-can-approve).
 
-Run the check again after the fixes to confirm the list is clear.
+Run the check again after the fixes. The iOS items don't apply to an Android-only app, and the link files can wait until the app is in the Play Console or App Store Connect; neither blocks the code.
 
 ## 4. Add the code
 
