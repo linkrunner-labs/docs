@@ -85,11 +85,11 @@ If you have more than one Linkrunner project, name the project in your message.
 
 Each missing item comes with the change that fixes it.
 
-- **Android package missing or mismatched.** Lovable picks its own package name, such as `app.p0a1b2c3…`, and that is the one Linkrunner needs. Ask Lovable to update the Play Store link, or set it yourself in [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details) as `https://play.google.com/store/apps/details?id=<your package>`. You can save it before the app is published.
+- **Android package missing or mismatched.** Lovable picks its own package name, such as `app.p0a1b2c3…`, and that is the one Linkrunner needs. Set the Play Store link in [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details) to `https://play.google.com/store/apps/details?id=<your package>`; the checklist gives you the exact link. You can save it before the app is published. Lovable can't change project details over its connection.
 - **Referral campaign missing.** Ask Lovable to create it, or create a campaign named "Referral invites" with the custom link ID `invite` on your link domain yourself. See [Create a trackable link](/features/create-trackable-link). If the ID is taken, a deleted campaign holds it: pick another ID and ask Lovable to use it in the invite link.
 - **App Links or Universal Links file missing.** Save these in [Settings → Deeplinks](https://dashboard.linkrunner.io/dashboard/settings/deeplinks). Lovable can't change them for you, because a sign-in connection can't ask for settings changes. The Android file needs the SHA-256 from **Play Console → Test and release → App integrity → App signing key certificate**, and the iOS file needs your Apple Team ID. See [Deep linking setup](/features/deep-linking-setup#step-2-save-verification-config-in-linkrunner).
 
-When Lovable asks for a change, Linkrunner doesn't apply it straight away. You confirm it in the chat by typing the short code shown with the change, or approve it on the review page. You need to be an admin or member of the project. See [Approve AI changes](/features/mcp-changes#who-can-approve).
+The referral campaign is the one fix Lovable can make for you. When Lovable asks for a change, Linkrunner doesn't apply it straight away. You confirm it in the chat by typing the short code shown with the change, or approve it on the review page. You need to be an admin or member of the project. See [Approve AI changes](/features/mcp-changes#who-can-approve).
 
 Run the check again after the fixes to confirm the list is clear.
 
