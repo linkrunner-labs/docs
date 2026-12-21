@@ -19,7 +19,7 @@ All data on this screen comes directly from SKAN postbacks that Apple sends to L
 
 The dashboard has six parts, shown in this order on the screen:
 
-1. [Estimated revenue and ROAS](#revenue-and-roas): a low to high range for the revenue and return on ad spend of your iOS (SKAN) campaigns.
+1. [Estimated revenue and ROAS](#revenue-and-roas): a low to high range for the revenue and return on ad spend of your iOS (SKAN) campaigns, in total and [per campaign](#by-campaign).
 2. [Stats overview cards](#stats-cards): total installs, reinstalls, conversion value null counts and null rates.
 3. [Privacy tier breakdown](#privacy-tiers): how your installs are spread across Apple's four privacy tiers.
 4. [Conversion value distribution](#conversion-values): which conversion values you receive, so you can see what users do after installing.
@@ -37,14 +37,14 @@ It has three cards:
 | Card | What it shows |
 | --- | --- |
 | **Estimated revenue** | Revenue from payments Apple reported in the first 0-2 days after install, as a low to high range with a likely value. |
-| **Ad spend on iOS (SKAN) campaigns** | What you spent on SKAN campaigns in the same dates, from your connected ad accounts. This is the actual amount, not an estimate. |
-| **Estimated ROAS** | Estimated revenue divided by ad spend, as a range. A marker shows break-even (1x). |
+| **Ad spend on iOS (SKAN) campaigns** | What you spent on iOS app campaigns in the same dates, from your connected Meta ad account. This is the actual amount, not an estimate. |
+| **Estimated ROAS** | Estimated Meta revenue divided by Meta ad spend, as a range. A marker shows break-even (1x). |
 
-Hover over the info icon next to each card to see the exact numbers behind it.
+Hover over the info icon next to each card to see the exact numbers behind it. Below the cards, a [By campaign](#by-campaign) table splits the same numbers by Meta campaign.
 
 ### Why it is an estimate
 
-Apple does not tell us how much a user paid. It only tells us which range the payment fell in, for example ₹100 to ₹2,499. So we can give a range for revenue, not one exact number.
+Apple does not tell us how much a user paid. It only tells us which range the user's payments fell in, for example ₹100 to ₹2,499. The Linkrunner SDK adds up all payments of the same type a user makes in the first 2 days, and that total decides the range. So we can give a range for revenue, not one exact number.
 
 Three more limits keep the number lower than your real revenue:
 
@@ -56,28 +56,28 @@ Use the estimate to compare campaigns and to see whether SKAN campaigns pay back
 
 ### How we calculate it
 
-For each revenue range in your SKAN configuration, we take the number of installs Apple reported in that range and multiply it by three values:
+For each revenue range in your SKAN configuration, we take the number of paying installs Apple reported in that range and multiply it by three values:
 
-| Value | Each payment is counted at |
+| Value | Each paying install is counted at |
 | --- | --- |
 | **Low** | The bottom of its range. Real revenue can't be lower than this for the payments Apple reported. |
-| **Likely** | Your typical payment in that range: the median of the payments your app sent to Linkrunner in the same range. If your app sent none in that range, we use the middle of the range. |
-| **High** | The top of its range. For the highest range, which has no top, we use the amount that 9 in 10 of your payments in that range stay below. |
+| **Likely** | Your typical two-day total in that range: the median of what your app's paying iOS users spent in their first 2 days, from the payments your app sent to Linkrunner in the last 90 days. If none fell in that range, we use the middle of the range (or the bottom, for the highest range). |
+| **High** | The top of its range. For the highest range, which has no top, we use the amount that 9 in 10 of your two-day totals in that range stay below. |
 
-Then we add up every range to get the low, likely and high revenue. ROAS is each of these three divided by your ad spend on SKAN campaigns in the same dates.
+Then we add up every range to get the low, likely and high revenue. ROAS is each of these three, for installs from Meta, divided by your Meta ad spend on iOS campaigns in the same dates. Revenue from other networks is shown, but not used for ROAS, because their spend is not read yet.
 
 ### Worked example
 
-A shopping app spent ₹40,000 on Meta iOS (SKAN) campaigns in the last 30 days. Its SKAN configuration has three revenue ranges. Apple reported these payments in Postback 1:
+A shopping app spent ₹40,000 on Meta iOS (SKAN) campaigns in the last 30 days. Its SKAN configuration has three revenue ranges. Apple reported these paying installs in Postback 1:
 
-| Range | Payments | Typical payment | Low | Likely | High |
+| Range | Paying installs | Typical two-day total | Low | Likely | High |
 | --- | --- | --- | --- | --- | --- |
 | ₹100 to ₹999 | 4 | ₹400 | ₹400 | ₹1,600 | ₹3,996 |
 | ₹1,000 to ₹4,999 | 2 | ₹2,200 | ₹2,000 | ₹4,400 | ₹9,998 |
 | ₹5,000+ | 3 | ₹7,000 | ₹15,000 | ₹21,000 | ₹36,000 |
 | **Total** | **9** | | **₹17,400** | **₹27,000** | **₹49,994** |
 
-For the ₹5,000+ range, 9 in 10 of the app's payments above ₹5,000 are below ₹12,000, so High counts each of those payments at ₹12,000.
+For the ₹5,000+ range, 9 in 10 of the app's two-day totals above ₹5,000 are below ₹12,000, so High counts each of those installs at ₹12,000.
 
 | | Low | Likely | High |
 | --- | --- | --- | --- |
@@ -90,8 +90,22 @@ The dashboard shows revenue as ₹17,400 to ₹49,994 (likely ₹27,000) and ROA
 ### What you need
 
 - **Revenue ranges in your SKAN configuration.** Map your payment event to conversion values with amount ranges in [SKAN settings](https://dashboard.linkrunner.io/dashboard/settings/skan-setup). Without ranges, the revenue and ROAS cards stay empty. [Learn more about configuring conversion values →](/features/skadnetwork-conversion-values)
-- **A connected ad account** for the spend and ROAS cards. Without one, you still see estimated revenue, and the spend card asks you to connect Meta Ads.
+- **A connected Meta ad account** for the spend and ROAS cards and the By campaign table. Without one, you still see estimated revenue, and the spend card asks you to connect Meta Ads.
 - **Payment events sent to Linkrunner** with their amounts, for the likely value. Without them, likely uses the middle of each range.
+
+### By campaign {#by-campaign}
+
+The By campaign table shows spend, SKAN installs, paying installs, estimated revenue and estimated ROAS for each Meta iOS campaign.
+
+Apple does not say which campaign an install came from. Each postback carries a **source ID** instead, a number of 2 to 4 digits that Meta sets per campaign. Apple sends fewer digits on small campaigns, to protect privacy. We match each source ID to a campaign in your connected Meta account:
+
+1. **4-digit IDs** go to the campaign that started just before the ID's first postback, and whose daily installs in Meta rise and fall with the ID's daily postbacks.
+2. **3-digit and 2-digit IDs** keep the last digits of the full ID, so they go to the campaign whose 4-digit ID ends the same way.
+3. If two campaigns share those last digits, the postbacks go to the campaign that spent more, and the row is marked **Check match**.
+
+Hover over the info icon in the Match column to see which source IDs were matched and why. Postbacks that fit no campaign, and postbacks from other ad networks, are listed in their own rows, so the table always adds up to the totals above.
+
+Treat a **Check match** row as a best guess. Small campaigns also get fewer conversion values from Apple, so their estimate is less reliable than the total.
 
 ### When the estimate is too low
 
