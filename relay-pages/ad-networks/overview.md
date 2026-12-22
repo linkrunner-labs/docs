@@ -18,7 +18,7 @@ channels:
     link: /ad-networks/google-ads
     logo: /images/logos/google.webp
   - text: Google ICM
-    detail: Recover Google App Campaign attribution on iOS
+    detail: Recover Google Ads attribution on iOS
     link: /features/google-icm
     logo: /images/logos/google.webp
   - text: Apple Search Ads

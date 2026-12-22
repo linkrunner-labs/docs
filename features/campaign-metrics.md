@@ -111,7 +111,7 @@ Turn these on in **Edit columns**.
 | **Suspicious Installs** | Installs that failed Linkrunner's verification checks and may be fraudulent. |
 | **Fraud Installs** / **Fraud Rate** | Installs flagged by your [fraud rules](/features/fraud-control), as a count and as a share of the campaign's installs. |
 | **Retention** columns | The share of installs that came back on later days. See [retention](/features/retention) for the four types. |
-| **Deterministic Installs** / **Modeled Installs** | Google iOS installs matched to a real signal, or estimated by Google. See [Google ICM](/features/google-icm). |
+| **Deterministic Installs** / **Modeled Installs** | Google iOS installs matched to a real signal, or estimated by Google. See [what data you get from Google ICM](/features/google-icm#what-data-you-get). |
 
 ### Event, payment and formula columns
 

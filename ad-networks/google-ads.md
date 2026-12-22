@@ -324,7 +324,7 @@ events.
 
 <Note>
 
-Running App Campaigns for an iOS app? Set up [Google Integrated Conversion
+Running Google campaigns that drive installs of an iOS app? Set up [Google Integrated Conversion
 Measurement](/features/google-icm) so Google can attribute installs from users who declined App Tracking
 Transparency.
 
