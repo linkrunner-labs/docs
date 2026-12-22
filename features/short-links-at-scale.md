@@ -40,7 +40,7 @@ In [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns), click *
 | --- | --- | --- |
 | **Campaign Name** | `Invoice links` | The row you see in the dashboard |
 | **Display ID** | `inv` | Becomes part of every link, so keep it short |
-| **Deeplink Destination** | `https://get.example.com/invoice` | The screen your app opens. Turn on **Enable Deferred deeplinking?** first |
+| **Deeplink Destination** | `/invoice` on your link domain | The screen your app opens. Turn on **Enable Deferred deeplinking?** first |
 | **Desktop URL**, under **Custom Redirection** | `https://www.example.com/invoice` | Where people on a computer see the invoice |
 
 People on a phone without your app go to the app store. To show them the invoice on your website instead, also set **Android URL** and **iOS URL**.
@@ -50,9 +50,10 @@ People on a phone without your app go to the app store. To show them the invoice
 Create a random code in your backend and save it with the IDs it stands for. This Node.js example makes an 8-character code:
 
 ```javascript
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 
-const code = randomBytes(6).toString("base64url");
+const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const code = Array.from({ length: 8 }, () => characters[randomInt(characters.length)]).join("");
 const link = `https://get.example.com/inv?d=${code}`;
 ```
 
@@ -78,20 +79,20 @@ The dashboard shows the campaign link as `https://get.example.com/invoice?c=inv`
 
 <Note>
 
-Name the parameter `d`, or another name of your own. Don't use `c`, `referrer`, `campaign_id`, `click_id`, or names that start with `utm_`. Linkrunner uses those for attribution.
+Name the parameter `d`, or another name of your own. Avoid names Linkrunner or ad networks use for attribution, such as `c`, `referrer`, `campaign_id`, `click_id`, `gclid` and `utm_source`.
 
 </Note>
 
 ## 3. Open the right record
 
-Linkrunner passes the code along wherever the link opens:
+Linkrunner passes the code along when it sends someone to your app or website:
 
 | Who taps the link | What they get | Where you read the code |
 | --- | --- | --- |
 | Has your app | Your app opens | `deeplink` from `handleDeeplink` |
 | Installs your app from the link | The app store, then your app | `deeplink` from `getAttributionData()` |
 | Is on a computer | Your **Desktop URL** | The page's URL |
-| Is on a phone, with **Android URL** or **iOS URL** set | That web page, if your app is not installed | The page's URL |
+| Is on a phone, with **Android URL** or **iOS URL** set | That web page, unless the phone opens your app directly | The page's URL |
 
 In your app, `deeplink` is your destination plus the code:
 
@@ -99,7 +100,14 @@ In your app, `deeplink` is your destination plus the code:
 https://get.example.com/invoice?d=x7Kp2QmR
 ```
 
-Read `d`, ask your backend which record it belongs to, and open that screen. For the code on each platform, see [Deferred deep linking](/features/deferred-deep-linking#2-handle-in-your-app) and [Deep linking setup](/features/deep-linking-setup).
+In your app:
+
+1. Pass every link that opens the app to `handleDeeplink`. On the first open after an install, call `getAttributionData()`.
+2. Read `d` from the returned `deeplink`. Look for `d` itself, not only the `/invoice` path, because a link opened from inside a social app can arrive as `yourapp://inv?d=x7Kp2QmR`.
+3. Ask your backend which record the code belongs to, and open it.
+4. If there is no code, or the signed-in person can't see that record, open your home screen. After an install, the click is sometimes matched by network, so the code can be missing or come from someone else on the same network.
+
+For `handleDeeplink` code, see your SDK guide: [Android](/sdk/android#handle-deeplink), [iOS](/sdk/ios#handle-deeplink), [React Native](/sdk/react-native#handle-deeplink), [Flutter](/sdk/flutter#handle-deeplink), [Capacitor](/sdk/capacitor#handle-deeplink), [Cordova](/sdk/cordova#handle-deeplink) or [Unity](/sdk/unity#handle-deeplinks). For `getAttributionData()`, see [Deferred deep linking](/features/deferred-deep-linking#2-handle-in-your-app).
 
 ## 4. Test one link
 
@@ -110,7 +118,7 @@ Read `d`, ask your backend which record it belongs to, and open that screen. For
 
 ## See activity for one record
 
-The dashboard adds up all the links. To see a single invoice, use [Raw data](/features/raw-data) and search for its code:
+The dashboard adds up all the links. To see a single invoice, download [Raw data](/features/raw-data) as a CSV and search the file for its code:
 
 - **Clicks**: the **Link** field.
 - **Installs**: the **Click link** field. It is not picked by default, so add it.
