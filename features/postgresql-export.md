@@ -51,11 +51,13 @@ Go to **Settings → Data Export**, open the **PostgreSQL** tab and click **Conn
 | **Host** | The public host name of the primary database. |
 | **Port** | The port the database listens on. The default is `5432`. |
 | **Database** | The database to load into. It must already exist. |
-| **User** | The user the setup script creates. The default is `linkrunner_sync`. You cannot use `postgres` or another admin user. |
+| **User** | The user the setup script creates. It starts as `linkrunner_<project ID>_<project name>_sync`, for example `linkrunner_4_bluelearn_demo_sync`. You cannot use `postgres` or another admin user. |
 | **Password** | A new password for that user, 12 to 256 characters, without single quotes (`'`), tabs or line breaks. |
-| **Schema** | A new schema only for Linkrunner. The default is `linkrunner`. You cannot use `public`. |
+| **Schema** | A new schema only for Linkrunner. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. You cannot use `public`. |
 | **CA certificate** | Only if your provider signs certificates with its own CA. Paste it in PEM format. |
 | **Datasets** | The data to load. |
+
+To send several Linkrunner projects to one database, add a destination in each project and give each its own schema and user. The names Linkrunner fills in already include the project ID, so they do not clash. Every table also has a `project_id` column.
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the next two steps filled in with your values.
 
@@ -71,7 +73,7 @@ Linkrunner connects from a fixed IP address, shown in the setup steps. Allow it 
 
 ### 3. Run the setup script
 
-Copy the script from the dashboard, replace `YOUR_PASSWORD` with the password you entered, and run it **in the database you entered**, as its owner or an admin. With the default names it looks like this:
+Copy the script from the dashboard, replace `YOUR_PASSWORD` with the password you entered, and run it **in the database you entered**, as its owner or an admin. With the user `linkrunner_sync` and the schema `linkrunner` it looks like this. The dashboard shows it with your own names:
 
 ```sql
 CREATE ROLE "linkrunner_sync" LOGIN PASSWORD 'YOUR_PASSWORD';

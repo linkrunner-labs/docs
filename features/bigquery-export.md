@@ -46,7 +46,7 @@ Go to **Settings → Data Export**, open the **BigQuery** tab and click **Connec
 | --- | --- |
 | **Project ID** | Your Google Cloud project, for example `acme-analytics`. |
 | **Project number** | Shown next to the project ID on the Google Cloud console's home page. |
-| **Dataset** | A dataset only for Linkrunner, for example `linkrunner`. You create it in step 4. |
+| **Dataset** | A dataset only for Linkrunner. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. You create it in step 4. Use a different dataset for each Linkrunner project. |
 | **Dataset location** | Where BigQuery keeps the data, for example `asia-south1`, `US` or `EU`. You cannot change a dataset's location later. |
 | **Service account email** | The service account you create in step 2, for example `linkrunner-sync@acme-analytics.iam.gserviceaccount.com`. |
 | **Pool ID** and **Provider ID** | The names used in step 3. Keep the defaults unless you already use them. |
