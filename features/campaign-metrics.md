@@ -7,7 +7,7 @@ description: "What each number on the Campaigns page counts, including Installs,
 
 <p class="vp-lead">What each number on the Campaigns page counts, including Installs, Sign-ups, Conversion, Revenue and the cost columns.</p>
 
-Every row on the [Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) page shows activity Linkrunner credited to that campaign, its ad sets or its ads, for the date range you picked. Days follow your project's time zone. A `-` means there is nothing to count.
+Every row on the [Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) page shows activity Linkrunner credited to that campaign, its ad sets or its ads, for the date range you picked. Days follow your project's time zone. A `-` means there is nothing to count or, with a [region picked](#filter-by-country-state-or-city), that the number is not available by region.
 
 To add, hide or reorder columns, click the sliders icon (**Edit columns**) at the top right of the table. Your choices are saved for you, per project.
 
@@ -129,6 +129,29 @@ Revenue, ROAS and event columns can count on two bases. Pick one in **Edit colum
 ## Retargeting view
 
 Switch **Install Attribution** to **Retargeting** at the top of the page to see returning users instead of new installs. In this view, **Installs** shows reinstalls only, **Conversion** is blank, and **Reengagements** shows users who came back to the app through a retargeting link. See [web to app journeys](/features/web-to-app-journeys#metrics-and-where-they-live).
+
+## Filter by country, state or city
+
+To see results for one place, open **More filters** on the Campaigns page and choose a **Region**. Search for a country or state, then open a state to pick its cities. You can pick up to 100 places. The rows, the total and the **Organic** row then count only those places.
+
+For a quick split of installs by country, use the **Installs by country** map on [Home](https://dashboard.linkrunner.io/dashboard/home). Click **Installs** in its title to switch to sign-ups, revenue or paying users.
+
+The location comes from the IP address:
+
+- **Installs, clicks and impressions** use the location of the install, click or impression itself.
+- **Sign-ups, revenue and other events** use the location of the user's install, not where the event happened.
+- **Unknown** holds users whose IP address could not be matched to a place. VPNs and shared networks can also put some users in the wrong place, so treat these numbers as estimates.
+
+With a region picked, some numbers change meaning:
+
+| Column | With a region picked |
+| :-- | :-- |
+| **Spend**, **ROAS** and every cost column | Show `-`. The spend Linkrunner receives from ad networks has no region. |
+| **Fraud Installs**, **Fraud Rate**, continuous retention, and retention based on an event or on two or more sessions | Show `-`. They are not available by region. Other retention columns work. |
+| **Clicks** and **Impressions** | Count Linkrunner tracking links only. Those reported by ad networks have no region. |
+| **Installs** on Meta and Google iOS campaigns | Leave out installs that Meta or Google report themselves, so the number is lower or shows `-`. |
+
+You can also [ask your AI assistant](/features/mcp#ask-about-one-country-state-or-city) for these numbers.
 
 ## When ad network numbers update
 
