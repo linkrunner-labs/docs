@@ -126,8 +126,8 @@ Both are supported. Work with your Google Ads representative to confirm the acco
 Google is a Self-Reporting Network (SRN), so Google Ads reports its own attributed installs and events back to Linkrunner through its API.
 
 - **Android:** Requires GAID collection. The Linkrunner SDK captures GAID automatically when the user has not opted out.
-- **iOS:** Measurement happens via **SKAdNetwork (SKAN)**. Google Ads sends SKAN postbacks to Linkrunner, and installs with `did_win=TRUE` are counted. Deterministic SDK attribution only works when the user grants ATT and the IDFA is available. See [SKAdNetwork integration](/features/skadnetwork-integration) and [iOS Campaign Data Limitations](/features/ios-campaign-data-limitations).
-- **iOS without ATT consent:** [Integrated Conversion Measurement](/sdk/ios#google-integrated-conversion-measurement-optional) can attribute installs even when ATT is denied and no IDFA is available. It complements SKAN rather than replacing it, and needs setup in your iOS app. Google keeps it inactive for users in the EEA, the UK, and Switzerland.
+- **iOS with SKAdNetwork (SKAN):** Google Ads sends SKAN postbacks to Linkrunner, and installs with `did_win=TRUE` are counted. This data is aggregated. See [SKAdNetwork integration](/features/skadnetwork-integration) and [iOS Campaign Data Limitations](/features/ios-campaign-data-limitations).
+- **iOS with ICM:** [Integrated Conversion Measurement](/features/google-icm) can attribute individual installs even when ATT is denied and no IDFA is available. Some of these are [modeled by Google](/features/google-icm#what-data-you-get). It complements SKAN rather than replacing it, and needs setup in your iOS app. Google keeps it inactive for users in the EEA, the UK, and Switzerland.
 
 See the [Google Ads integration guide](/ad-networks/google-ads) for full setup on each platform.
 
@@ -155,7 +155,7 @@ As an SRN, Google attributes every install that follows any Google Ads engagemen
 
 <Card title="iOS (SKAN)" icon="apple">
 
-On iOS, Linkrunner counts only SKAN postbacks with `did_win=TRUE`. Google Ads treats all SKAN events the same, so its dashboard typically reports more iOS installs. [Integrated Conversion Measurement](/sdk/ios#google-integrated-conversion-measurement-optional) narrows this gap for users who declined ATT.
+From SKAN, Linkrunner counts only postbacks with `did_win=TRUE`. Google Ads treats all SKAN events the same, so its dashboard typically reports more iOS installs. [Integrated Conversion Measurement](/sdk/ios#google-integrated-conversion-measurement-optional) narrows this gap for users who declined ATT.
 
 </Card>
 
@@ -165,7 +165,7 @@ On iOS, Linkrunner counts only SKAN postbacks with `did_win=TRUE`. Google Ads tr
 
 | Area                     | Google Ads                                                                 | Linkrunner                                                                                              |
 | ------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Install record time      | Click time                                                                 | First app open (Android) or SKAN postback time (iOS)                                                    |
+| Install record time      | Click time                                                                 | First app open, or SKAN postback time for SKAN installs                                                  |
 | In-app event record time | Click time                                                                 | Campaigns tab: the day the event happened, in the project time zone, credited to the install's campaign |
 | Attribution window       | 30 days for installs, 90 days for in-app events                            | Uses Google's API defaults; configurable per project                                                    |
 | Time zones               | Account local time                                                         | Project time zone                                                                                       |
@@ -191,6 +191,7 @@ If the gap is much bigger than expected:
 - Event is **mapped and enabled** in the Linkrunner → Google Ads integration.
 - The correct **Link ID** is saved in Linkrunner and shared with the right MCC sub-account.
 - iOS: SKAdNetwork is configured and you're running App Campaigns. See [SKAdNetwork integration](/features/skadnetwork-integration).
+- iOS with ICM: at least one Google campaign shows the **ICM** tag. If none does, see [Check that it works](/features/google-icm#check-that-it-works).
 - Android: cross-check the re-install rate in the Google Play Developer Console to rule out measurement-model differences.
 
 ---
