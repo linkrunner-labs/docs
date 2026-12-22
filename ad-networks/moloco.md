@@ -16,7 +16,7 @@ There are two ways Linkrunner credits an install to Moloco:
 | A Linkrunner campaign link        | Clicks and installs by campaign, plus the ad group and creative (Android and iOS) | [Create a campaign link](#1-create-a-moloco-campaign-link) |
 | The Play Store directly           | Installs under one **Moloco** campaign (Android only)                  | None, if your store link carries a [Moloco referrer](#ads-that-open-the-play-store-directly) |
 
-Use a Linkrunner campaign link when you can. It is the only way to see clicks, iOS installs and campaign names.
+Use a Linkrunner campaign link when you can. It is the only way to see clicks and iOS installs.
 
 <Warning>
 
