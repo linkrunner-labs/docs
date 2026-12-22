@@ -97,7 +97,10 @@ const guides: Group[] = [
       page("Track impressions on your links", "/features/track-impressions", "eye"),
       ...links(
       "/features/deferred-deep-linking",
-      "/features/deep-link-management",
+      "/features/deep-link-management"
+      ),
+      page("Short links at scale", "/features/short-links-at-scale", "link"),
+      ...links(
       "/features/link-redirection",
       "/features/deactivate-campaign-link",
       "/features/referral-codes",

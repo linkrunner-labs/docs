@@ -11,6 +11,8 @@ Create links for app destinations such as `product/{variant_id}` by adding your 
 
 You do not need to create a separate deep link record for every product, offer, or screen.
 
+Sending a link for every invoice, order or document? See [Create short links at scale](/features/short-links-at-scale).
+
 ## Before you start
 
 - [Set up your link domain](/features/subdomain-setup): a Linkrunner sub-domain, or a Branded sub-domain such as `get.example.com`.

@@ -61,6 +61,8 @@ For getting/listing existing campaigns, please refer to the [List Campaigns API 
 
 Create a new campaign. You can optionally create a short link by including the `is_shortlink: true` parameter. To group Linkrunner links under a project-level custom channel such as WhatsApp, Offline QR, or CleverTap Push, include `custom_channel_names`.
 
+Each request creates a campaign, which shows as its own row in the dashboard. If you need a link per invoice, order or document, use one campaign instead. See [Create short links at scale](/features/short-links-at-scale).
+
 #### Request
 
 ```
