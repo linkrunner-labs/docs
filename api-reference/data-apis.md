@@ -342,6 +342,7 @@ A re-engaged user keeps the `attributed_at` and `installed_at` of their first in
 - `ad_account`: the ad account the campaign belongs to. It is `null` when the campaign has no ad account
 - `country` and `state`: the user's location, from their IP address. They are `null` when the location is unknown
 - `gaid` and `idfa`: the user's advertising ID on Android or iOS. They are `null` when the device did not share one
+- `user_data.device_data.device_id`: on Android, the Android ID. From Android SDK 5.7.0 the SDK only sends it when it could not read a GAID, so it is empty for users with a GAID
 
 Ad account and location can differ. A campaign in your India ad account can bring a user whose IP address is in another country.
 

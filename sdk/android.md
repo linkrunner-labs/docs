@@ -902,7 +902,7 @@ The SDK provides options to disable AAID (Google Advertising ID) collection. Thi
 
 <Warning>
 
-Disabling AAID collection is not recommended unless absolutely necessary. The GAID is a primary signal for Google Ads attribution and install matching, so disabling it reduces attribution accuracy. Only disable it if your app is built for children or families and must comply with Google Play's Family Policy.
+Disabling AAID collection is not recommended unless absolutely necessary. The GAID is the first and strongest signal Linkrunner uses to match an install to a click, for every network, partner and app store. Without it, installs fall back to the store referrer, OAID or IP, and installs with none of those show as organic. Disabling it also stops the OAID. Only disable it if your app is built for children or families and must comply with Google Play's Family Policy.
 
 </Warning>
 
@@ -918,7 +918,7 @@ LinkRunner.getInstance().setDisableAaidCollection(true)
 val isDisabled = LinkRunner.getInstance().isAaidCollectionDisabled()
 ```
 
-When AAID collection is disabled, the SDK will not collect or send the Google Advertising ID (GAID) to Linkrunner servers.
+When AAID collection is disabled, the SDK will not collect or send the Google Advertising ID (GAID) to Linkrunner servers. From Android SDK 5.7.0, it also sends no Android ID or OAID.
 
 ### Removing AD_ID Permission
 
@@ -960,6 +960,52 @@ LinkRunner.getInstance().setPreinstallAttribution(
 ```
 
 From Java, use `LinkrunnerJava.getInstance().setPreinstallAttribution("xiaomi", "diwali_2026", "redmi_note_15")`. For the markers, how they are credited and how to turn it on for your project, see [Preload attribution](/affiliate-partners/preload-attribution).
+
+## App store referrers
+
+Requires Android SDK 5.7.0 or later. On the first open, the SDK reads the install referrer from Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery and Vivo App Store, besides Google Play. When a partner puts `lr_ia_id` in the store link, Linkrunner matches the install to their click exactly, even when the phone has no GAID. Vivo App Store needs version 5.3.0.0 or later on the phone.
+
+Galaxy Store, AppGallery and Vivo App Store need no setup. For GetApps, add Xiaomi's referrer library from Maven Central:
+
+```kotlin
+dependencies {
+    implementation("com.miui.referrer:homereferrer:1.0.0.7")
+}
+```
+
+The SDK reads each store once, in the background, and waits at most 2 seconds before it sends `init`. A store that is missing, slow or fails is skipped and never blocks `init`. The result is saved, so a first open without internet still sends it later, and the stores are not called again on later opens. The SDK only reads a store that is signed by the store's own key or installed as a system app.
+
+To turn it off, call this before `init` on every launch:
+
+```kotlin
+LinkRunner.getInstance().setDisableStoreReferrerCollection(true)
+```
+
+## OAID
+
+Phones without Google Play services, such as recent Huawei phones, have no GAID. Their advertising ID is the OAID. Requires Android SDK 5.7.0 or later.
+
+The SDK reads the OAID from HMS Core when your app includes Huawei's ads identifier library. Add Huawei's Maven repository (`https://developer.huawei.com/repo/`) and:
+
+```kotlin
+dependencies {
+    implementation("com.huawei.hms:ads-identifier:3.4.62.300")
+}
+```
+
+If your app already reads the OAID, for example through the MSA SDK, pass it before `init`. It wins over the HMS value:
+
+```kotlin
+LinkRunner.getInstance().setOaid(oaid)
+```
+
+Blank and all-zero values are never sent. The OAID is not sent in [privacy mode](#privacy-mode) or when [AAID collection is disabled](#disabling-aaid-collection).
+
+<Note>
+
+Keep the GAID on. Linkrunner matches installs in this order: GAID, then the store referrer, then OAID, then IP. The GAID is the strongest match and works for every store. The OAID, the store referrers and IP are fallbacks for installs that have no GAID, so they add matches and never replace one.
+
+</Note>
 
 ## Uninstall Tracking
 

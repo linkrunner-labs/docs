@@ -45,15 +45,18 @@ GET s2s.linkrunner.io/v1/click/<app_id>     Linkrunner SDK reports the install
                     ({click_id}, {tid}, {s2}..{s4}, {click_time}, ...)
 ```
 
-Linkrunner matches the install to your click in one of three ways, in this order:
+Linkrunner matches the install to your click in one of these ways, in this order. It stops at the first one that finds your click:
 
-| Match         | What you send                                                                                     | Precision     |
-| ------------- | ------------------------------------------------------------------------------------------------- | ------------- |
-| **Device ID** | `gaid` (Android) or `idfa` (iOS) on the click                                                     | Exact         |
-| **Referrer**  | Open the Play Store with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from our response | Exact         |
-| **IP**        | The user's public device `ip`, when there is no device ID                                         | Probabilistic |
+| Match         | What you send                                                                                                                                         | Precision     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| **Device ID** | `gaid` (Android) or `idfa` (iOS) on the click                                                                                                         | Exact         |
+| **Referrer**  | Open the store with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from our response. Google Play, Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery and Vivo App Store | Exact         |
+| **OAID**      | `oaid` on the click, for Android phones without Google Play services                                                                                  | Exact         |
+| **IP**        | The user's public device `ip`                                                                                                                         | Probabilistic |
 
-Send a device ID whenever you have one. IP matching is a fallback: users behind the same public IP can be confused with each other. The user agent (`ua`) is optional and isn't used to match installs.
+**Send the device ID on every click that has one.** It is the only match that works for every store and every install, so it decides most of your attribution. Then send everything else you have as fallbacks: put the referrer on the store link, add `oaid` where there is no GAID, and always send `ip`. Each fallback is only tried when the ones above it found nothing, so sending more never takes credit away from a better match.
+
+IP matching is the last fallback: users behind the same public IP can be confused with each other. The user agent (`ua`) is optional and isn't used to match installs. The phone maker store referrers and the OAID need the app to run Android SDK 5.7.0 or later. See the [OEM integration](/affiliate-partners/oem-integration#how-linkrunner-matches-oem-installs) guide.
 
 Only report ads the user tapped. For ads that were only shown, use [S2S impressions](/affiliate-partners/s2s-impressions).
 
@@ -85,7 +88,7 @@ https://app.example.com/?c=OgWmhiSXhG&tid={click_id}&s2={campaign_id}
 
 Keep your parameters, and send them to `https://s2s.linkrunner.io/v1/click/<app_id>` instead. `<app_id>` is the app's Android package name (`com.example.app`) or its App Store ID (`id1234567890`), the same app ID you use with AppsFlyer.
 
-Then add the device fields your server has: `gaid` or `idfa`, and optionally `ip`, `ua` and `click_time`. Your token goes in the `X-Linkrunner-Token` header:
+Then add the device fields your server has: `gaid` or `idfa`, and `ip`. Add `oaid` for Android phones without Google Play services, and optionally `ua` and `click_time`. Your token goes in the `X-Linkrunner-Token` header:
 
 ```http
 GET https://s2s.linkrunner.io/v1/click/com.example.app?c=OgWmhiSXhG&tid={click_id}&s2={campaign_id}&gaid={gaid}&ip={device_ip}&ua={user_agent}&click_time={timestamp_ms}
@@ -231,7 +234,7 @@ The advertiser has more than one Linkrunner project for this app (for example te
 A value still contains a macro such as `{click_id}` or `%7Bgaid%7D`. Your platform must replace every macro before it sends the request.
 
 **Clicks are accepted but installs aren't attributed.**
-Check that the click carries the user's real GAID or IDFA, not a placeholder, and that it arrives before the install. With IP only, make sure `ip` is the user's device IP, not your server's. If the device has an earlier click with the same device ID from another source, that earlier click is credited instead.
+Check that the click carries the user's real GAID or IDFA, not a placeholder, and that it arrives before the install. Without a device ID, add `referrer=lr_ia_id%3D<click_id>` to the store link. With IP only, make sure `ip` is the user's device IP, not your server's. If the device has an earlier click with the same device ID from another source, that earlier click is credited instead.
 
 **Postbacks arrive without your click ID.**
 Confirm the click had `tid` (or `clickid`) and the response was `accepted`.
