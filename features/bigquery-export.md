@@ -104,25 +104,25 @@ Use a pool only for Linkrunner, and keep `--allowed-audiences`. It makes Google 
 
 ### 4. Create the dataset and prove it is yours
 
-Create the dataset with your verification code as a label. `YOUR_LOCATION` is the dataset location you entered.
+Create the dataset with your verification code as a label. `YOUR_DATASET` is the dataset you entered, for example `linkrunner_4_bluelearn_demo`, and `YOUR_LOCATION` is its location.
 
 ```bash
 bq --location=YOUR_LOCATION mk --dataset \
   --label=linkrunner_verification:YOUR_VERIFICATION_CODE \
-  YOUR_PROJECT_ID:linkrunner
+  YOUR_PROJECT_ID:YOUR_DATASET
 ```
 
 If the dataset already exists, add the label to it instead:
 
 ```bash
-bq update --set_label linkrunner_verification:YOUR_VERIFICATION_CODE YOUR_PROJECT_ID:linkrunner
+bq update --set_label linkrunner_verification:YOUR_VERIFICATION_CODE YOUR_PROJECT_ID:YOUR_DATASET
 ```
 
 Then let the service account edit this dataset only:
 
 ```bash
 bq query --location=YOUR_LOCATION --nouse_legacy_sql \
-  'GRANT `roles/bigquery.dataEditor` ON SCHEMA `YOUR_PROJECT_ID`.linkrunner
+  'GRANT `roles/bigquery.dataEditor` ON SCHEMA `YOUR_PROJECT_ID`.YOUR_DATASET
    TO "serviceAccount:linkrunner-sync@YOUR_PROJECT_ID.iam.gserviceaccount.com"'
 ```
 
@@ -140,19 +140,19 @@ Until then the destination shows **Waiting for first delivery**. After that, it 
 
 ## See your data
 
-In the Google Cloud console, open **BigQuery**, expand your project and the `linkrunner` dataset, and click a table. This query counts installs and revenue per campaign:
+In the Google Cloud console, open **BigQuery**, expand your project and your Linkrunner dataset (for example `linkrunner_4_bluelearn_demo`), and click a table. This query counts installs and revenue per campaign:
 
 ```sql
 WITH rev AS (
   SELECT install_instance_id, SUM(amount) AS amount
-  FROM `YOUR_PROJECT_ID.linkrunner.LINKRUNNER_REVENUE`
+  FROM `YOUR_PROJECT_ID.linkrunner_4_bluelearn_demo.LINKRUNNER_REVENUE`
   GROUP BY install_instance_id
 )
 SELECT i.campaign_name,
        i.campaign_display_id,
        COUNT(*) AS installs,
        COALESCE(SUM(rev.amount), 0) AS revenue
-FROM `YOUR_PROJECT_ID.linkrunner.LINKRUNNER_INSTALLS` AS i
+FROM `YOUR_PROJECT_ID.linkrunner_4_bluelearn_demo.LINKRUNNER_INSTALLS` AS i
 LEFT JOIN rev ON rev.install_instance_id = i.install_instance_id
 WHERE i.campaign_id > 0
 GROUP BY i.campaign_name, i.campaign_display_id
