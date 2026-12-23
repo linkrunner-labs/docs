@@ -342,6 +342,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
 
   "/billing/overview": { title: "How billing works" },
   "/billing/wallet": { title: "Linkrunner wallet", label: "Wallet" },
+  "/billing/auto-pay": { title: "Auto-pay", label: "Auto-pay" },
   "/billing/finance-role": { title: "Add your finance team", label: "Finance team access" },
 
   "/ad-networks/meta-ads": { label: "Setup" },
