@@ -25,6 +25,8 @@ description: "Why a paid Linkrunner invoice can still show Pending or keep your 
 
 One transfer clears one invoice, in full. **Fix:** email support with the UTR and the invoice numbers so we can match it by hand.
 
+If you paid less because you deducted TDS, tell us the TDS amount in the same email. For the next invoice, [set your TDS rate](/billing/overview#pay-after-deducting-tds) so the dashboard asks for the right amount.
+
 ### 3. Is an older invoice still overdue?
 
 Paying the newest invoice doesn't lift a restriction while an older one is open. See [What happens when an invoice is overdue?](/billing/overview#what-happens-when-an-invoice-is-overdue).

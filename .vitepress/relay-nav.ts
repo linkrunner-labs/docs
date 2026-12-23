@@ -97,7 +97,10 @@ const guides: Group[] = [
       page("Track impressions on your links", "/features/track-impressions", "eye"),
       ...links(
       "/features/deferred-deep-linking",
-      "/features/deep-link-management",
+      "/features/deep-link-management"
+      ),
+      page("Short links at scale", "/features/short-links-at-scale", "link"),
+      ...links(
       "/features/link-redirection",
       "/features/deactivate-campaign-link",
       "/features/referral-codes",
@@ -192,6 +195,7 @@ const setup: Group[] = [
       "/sdk/web",
       "/sdk/shopify",
       "/sdk/appbrew",
+      "/sdk/lovable",
       "/sdk/track-payments",
       "/sdk/migrate-to-track-event",
       "/sdk/data-collection"
@@ -224,7 +228,7 @@ const integrations: Group[] = [
     page("All ad channels", "/ad-networks/overview", "list"),
     sub("Meta", links("/ad-networks/meta-ads", "/ad-networks/meta-web-to-app", "/ad-networks/meta-ads-discrepancies", "/ad-networks/meta-view-through-attribution", "/ad-networks/meta-support-access")),
     sub("Google", links("/ad-networks/google-ads", "/features/google-icm", "/ad-networks/google-ads-discrepancies", "/ad-networks/google-support-access")),
-    ...links("/ad-networks/apple-search-ads", "/ad-networks/tiktok", "/ad-networks/snapchat", "/ad-networks/reddit-ads", "/ad-networks/linkedin-ads", "/ad-networks/chatgpt-ads", "/ad-networks/sharechat-ads", "/ad-networks/x-ads"),
+    ...links("/ad-networks/apple-search-ads", "/ad-networks/tiktok", "/ad-networks/snapchat", "/ad-networks/reddit-ads", "/ad-networks/linkedin-ads", "/ad-networks/chatgpt-ads", "/ad-networks/sharechat-ads", "/ad-networks/x-ads", "/ad-networks/moloco"),
   ], true, "megaphone"),
   group("Analytics tools", classicGroup(1, "Analytics Integrations"), true, "chart-bar"),
   group("Product catalogues", classicGroup(1, "Ecommerce Manager"), true, "shopping-cart"),

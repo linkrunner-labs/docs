@@ -131,7 +131,7 @@ Available for **INR invoices**. The **Pay Now** dialog shows the account name, a
 
 <Step title="Transfer the amount due">
 
-Transfer the **full amount shown** from your bank. An invoice is settled in full or not at all, so a partial transfer cannot clear it.
+Transfer the **full amount shown** from your bank. An invoice is settled in full or not at all, so a partial transfer cannot clear it. If you deduct TDS, [set your rate](#pay-after-deducting-tds) first, so the amount shown is the one after TDS.
 
 </Step>
 
@@ -158,6 +158,61 @@ Each reference can be used only once, and one transfer clears one invoice. If yo
 ### Pay by card, UPI, or netbanking
 
 Click the payment link in the **Pay Now** dialog. It opens a hosted payment page, and the invoice is marked paid as soon as the payment succeeds. There is no approval step.
+
+### Pay after deducting TDS
+
+If your company deducts TDS (tax deducted at source) when it pays Linkrunner, set your rate once. **Pay Now** then asks for the amount after TDS, by payment link or bank transfer. This is for accounts billed in **INR**. The default is 0%, which means you pay the full amount.
+
+<Steps>
+
+<Step title="Set your TDS rate">
+
+On your [billing page](https://dashboard.linkrunner.io/dashboard/billing), click **Manage Billing**. Under **TDS you deduct**, pick 1%, 2% or 10%, then click **Save Changes**. Project admins and finance members can change it. If you are already in the **Pay Now** dialog, click **Deducting TDS? Set your rate** to get to the same setting.
+
+If you are not sure which rate applies, ask your accountant. If you deduct a different rate, email <support@linkrunner.io> before you pay.
+
+<img src="/images/billing/tds-rate-setting.webp" alt="The TDS you deduct setting in Manage Billing, with 2% selected" />
+
+</Step>
+
+<Step title="Pay the amount after TDS">
+
+Click **Pay Now** on the invoice. The dialog shows the amount due, the TDS and what you pay.
+
+<img src="/images/billing/pay-invoice-after-tds.webp" alt="The Pay Now dialog, showing the amount due, 2% TDS on the value before GST, and the lower amount to pay" />
+
+- **Payment link:** click the **Pay online** button, which shows the amount after TDS. To send the link to the person who makes the payment, click **Copy link**.
+- **Bank transfer:** transfer the amount after TDS, then submit your UTR as usual. Use this if the dialog says online payment after TDS is not available for the invoice.
+
+</Step>
+
+<Step title="Send us your TDS certificate">
+
+Deposit the TDS with the government, then email your TDS certificate (Form 16A) to <support@linkrunner.io> each quarter.
+
+</Step>
+
+</Steps>
+
+TDS is worked out on the value **before GST**. For example, at 2%:
+
+| | Amount |
+| --- | --- |
+| Value before GST | ₹10,000 |
+| GST at 18% | ₹1,800 |
+| Invoice total | ₹11,800 |
+| TDS, 2% of ₹10,000 | ₹200 |
+| **You pay** | **₹11,600** |
+
+Once your payment clears, the invoice is marked paid in full. The invoice PDF still shows the full amount, because deducting TDS does not change the invoice or its GST.
+
+<Note>
+
+- **Changed your rate?** Open **Pay Now** again and send the new link. A link you copied earlier is for the old amount.
+- **Using the wallet?** The [Linkrunner Wallet](/billing/wallet) pays invoices in full, without deducting TDS.
+- **Paid earlier invoices in full?** To adjust the TDS you missed, email <support@linkrunner.io> before you pay the next invoice.
+
+</Note>
 
 ### Pay from your wallet
 
@@ -204,6 +259,8 @@ Enter your company name, address, and tax ID (e.g., GST number) in the billing s
 <Step title="Select your currency">
 
 Choose between **USD** and **INR**. This determines the currency for all future invoices. Once set, your billing currency cannot be changed from the dashboard. Contact <support@linkrunner.io> if you need to update it.
+
+If you choose INR and your company deducts TDS, [set your TDS rate](#pay-after-deducting-tds) here too.
 
 </Step>
 

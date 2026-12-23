@@ -21,13 +21,19 @@ Apple introduced a series of privacy changes that fundamentally altered how iOS 
 
 <Note>
 
-These limitations affect **all** mobile attribution tools, not just Linkrunner. Any platform reporting user-level iOS campaign data post-ATT is either using modeled estimates or limited to the small percentage of users who opted in.
+These limitations affect **all** mobile attribution tools, not just Linkrunner. Any platform reporting user-level iOS campaign data post-ATT is mostly using modeled estimates or limited to the small percentage of users who opted in.
 
 </Note>
 
 ## Affected metrics
 
 The following metrics cannot be reliably measured at the campaign level for iOS-only campaigns. When unavailable, they appear as **"-"** with the Apple icon tooltip.
+
+<Note>
+
+Google campaigns with [Google ICM](/features/google-icm) are an exception. Sign-ups, events, and payments from users Google credited through ICM are tied to the campaign. They cover only those users, so treat the campaign's totals as partial.
+
+</Note>
 
 <AccordionGroup>
 
@@ -73,7 +79,13 @@ Any custom events you track (e.g. `purchase`, `level_complete`, `add_to_cart`) c
 
 ## What you CAN still measure
 
-Even with these privacy limitations, iOS campaign measurement isn't completely gone. It has shifted to Apple's privacy-preserving framework:
+### Individual installs from Google Ads
+
+With [Google ICM](/features/google-icm), Google can credit individual iOS installs to your Google campaigns even when the user declined tracking. Later events and payments from those users are credited to the same campaign. Part of these installs are [modeled](/features/google-icm#what-data-you-get), which means Google estimated the match.
+
+### Aggregated data from Apple
+
+For every network that supports SKAdNetwork, Apple provides aggregated data:
 
 - **SKAN postbacks**: aggregated install and conversion data sent by Apple
 - **Conversion values**: encode post-install behavior (revenue tiers, engagement signals) within Apple's privacy thresholds
@@ -98,6 +110,7 @@ Configure SKAdNetwork integration to start receiving iOS attribution data.
 
 ## Tips for better iOS measurement
 
+- **Set up Google ICM**: if you run Google campaigns for your iOS app, [ICM](/features/google-icm) adds install-level data that SKAN does not provide.
 - **Consolidate iOS campaigns**: fewer campaigns means more data per campaign, which helps meet Apple's privacy thresholds and reduces null conversion values.
 - **Set up SKAN conversion values**: define a [conversion value schema](/features/skadnetwork-conversion-values) to capture the post-install signals that matter most (revenue tiers, key events, retention).
 - **Use mixed-platform campaigns**: if your campaign targets both iOS and Android, the Android portion will still provide full user-level metrics alongside the SKAN data for iOS.
