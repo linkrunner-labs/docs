@@ -49,7 +49,7 @@ Go to **Settings → Data Export**, open the **BigQuery** tab and click **Connec
 | **Dataset** | A dataset only for Linkrunner. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. You create it in step 4. Use a different dataset for each Linkrunner project. |
 | **Dataset location** | Where BigQuery keeps the data, for example `asia-south1`, `US` or `EU`. You cannot change a dataset's location later. |
 | **Service account email** | The service account you create in step 2, for example `linkrunner-sync@acme-analytics.iam.gserviceaccount.com`. |
-| **Pool ID** and **Provider ID** | The names used in step 3. Keep the defaults unless you already use them. |
+| **Pool ID** and **Provider ID** | The names used in step 3. Keep the default pool ID unless you already use it. The provider ID is optional: leave it empty and Linkrunner picks one for this destination. |
 | **Datasets** | The data to load. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the commands below filled in with your values. Copy them from the dashboard.
@@ -80,13 +80,13 @@ gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
 
 ### 3. Let Linkrunner use it
 
-Create a workload identity pool and add Linkrunner as a provider. Then let Linkrunner act as the service account:
+Create a workload identity pool and add Linkrunner as a provider. Use the provider ID the dashboard shows (`YOUR_PROVIDER_ID` below). Then let Linkrunner act as the service account:
 
 ```bash
 gcloud iam workload-identity-pools create linkrunner \
   --project=YOUR_PROJECT_ID --location=global
 
-gcloud iam workload-identity-pools providers create-oidc linkrunner-sync \
+gcloud iam workload-identity-pools providers create-oidc YOUR_PROVIDER_ID \
   --project=YOUR_PROJECT_ID --location=global \
   --workload-identity-pool=linkrunner \
   --issuer-uri="https://LINKRUNNER_ISSUER" \
@@ -213,7 +213,7 @@ Open the **⋮** menu on a destination.
 | Linkrunner cannot sign in or find the verification code | Check the project ID, project number, dataset, and pool and provider IDs. Check that the provider has the issuer and audience the dashboard shows, that Linkrunner has **Workload Identity User** on the service account, and that the `linkrunner_verification` label holds this destination's code. |
 | Linkrunner finds the code but cannot create the test table | Check that the service account has **BigQuery Data Editor** on the dataset and **BigQuery Job User** on the project. |
 | Verification works but loads fail | Check that billing is turned on for the project. The BigQuery sandbox cannot update tables. |
-| `ALREADY_EXISTS` when you create the pool | The pool was created before. Skip that command. For another Linkrunner destination, create another provider in the same pool with a different provider ID. |
+| `ALREADY_EXISTS` when you create the pool | The pool was created before. Skip that command. Each Linkrunner destination gets its own provider ID, so the provider command still works. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
