@@ -17,7 +17,7 @@ Auto-pay is for **INR invoices**. It is being rolled out account by account. If 
 
 ## Choose a payment method
 
-| | Bank account (eNACH) | UPI AutoPay | Credit or debit card |
+| | Bank account, eNACH (Recommended) | UPI AutoPay | Credit or debit card |
 | --- | --- | --- | --- |
 | **Best for** | Most businesses, any invoice size | Small invoices | Small invoices |
 | **Monthly limit** | ₹1,000 to ₹1 crore | ₹1,000 to ₹15,000 | ₹1,000 to ₹15,000 |
