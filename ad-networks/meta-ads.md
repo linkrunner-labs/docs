@@ -94,7 +94,7 @@ If your app's page in Meta Events Manager shows **Link to dataset**, [link a dat
 
 1. Click **Configure Now** for the connected ad account
 2. In Meta Events Manager, open the dataset that should receive your events, go to **Settings → Conversions API**, generate an access token, and paste it into **CAPI access token** in Linkrunner
-3. Under **Dataset**, choose the dataset. Linkrunner lists the datasets in your connected Meta ad accounts and selects the one your token was created for, marked **Matches your token**
+3. Under **Dataset**, check the dataset Linkrunner filled in. It is the one linked to your Meta app, marked **Linked to your app**, or the one your token was created for, marked **Matches your token**. If neither is found, choose one from the list
 4. Click **Save**
 
 If your dataset is not in the list, click **Enter a Dataset ID instead** and paste its ID from Events Manager. An App ID is not a Dataset ID. If the save is refused, see [CAPI dataset errors](#capi-dataset-access-errors).
@@ -459,7 +459,7 @@ If **Create new** is greyed out, or **Create from a pixel ID** shows **No result
 If the modal refuses the configuration, nothing was saved.
 
 - **This is your Meta App ID:** the Dataset ID you chose or saved is your app's ID, not a dataset. Click the suggested dataset, or choose the dataset that should receive your events. You do not need a new token.
-- **This token belongs to another dataset:** the ID you entered is not one of your datasets, and your token was created for one that is. Use the suggested dataset, or generate a token from the dataset you want in Events Manager.
+- **This token belongs to another dataset:** your token was created for a different dataset in your ad accounts than the one you chose or entered. Use the suggested dataset, or generate a token from the dataset you want in Events Manager.
 - **Meta rejected this token or it has expired:** generate a new token for the same dataset in Events Manager under **Settings → Conversions API**, then replace it in Linkrunner.
 - **Meta unavailable, rate limited, or unexpected response:** your saved configuration is unchanged. Wait and retry.
 - **Save could not be confirmed:** click **Reload configuration** and review the saved values before retrying.
@@ -470,7 +470,7 @@ Two notes can appear without blocking the save:
 - **Your token was created for a different dataset:** Meta lists another of your datasets for this token. You can save, but Meta may reject events sent to this dataset. Pick the suggested dataset unless you are sure.
 - **Meta doesn't say which dataset this token belongs to:** some tokens do not report their dataset. You can save, and the setup is confirmed when Meta accepts the first live event.
 
-If your datasets do not load, your Meta login may not have access to them. Enter the Dataset ID from Events Manager instead, or reconnect the ad account with a login that can see the dataset. If the list says it may be missing a dataset, one of your ad accounts did not answer; enter the ID if yours is not shown.
+If your datasets do not load, your Meta login may not have access to them. Enter the Dataset ID from Events Manager instead, or reconnect the ad account with a login that can see the dataset. If the form says it couldn't list every dataset, one of your ad accounts did not answer; enter the ID if yours is not shown.
 
 **Conversions API is set up** means the token matches the dataset. Delivery is confirmed only when Meta accepts a live event, so continue with [event mapping](#2-set-up-event-mapping) and check **Test Events** or **Overview** in Meta Events Manager.
 
