@@ -209,7 +209,7 @@ Once your payment clears, the invoice is marked paid in full. The invoice PDF st
 <Note>
 
 - **Changed your rate?** Open **Pay Now** again and send the new link. A link you copied earlier is for the old amount.
-- **Using the wallet?** The [Linkrunner Wallet](/billing/wallet) pays invoices in full, without deducting TDS.
+- **Using the wallet?** The [Linkrunner Wallet](/billing/wallet) pays invoices in full, without deducting TDS. The exception is an [auto-pay](/billing/auto-pay) charge that failed: if you deduct TDS, the wallet pays the amount after TDS.
 - **Paid earlier invoices in full?** To adjust the TDS you missed, email <support@linkrunner.io> before you pay the next invoice.
 
 </Note>
@@ -220,7 +220,7 @@ If your account has the wallet enabled, a pending invoice is settled from your b
 
 ### Pay automatically
 
-Approve once with your bank, UPI or card, and each invoice is charged 3 days after we email it, up to a monthly limit you set. See [Auto-pay](/billing/auto-pay).
+Approve once with your bank, and each invoice is charged 3 days after we email it, up to a monthly limit you set. See [Auto-pay](/billing/auto-pay).
 
 ### Download an invoice or receipt
 
