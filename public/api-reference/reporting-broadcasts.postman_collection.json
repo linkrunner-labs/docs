@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "Linkrunner Broadcasts API",
+    "description": "Test the Linkrunner Broadcasts API for WhatsApp. Set the `linkrunner_key` collection variable once, then run any request.\n\nDocs: https://docs.linkrunner.io/api-reference/reporting-broadcasts and https://docs.linkrunner.io/api-reference/campaign-apis\n\nRate limit for reading broadcasts: 10 requests per minute per API key, separate from the other reporting endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.linkrunner.io/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "linkrunner_key",
+      "value": "REPLACE_WITH_YOUR_LINKRUNNER_KEY",
+      "type": "string",
+      "description": "Your project's server key. Find it under Dashboard \u2192 Settings \u2192 Data APIs."
+    },
+    {
+      "key": "display_id",
+      "value": "REPLACE_WITH_CAMPAIGN_DISPLAY_ID",
+      "type": "string",
+      "description": "The campaign's display ID, the c value in its link."
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "linkrunner-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{linkrunner_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "List a campaign's broadcasts (last 30 days)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reporting/broadcasts?display_id={{display_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reporting",
+            "broadcasts"
+          ],
+          "query": [
+            {
+              "key": "display_id",
+              "value": "{{display_id}}",
+              "description": "Required."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List a campaign's broadcasts (date range)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reporting/broadcasts?display_id={{display_id}}&from=2026-12-01&to=2026-12-07",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reporting",
+            "broadcasts"
+          ],
+          "query": [
+            {
+              "key": "display_id",
+              "value": "{{display_id}}",
+              "description": "Required."
+            },
+            {
+              "key": "from",
+              "value": "2026-12-01",
+              "description": "YYYY-MM-DD, inclusive."
+            },
+            {
+              "key": "to",
+              "value": "2026-12-07",
+              "description": "YYYY-MM-DD, inclusive. The range can be at most 92 days."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create a broadcast link",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Diwali sale 2\",\n    \"template_name\": \"diwali_offer_v2\",\n    \"sent_on\": \"2026-12-05\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/campaigns/{{display_id}}/broadcasts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "campaigns",
+            "{{display_id}}",
+            "broadcasts"
+          ]
+        }
+      }
+    }
+  ]
+}
