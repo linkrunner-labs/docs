@@ -11,7 +11,7 @@ Each invoice is charged 3 days after we email it, so you have time to check it o
 
 <Note>
 
-Auto-pay is for **INR invoices**. It is being rolled out account by account. If you do not see **Auto-pay** on your [billing page](https://dashboard.linkrunner.io/dashboard/usage), contact <support@linkrunner.io>. Project admins and [finance members](/billing/finance-role) can set it up.
+Auto-pay is for **INR invoices**. Project admins and [finance members](/billing/finance-role) can set it up from the [billing page](https://dashboard.linkrunner.io/dashboard/usage). If you do not see **Auto-pay** there, add your company information first. If it is still missing, contact <support@linkrunner.io>.
 
 </Note>
 
