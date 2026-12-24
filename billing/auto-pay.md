@@ -1,11 +1,11 @@
 ---
 title: "Auto-pay"
-description: "Approve once and pay each invoice automatically, by bank account, UPI or card, up to a monthly limit you set"
+description: "Approve once and pay each invoice automatically from your bank account, up to a monthly limit you set"
 ---
 
 # Auto-pay
 
-<p class="vp-lead">Approve once and pay each invoice automatically, by bank account, UPI or card, up to a monthly limit you set</p>
+<p class="vp-lead">Approve once and pay each invoice automatically from your bank account, up to a monthly limit you set</p>
 
 Each invoice is charged 3 days after we email it, so you have time to check it or pay it another way. An invoice that would take the month over your limit is never charged automatically.
 
@@ -17,23 +17,21 @@ Auto-pay is for **INR invoices**. Project admins and [finance members](/billing/
 
 ## Choose a payment method
 
-| | Bank account, eNACH (Recommended) | UPI AutoPay | Credit or debit card |
+| | Bank account, eNACH (Recommended) | UPI AutoPay (not available yet) | Credit or debit card (not available yet) |
 | --- | --- | --- | --- |
 | **Best for** | Most businesses, any invoice size | Small invoices | Small invoices |
 | **Monthly limit** | ₹1,000 to ₹1 crore | ₹1,000 to ₹15,000 | ₹1,000 to ₹15,000 |
 | **How you approve** | Net banking, debit card or Aadhaar, depending on your bank | Your UPI app, with your PIN | Card details and an OTP |
 | **Charged at setup** | Nothing | ₹1, refunded | ₹1, refunded |
-| **On each invoice** | No OTP | No PIN | No OTP |
+| **OTP or PIN on each charge** | Never, for any amount | Not needed, as charges stop at ₹15,000 | Not needed, as charges stop at ₹15,000 |
 
-**Not sure? Choose your bank account.** It is the only method that covers invoices above ₹15,000. RBI rules need your approval on every UPI or card charge above that amount, so we offer those two for lower limits only.
+**Bank account (eNACH) is the method you can set up today.** It is also the only one that pays invoices above ₹15,000 without an OTP. RBI rules need an OTP or PIN on every UPI or card charge above that amount, so their monthly limit stops at ₹15,000.
 
 <Warning>
 
 eNACH works only with a bank account that **one person can approve alone**. If your current account needs two or more signatories, use another account, or keep paying by [bank transfer](/billing/overview#pay-by-bank-transfer).
 
 </Warning>
-
-You may see only **Bank account (eNACH)** when you set up auto-pay. UPI and cards are not available on every account.
 
 ## 1. Set up auto-pay
 
@@ -45,13 +43,13 @@ Open your [billing page](https://dashboard.linkrunner.io/dashboard/usage) and cl
 
 <Step title="Choose a monthly limit">
 
-This is the most auto-pay will charge for invoices dated in one calendar month. We suggest a limit based on your highest invoice so far. To use UPI or a card, choose **Custom** and enter ₹15,000 or less.
+This is the most auto-pay will charge for invoices dated in one calendar month. We suggest a limit based on your highest invoice so far.
 
 </Step>
 
 <Step title="Choose how to pay">
 
-Under **Pay from**, pick a payment method.
+Under **Pay from**, choose **Bank account (eNACH)**.
 
 <img src="/images/billing/auto-pay-setup-limit.webp" alt="Step 1 of the Set up auto-pay dialog, with the monthly limit, how to pay, the mobile number, and the TDS switch" />
 
@@ -75,7 +73,7 @@ Review the summary, tick the authorisation, and click **Approve with my bank**. 
 
 </Steps>
 
-Your bank shows the **mandate ceiling**, not your monthly limit. It is higher, so you can raise the limit later without approving again: at least ₹5,00,000 for a bank account, and ₹15,000 for UPI and cards. We still never charge more than your monthly limit.
+Your bank shows the **mandate ceiling**, not your monthly limit. It is higher, so you can raise the limit later without approving again: at least ₹5,00,000. We still never charge more than your monthly limit.
 
 ## 2. Wait for the confirmation
 
@@ -93,7 +91,7 @@ For an invoice dated 1st January:
 | --- | --- |
 | 1st January | We email the invoice as usual |
 | 2nd January | We email you the amount and the charge date |
-| 4th January | Your bank account, UPI or card is charged |
+| 4th January | Your bank account is charged |
 
 You get the usual payment confirmation and receipt once your bank confirms the payment. Your billing page shows the next charge and how much of your monthly limit is used.
 
@@ -129,7 +127,7 @@ Click **Manage** on the Auto-pay card.
 
 - **Change the limit.** Pick a new limit up to your mandate ceiling and click **Save**. It applies to your next invoices. Lowering it may not stop a charge that is already scheduled.
 - **Change TDS.** Turn **We deduct TDS** on or off and click **Save**.
-- **Change the payment method or go above the ceiling.** Turn auto-pay off and set it up again.
+- **Change the bank account or go above the ceiling.** Turn auto-pay off and set it up again.
 - **Turn off.** Click **Turn off auto-pay**, then **Turn off** to confirm. New charges stop straight away and the mandate is cancelled. A charge your bank is already processing may still go through.
 
 <img src="/images/billing/auto-pay-manage.webp" alt="The Manage auto-pay dialog, with the monthly limit options, the TDS switch, the mandate ceiling, and the Turn off auto-pay button" />
@@ -146,7 +144,7 @@ The most common reasons are an account with more than one signatory, or a bank t
 
 <Accordion title="A charge failed">
 
-We do not retry a failed charge. The invoice stays pending, so pay it from the invoices table as usual. Check that the account has enough balance before the next invoice.
+We do not retry a failed charge. If your [wallet balance](/billing/wallet) covers the amount, we pay the invoice from there. Otherwise it stays pending, so pay it from the invoices table as usual. Check that the account has enough balance before the next invoice.
 
 </Accordion>
 
