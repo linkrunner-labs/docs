@@ -46,10 +46,10 @@ Go to **Settings → Data Export**, open the **BigQuery** tab and click **Connec
 | --- | --- |
 | **Project ID** | Your Google Cloud project, for example `acme-analytics`. |
 | **Project number** | Shown next to the project ID on the Google Cloud console's home page. |
-| **Dataset** | A dataset only for Linkrunner, for example `linkrunner`. You create it in step 4. |
+| **Dataset** | A dataset only for Linkrunner. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. You create it in step 4. Use a different dataset for each Linkrunner project. |
 | **Dataset location** | Where BigQuery keeps the data, for example `asia-south1`, `US` or `EU`. You cannot change a dataset's location later. |
 | **Service account email** | The service account you create in step 2, for example `linkrunner-sync@acme-analytics.iam.gserviceaccount.com`. |
-| **Pool ID** and **Provider ID** | The names used in step 3. Keep the defaults unless you already use them. |
+| **Pool ID** and **Provider ID** | The names used in step 3. Keep the default pool ID unless you already use it. The provider ID is optional: leave it empty and Linkrunner picks one for this destination. |
 | **Datasets** | The data to load. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the commands below filled in with your values. Copy them from the dashboard.
@@ -80,13 +80,13 @@ gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
 
 ### 3. Let Linkrunner use it
 
-Create a workload identity pool and add Linkrunner as a provider. Then let Linkrunner act as the service account:
+Create a workload identity pool and add Linkrunner as a provider. Use the provider ID the dashboard shows (`YOUR_PROVIDER_ID` below). Then let Linkrunner act as the service account:
 
 ```bash
 gcloud iam workload-identity-pools create linkrunner \
   --project=YOUR_PROJECT_ID --location=global
 
-gcloud iam workload-identity-pools providers create-oidc linkrunner-sync \
+gcloud iam workload-identity-pools providers create-oidc YOUR_PROVIDER_ID \
   --project=YOUR_PROJECT_ID --location=global \
   --workload-identity-pool=linkrunner \
   --issuer-uri="https://LINKRUNNER_ISSUER" \
@@ -104,25 +104,25 @@ Use a pool only for Linkrunner, and keep `--allowed-audiences`. It makes Google 
 
 ### 4. Create the dataset and prove it is yours
 
-Create the dataset with your verification code as a label. `YOUR_LOCATION` is the dataset location you entered.
+Create the dataset with your verification code as a label. `YOUR_DATASET` is the dataset you entered, for example `linkrunner_4_bluelearn_demo`, and `YOUR_LOCATION` is its location.
 
 ```bash
 bq --location=YOUR_LOCATION mk --dataset \
   --label=linkrunner_verification:YOUR_VERIFICATION_CODE \
-  YOUR_PROJECT_ID:linkrunner
+  YOUR_PROJECT_ID:YOUR_DATASET
 ```
 
 If the dataset already exists, add the label to it instead:
 
 ```bash
-bq update --set_label linkrunner_verification:YOUR_VERIFICATION_CODE YOUR_PROJECT_ID:linkrunner
+bq update --set_label linkrunner_verification:YOUR_VERIFICATION_CODE YOUR_PROJECT_ID:YOUR_DATASET
 ```
 
 Then let the service account edit this dataset only:
 
 ```bash
 bq query --location=YOUR_LOCATION --nouse_legacy_sql \
-  'GRANT `roles/bigquery.dataEditor` ON SCHEMA `YOUR_PROJECT_ID`.linkrunner
+  'GRANT `roles/bigquery.dataEditor` ON SCHEMA `YOUR_PROJECT_ID`.YOUR_DATASET
    TO "serviceAccount:linkrunner-sync@YOUR_PROJECT_ID.iam.gserviceaccount.com"'
 ```
 
@@ -140,19 +140,19 @@ Until then the destination shows **Waiting for first delivery**. After that, it 
 
 ## See your data
 
-In the Google Cloud console, open **BigQuery**, expand your project and the `linkrunner` dataset, and click a table. This query counts installs and revenue per campaign:
+In the Google Cloud console, open **BigQuery**, expand your project and your Linkrunner dataset (for example `linkrunner_4_bluelearn_demo`), and click a table. This query counts installs and revenue per campaign:
 
 ```sql
 WITH rev AS (
   SELECT install_instance_id, SUM(amount) AS amount
-  FROM `YOUR_PROJECT_ID.linkrunner.LINKRUNNER_REVENUE`
+  FROM `YOUR_PROJECT_ID.linkrunner_4_bluelearn_demo.LINKRUNNER_REVENUE`
   GROUP BY install_instance_id
 )
 SELECT i.campaign_name,
        i.campaign_display_id,
        COUNT(*) AS installs,
        COALESCE(SUM(rev.amount), 0) AS revenue
-FROM `YOUR_PROJECT_ID.linkrunner.LINKRUNNER_INSTALLS` AS i
+FROM `YOUR_PROJECT_ID.linkrunner_4_bluelearn_demo.LINKRUNNER_INSTALLS` AS i
 LEFT JOIN rev ON rev.install_instance_id = i.install_instance_id
 WHERE i.campaign_id > 0
 GROUP BY i.campaign_name, i.campaign_display_id
@@ -213,7 +213,7 @@ Open the **⋮** menu on a destination.
 | Linkrunner cannot sign in or find the verification code | Check the project ID, project number, dataset, and pool and provider IDs. Check that the provider has the issuer and audience the dashboard shows, that Linkrunner has **Workload Identity User** on the service account, and that the `linkrunner_verification` label holds this destination's code. |
 | Linkrunner finds the code but cannot create the test table | Check that the service account has **BigQuery Data Editor** on the dataset and **BigQuery Job User** on the project. |
 | Verification works but loads fail | Check that billing is turned on for the project. The BigQuery sandbox cannot update tables. |
-| `ALREADY_EXISTS` when you create the pool | The pool was created before. Skip that command. For another Linkrunner destination, create another provider in the same pool with a different provider ID. |
+| `ALREADY_EXISTS` when you create the pool | The pool was created before. Skip that command. Each Linkrunner destination gets its own provider ID, so the provider command still works. |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
