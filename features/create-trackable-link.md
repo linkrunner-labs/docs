@@ -36,6 +36,8 @@ A link you give to an affiliate partner must be assigned to that partner. Withou
 
 Running ads on Meta, Google or another ad network? Those campaigns come in through the network's integration, not a link you create here. See [Ad networks](/ad-networks/meta-ads).
 
+Sharing one link with both phone and computer users? See [Track your app and website with one link](#track-your-app-and-website-with-one-link).
+
 Sending people to your website instead of your app? See [Create a web link for your own channels](/features/web-campaign-link), or [Create a web link for a partner](/features/web-partner-link) for an affiliate.
 
 </Note>
@@ -132,6 +134,61 @@ Your link now has its own row in [App Campaigns](https://dashboard.linkrunner.io
 2. When they install and open your app, Linkrunner credits the install to your link.
 3. If you set a deep link, your app opens on that page. If the app is already installed, it opens there straight away.
 
+## Track your app and website with one link
+
+Use this for a link that people open on both phones and computers, such as one in a YouTube video description. Linkrunner creates an app campaign and a web campaign that share one link.
+
+| Opened on | Goes to                     | Tracked in                                                            |
+| --------- | --------------------------- | --------------------------------------------------------------------- |
+| Phone     | The App Store or Play Store | [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns)  |
+| Computer  | A page on your website      | [Web Campaigns](https://dashboard.linkrunner.io/dashboard/web-events) |
+
+Phones follow the same route as any other link, including your **Android URL** and **iOS URL** if you set them. See [Link redirection](/features/link-redirection).
+
+### What you need
+
+- An App Store or Play Store link and a link domain on your project.
+- **Web Campaigns** turned on. See [Track your website in an app project](/features/website-projects#track-your-website-in-an-app-project).
+- The [Web SDK](/sdk/web) on the page where computer visitors land.
+
+Your own team can create these links. Agencies and partners can't.
+
+### Create the link
+
+1. In [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns), click **Create Link** and enter a **Campaign Name**.
+2. Turn on **Track app and website with one link**. It sits below **Ad Channel**.
+3. Under **Landing page**, pick your website and enter the page, such as `/sale`. Leave the path empty to open the home page.
+4. Pick or type a **UTM Source**, such as `youtube`. It is required. **UTM Medium** and **UTM Campaign** are optional, and the medium [decides the channel](/features/web-campaign-link#pick-the-medium-that-matches-the-channel) on Web Campaigns.
+5. Click **Create Campaign**, then copy the **Campaign link**.
+
+![Track app and website with one link turned on, with the landing page set to /sale and the UTM source set to youtube](/images/create-trackable-link/08-app-and-website.webp)
+
+You can also start from [Web Campaigns](https://dashboard.linkrunner.io/dashboard/web-events). Click **Create Campaign**, turn on the same switch, pick the **Link domain**, and enter a **UTM Source**.
+
+To check the link, open it on a computer and on a phone. The computer opens your landing page with your UTM values in the address. A phone without your app opens the store.
+
+### Read the results
+
+[All Campaigns](https://dashboard.linkrunner.io/dashboard/all-campaigns) shows the link as one row, with its app and web numbers together. App Campaigns and Web Campaigns each keep their own row for it.
+
+**Clicks** on the app side include people who opened the link on a computer. To count those people, use the visitors on Web Campaigns.
+
+### Change, pause or delete it
+
+You can make these changes from App Campaigns or Web Campaigns. Each one applies to both campaigns:
+
+- **Rename.** The new name shows on both.
+- **Pause or reactivate.** When you pause from Web Campaigns, the link keeps opening your website and the app store, but new visits and installs are not credited to it. App Campaigns also lets you [send taps to your base link](/features/deactivate-campaign-link#choose-how-to-deactivate) instead.
+- **Delete.** Both campaigns and the link are deleted.
+
+The **Desktop URL** is locked, because it carries your website tracking. To send computer visitors to another page, create a new link.
+
+### What it doesn't support
+
+- **Ad networks and affiliate partners.** The switch disappears when you pick one. Your own channel names, such as `Influencers`, still work.
+- **Existing campaigns.** You can't join two campaigns or turn the switch on later. Create a new link.
+- **The Campaign API.** Create these links in the dashboard.
+
 ## Change an existing link
 
 Open the link in [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) and click **Edit**. The link URL stays the same, and your changes apply as soon as you save.
@@ -163,6 +220,10 @@ Only partners you have connected are listed. Account admins and members see the 
 **The Display ID is already taken.** Display IDs are unique within a project. Pick another one, or leave it empty for a random ID.
 
 **The link opens the store even though the app is installed.** Finish [deep linking setup](/features/deep-linking-setup) for your domain. For in-app browsers such as Instagram, turn on **Open in app**.
+
+**You can't see "Track app and website with one link".** Check [what you need](#what-you-need), and clear any ad network or partner you picked. If the switch is there but you can't turn it on, the text under it says what to add.
+
+**The link is refused because of its website.** A new project with a Linkrunner sub-domain can only send people to its own website. See the [link domain FAQ](/features/subdomain-setup#faq).
 
 **You reached the campaign limit.** Contact <support@linkrunner.io> to raise it.
 
