@@ -52,7 +52,7 @@ Going SDK-less does not remove these libraries. They are how Android exposes the
 | `gaid`                                                         | `AdvertisingIdClient`             | **High**. Google Ads and device matching.                    |
 | `install_ref` (and related)                                    | Play Install Referrer             | **High**. Carries `gclid`, `fbclid`, `utm_*`, Meta referrer. |
 | `meta_install_ref`                                             | Meta content provider             | **High** for Meta ads.                                       |
-| `device_id`                                                    | `Settings.Secure.ANDROID_ID`      | Recommended. Matching fallback.                              |
+| `device_id`                                                    | `Settings.Secure.ANDROID_ID`      | Optional. Only when the GAID can't be read. See below.       |
 | `device_ip`                                                    | Network interfaces                | Recommended. IP matching fallback.                           |
 | `user_agent`                                                   | `WebSettings.getDefaultUserAgent` | Recommended. Fingerprint matching.                           |
 | `app_version`, `build_number`, `bundle_id`, `application_name` | `PackageManager`                  | Recommended.                                                 |
@@ -177,7 +177,7 @@ See [Meta Install Referrer](/features/meta-install-referrer) for how Linkrunner 
 
 These are plain system lookups. The [full client](/sdk-less/android-quickstart) includes them.
 
-- `device_id`: `Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)`
+- `device_id`: `Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)`. Send it only when the GAID can't be read at all, for example on a phone without Google Play services. Send it empty when you read a GAID or the user opted out of ads personalisation. Google Play's ads policy doesn't allow the advertising ID to be connected to persistent device identifiers such as the Android ID. Linkrunner does not match installs on it
 - `device_ip`: first non-loopback IPv4 from `NetworkInterface.getNetworkInterfaces()`
 - `user_agent`: `WebSettings.getDefaultUserAgent(context)`
 - `device_model`: `Build.MODEL` (for example `SM-S936B`)

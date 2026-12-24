@@ -18,12 +18,13 @@ To get credit for this traffic, your server reports each click, and optionally e
 | The user taps an icon or suggested app and lands in an app store     | [S2S clicks](/affiliate-partners/s2s-clicks)                   | Installs after a tap, within the advertiser's click window   |
 | The app is shown to the user, who doesn't tap it                     | [S2S impressions](/affiliate-partners/s2s-impressions)         | Installs with no click, within the view-through window       |
 | The placement opens a web page or a browser before the store         | [Tracking links](/affiliate-partners/tracking-links)           | Installs after a tap, recorded when the link loads           |
+| The app ships preloaded on the phone                                 | [Preload attribution](/affiliate-partners/preload-attribution) | The first open of the preloaded app                          |
 
 Most OEM partners use S2S clicks for taps and add S2S impressions for views. You can send both for the same campaign. A click always wins over an impression, so the same install is never credited twice.
 
 <Note>
 
-**Factory pre-installs are not supported.** An app that ships already installed on the phone has no click or impression to report. Linkrunner records its first open as organic.
+**Apps preloaded on the phone** have no click or impression to report. The phone maker or partner sets a preload marker on the device instead. See [Preload attribution](/affiliate-partners/preload-attribution).
 
 </Note>
 
@@ -42,22 +43,30 @@ GET s2s.linkrunner.io/v1/click/<app_id>     Linkrunner SDK reports the install
                     Install postback to your endpoint
 ```
 
-Linkrunner tries these matches in this order. Send as many as you have.
+Linkrunner tries these matches in this order and stops at the first one that finds your click. Send every field you have, so a later match can still find the click when an earlier one has nothing to work with.
 
-| Match             | What you send                                                                                                                         | Precision     |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| **Device ID**     | The raw `gaid` on Android or `idfa` on iOS. If you can't pass the raw GAID, send `sha1_advertising_id`, the SHA1 hash of the lower-case GAID | Exact         |
-| **Play referrer** | Open Google Play with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from the S2S click response                              | Exact         |
-| **IP address**    | The user's public device `ip`                                                                                                         | Probabilistic |
+| Order | Match              | What you send                                                                                                                                                  | Precision     |
+| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| 1     | **GAID**           | The raw `gaid`. If you can't pass the raw GAID, send `sha1_advertising_id`, the SHA1 hash of the lower-case GAID                                                | Exact         |
+| 2     | **Store referrer** | Open the store with `referrer=lr_ia_id%3D<click_id>`, using the `click_id` from the S2S click response. Works for Google Play, Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery and Vivo App Store | Exact         |
+| 3     | **OAID**           | The phone's `oaid`, for phones without Google Play services                                                                                                     | Exact         |
+| 4     | **IP address**     | The user's public device `ip`                                                                                                                                   | Probabilistic |
 
 If the phone already has an earlier click with the same GAID, from you or another source, Linkrunner matches that earlier click first.
 
 What this means for OEM traffic:
 
-- **The referrer match only works through Google Play.** The Linkrunner SDK reads the Google Play Install Referrer. An install from the phone maker's own app store carries no Play referrer, so the device ID is what makes the match.
-- **Send the GAID on every click.** It is the only exact match for installs from a phone maker's store. If your platform only has a hashed GAID, send it as `sha1_advertising_id`. A 40 character hex value sent in `gaid` is treated the same way.
-- **OAID is not used for matching.** Phones without Google Play services have no GAID. For those, send `ip` so Linkrunner can fall back to an IP match.
-- **Impressions need a raw device ID.** S2S impressions match on `gaid` or `idfa` only. A hashed GAID or an IP address alone is rejected.
+- **Always send the GAID.** It is the strongest match and works for every store, with or without a referrer. Most missed OEM installs are clicks sent without it. If your platform only has a hashed GAID, send it as `sha1_advertising_id`. A 40 character hex value sent in `gaid` is treated the same way.
+- **Add the referrer to the store link.** Put the `click_id` from our response into the store URL as `referrer=lr_ia_id%3D<click_id>`. The SDK reads it back from Google Play, Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery and Vivo App Store (version 5.3.0.0 or later), so the install matches exactly even when the click has no GAID. If both Google Play and a phone maker's store have a referrer, Google Play's wins.
+- **Send the OAID on phones without Google Play services.** Huawei and some other phones have no GAID. Their OAID is matched exactly, but only after the GAID and the referrer, and only when the app sends it too. See [OAID](/sdk/android#oaid) in the Android SDK guide.
+- **Always send `ip` as the last fallback.** IP is used only when nothing above matched. It is probabilistic: users behind the same public IP can be confused, and a phone that changes network before it installs gets a new IP.
+- **Impressions need a raw device ID.** S2S impressions match on `gaid` or `idfa` only. A hashed GAID, an OAID or an IP address alone is rejected.
+
+<Note>
+
+The store referrer and the OAID need the app to run Linkrunner Android SDK 5.7.0 or later. GetApps also needs the app to add Xiaomi's referrer library. See [App store referrers](/sdk/android#app-store-referrers). On older SDK versions, only the GAID, the Google Play referrer and IP are matched.
+
+</Note>
 
 ## Before you start
 
@@ -109,7 +118,7 @@ Copy the `c` value from the Template URL. You need it for every request.
 Send the Template URL's parameters to `https://s2s.linkrunner.io/v1/click/<app_id>` instead. `<app_id>` is the Android package name, such as `com.example.app`. Add the device fields your server has, and send your token in the `X-Linkrunner-Token` header:
 
 ```http
-GET https://s2s.linkrunner.io/v1/click/com.example.app?c=OgWmhiSXhG&tid={click_id}&s2={placement_id}&gaid={gaid}&ip={device_ip}&click_time={timestamp_ms}
+GET https://s2s.linkrunner.io/v1/click/com.example.app?c=OgWmhiSXhG&tid={click_id}&s2={placement_id}&gaid={gaid}&oaid={oaid}&ip={device_ip}&click_time={timestamp_ms}
 X-Linkrunner-Token: <your_token>
 ```
 
@@ -117,7 +126,8 @@ X-Linkrunner-Token: <your_token>
 | -------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
 | `c`                              | Yes         | The campaign code from your Template URL                                                         |
 | `tid`                            | Yes         | Your own unique ID for this click. It comes back in `{click_id}` and `{tid}` on postbacks        |
-| `gaid` or `sha1_advertising_id`  | Recommended | The device's GAID, or its SHA1 hash                                                              |
+| `gaid` or `sha1_advertising_id`  | Recommended | The device's GAID, or its SHA1 hash. Send it on every click that has one                         |
+| `oaid`                           | Optional    | The phone's OAID, on phones without Google Play services                                          |
 | `ip`                             | Recommended | The user's public device IP, not your server's. Required when you have no device ID              |
 | `click_time`                     | Optional    | When the user tapped, in Unix milliseconds or seconds. Defaults to the time we receive the call  |
 | `s2`, `s3`, `s4`                 | Optional    | Your own values, such as the placement or the phone maker. They come back in `{s2}` to `{s4}`    |
@@ -130,7 +140,7 @@ If your ad server can't set headers, pass the token as the `lr_token` query para
 
 Call the URL from your server with `GET` when the user taps, and send the user straight to the store. The user doesn't wait for this call. A `200` with `"status":"accepted"` means the click is recorded.
 
-If the placement opens Google Play, add the `click_id` from the response to the store URL as `referrer=lr_ia_id%3D<click_id>`. This gives an exact match when the click has no GAID.
+Add the `click_id` from the response to the store URL as `referrer=lr_ia_id%3D<click_id>`, for Google Play and for the phone maker's store. This gives an exact match when the click has no GAID.
 
 <Warning>
 
@@ -181,7 +191,7 @@ The advertiser's fraud rules apply to your clicks as to any other partner's. Ins
 The advertiser hasn't turned on S2S clicks for you on this app, or `c` is a campaign that isn't yours. Send them [these steps](/affiliate-partners/turn-on-s2s-clicks). Changes take up to 5 minutes to apply.
 
 **Requests return `missing_device_id`.**
-A click needs a `gaid`, `idfa`, `sha1_advertising_id` or `ip`. An impression needs a raw `gaid` or `idfa`. A GAID of all zeros counts as missing. The phone returns it when the user has deleted their advertising ID or opted out of ads personalisation. Send `ip` on those clicks instead.
+A click needs a `gaid`, `idfa`, `sha1_advertising_id`, `oaid` or `ip`. An impression needs a raw `gaid` or `idfa`. A GAID of all zeros counts as missing. The phone returns it when the user has deleted their advertising ID or opted out of ads personalisation. Send `ip` on those clicks instead.
 
 **Requests return `invalid_device_id`.**
 The GAID is not a valid ID, for example `null`, `unknown` or a value without dashes. Send the GAID as the phone reports it, or its 40 character SHA1 hash.
@@ -189,13 +199,13 @@ The GAID is not a valid ID, for example `null`, `unknown` or a value without das
 **Clicks are accepted but installs show as organic.**
 Check, in this order:
 
-1. The click carries the real GAID of the installing phone, not a placeholder or your test value.
+1. The click carries the real GAID of the installing phone, not a placeholder or your test value. Without a GAID, check that the store link carries `referrer=lr_ia_id%3D<click_id>` or that the click carries the phone's `oaid`.
 2. The click reached Linkrunner before the user opened the app.
 3. With IP only, `ip` is the phone's public IP at the time of the tap, not your server's. A phone that switches from Wi-Fi to mobile data before installing gets a new IP and may not match.
 4. The phone has no earlier click with the same GAID, from you or another source. Linkrunner matches the earliest one.
 
 **Installs from phones without Google Play services are not credited.**
-These phones have no GAID, and OAID is not used for matching. Send `ip` on those clicks so Linkrunner can try an IP match.
+These phones have no GAID. Send `oaid` on those clicks, add `referrer=lr_ia_id%3D<click_id>` to the store link, and send `ip` as the fallback. The OAID only matches when the app sends it too, which needs Android SDK 5.7.0 or later and HMS Core on the phone, or the app passing it with `setOaid`.
 
 For other rejection reasons, see [S2S clicks troubleshooting](/affiliate-partners/s2s-clicks#troubleshooting) and the [S2S Click API reference](/api-reference/s2s-clicks).
 

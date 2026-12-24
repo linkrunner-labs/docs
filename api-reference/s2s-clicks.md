@@ -44,6 +44,7 @@ Send all parameters as URL-encoded query parameters. Each value is limited to 25
 | `tid`        | `clickid`        | Yes                     | Your unique click ID. Returned in the `{click_id}` and `{tid}` postback macros.                                                                          |
 | `gaid`       | `advertising_id` | See below               | Google Advertising ID, as a UUID.                                                                                                                        |
 | `idfa`       |                  | See below               | Apple IDFA, as a UUID.                                                                                                                                   |
+| `oaid`       |                  | See below               | Open Anonymous Device Identifier, for Android phones without Google Play services. Hex, with or without dashes. A value that isn't a valid OAID, or is all zeros, is dropped and the click is still recorded. |
 | `ip`         | `af_ip`          | See below               | The user's device IP. Only public addresses are used.                                                                                                    |
 | `ua`         | `af_ua`          | No                      | The user's device user agent. Not used to match installs. Returned in the `{user_agent}` postback macro.                                                 |
 | `s2`         | `af_sub1`        | No                      | Passthrough value, returned in `{s2}`.                                                                                                                   |
@@ -51,7 +52,7 @@ Send all parameters as URL-encoded query parameters. Each value is limited to 25
 | `s4`         | `af_sub3`        | No                      | Passthrough value, returned in `{s4}`.                                                                                                                   |
 | `click_time` |                  | No                      | Unix timestamp of the click, in milliseconds or seconds. Defaults to the time of the request. Returned in `{click_time}`.                                |
 
-Every click needs at least one of `gaid`, `idfa` or a public `ip`. A device ID matches the install exactly; an IP alone matches probabilistically.
+Every click needs at least one of `gaid`, `idfa`, `oaid` or a public `ip`. Send the GAID or IDFA whenever you have one: it matches the install exactly, on every store. The other fields are fallbacks, tried in this order only when the device ID finds nothing: the `lr_ia_id` store referrer, then `oaid`, then `ip`. An IP alone matches probabilistically.
 
 If both a name and its alias are sent, the name wins. `redirect`, `pid`, `af_siteid` and `af_lang` are ignored, so an AppsFlyer S2S template works once the host and `c` are changed and your token is added.
 
@@ -86,7 +87,7 @@ The response is always JSON, never a redirect.
 
 :::
 
-`click_id` is Linkrunner's ID for the click. It is the same for every retry of the same `tid` on the same campaign. To match an Android install exactly without a device ID, open the Play Store with `referrer=lr_ia_id%3D<click_id>`.
+`click_id` is Linkrunner's ID for the click. It is the same for every retry of the same `tid` on the same campaign. To match an Android install exactly without a device ID, open the store with `referrer=lr_ia_id%3D<click_id>`. This works for Google Play, and with Android SDK 5.7.0 or later also for Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery and Vivo App Store.
 
 ### Status codes
 
@@ -95,7 +96,7 @@ The response is always JSON, never a redirect.
 | 200    |                            | Click recorded.                                                                                                                                                    |                          |
 | 400    | `missing_app`              | Neither `app_id` nor `d` was sent.                                                                                                                                 | No                       |
 | 400    | `missing_c`, `missing_tid` | A required parameter is missing or empty.                                                                                                                          | No                       |
-| 400    | `missing_device_id`        | No `gaid`, no `idfa`, and no public `ip`. An all-zero ID counts as missing.                                                                                        | No                       |
+| 400    | `missing_device_id`        | No `gaid`, no `idfa`, no `oaid`, and no public `ip`. An all-zero ID counts as missing.                                                                             | No                       |
 | 400    | `invalid_device_id`        | `gaid` or `idfa` is not a UUID, for example `null` or `unknown`.                                                                                                   | No                       |
 | 400    | `unreplaced_macro`         | A value still contains a macro, such as `{click_id}` or `%7Bgaid%7D`.                                                                                              | No                       |
 | 400    | `value_too_long`           | A value is longer than 256 characters.                                                                                                                             | No                       |

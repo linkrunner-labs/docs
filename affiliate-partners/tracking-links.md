@@ -89,6 +89,7 @@ Pass device advertising IDs when you have them. They improve match rates, especi
 | Parameter   | Description                                                                           |
 | ----------- | ------------------------------------------------------------------------------------- |
 | `gaid`      | Google Advertising ID (Android).                                                      |
+| `oaid`      | OAID, for Android phones without Google Play services. Matched after the GAID and the store referrer. |
 | `idfa`      | iOS Advertising ID (Apple).                                                           |
 | `device_id` | Optional fallback. Linkrunner treats it as GAID or IDFA based on the device platform. |
 
