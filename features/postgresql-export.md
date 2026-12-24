@@ -32,7 +32,7 @@ description: "Load your raw Linkrunner data into tables in your own PostgreSQL d
 
 Every connection uses TLS, and Linkrunner checks the server's certificate and host name before it sends the password.
 
-To cut access at any time, run `ALTER ROLE "linkrunner_sync" NOLOGIN;`.
+To cut access at any time, run `ALTER ROLE "linkrunner_4_bluelearn_demo_sync" NOLOGIN;`.
 
 ## Connect PostgreSQL
 
@@ -51,11 +51,13 @@ Go to **Settings → Data Export**, open the **PostgreSQL** tab and click **Conn
 | **Host** | The public host name of the primary database. |
 | **Port** | The port the database listens on. The default is `5432`. |
 | **Database** | The database to load into. It must already exist. |
-| **User** | The user the setup script creates. The default is `linkrunner_sync`. You cannot use `postgres` or another admin user. |
+| **User** | The user the setup script creates. It starts as `linkrunner_<project ID>_<project name>_sync`, for example `linkrunner_4_bluelearn_demo_sync`. You cannot use `postgres` or another admin user. |
 | **Password** | A new password for that user, 12 to 256 characters, without single quotes (`'`), tabs or line breaks. |
-| **Schema** | A new schema only for Linkrunner. The default is `linkrunner`. You cannot use `public`. |
+| **Schema** | A new schema only for Linkrunner. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. You cannot use `public`. |
 | **CA certificate** | Only if your provider signs certificates with its own CA. Paste it in PEM format. |
 | **Datasets** | The data to load. |
+
+To send several Linkrunner projects to one database, add a destination in each project and give each its own schema and user. The names Linkrunner fills in already include the project ID, so they do not clash. Every table also has a `project_id` column.
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the next two steps filled in with your values.
 
@@ -71,23 +73,34 @@ Linkrunner connects from a fixed IP address, shown in the setup steps. Allow it 
 
 ### 3. Run the setup script
 
-Copy the script from the dashboard, replace `YOUR_PASSWORD` with the password you entered, and run it **in the database you entered**, as its owner or an admin. With the default names it looks like this:
+Copy the script from the dashboard, replace `YOUR_PASSWORD` with the password you entered, and run it **in the database you entered**, as its owner or an admin. For project 4 "Bluelearn Demo" with the default names it looks like this, shortened. Always run the full script from the dashboard, which has your own names:
 
 ```sql
-CREATE ROLE "linkrunner_sync" LOGIN PASSWORD 'YOUR_PASSWORD';
-GRANT CONNECT ON DATABASE "YOUR_DATABASE" TO "linkrunner_sync";
-CREATE SCHEMA "linkrunner";
-GRANT USAGE, CREATE ON SCHEMA "linkrunner" TO "linkrunner_sync";
-GRANT "linkrunner_sync" TO CURRENT_USER;
-COMMENT ON SCHEMA "linkrunner" IS 'YOUR_VERIFICATION_CODE';
+BEGIN;
+DO $lr$ BEGIN
+-- Creates the user and the schema, and stops if another destination already uses them.
+...
+    CREATE ROLE "linkrunner_4_bluelearn_demo_sync";
+...
+    CREATE SCHEMA "linkrunner_4_bluelearn_demo";
+    COMMENT ON SCHEMA "linkrunner_4_bluelearn_demo" IS 'YOUR_VERIFICATION_CODE';
+...
+END $lr$;
+ALTER ROLE "linkrunner_4_bluelearn_demo_sync" LOGIN PASSWORD 'YOUR_PASSWORD';
+GRANT CONNECT ON DATABASE "YOUR_DATABASE" TO "linkrunner_4_bluelearn_demo_sync";
+GRANT USAGE, CREATE ON SCHEMA "linkrunner_4_bluelearn_demo" TO "linkrunner_4_bluelearn_demo_sync";
+GRANT "linkrunner_4_bluelearn_demo_sync" TO CURRENT_USER;
+COMMIT;
 ```
 
 The script:
 
-- creates the `linkrunner_sync` user and lets it connect to the database
+- creates the `linkrunner_4_bluelearn_demo_sync` user and lets it connect to the database
 - creates the schema, which you keep owning, and lets the user create tables in it
 - lets the user running the script read the tables Linkrunner creates
 - sets the schema comment to your verification code
+
+It runs as one transaction, so it either finishes or changes nothing. You can run the same script again.
 
 ### 4. Verify the connection
 
@@ -119,14 +132,14 @@ Connect with any PostgreSQL client, as the user that ran the setup script. This 
 ```sql
 WITH rev AS (
   SELECT install_instance_id, SUM(amount) AS amount
-  FROM linkrunner.linkrunner_revenue
+  FROM linkrunner_4_bluelearn_demo.linkrunner_revenue
   GROUP BY 1
 )
 SELECT i.campaign_name,
        i.campaign_display_id,
        COUNT(*) AS installs,
        COALESCE(SUM(rev.amount), 0) AS revenue
-FROM linkrunner.linkrunner_installs i
+FROM linkrunner_4_bluelearn_demo.linkrunner_installs i
 LEFT JOIN rev ON rev.install_instance_id = i.install_instance_id
 WHERE i.campaign_id > 0
 GROUP BY 1, 2
@@ -140,9 +153,9 @@ It needs the **Installs** and **Revenue** datasets. Revenue stays in the currenc
 To let another user or role read the tables, now and later, run this as the user that ran the setup script. Replace `analyst` with the role's name.
 
 ```sql
-GRANT USAGE ON SCHEMA linkrunner TO analyst;
-GRANT SELECT ON ALL TABLES IN SCHEMA linkrunner TO analyst;
-ALTER DEFAULT PRIVILEGES FOR ROLE linkrunner_sync IN SCHEMA linkrunner
+GRANT USAGE ON SCHEMA linkrunner_4_bluelearn_demo TO analyst;
+GRANT SELECT ON ALL TABLES IN SCHEMA linkrunner_4_bluelearn_demo TO analyst;
+ALTER DEFAULT PRIVILEGES FOR ROLE linkrunner_4_bluelearn_demo_sync IN SCHEMA linkrunner_4_bluelearn_demo
   GRANT SELECT ON TABLES TO analyst;
 ```
 
@@ -170,16 +183,16 @@ Timestamps are `timestamptz`, amounts are `numeric`, and lists such as `fraud_re
 
 Rows with no campaign (organic) have `campaign_id` `0` and empty names. A row keeps the campaign name it had when it was loaded.
 
-During a load you may see tables whose names start with `_lr_stage_`. Linkrunner loads each day there first, then moves it into your tables in one transaction, so a half-loaded day never shows up. They are removed when the load finishes.
+During a load you may see tables whose names start with `_lr_stage_`. Linkrunner loads each day there first, then moves it into your tables in one transaction, so a half-loaded day never shows up. They are removed when the load finishes. You also see a small table named `_lr_finished`, which records the days that were loaded. Leave it in place.
 
 ## Change the password
 
 You cannot edit the password of a saved destination. Replace the destination instead. Your tables and their rows stay.
 
 1. In Linkrunner, delete the destination.
-2. In your database, set the new password: `ALTER ROLE "linkrunner_sync" PASSWORD 'YOUR_NEW_PASSWORD';`
+2. In your database, set the new password: `ALTER ROLE "linkrunner_4_bluelearn_demo_sync" PASSWORD 'YOUR_NEW_PASSWORD';`
 3. Add the destination again with the same names and the new password.
-4. From the new setup script, run only the last line, `COMMENT ON SCHEMA`. It has a new verification code. The other lines are already done.
+4. From the new setup script, copy only the `COMMENT ON SCHEMA` line and run it. It has a new verification code. Do not run the whole script: it stops because the user and schema already exist.
 5. Click **Verify connection**.
 
 Loads start again with the data for the day after you verify. Days in between are not loaded.
@@ -208,16 +221,16 @@ The messages show the names you entered. Example names are used here.
 | `Could not connect to db.example.com on port 5432` | Check the host and port, and that your firewall allows Linkrunner's IP address. |
 | `db.example.com does not accept TLS connections` | Turn on TLS (SSL) on the server. |
 | `The TLS certificate of db.example.com is not trusted or is for another host name` | Use the host name on the certificate. If your provider has its own CA, delete the destination and add it again with the [CA certificate](#certificates-on-amazon-rds-and-cloud-sql). |
-| `Could not sign in to database YOUR_DATABASE as linkrunner_sync` | Check the database name, and that the password in the script is the one you entered in Linkrunner. If you manage `pg_hba.conf`, check that it lets this user connect. |
-| `Could not find this destination's verification code as the comment on schema linkrunner` | Run the script's last line, `COMMENT ON SCHEMA`, in the database you entered. Each destination has its own code. |
-| `User linkrunner_sync has more rights than Linkrunner needs` | The user is an admin or belongs to an admin role. Use the user from the setup script. |
-| `User linkrunner_sync cannot create tables in schema linkrunner` | Run the script's `GRANT USAGE, CREATE ON SCHEMA` line again. |
+| `Could not sign in to database YOUR_DATABASE as linkrunner_4_bluelearn_demo_sync` | Check the database name, and that the password in the script is the one you entered in Linkrunner. If you manage `pg_hba.conf`, check that it lets this user connect. |
+| `Could not find this destination's verification code as the comment on schema linkrunner_4_bluelearn_demo` | Run the setup script in the database you entered. If you added the destination again with the same names, run only its `COMMENT ON SCHEMA` line. Each destination has its own code. |
+| `User linkrunner_4_bluelearn_demo_sync has more rights than Linkrunner needs` | The user is an admin or belongs to an admin role. Use the user from the setup script. |
+| `User linkrunner_4_bluelearn_demo_sync cannot create tables in schema linkrunner_4_bluelearn_demo` | Run the script's `GRANT USAGE, CREATE ON SCHEMA` line again. |
 | `db.example.com is read-only` | Use the host name of the primary database, not a replica. |
 | `db.example.com is out of disk space` | Free up space or add storage. |
 | `Linkrunner needs PostgreSQL 12 or newer` or `Linkrunner needs a database with UTF8 encoding` | Use a database that meets the [requirements](#before-you-start). |
 | `Could not check the PostgreSQL database. Try again in a few minutes.` or `Checking the connection took too long. Try again in a few minutes.` | Wait a few minutes, then click **Verify connection** again. |
 | `User can only use letters, digits, _, $ and -` | User names with a dot, which some connection poolers use, are not supported. Use the database's direct host and the user from the setup script. |
-| `role "linkrunner_sync" already exists` when you run the script | You ran the script before. Skip the `CREATE ROLE` line and, if the schema also exists, the `CREATE SCHEMA` line, then run the rest. The password must match the one you entered in Linkrunner. |
+| `The role already exists` or `The schema already exists` when you run the script | Another destination uses that name, or you added this one again. Choose a new user and schema, or, to keep the same ones, follow [Change the password](#change-the-password). |
 | **Needs attention** on an active destination | Access was removed or changed. Fix it, then click **Verify connection**. |
 
 **Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).

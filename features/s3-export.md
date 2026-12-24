@@ -44,7 +44,7 @@ Go to **Settings → Data Export**, open the **Amazon S3** tab and click **Add b
 | --- | --- |
 | **Bucket name** | The bucket name only, without `s3://`, for example `acme-linkrunner-data`. |
 | **Region** | The bucket's AWS Region, for example `ap-south-1`. |
-| **Folder** | Optional. A folder inside the bucket, for example `exports`. Leave it empty to write at the bucket root. |
+| **Folder** | Optional. A folder inside the bucket. It starts as `linkrunner_<project ID>_<project name>`, for example `linkrunner_4_bluelearn_demo`. Leave it empty to write at the bucket root. Use a different folder for each Linkrunner project. |
 | **IAM role ARN** | The role you create in step 3, for example `arn:aws:iam::123456789012:role/linkrunner-writer`. It must be in the account that owns the bucket. |
 | **Datasets** | The data to send. |
 
