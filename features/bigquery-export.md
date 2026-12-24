@@ -14,7 +14,7 @@ To get files instead of tables, use the [Amazon S3 export](/features/s3-export).
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
-- The export is turned on for your project. If you do not see the **BigQuery** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- The export is turned on for your project. If the **BigQuery** card in **Integrations → Data Destinations** says **Coming Soon**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You have a Google Cloud project with **billing turned on**. The BigQuery sandbox does not work, because it blocks the statements that update tables.
 - In that project, you can create service accounts, workload identity pools and BigQuery datasets, and grant IAM roles.
 - You have the `gcloud` and `bq` command-line tools signed in to that project. [Cloud Shell](https://shell.cloud.google.com) has both.
@@ -34,7 +34,7 @@ To cut access at any time, disable the service account.
 
 ### 1. Add your dataset in Linkrunner
 
-Go to **Settings → Data Export**, open the **BigQuery** tab and click **Connect BigQuery**.
+Go to **Integrations → Data Destinations**, open **BigQuery** and click **Connect BigQuery**.
 
 <Frame>
 

@@ -12,7 +12,7 @@ description: "Load your raw Linkrunner data into tables in your own PostgreSQL d
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
-- The export is turned on for your project. If you do not see the **PostgreSQL** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- The export is turned on for your project. If the **PostgreSQL** card in **Integrations → Data Destinations** says **Coming Soon**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You can run SQL in the database as its owner or an admin user that can create roles and schemas.
 - The database meets these requirements:
 
@@ -38,7 +38,7 @@ To cut access at any time, run `ALTER ROLE "linkrunner_4_bluelearn_demo_sync" NO
 
 ### 1. Add your database in Linkrunner
 
-Go to **Settings → Data Export**, open the **PostgreSQL** tab and click **Connect PostgreSQL**.
+Go to **Integrations → Data Destinations**, open **PostgreSQL** and click **Connect PostgreSQL**.
 
 <Frame>
 
