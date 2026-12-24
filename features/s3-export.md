@@ -253,11 +253,15 @@ STORED AS PARQUET
 LOCATION 's3://YOUR_BUCKET/YOUR_FOLDER/linkrunner/v1/project=1234/table=installs/';
 ```
 
-Load the day folders, and run this again when new days arrive:
+Add each day's folder once its `_SUCCESS` file is there. Use the folder's own `dt` and `v` values:
 
 ```sql
-MSCK REPAIR TABLE linkrunner_installs;
+ALTER TABLE linkrunner_installs ADD IF NOT EXISTS
+PARTITION (dt = '2026-12-08', v = 1)
+LOCATION 's3://YOUR_BUCKET/YOUR_FOLDER/linkrunner/v1/project=1234/table=installs/dt=2026-12-08/v=1/';
 ```
+
+Athena cannot see `_SUCCESS`, so `MSCK REPAIR TABLE` would also add a folder Linkrunner is still writing. Adding only finished folders keeps every version in the table complete.
 
 Then count one day's installs per campaign, using that day's newest version:
 
