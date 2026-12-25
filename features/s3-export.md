@@ -12,7 +12,7 @@ description: "Send your raw Linkrunner data to your own Amazon S3 bucket every d
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
-- The export is turned on for your project. If you do not see the **Amazon S3** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- The export is turned on for your project. If the **Amazon S3** card in **Integrations → Data Destinations** says **Coming Soon**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You have an S3 bucket. We recommend one made only for Linkrunner data.
 - You can create an IAM identity provider and an IAM role in the AWS account that owns the bucket.
 - You have the AWS CLI installed and signed in to that account, or you can make the same changes in the AWS console.
@@ -32,7 +32,7 @@ Linkrunner never deletes or overwrites a file. To cut access at any time, delete
 
 ### 1. Add the bucket in Linkrunner
 
-Go to **Settings → Data Export**, open the **Amazon S3** tab and click **Add bucket**.
+Go to **Integrations → Data Destinations**, open **Amazon S3** and click **Add bucket**.
 
 <Frame>
 
