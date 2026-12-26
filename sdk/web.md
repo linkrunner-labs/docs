@@ -1,11 +1,11 @@
 ---
 title: "Web SDK"
-description: "Set up Linkrunner's beta Web Attribution SDK for page views, users, events, and traffic-source attribution"
+description: "Set up Linkrunner's Web Attribution SDK for page views, users, events, and traffic-source attribution"
 ---
 
 # Web SDK
 
-<p class="vp-lead">Set up Linkrunner's beta Web Attribution SDK for page views, users, events, and traffic-source attribution</p>
+<p class="vp-lead">Set up Linkrunner's Web Attribution SDK for page views, users, events, and traffic-source attribution</p>
 
 The Linkrunner Web SDK tracks page views, known users, custom events, and the traffic sources that brought visitors to your website.
 

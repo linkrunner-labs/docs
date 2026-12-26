@@ -117,7 +117,7 @@ Older SDKs send payment keys in camelCase inside `event_data`. When no top-level
 
 `event_timestamp` also sets the time of a payment, and each event in a [batch](#capture-events-in-a-batch) follows the same payment rules.
 
-Payment fields apply to app events. For a payment from a user of your website, use [capture-payment with `"source": "web"`](/api-reference/revenue-tracking#website-payments).
+Payment fields work for website events too (`"source": "web"`). See [Website payments with capture-event](#website-payments-with-capture-event).
 
 ### Event time
 
@@ -154,6 +154,31 @@ If the event comes from a user of your website rather than your app, send `"sour
 - **Identify the user with `user_id`.** Use the same ID your website passes to `lr.identify`.
 - **Attribution.** Linkrunner credits the event to the channel and campaign of that user's latest visit recorded by the Web SDK in the last 90 days. If the Web SDK has not recorded a visit from that user, the event shows as Direct.
 - **No deduplication.** Every request is stored, including retries. Send your own `event_id` so repeated requests for the same action carry the same ID.
+
+#### Website payments with capture-event
+
+Send `amount`, `payment_id`, and `currency` at the top level with `"source": "web"` to record a payment from a user of your website under your own event name, the same way as for app users. A payment your backend sends for both app and web users then shows under one name, for example `SUBSCRIPTION_CREATED`.
+
+```json
+{
+  "event_name": "SUBSCRIPTION_CREATED",
+  "amount": 17734,
+  "payment_id": "order_12345",
+  "currency": "INR",
+  "status": "PAYMENT_COMPLETED",
+  "event_data": {
+    "plan_amount": 15588
+  },
+  "user_id": "user_12345",
+  "source": "web"
+}
+```
+
+- **The same field rules as app payments.** Send all three of `amount`, `payment_id`, and `currency`, each with the rules in [Payment fields](#payment-fields). With only one or two of them, the request is stored as a normal website event.
+- **Status decides how it counts.** A `PAYMENT_COMPLETED` payment (the default) is stored under your `event_name` and counts as a purchase and revenue on the [Web Campaigns](https://dashboard.linkrunner.io/dashboard/web-campaigns) page. Other statuses are stored as `payment_initiated`, `payment_failed`, or `payment_cancelled` and do not count as revenue.
+- **Stored details.** `amount`, `currency`, `payment_id`, `status`, and the event name as `type` are added to the event's `event_data`, together with any `event_data` you send. The amount is stored as both `amount` and `value`, so a `value` in your `event_data` is replaced.
+- **No deduplication.** Unlike app payments, every website payment request is stored, including retries with the same `payment_id`. Avoid resending a payment that was already accepted.
+- **Ad networks.** To send these payments to an ad network, map your event name in the network's **Web Event Mapping** tab, as for any website event.
 
 ### Responses
 

@@ -72,6 +72,10 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "1-ask-a-customer-to-invite-you-as-an-agency": "use-a-customer-invitation-instead",
     "2-open-the-invitation": "use-a-customer-invitation-instead",
   },
+  // The access panel became the agency's Configure page (LIN-5737).
+  "/agency-partners/control-agency-access": {
+    "1-open-the-access-panel": "1-open-the-agency-page",
+  },
   // A campaign with no network is allowed under a network limit now, so that refusal is gone (LIN-2877).
   "/agency-partners/create-campaign-link": {
     "your-access-is-limited-to-specific-networks":
@@ -229,6 +233,8 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "parameters-for-linkrunner-capturepayment": "tracking-payments",
     "removing-payments": "tracking-payments",
     "parameters-for-linkrunner-removepayment": "tracking-payments",
+    "cold-start": "handle-deeplink",
+    "warm-start": "handle-deeplink",
   },
   "/sdk/react-native": {
     "capture-payment": "tracking-payments",
@@ -268,6 +274,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/sdk/android": { label: "Android" },
   "/sdk/expo": { label: "Expo" },
   "/sdk/appbrew": { label: "Appbrew" },
+  "/sdk/lovable": { label: "Lovable" },
   "/sdk/web": { label: "Web" },
   "/sdk/unity": { title: "Unity SDK", label: "Unity" },
   "/sdk/shopify": { title: "Shopify app", label: "Shopify" },
@@ -312,6 +319,8 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/features/events-tab": { title: "Events" },
   "/features/event-parameters": { title: "Event parameters" },
   "/features/data-export": { title: "Export data as CSV", label: "Export data" },
+  "/features/reports": { title: "Send reports by email, Slack and WhatsApp", label: "Scheduled reports" },
+  "/features/raw-data": { title: "Download raw data", label: "Raw data" },
 
   "/features/uninstall-tracking": { title: "Track uninstalls" },
   "/features/retention": { title: "How retention is counted", label: "Retention" },
@@ -333,6 +342,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
 
   "/billing/overview": { title: "How billing works" },
   "/billing/wallet": { title: "Linkrunner wallet", label: "Wallet" },
+  "/billing/auto-pay": { title: "Auto-pay", label: "Auto-pay" },
   "/billing/finance-role": { title: "Add your finance team", label: "Finance team access" },
 
   "/ad-networks/meta-ads": { label: "Setup" },
@@ -347,6 +357,8 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
 
   "/api-reference/revenue-tracking": { title: "Revenue tracking API" },
   "/api-reference/event-capture": { title: "Event capture API" },
+  "/api-reference/user-data": { title: "User data API" },
+  "/api-reference/delete-user-data": { title: "Delete user data API" },
   "/api-reference/reporting-web-campaigns": { title: "Web campaigns reporting API" },
   "/api-reference/s2s-clicks": { title: "S2S click API" },
   "/api-reference/s2s-impressions": { title: "S2S impression API" },

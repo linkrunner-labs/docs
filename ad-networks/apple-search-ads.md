@@ -98,6 +98,10 @@ Linkrunner syncs the last 2 days of Apple data every 3 hours, so late adjustment
 | Daily numbers shift by a day | Apple reports are pulled in UTC, and your project may use another timezone |
 | Installs credited to another channel | The user's most recent touch was a Linkrunner link or another ad |
 
+## Let your AI assistant change campaigns
+
+Ask AI and AI apps connected through the [Linkrunner MCP server](/features/mcp) can read your connected Apple Search Ads accounts. They can also ask to build new campaigns, ad groups, keywords, creatives and ads (created paused), pause or turn things on, change budgets and bids, manage negative keywords, and delete items. Every change waits for a person to approve it. Changes need an Apple ID with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and a project admin has to click **Allow changes** on the account in the **AI access** column of the account table. **Turn off** makes it read only again. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+
 ## Remove an account
 
 In the account table, open the row's menu and click **Remove Account**. Linkrunner stops syncing that organization and unlinks its campaigns. To connect it again, click **Add Apple Search Ads Account** and sign in.

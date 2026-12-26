@@ -30,7 +30,7 @@ Google App Campaigns have no Linkrunner link to click. Set the deep link on the 
 1. User clicks campaign link (no app installed)
 2. Redirects to App Store/Google Play
 3. User installs and opens app
-4. App calls `getAttributionData()`, receives deep link
+4. After `init`, the app calls `getAttributionData()` and receives the deep link
 5. Navigate user to product page
 
 ## Setup
@@ -55,41 +55,193 @@ get.yourdomain.com/onboarding?type=premium
 
 ### 2. Handle in Your App
 
-Call `getAttributionData()` when you need attribution data, check for the `deeplink` field, parse the URL, and navigate:
+A deferred deep link is delivered on the first open after the install. Read it with `getAttributionData()` once `init` has finished, and route to its `deeplink` field when it is present. The same result also carries `campaignData`.
+
+`handleDeeplink` is not part of this flow. Use it for links that open an app that is already installed, see [Deep linking setup](/features/deep-linking-setup).
+
+`getAttributionData()` waits up to 5 seconds for the SDK to send the install, then makes one request, with no retry. If `deeplink` is empty on the first open, the install may be organic, or Linkrunner may not have processed the attribution yet. Calling `getAttributionData()` again later in the session can return the attributed result. If the request fails, the call fails with an error on Android (including the cross-platform SDKs on Android) and returns a result without `deeplink` on iOS.
+
+In each example, `openDeepLink` stands for your app's own routing.
 
 <Tabs>
 
 <Tab title="Android">
 
-**See:** [Getting Attribution Data - Android SDK Usage](/sdk/android#getting-attribution-data)
+`init` runs in your `Application` class, as in the [Quickstart](/quickstart#initialize-the-sdk). Both calls are suspend functions. If `init` is still running, `getAttributionData()` waits for it.
+
+```kotlin
+// MyApplication.kt
+import android.app.Application
+import io.linkrunner.sdk.LinkRunner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        CoroutineScope(Dispatchers.IO).launch {
+            LinkRunner.getInstance().init(
+                context = applicationContext,
+                token = "YOUR_PROJECT_TOKEN",
+                debug = false // Leave false; see /quickstart#verify-your-setup
+            )
+        }
+    }
+}
+```
+
+```kotlin
+// MainActivity.kt, inside onCreate
+// Imports: androidx.lifecycle.lifecycleScope, io.linkrunner.sdk.LinkRunner, kotlinx.coroutines.launch
+lifecycleScope.launch {
+    LinkRunner.getInstance().getAttributionData()
+        .onSuccess { attribution ->
+            attribution.deeplink?.let { openDeepLink(it) }
+        }
+        .onFailure {
+            // The request failed: continue without a deep link
+        }
+}
+```
+
+[Getting attribution data in the Android SDK](/sdk/android#getting-attribution-data)
 
 </Tab>
 
 <Tab title="iOS">
 
-**See:** [Getting Attribution Data - iOS SDK Usage](/sdk/ios#getting-attribution-data)
+Run this in an async context at startup, for example a SwiftUI `.task` modifier on your root view.
+
+```swift
+import LinkrunnerKit
+
+await LinkrunnerSDK.shared.initialize(
+    token: "YOUR_PROJECT_TOKEN",
+    debug: false // Leave false; see /quickstart#verify-your-setup
+)
+
+let attribution = await LinkrunnerSDK.shared.getAttributionData()
+if let deeplink = attribution.deeplink, !deeplink.isEmpty {
+    openDeepLink(deeplink)
+}
+```
+
+[Getting attribution data in the iOS SDK](/sdk/ios#getting-attribution-data)
 
 </Tab>
 
 <Tab title="React Native">
 
-**See:** [Getting Attribution Data - React Native SDK Usage](/sdk/react-native#getting-attribution-data)
+```javascript
+import linkrunner from "rn-linkrunner";
+
+async function startLinkrunner() {
+    // debug is the fifth argument and defaults to false; see /quickstart#verify-your-setup
+    await linkrunner.init("YOUR_PROJECT_TOKEN");
+
+    try {
+        const attribution = await linkrunner.getAttributionData();
+        if (attribution?.deeplink) {
+            openDeepLink(attribution.deeplink);
+        }
+    } catch (error) {
+        // The request failed: continue without a deep link
+    }
+}
+```
+
+[Getting attribution data in the React Native SDK](/sdk/react-native#getting-attribution-data)
 
 </Tab>
 
 <Tab title="Flutter">
 
-**See:** [Getting Attribution Data - Flutter SDK Usage](/sdk/flutter#getting-attribution-data)
+```dart
+import 'package:linkrunner/linkrunner.dart';
+
+Future<void> startLinkrunner() async {
+  // debug is the fifth argument and defaults to false; see /quickstart#verify-your-setup
+  await LinkRunner().init('YOUR_PROJECT_TOKEN');
+
+  try {
+    final attribution = await LinkRunner().getAttributionData();
+    final deeplink = attribution?.deeplink;
+    if (deeplink != null && deeplink.isNotEmpty) {
+      openDeepLink(deeplink);
+    }
+  } catch (e) {
+    // The request failed: continue without a deep link
+  }
+}
+```
+
+[Getting attribution data in the Flutter SDK](/sdk/flutter#getting-attribution-data)
 
 </Tab>
 
 <Tab title="Expo">
 
-**See:** [Getting Attribution Data - React Native SDK Usage](/sdk/react-native#getting-attribution-data)
+Expo apps call the SDK through `rn-linkrunner`, so use the React Native code.
+
+[Getting attribution data in the React Native SDK](/sdk/react-native#getting-attribution-data)
+
+</Tab>
+
+<Tab title="Capacitor">
+
+```javascript
+import linkrunner from "capacitor-linkrunner";
+
+async function startLinkrunner() {
+    // debug is the fifth argument and defaults to false; see /quickstart#verify-your-setup
+    await linkrunner.init("YOUR_PROJECT_TOKEN");
+
+    try {
+        const attribution = await linkrunner.getAttributionData();
+        if (attribution?.deeplink) {
+            openDeepLink(attribution.deeplink);
+        }
+    } catch (error) {
+        // The request failed: continue without a deep link
+    }
+}
+```
+
+[Getting attribution data in the Capacitor SDK](/sdk/capacitor#getting-attribution-data)
+
+</Tab>
+
+<Tab title="Cordova">
+
+The Cordova plugin returns the attribution data inside a `data` field.
+
+```javascript
+document.addEventListener("deviceready", async function () {
+    await linkrunner.init({
+        token: "YOUR_PROJECT_TOKEN",
+        debug: false, // Leave false; see /quickstart#verify-your-setup
+    });
+
+    try {
+        const result = await linkrunner.getAttributionData();
+        const deeplink = result && result.data && result.data.deeplink;
+        if (deeplink) {
+            openDeepLink(deeplink);
+        }
+    } catch (error) {
+        // The request failed: continue without a deep link
+    }
+}, false);
+```
+
+[Getting attribution data in the Cordova SDK](/sdk/cordova#getting-attribution-data)
 
 </Tab>
 
 </Tabs>
+
+Using Unity? See the [Unity guide](/sdk/unity).
 
 ## Common Use Cases
 
@@ -116,7 +268,7 @@ Call `getAttributionData()` when you need attribution data, check for the `deepl
 
 **Navigation fails?** Add logging to your URL parsing logic, verify route names match your app's navigation structure, and test with simple paths first.
 
-**Attribution data is null?** Ensure the app was installed via the campaign link (not directly from store) and `getAttributionData()` is called after SDK initialization.
+**No `deeplink` on the first open?** Check that the app was installed from the campaign link (not directly from the store) and that `getAttributionData()` runs after `init` has finished. If attribution was not processed yet, call `getAttributionData()` again later in the session.
 
 ---
 

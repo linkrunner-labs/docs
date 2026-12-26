@@ -40,9 +40,11 @@ Open the editor with the pencil icon next to the funnel name.
 Step 1 sets your starting group, the people every later step is measured against. Pick it with **Search
 Event**. Step 1 takes **exactly one event**.
 
-Three controls on step 1 apply to the whole funnel rather than only the first step. **During** sets the date
-range, **Attribution** limits the funnel to **All**, **Organic**, or **Attributed** users, and **Filter by
-campaign** narrows it to particular campaigns.
+Some controls on step 1 apply to the whole funnel rather than only the first step. **During** sets the date
+range and **Region** limits the funnel to countries, states or cities. Click **Add filter** to add
+**Attribution** (**Organic** or **Attributed** users) or **Campaign**.
+
+**Region** uses the location of each user's app install, not where the event happened. Website funnels do not have it.
 
 </Step>
 

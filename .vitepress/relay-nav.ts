@@ -89,7 +89,7 @@ const sub = (text: string, items: Item[]): Item => {
 };
 
 const guides: Group[] = [
-  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
+  group("Start here", [page("Overview", "/", "compass"), page("Sign in and add teammates", "/features/add-teammates", "users"), page("Sign-in and security", "/features/sign-in-security", "shield"), page("Single sign-on (SSO)", "/features/single-sign-on", "user-check"), page("Security and compliance", "/security-and-compliance", "shield-check")], true, "flag"),
   group(
     "Deep links",
     [
@@ -97,7 +97,10 @@ const guides: Group[] = [
       page("Track impressions on your links", "/features/track-impressions", "eye"),
       ...links(
       "/features/deferred-deep-linking",
-      "/features/deep-link-management",
+      "/features/deep-link-management"
+      ),
+      page("Short links at scale", "/features/short-links-at-scale", "link"),
+      ...links(
       "/features/link-redirection",
       "/features/deactivate-campaign-link",
       "/features/referral-codes",
@@ -128,7 +131,7 @@ const guides: Group[] = [
     false,
     "globe"
   ),
-  group("Users and events", links("/features/users-tab", "/features/events-tab", "/features/event-parameters", "/features/retention", "/features/data-export"), false, "users-three"),
+  group("Users and events", links("/features/users-tab", "/features/events-tab", "/features/event-parameters", "/features/retention", "/features/data-export", "/features/reports", "/features/raw-data", "/features/s3-export", "/features/bigquery-export", "/features/postgresql-export"), false, "users-three"),
   group(
     "Measurement",
     [
@@ -158,7 +161,7 @@ const guides: Group[] = [
     page("Run remarketing campaigns", "/features/remarketing", classic.get("/features/remarketing-guide")?.icon),
     page("Build an audience", "/features/remarketing-audiences", classic.get("/features/remarketing-audience-segments")?.icon),
   ], false, "arrows-clockwise"),
-  group("Billing", links("/billing/overview", "/billing/wallet", "/billing/finance-role"), false, "credit-card"),
+  group("Billing", links("/billing/overview", "/billing/wallet", "/billing/auto-pay", "/billing/finance-role"), false, "credit-card"),
 ];
 
 // Setup: for whoever wires Linkrunner into the app (SDKs, deep link
@@ -192,6 +195,7 @@ const setup: Group[] = [
       "/sdk/web",
       "/sdk/shopify",
       "/sdk/appbrew",
+      "/sdk/lovable",
       "/sdk/track-payments",
       "/sdk/migrate-to-track-event",
       "/sdk/data-collection"
@@ -224,7 +228,7 @@ const integrations: Group[] = [
     page("All ad channels", "/ad-networks/overview", "list"),
     sub("Meta", links("/ad-networks/meta-ads", "/ad-networks/meta-web-to-app", "/ad-networks/meta-ads-discrepancies", "/ad-networks/meta-view-through-attribution", "/ad-networks/meta-support-access")),
     sub("Google", links("/ad-networks/google-ads", "/features/google-icm", "/ad-networks/google-ads-discrepancies", "/ad-networks/google-support-access")),
-    ...links("/ad-networks/apple-search-ads", "/ad-networks/tiktok", "/ad-networks/snapchat", "/ad-networks/reddit-ads", "/ad-networks/linkedin-ads", "/ad-networks/chatgpt-ads", "/ad-networks/sharechat-ads", "/ad-networks/x-ads"),
+    ...links("/ad-networks/apple-search-ads", "/ad-networks/tiktok", "/ad-networks/snapchat", "/ad-networks/reddit-ads", "/ad-networks/linkedin-ads", "/ad-networks/chatgpt-ads", "/ad-networks/sharechat-ads", "/ad-networks/x-ads", "/ad-networks/moloco"),
   ], true, "megaphone"),
   group("Analytics tools", classicGroup(1, "Analytics Integrations"), true, "chart-bar"),
   group("Product catalogues", classicGroup(1, "Ecommerce Manager"), true, "shopping-cart"),

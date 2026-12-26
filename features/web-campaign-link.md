@@ -9,6 +9,8 @@ description: "Make a tracked link to your website for an email, a newsletter, a 
 
 Use one link per place you share it, such as one for this week's newsletter and one for a creator's bio. Each link gets its own row on [Web Campaigns](https://dashboard.linkrunner.io/dashboard/web-events), with its visitors, sign-ups and revenue.
 
+Have an app too? One link can send computers to your website and phones to the app store. See [Track your app and website with one link](/features/create-trackable-link#track-your-app-and-website-with-one-link).
+
 Running an affiliate whose publishers fill in values on every click? Use [Create a web link for a partner](/features/web-partner-link) instead.
 
 ## 1. Open Create Campaign

@@ -371,10 +371,11 @@ Then replace `removePayment` calls as shown in [Refunds and removePayment](#refu
 | `type` | the event name (first argument), same value and spelling |
 | `amount` | `amount` in the event data, the order total |
 | `paymentId` | `paymentId` in the event data, required |
-| `userId` | `userId` in the event data, still required. An empty string uses the user saved by `signup` or `setUserData` |
+| `userId` | `userId` in the event data, still required. An empty string uses the user ID saved by `signup`, `setUserData`, or `setCustomerUserId` |
 | `status` | `status` in the event data, optional, defaults to `PAYMENT_COMPLETED` |
 | `eventData` | the other keys in the event data, such as product details |
 | Not available | `currency` in the event data, new and required |
+| Not available | `eventId`, optional. It is the third argument of `trackEvent` (in React Native, `trackEvent(eventName, eventData, eventId)`), not a key in the event data |
 
 The event is a payment only when the event data has `amount`, `paymentId`, and `currency` together. If any of the three is missing, it is not a payment:
 

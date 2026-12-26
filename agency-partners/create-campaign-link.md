@@ -27,17 +27,17 @@ The customer does this once, from their own dashboard. Send them these steps.
 
 <Steps>
 
-<Step title="Open Members">
+<Step title="Open Agencies">
 
-In their project, they go to [**Settings → Members**](https://dashboard.linkrunner.io/dashboard/settings/members) and find your agency's row.
+In their project, they go to [**Integrations → Agencies**](https://dashboard.linkrunner.io/dashboard/integrations?category=agencies) and find your agency's card.
 
 </Step>
 
 <Step title="Open your agency's access">
 
-They click the sliders icon on your row, next to the bin icon.
+They click **Configure** on your card.
 
-![The sliders icon on the agency's row in Members](/images/agency-partners/agency-access-members.png)
+![Configure marked 1 on the agency's card](/images/agency-partners/agency-access-open-configure.webp)
 
 </Step>
 
@@ -45,7 +45,7 @@ They click the sliders icon on your row, next to the bin icon.
 
 On the **App campaigns** tab, they turn on **Edit** next to **App campaigns**. This also turns on **Read**. Then they click **Save**.
 
-![The agency access window on the App campaigns tab, with Read and Edit turned on](/images/agency-partners/agency-access-app-tab-edit-on.webp)
+![The App campaigns tab on the agency's page, with Read and Edit turned on](/images/agency-partners/agency-access-app-tab-edit-on.webp)
 
 For Web campaigns, they turn on **Edit** on the **Web campaigns** tab instead. See [Create an Agency Web Campaign](/agency-partners/create-web-campaign).
 

@@ -125,7 +125,7 @@ Start with the result you want to see. Each guide explains what to set up in the
 
 ## Adding Linkrunner to your app? {#app-integration}
 
-Share the right platform guide with your developer, or follow the [six-step quickstart](/quickstart) together. Using [Capacitor](/sdk/capacitor), [Cordova](/sdk/cordova), [Unity](/sdk/unity) or [Shopify](/sdk/shopify)? Open its guide.
+Share the right platform guide with your developer, or follow the [six-step quickstart](/quickstart) together. Using [Capacitor](/sdk/capacitor), [Cordova](/sdk/cordova), [Unity](/sdk/unity), [Shopify](/sdk/shopify) or [Lovable](/sdk/lovable)? Open its guide.
 
 <Tip>
 

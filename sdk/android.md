@@ -19,6 +19,12 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 </Note>
 
+<Warning>
+
+**Deprecated:** `capturePayment` and `removePayment` are deprecated. Track payments with `trackEvent` and payment keys (`amount`, `paymentId`, `currency`, `userId`); see [Track payments](/sdk/track-payments) and [Migrate to trackEvent](/sdk/migrate-to-track-event).
+
+</Warning>
+
 ## Requirements
 
 - Android 5.0 (API level 21) or higher
@@ -29,7 +35,17 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 ### Step 1: Gradle Setup
 
-Add the Linkrunner SDK to your app's `build.gradle` file:
+Add the Linkrunner SDK (current version 5.3.0) to your app module's build file.
+
+**Kotlin DSL** (`app/build.gradle.kts`):
+
+```kotlin
+dependencies {
+    implementation("io.linkrunner:android-sdk:5.3.0")
+}
+```
+
+**Groovy** (`app/build.gradle`):
 
 ```gradle
 dependencies {
@@ -37,7 +53,7 @@ dependencies {
 }
 ```
 
-Make sure you have the Maven Central repository in your project's `settings.gradle` file:
+Make sure you have the Maven Central repository in your project's `settings.gradle.kts` or `settings.gradle` file. The block is the same in both:
 
 ```gradle
 dependencyResolutionManagement {
@@ -47,6 +63,24 @@ dependencyResolutionManagement {
     }
 }
 ```
+
+#### Dependencies used by the samples
+
+The SDK's methods are Kotlin `suspend` functions, so the samples on this page call them from coroutines (`CoroutineScope`, `Dispatchers`, and `lifecycleScope` in activities). The SDK uses `kotlinx-coroutines-android` and `lifecycle-runtime-ktx` internally but declares them as runtime-only dependencies, so they are not on your app's compile classpath. If your app does not already include them, add them:
+
+```kotlin
+// app/build.gradle.kts
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0") // CoroutineScope, Dispatchers, launch
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")         // lifecycleScope
+}
+```
+
+These are the versions SDK 5.3.0 declares. If your app already uses a newer version, Gradle uses the newer one. From Java, use `LinkrunnerJava` with callbacks instead, which needs neither.
+
+#### R8 and ProGuard
+
+The SDK's AAR ships its own consumer ProGuard rules, which R8 applies automatically in your release build. You do not need to add any rules for Linkrunner.
 
 ### Step 2: Required Permissions
 
@@ -177,7 +211,7 @@ Initialize the Linkrunner SDK in your application, typically in your `Applicatio
 
 You can find your project token [here](https://dashboard.linkrunner.io/dashboard?s=members&m=documentation).
 
-Note: This method returns a void. To get attribution data and deeplink information, use the `getAttributionData` method.
+`init` returns a `Result`. It does not return attribution data or the deep link; use [`getAttributionData`](#getting-attribution-data) for those. Like every SDK method that returns a `Result`, it reports errors as a failed `Result` instead of throwing, so handle it with `onSuccess` and `onFailure`.
 
 ```kotlin
 import android.app.Application
@@ -190,25 +224,22 @@ class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        // Initialize LinkRunner with SDK signing
         CoroutineScope(Dispatchers.IO).launch {
-            try {
-                LinkRunner.getInstance().init(
-                    context = applicationContext,
-                    token = "YOUR_PROJECT_TOKEN",
-                    secretKey = "YOUR_SECRET_KEY", // Optional: Required for SDK signing
-                    keyId = "YOUR_KEY_ID", // Optional: Required for SDK signing
-                    debug = true // Optional: Enable debug mode for development (defaults to false)
-                )
-
-                println("LinkRunner initialized successfully")
-            } catch (e: Exception) {
-                println("Exception during initialization: ${e.message}")
-            }
+            LinkRunner.getInstance().init(
+                context = applicationContext,
+                token = "YOUR_PROJECT_TOKEN",
+                secretKey = "YOUR_SECRET_KEY", // Optional: required for SDK signing
+                keyId = "YOUR_KEY_ID", // Optional: required for SDK signing
+                debug = false // Leave false; see /quickstart#verify-your-setup for when to set true
+            )
+                .onSuccess { println("Linkrunner initialized") }
+                .onFailure { error -> println("Linkrunner init failed: ${error.message}") }
         }
     }
 }
 ```
+
+Registering your test device in SDK Console is enough for testing. Set `debug = true` only if GAID collection is turned off, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
 
 ## SDK Signing Parameters (Optional)
 
@@ -216,15 +247,13 @@ For enhanced security, the LinkRunner SDK requires the following signing paramet
 
 - **`secretKey`**: A unique secret key used for request signing and authentication
 - **`keyId`**: A unique identifier for the key pair used in the signing process
-- **`debug`** (optional): Boolean flag to enable debug mode for development (defaults to false)
+- **`debug`** (optional): defaults to `false`. Only needed when GAID collection is off; see [Verify your setup](/quickstart#verify-your-setup)
 
 You can find your project token, secret key, and key ID [here](https://dashboard.linkrunner.io/settings?s=sdk-signing).
 
 ## Setting the Customer User ID
 
-Use `setCustomerUserId` to attach your own user identifier to the device **right after `init`**. Once set, the identifier is stored securely on-device and automatically included in every event you track, so you never have to pass it on each `trackEvent` call.
-
-Call it as early as the user's ID is available. This guarantees every event carries a `user_id` from the very first event, and is especially useful for existing users who were already onboarded before this feature shipped.
+`setCustomerUserId` is optional. Use it to attach your own user ID when it is known before or without [`signup`](#user-identification-required), for example when a different user logs in on the same install. Once set, the ID is stored securely on-device and included in every event you track, so you do not pass it on each `trackEvent` call.
 
 <Note>
 
@@ -262,7 +291,7 @@ The identifier is stored encrypted on-device and persists across app restarts. C
 
 ## User Identification (Required)
 
-Call the `signup` method as soon as the user is identified, whether through signup or login. This is the moment Linkrunner ties the install (and any future events) to a user identifier.
+Call `signup` once per user on each install, the first time the user is identified on that install (finishing sign-up, or logging in). This is the moment Linkrunner ties the install, and later events, to your user ID. It also sets the customer user ID.
 
 It is strongly recommended to use the integrated platform's identify function to set a persistent user_id once it becomes available (typically after signup or login).
 
@@ -276,39 +305,78 @@ If the platform's identifier function is not called, you must provide a user ide
 - posthogDistinctId for PostHog
 - amplitudeDeviceId for Amplitude
 
+`signup` takes a `UserDataRequest` (`io.linkrunner.sdk.models.request.UserDataRequest`). Every field is a nullable `String` (except `isFirstTimeUser`) and defaults to `null`:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `String?` | Your user ID. Required for `signup` (a missing or blank `id` returns a failed `Result` with `IllegalArgumentException`); optional for `setUserData` |
+| `name`, `phone`, `email` | `String?` | User details |
+| `mixpanelDistinctId` | `String?` | Mixpanel distinct ID |
+| `amplitudeDeviceId` | `String?` | Amplitude device ID |
+| `posthogDistinctId` | `String?` | PostHog distinct ID |
+| `moengageUserId` | `String?` | MoEngage user ID |
+| `brazeDeviceId` | `String?` | Braze device ID |
+| `gaAppInstanceId`, `gaSessionId` | `String?` | Google Analytics 4 app instance ID and session ID |
+| `netcoreDeviceGuid` | `String?` | Netcore device GUID |
+| `userCreatedAt` | `String?` | When the user account was created, for example `2024-01-01T00:00:00Z` |
+| `isFirstTimeUser` | `Boolean?` | Whether this is a new user rather than a returning one |
+
 ```kotlin
+import io.linkrunner.sdk.LinkRunner
+import io.linkrunner.sdk.models.request.UserDataRequest
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 private fun onSignup() {
     CoroutineScope(Dispatchers.IO).launch {
-        try {
-            val userData = UserDataRequest(
-                id = "123", // Required: User ID
-                name = "John Doe", // Optional
-                phone = "9876543210", // Optional
-                email = "user@example.com", // Optional
-                mixpanelDistinctId = "mixpanel_distinct_id", // Optional - Mixpanel Distinct ID
-                amplitudeDeviceId = "amplitude_device_id", // Optional - Amplitude User ID
-                posthogDistinctId = "posthog_distinct_id", // Optional - PostHog Distinct ID
-                userCreatedAt = "2024-01-01T00:00:00Z", // Optional
-                isFirstTimeUser = true, // Optional
-            )
+        val userData = UserDataRequest(
+            id = "123", // Required: your user ID
+            name = "John Doe", // Optional
+            phone = "9876543210", // Optional
+            email = "user@example.com", // Optional
+            mixpanelDistinctId = "mixpanel_distinct_id", // Optional
+            amplitudeDeviceId = "amplitude_device_id", // Optional
+            posthogDistinctId = "posthog_distinct_id", // Optional
+            userCreatedAt = "2024-01-01T00:00:00Z", // Optional
+            isFirstTimeUser = true, // Optional
+        )
 
-            LinkRunner.getInstance().signup(
-                userData = userData,
-                additionalData = mapOf("custom_field" to "custom_value") // Optional: Any additional data
-            )
-            println("Signup successful")
-        } catch (e: Exception) {
-            println("Exception during signup: ${e.message}")
-        }
+        LinkRunner.getInstance().signup(
+            userData = userData,
+            additionalData = mapOf("custom_field" to "custom_value") // Optional: any additional data
+        )
+            .onSuccess { println("Signup sent") }
+            .onFailure { error -> println("Signup failed: ${error.message}") }
     }
 }
 ```
 
 ## Handle Deeplink
 
-To enable [remarketing and reattribution](/features/remarketing), you need to capture deep links and pass them to the Linkrunner SDK. This allows Linkrunner to detect returning users who open the app via a deep link.
+`handleDeeplink` is for links that open an already-installed app: direct opens and [remarketing and reattribution](/features/remarketing). It is not for deferred deep links on the first open after install; read those with [`getAttributionData`](#deferred-deep-linking).
+
+Pass it the URL that opened the app, both on a cold start (`onCreate`) and for links received while the app is running (`onNewIntent`). For links to reach `onNewIntent` instead of starting a second copy of the activity, give the activity that handles your deep links `android:launchMode="singleTask"` (or `singleTop`) in `AndroidManifest.xml`:
+
+```xml
+<activity
+    android:name=".MainActivity"
+    android:launchMode="singleTask"
+    android:exported="true">
+    <!-- your deep link intent filters -->
+</activity>
+```
+
+Then call `handleDeeplink` from both entry points and route on the returned `deeplink`:
 
 ```kotlin
+import android.content.Intent
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import io.linkrunner.sdk.LinkRunner
+import kotlinx.coroutines.launch
+
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -327,22 +395,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handleDeeplinkFromIntent(intent: Intent) {
-        intent.data?.let { uri ->
-            lifecycleScope.launch {
-                LinkRunner.getInstance().handleDeeplink(uri.toString())
-            }
+        val url = intent.data?.toString() ?: return
+        lifecycleScope.launch {
+            LinkRunner.getInstance().handleDeeplink(url)
+                .onSuccess { result ->
+                    result.deeplink?.let { destination -> navigateTo(destination) }
+                }
+                .onFailure {
+                    navigateTo(url) // The call failed; route on the original URL
+                }
         }
+    }
+
+    private fun navigateTo(url: String) {
+        // Your app's routing
     }
 }
 ```
 
-Linkrunner sends the updated deeplink back after processing. For Linkrunner campaign links, use the returned `deeplink` as the resolved destination instead of the original tracking URL.
+`handleDeeplink` returns `Result<DeeplinkData>` (`io.linkrunner.sdk.models.response.DeeplinkData`):
 
-```json
-{
-    "deeplink": "https://app.yourdomain.com/product/123"
-}
-```
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `deeplink` | `String?` | The URL to route to. For a Linkrunner link this is the resolved destination, so use it instead of the original tracking URL |
+| `isLinkrunner` | `Boolean` | Whether the URL is a Linkrunner link |
+| `processing` | `Boolean?` | `true` means Linkrunner is still recording the re-engagement in the background. The `deeplink` is already final; there is nothing to wait for or poll |
+
+A null or empty URL returns a successful result with `deeplink = null` and `isLinkrunner = false`. If `init` has not been called, or the request fails, the `Result` is a failure.
 
 ## Getting Attribution Data
 
@@ -419,6 +498,35 @@ data class CampaignData(
 
 `gaid` is `null` when the GAID is not available, for example when limited ad tracking is on or GAID collection is disabled. Requires Android SDK 4.2.0 or later.
 
+### Deferred deep linking
+
+A deferred deep link is the link a user clicked before installing, delivered on the first open after install. Read it with `getAttributionData()` after `init`, and route on its `deeplink` field when it is present. `campaignData` is in the same result.
+
+Call `getAttributionData()` after `init` returns, for example in the same coroutine as below (a fragment of your `Application.onCreate`, replacing the init call shown in [Initialization](#initialization-required)). It waits up to 5 seconds for the init request to be sent, then makes one request with no retry. If the request fails, the `Result` is a failure. If `deeplink` is `null` on the first open, the install may be organic or attribution may not be processed yet; calling `getAttributionData()` again later in the session can return the attributed result.
+
+```kotlin
+import io.linkrunner.sdk.LinkRunner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+CoroutineScope(Dispatchers.IO).launch {
+    val linkrunner = LinkRunner.getInstance()
+    linkrunner.init(context = applicationContext, token = "YOUR_PROJECT_TOKEN")
+        .onFailure { error -> println("Linkrunner init failed: ${error.message}") }
+
+    linkrunner.getAttributionData()
+        .onSuccess { attribution ->
+            val destination = attribution.deeplink ?: return@onSuccess
+            withContext(Dispatchers.Main) { navigateTo(destination) } // Your app's routing
+        }
+        .onFailure { error -> println("Attribution data unavailable: ${error.message}") }
+}
+```
+
+Use [`handleDeeplink`](#handle-deeplink) for links that open the app once it is installed.
+
 ## Setting User Data
 
 Call `setUserData` to send user details and the IDs your product analytics tools use for this user. You can call it right after `init`, before the user logs in: `id` is optional for `setUserData`. Pass `id` once the user is logged in.
@@ -450,6 +558,12 @@ Calling `setUserData` without `id` requires Android SDK 4.3.0 or later. On earli
 Right after `init`, before the user logs in:
 
 ```kotlin
+import io.linkrunner.sdk.LinkRunner
+import io.linkrunner.sdk.models.request.UserDataRequest
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 private fun setAnalyticsIds(mixpanelDistinctId: String) {
     CoroutineScope(Dispatchers.IO).launch {
         val result = LinkRunner.getInstance().setUserData(
@@ -460,7 +574,7 @@ private fun setAnalyticsIds(mixpanelDistinctId: String) {
 }
 ```
 
-After the user logs in:
+After the user logs in (same imports):
 
 ```kotlin
 private fun setUserData() {
@@ -489,21 +603,19 @@ private fun setUserData() {
 Use the `setAdditionalData` method to set CleverTap ID:
 
 ```kotlin
+import io.linkrunner.sdk.LinkRunner
+import io.linkrunner.sdk.models.IntegrationData
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 private fun setIntegrationData() {
     CoroutineScope(Dispatchers.IO).launch {
-        try {
-            val integrationData: IntegrationData = IntegrationData(clevertapId="YOUR_CLEVERTAP_ID")
+        val integrationData = IntegrationData(clevertapId = "YOUR_CLEVERTAP_ID")
 
-            val result = LinkRunner.getInstance().setAdditionalData(integrationData)
-
-            result.onSuccess {
-                println("CleverTap ID set successfully")
-            }.onFailure { error ->
-                println("Error setting CleverTap ID: ${error.message}")
-            }
-        } catch (e: Exception) {
-            println("Exception setting CleverTap ID: ${e.message}")
-        }
+        LinkRunner.getInstance().setAdditionalData(integrationData)
+            .onSuccess { println("CleverTap ID set successfully") }
+            .onFailure { error -> println("Error setting CleverTap ID: ${error.message}") }
     }
 }
 ```
@@ -639,33 +751,32 @@ From **Android SDK v3.9.0**, custom events automatically include the `user_id` y
 
 <Note>
 
-Events are stored for all users, including organic ones. Events from users with no matching click are stored without campaign attribution. Call [`.signup`](#user-registration) so events are linked to a user. You can verify your events are being captured on the [Events](https://dashboard.linkrunner.io/dashboard/events) page. To record revenue, add the [payment keys](#tracking-payments) to `eventData`.
+Events are stored for all users, including organic ones. Events from users with no matching click are stored without campaign attribution. Call [`signup`](#user-identification-required) so events are linked to a user. You can verify your events are being captured on the [Events](https://dashboard.linkrunner.io/dashboard/events) page. To record revenue, add the [payment keys](#tracking-payments) to `eventData`.
 
 </Note>
 
 Track custom events in your app:
 
+`trackEvent` returns `Result<Unit>`. A success means the event was queued for sending; errors come back as a failed `Result`, not as an exception.
+
 ```kotlin
+import io.linkrunner.sdk.LinkRunner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 private fun trackEvent() {
     CoroutineScope(Dispatchers.IO).launch {
-        try {
-            val result = LinkRunner.getInstance().trackEvent(
-                eventName = "purchase_initiated", // Event name
-                eventData = mapOf( // Optional: event parameters
-                    "product_id" to "12345",
-                    "category" to "electronics"
-                ),
-                eventId = "order_12345" // Optional: Your own unique event identifier
-            )
-
-            result.onSuccess {
-                println("Event tracked successfully")
-            }.onFailure { error ->
-                println("Error tracking event: ${error.message}")
-            }
-        } catch (e: Exception) {
-            println("Exception tracking event: ${e.message}")
-        }
+        LinkRunner.getInstance().trackEvent(
+            eventName = "purchase_initiated", // Event name
+            eventData = mapOf( // Optional: event parameters
+                "product_id" to "12345",
+                "category" to "electronics"
+            ),
+            eventId = "order_12345" // Optional: your own unique event identifier
+        )
+            .onSuccess { println("Event queued") }
+            .onFailure { error -> println("Error tracking event: ${error.message}") }
     }
 }
 ```
@@ -1095,10 +1206,10 @@ Custom implementations of FCM's `onMessageReceived` method can unintentionally m
 | Function | Requirement | Where to Place | When to Call |
 | --- | --- | --- | --- |
 | [`LinkRunner.getInstance().init`](/sdk/android#initialization-required) | Required | Application class | Once when app starts |
-| [`LinkRunner.getInstance().signup`](/sdk/android#user-identification-required) | Required | Identification flow (signup or login) | Once when the user is identified |
-| [`LinkRunner.getInstance().setCustomerUserId`](/sdk/android#setting-the-customer-user-id) | Required | App initialization or identification flow | After `init`, as soon as your user ID is available |
+| [`LinkRunner.getInstance().signup`](/sdk/android#user-identification-required) | Required | Identification flow (sign-up or login) | Once per user on each install, the first time the user is identified on that install |
+| [`LinkRunner.getInstance().setCustomerUserId`](/sdk/android#setting-the-customer-user-id) | Optional | Identification flow | When your user ID is known before or without `signup`, such as a different user logging in on the same install |
 | [`LinkRunner.getInstance().handleDeeplink`](/sdk/android#handle-deeplink) | Required | Deep link entry points | When app is opened via a deep link |
-| [`LinkRunner.getInstance().getAttributionData`](/sdk/android#getting-attribution-data) | Optional | Attribution data handling flow | Whenever the attribution data is needed |
+| [`LinkRunner.getInstance().getAttributionData`](/sdk/android#getting-attribution-data) | Optional | After `init` | On the first open for [deferred deep links](/sdk/android#deferred-deep-linking), and whenever the attribution data is needed |
 | [`LinkRunner.getInstance().setAdditionalData`](/sdk/android#setting-clevertap-id) | Optional | Integration code | When third-party integration IDs are available |
 | [`LinkRunner.getInstance().setUserData`](/sdk/android#setting-user-data) | Optional | App start, authentication or profile update logic | Right after `init` with your analytics IDs, and when user details become available |
 | [`LinkRunner.getInstance().trackEvent`](/sdk/android#tracking-custom-events) | Optional | Throughout app | When specific user actions occur, including [ecommerce events](/sdk/android#ecommerce-events) |
@@ -1131,17 +1242,14 @@ class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        // Initialize LinkRunner with SDK signing
         CoroutineScope(Dispatchers.IO).launch {
-            try {
-                LinkRunner.getInstance().init(
-                    context = applicationContext,
-                    token = "YOUR_PROJECT_TOKEN",
-                    secretKey = "YOUR_SECRET_KEY", // Required for SDK signing
-                    keyId = "YOUR_KEY_ID" // Required for SDK signing
-                )
-            } catch (e: Exception) {
-                println("Error initializing LinkRunner: ${e.message}")
+            LinkRunner.getInstance().init(
+                context = applicationContext,
+                token = "YOUR_PROJECT_TOKEN",
+                secretKey = "YOUR_SECRET_KEY", // Optional: required for SDK signing
+                keyId = "YOUR_KEY_ID" // Optional: required for SDK signing
+            ).onFailure { error ->
+                println("Error initializing Linkrunner: ${error.message}")
             }
         }
     }
@@ -1174,29 +1282,25 @@ class MainActivity : AppCompatActivity() {
 
     private fun setUserData() {
         CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val userData = UserDataRequest(
-                    id = "123",
-                    name = "John Doe",
-                    email = "user@example.com"
-                )
+            val userData = UserDataRequest(
+                id = "123",
+                name = "John Doe",
+                email = "user@example.com"
+            )
 
-                LinkRunner.getInstance().setUserData(userData)
-            } catch (e: Exception) {
-                println("Error setting user data: ${e.message}")
+            LinkRunner.getInstance().setUserData(userData).onFailure { error ->
+                println("Error setting user data: ${error.message}")
             }
         }
     }
 
     private fun trackCustomEvent() {
         CoroutineScope(Dispatchers.IO).launch {
-            try {
-                LinkRunner.getInstance().trackEvent(
-                    eventName = "button_clicked",
-                    eventData = mapOf("screen" to "main")
-                )
-            } catch (e: Exception) {
-                println("Error tracking event: ${e.message}")
+            LinkRunner.getInstance().trackEvent(
+                eventName = "button_clicked",
+                eventData = mapOf("screen" to "main")
+            ).onFailure { error ->
+                println("Error tracking event: ${error.message}")
             }
         }
     }
@@ -1235,4 +1339,4 @@ Get a report with fixes
 
 ## Support
 
-If you encounter issues during integration, contact us at <support@linkrunner.io>.
+**Need help?** Contact [support@linkrunner.io](mailto:support@linkrunner.io).
