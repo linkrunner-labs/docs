@@ -93,7 +93,11 @@ const data = JSON.parse(response.getContentText());
 }
 ```
 
-`pagination.total` is the number of campaigns matching your filters, and `pages` is `total / limit` rounded up.
+`pagination.total` is the number of campaigns matching your filters, and `pagination.pages` is the number of pages to request.
+
+For app campaign totals, set `limit=1000` and start again at `page=1`. A report with 3,000 campaigns takes three requests, one per minute. Keep the same filters and limit on each page and stop at `pagination.pages`. Honor `Retry-After` if you receive a `429`. Use a smaller limit if the response takes too long to transfer or process.
+
+Daily reports and the [web campaigns API](/api-reference/reporting-web-campaigns) each allow up to 100 campaigns per request.
 
 <Warning>
 
@@ -115,7 +119,7 @@ Numeric fields are returned as **formatted strings** (`"3,201"`, `"$12,540.50"`)
 | `sort_field` | string | `installs` | `clicks`, `installs`, `signups`, `revenue`, `spend`, `created_at`, `uninstalls`, `conversion`, `suspicious_installs`, `roas`. |
 | `sort_order` | string | `descending` | `ascending` or `descending`. |
 | `page` | number | `1` | 1-indexed. |
-| `limit` | number | `10` | **Max 100.** Larger values return `422`. |
+| `limit` | number | `10` | **Max 1,000** for app campaign totals, **100** with `granularity=day`. Larger values return `422`. |
 | `granularity` | string | (none) | `day` adds a `daily` array to each campaign, one row per day of `from` to `to`. Needs both `from` and `to`, at most 31 days. See [Day-level breakdown](#day-level-breakdown). |
 | `include_organic` | string | `false` | `true` adds an Organic row (`id` `0`) as the first row of page 1. See [Organic row](#organic-row). |
 
@@ -298,7 +302,7 @@ Each result comes back under its `name`, in `custom_events` for custom columns a
 | `400` | `event_columns` is invalid: not a JSON array, more than 10 columns, a missing or repeated `name`, an unknown `op`, a filter missing the values its `op` needs, a non-number value for a number `op`, a filter over its limits, or more than 60 filters or 1,000 values across all columns. |
 | `401` | Missing or invalid `linkrunner-key`. |
 | `402` | Billing account suspended. Body includes `payment_link`. |
-| `422` | `limit` is non-numeric, less than 1, or greater than 100. Or `granularity` is not `day`, or a `granularity=day` request is missing `from` or `to`, has `to` before `from`, or covers more than 31 days. Or `include_organic` is not `true` or `false`, or is `true` with a filter listed under [Organic row](#organic-row). |
+| `422` | `limit` is invalid or exceeds 1,000 for app campaign totals or 100 with `granularity=day`. Or `granularity` is not `day`, or a `granularity=day` request is missing `from` or `to`, has `to` before `from`, or covers more than 31 days. Or `include_organic` is not `true` or `false`, or is `true` with a filter listed under [Organic row](#organic-row). |
 | `429` | Rate limit exceeded. |
 | `500` | Unexpected server error. Retry after a short backoff. |
 | `503` | A `granularity=day` request took too long (about 50 seconds). Use a shorter range, a smaller `limit` or fewer event columns. Also returned when the Organic row cannot be read. |
@@ -310,6 +314,12 @@ Each result comes back under its `name`, in `custom_events` for custom columns a
 <Accordion title="Campaigns created outside my from/to range are in the response">
 
 This is expected. `from` and `to` set the metrics window; they never remove campaigns from the list. To keep only campaigns created in a range, request `sort_field=created_at&sort_order=descending`, then drop rows client-side once `created_at` falls before `from`.
+
+</Accordion>
+
+<Accordion title="422 when I request too many campaigns">
+
+Use a whole-number `limit` from 1 to 1,000 for app campaign totals, or from 1 to 100 with `granularity=day`.
 
 </Accordion>
 
