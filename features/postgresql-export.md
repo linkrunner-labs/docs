@@ -203,7 +203,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/postgresql-export/destinations-list.webp" alt="The PostgreSQL tab with three databases: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+<img src="/images/postgresql-export/destinations-list.webp" alt="The PostgreSQL page with three databases: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
 
 </Frame>
 

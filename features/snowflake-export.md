@@ -12,7 +12,7 @@ description: "Load your raw Linkrunner data into tables in your own Snowflake ac
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project.
-- The export is turned on for your project. If you do not see the **Snowflake** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- The export is turned on for your project. If the **Snowflake** card in **Integrations → Data Destinations** says **Coming Soon**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You can run SQL as `ACCOUNTADMIN` in your Snowflake account, or ask someone who can.
 - You know your account identifier, in the form `orgname-accountname`. In Snowflake, open your account menu and copy it.
 
@@ -30,7 +30,7 @@ To cut access at any time, run `ALTER USER YOUR_USER SET DISABLED = TRUE` or `DR
 
 ### 1. Add your account in Linkrunner
 
-Go to **Settings → Data Export**, open the **Snowflake** tab and click **Connect Snowflake**.
+Go to **Integrations → Data Destinations**, open **Snowflake** and click **Connect Snowflake**. If you already have an account connected, click **Add account** instead.
 
 <Frame>
 
@@ -170,7 +170,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/snowflake-export/destinations-list.webp" alt="The Snowflake tab with two accounts: one Active with its last and next load, and one waiting for its first load" />
+<img src="/images/snowflake-export/destinations-list.webp" alt="The Snowflake page with two accounts: one Active with its last and next load, and one waiting for its first load" />
 
 </Frame>
 

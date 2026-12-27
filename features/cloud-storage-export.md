@@ -16,7 +16,7 @@ For files in Amazon S3 instead, use the [Amazon S3 export](/features/s3-export).
 ## Before you start
 
 - You are an **Admin**, **Owner** or **Manager** on the Linkrunner project. Other roles cannot see or change destinations.
-- The export is turned on for your project. If you do not see the **Cloud Storage** tab in **Settings → Data Export**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
+- The export is turned on for your project. If the **Google Cloud Storage** card in **Integrations → Data Destinations** says **Coming Soon**, contact [support@linkrunner.io](mailto:support@linkrunner.io).
 - You have a Google Cloud Storage bucket, and permission to change IAM on it.
 - You have a service account for Linkrunner in your Google Cloud project, for example `linkrunner-writer@your-project.iam.gserviceaccount.com`, or permission to create one.
 - In the service account's project, you can turn on APIs, create workload identity pools and change IAM on the service account.
@@ -37,7 +37,7 @@ If you remove this access, the next delivery fails, the destination shows **Need
 
 ### 1. Add the bucket in Linkrunner
 
-Go to **Settings → Data Export**, open the **Cloud Storage** tab and click **Add bucket**.
+Go to **Integrations → Data Destinations**, open **Google Cloud Storage** and click **Add bucket**.
 
 <Frame>
 
@@ -51,7 +51,7 @@ Go to **Settings → Data Export**, open the **Cloud Storage** tab and click **A
 | **Folder** | Optional. A folder inside the bucket, for example `exports/linkrunner`. Leave it empty to write at the bucket root. |
 | **Your service account email** | The service account you created for Linkrunner in your project. |
 | **Project number** | The number of the project the service account is in. It is on the Google Cloud console's home page. |
-| **Pool ID** and **Provider ID** | The names used in step 2. Keep the defaults for your first bucket. Use a different provider ID for each bucket. |
+| **Pool ID** and **Provider ID** | The names used in step 2. Keep the default pool ID unless you already use it. The provider ID is optional: leave it empty and Linkrunner picks one for this bucket. |
 | **Datasets** | The data to send. |
 
 Click **Save and continue**. The destination is saved as **Setup pending**, and Linkrunner shows the exact commands for your bucket.
@@ -78,7 +78,7 @@ gcloud storage buckets add-iam-policy-binding gs://YOUR_BUCKET \
   --member=serviceAccount:YOUR_SERVICE_ACCOUNT --role=roles/storage.objectViewer
 ```
 
-**Let Linkrunner use your service account.** Turn on the APIs, create a workload identity pool and add Linkrunner as a provider. Then let Linkrunner act as the service account. `YOUR_PROJECT_ID` is the project the service account is in. If the pool already exists, skip the command that creates it.
+**Let Linkrunner use your service account.** Turn on the APIs, create a workload identity pool and add Linkrunner as a provider. Use the provider ID the dashboard shows for `YOUR_PROVIDER_ID`. Then let Linkrunner act as the service account. `YOUR_PROJECT_ID` is the project the service account is in. If the pool already exists, skip the command that creates it.
 
 ```bash
 gcloud services enable iam.googleapis.com \
@@ -87,7 +87,7 @@ gcloud services enable iam.googleapis.com \
 gcloud iam workload-identity-pools create linkrunner \
   --project=YOUR_PROJECT_ID --location=global
 
-gcloud iam workload-identity-pools providers create-oidc linkrunner-gcs \
+gcloud iam workload-identity-pools providers create-oidc YOUR_PROVIDER_ID \
   --project=YOUR_PROJECT_ID --location=global \
   --workload-identity-pool=linkrunner \
   --issuer-uri="https://LINKRUNNER_ISSUER" \
@@ -234,7 +234,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/cloud-storage-export/destinations-list.webp" alt="The Cloud Storage tab with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+<img src="/images/cloud-storage-export/destinations-list.webp" alt="The Google Cloud Storage page with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
 
 </Frame>
 

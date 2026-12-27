@@ -197,7 +197,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/bigquery-export/destinations-list.webp" alt="The BigQuery tab with three datasets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+<img src="/images/bigquery-export/destinations-list.webp" alt="The BigQuery page with three datasets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
 
 </Frame>
 
