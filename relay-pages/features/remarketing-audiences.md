@@ -33,19 +33,46 @@ Google Ads also needs the Data Manager permission, which Linkrunner asks for onl
 set up a sync. If the account was connected earlier, the destination shows **Permission needed**.
 Select **Reconnect with Data Manager access** and approve the permission in the Google window.
 
+Meta needs permission to change the ad account, because a sync writes to your audience. A
+normal Meta connection is read only. If you add a destination, or run a sync, on an ad account
+without that permission, Linkrunner refuses. The form shows a box that says Linkrunner can read
+the ad account but not change it, and the destination shows **Change access needed**.
+
+A project admin fixes it with **Reconnect Meta with change access**. Other members see "Ask a
+project admin to reconnect Meta with change access." The button opens a dialog titled **Allow AI
+apps to make changes in Meta**. The dialog is worded for AI apps because the reconnect is the same
+**Allow changes** reconnect that **Integrations → Meta Ads** offers, and it records your
+consent for AI apps to ask for changes to your Meta ads. Nothing runs until a person approves it.
+Select **Continue to Meta** and tick the ad account in Meta's window. An account you leave
+unticked stays read only. You need admin access to the ad account in Meta Business Manager.
+When Meta reports back, a message says **Meta reconnected**, and you run the sync again.
+
+You can also click **Allow changes** next to the account in the **AI access** column in
+**Integrations → Meta Ads**. The account then shows **Can change**. See
+[Connect Meta Ad Account](/ad-networks/meta-ads#step-4-connect-meta-ad-account).
+
 </Step>
 <Step title="Create the audience">
 
 Linkrunner writes into an audience you already own. It does not create one for you.
 
-In Google Ads, create a **Customer list** in **Audience manager** and leave it empty.
+In Google Ads, create a **Customer list** in **Audience manager** and leave it empty. Choose
+its upload key type when you create it: **Contact info** or **Mobile device ID**. A list takes
+one kind of member, so pick the one that matches the identifiers in your cohort. See
+[Match rate](#sync-match-rate).
 In Meta, create a **Custom Audience** with **Customer list** as the source.
+
+Use one Meta audience for each cohort. A sync replaces the whole Meta audience, so a second
+cohort on the same audience would erase the first, and Linkrunner refuses to add it. Several
+cohorts can share one Google list, because Google only adds people.
 
 <Warning>
 
-On Google this must be a **Customer list**. Audiences that Google builds from rules
-(for example "All converters") cannot receive uploads, and a sync pointed at one
-always fails.
+On Google this must be a **Customer list** that takes **Contact info** or **Mobile device ID**.
+Audiences that Google builds from rules (for example "All converters") cannot receive
+uploads, and neither can a Customer list that takes customer IDs. Linkrunner refuses to add
+either as a destination and tells you to pick a Customer list that takes **Contact info** or
+**Mobile device ID**, and a sync pointed at one fails.
 
 </Warning>
 
@@ -73,6 +100,9 @@ In Google Ads, go to **Tools → Shared library → Audience manager**, open the
 and read **List ID** on its detail page. It also appears in the URL as `userListId`.
 In Meta, the **Custom Audience ID** is in the ID column in **Ads Manager → Audiences**.
 
+The ad account and the audience must match. Linkrunner refuses an audience that belongs to a
+different ad account than the one you picked.
+
 <img src="/images/audience_sync/google-list-id.png" alt="List ID shown on a segment detail page in Google Ads Audience manager" />
 
 <Note>
@@ -85,11 +115,21 @@ same place on every segment. The ID you paste must belong to a Customer list.
 Set **Default Country** if your phone numbers are stored without a country code. See
 [Match rate](#sync-match-rate).
 
+When you add a Google destination, a note headed **Good to know about this audience** says
+which kind of member the list takes and that members with only the other kind are not sent.
+
 </Step>
 <Step title="Run a sync">
 
-Click **Sync now**. The chip on the destination shows the result, and the line beneath
-it explains anyone who was left out.
+Click **Sync now**. The sync starts and the click answers at once with **Sync started**, so
+the chip on the destination changes to **Syncing...** and the panel refreshes on its own. When
+the sync finishes, the chip shows the result and the lines beneath it explain anyone who was
+left out. If a sync is already running for that destination, **Sync now** says so and does not
+start another. **Sync now** is off while a destination is **Paused**. Resume it first.
+
+Linkrunner runs one audience sync at a time on each server, and scheduled syncs use the same
+slot. If another sync is running, **Sync now** answers **Other syncs are running** and asks you to
+try again in a minute. If the server is restarting, it says so, and you try again in a minute.
 
 <img src="/images/audience_sync/ad-network-sync.png" alt="Ad network sync panel showing a Google Ads destination, its status and the add destination form" />
 
@@ -108,7 +148,9 @@ it explains anyone who was left out.
 | **Last sync failed**     | The reason is shown underneath                                  |
 | **Paused**               | Syncing is off until you resume it                              |
 | **Permission needed**    | Google Ads has not granted the Data Manager permission. Select **Reconnect with Data Manager access**, then sync again |
-| **Reconnect ad account** | The ad account authorisation expired. Reconnect it from the destination (Google Ads) or in Integrations (Meta) |
+| **Reconnect ad account** | The ad account authorisation expired. Reconnect it from the destination (**Reconnect Google Ads** or **Reconnect Meta**) |
+| **Change access needed** | Meta can read the ad account but not change it. Select **Reconnect Meta with change access** |
+| **Account disconnected** | The ad account was disconnected or replaced by a reconnect. See [Pausing and removing](#sync-pausing-and-removing) |
 
 ### How long it takes to reflect {#sync-how-long}
 
@@ -155,13 +197,46 @@ shows how much of the cohort is matchable, split by email, phone, GAID and IDFA.
 and IDFA) are sent unhashed, which is what both platforms require.
 - Phone numbers need a country code. A number stored as `9876543210` cannot be matched,
 because there is no way to tell which country it belongs to. **Default Country** fixes those.
-- People who opted out of ad tracking are never uploaded.
+Linkrunner hashes phone numbers and emails in the form each platform expects, and you do not
+need to format anything. Meta takes the phone as digits with the country code and no `+`.
+For Google, `gmail.com` and `googlemail.com` addresses are sent without dots and without a
+`+tag` in the part before the `@`, which is Google's own rule, so Gmail addresses match better.
+Meta gets the address as stored, lowercased.
+- Advertising IDs of people who opted out of ad tracking (the all-zero ID) are never uploaded.
 - People with no identifier at all are skipped.
+- A Google list takes one kind of member. A **Contact info** list gets email and phone. A
+**Mobile device ID** list gets GAID and IDFA. Members who have only the other kind are not
+sent. After a sync, a line under the destination says how many were not sent because the list
+takes only one kind. If no member of the cohort has the kind the list takes, the sync fails and
+says so.
+
+<Note>
+
+A Meta destination that was synced before the Meta phone and Google email matching changes uploads
+the whole cohort again on its next sync, once. Nothing changes on your side.
+
+</Note>
+
+### Consent {#sync-consent}
+
+Linkrunner does not send a consent value to Google. You are responsible for having the
+consent you need for the users you sync to your ad accounts.
 
 ### Pausing and removing {#sync-pausing-and-removing}
 
 **Pause** stops syncing and leaves the mapping in place. **Remove** deletes the mapping only.
-The audience in the ad platform is left untouched.
+The audience in the ad platform is left untouched. To start again, add the same cohort and
+audience as a destination. The next sync sends the whole cohort.
+
+Deleting a cohort, or the project, stops its syncs and removes its destinations too. The
+audiences already in Google and Meta are left untouched.
+
+If you disconnect an ad account, or reconnect it so that the old connection is replaced, the
+destinations on the old connection stop syncing, and the chip shows **Account disconnected**
+with a **Remove destination** button. Add the same cohort and audience again with the connected
+ad account. That moves the existing destination onto the current account, and the next sync sends
+the whole cohort. Removing it first also works. A destination that is flagged **Reconnect ad
+account** moves the same way when you pick a different ad account.
 
 ### Troubleshooting {#sync-troubleshooting}
 
@@ -176,8 +251,64 @@ members. Wait up to 48 hours, then check the cohort is large enough. See
 </Accordion>
 <Accordion title="The sync fails on a Google audience">
 
-Check the audience is a **Customer list**. Audiences Google builds from rules cannot
-receive uploads.
+Check the audience is a **Customer list** that takes **Contact info** or **Mobile device
+ID**. Audiences Google builds from rules cannot receive uploads, and neither can a list that
+takes customer IDs. Create a new list with one of those upload key types and add it as the
+destination.
+
+</Accordion>
+<Accordion title="The Google sync fails because no member has what the list takes">
+
+The sync says that none of the members in the cohort has what the list takes. A **Contact
+info** list needs an email or phone. A **Mobile device ID** list needs a GAID or IDFA. Check
+the cohort preview, or point the cohort at a list that takes the other kind.
+
+</Accordion>
+<Accordion title="The chip says Change access needed">
+
+Meta can read the ad account but not change it, and a sync replaces the audience. Adding the
+destination and **Sync now** refuse with the same message, and a sync that hits it fails with
+it. A project admin selects **Reconnect Meta with change access**, continues from the **Allow AI
+apps to make changes in Meta** dialog, and ticks the ad account in Meta's window. Then run the
+sync again. See [Connect Meta Ad Account](/ad-networks/meta-ads#step-4-connect-meta-ad-account).
+
+</Accordion>
+<Accordion title="Sync now says syncing is paused or that other syncs are running">
+
+A paused destination does not sync, so resume it first. If **Sync now** says **Other syncs are
+running**, or that the server is restarting, wait a minute and try again.
+
+</Accordion>
+<Accordion title="The upload to Meta stopped partway">
+
+The chip says **Last sync failed** and the line under it says how many batches Meta accepted
+before it stopped. Meta can apply the part of the list it received after about 90 minutes, so
+the audience can briefly hold only part of the cohort. Linkrunner holds further syncs of that
+Meta audience until then, and **Sync now** says **Meta is still settling an earlier upload**.
+Wait about 90 minutes, then run the sync again. The next sync sends the full list.
+
+</Accordion>
+<Accordion title="That audience is already in use">
+
+Another cohort already syncs to that Meta audience. Each sync replaces the whole audience, so
+two cohorts would erase each other. Create a separate Custom Audience for this cohort, or
+remove the other destination first.
+
+</Accordion>
+<Accordion title="That audience is in a different ad account">
+
+The audience ID is not in the ad account you picked. Pick the ad account that owns the
+audience, or paste an ID from the account you picked. If you paste a Google list as
+`customers/<account ID>/userLists/<list ID>`, the account ID must be the Google Ads account you
+picked. Linkrunner keeps only the list ID.
+
+</Accordion>
+<Accordion title="The chip says Account disconnected">
+
+Reconnecting or disconnecting an ad account replaces the connection the destination was
+using, and the destination stays on the old one. It does not sync. Add the same cohort and
+audience again with the current ad account, which moves the destination onto it. You can also
+select **Remove destination** first.
 
 </Accordion>
 <Accordion title="Most of the cohort is not uploaded">
@@ -199,6 +330,11 @@ without approving leaves the chip as it was.
 
 The stored authorisation expired. For Google Ads, select **Reconnect Google Ads** on the
 destination. For Meta, reconnect the account from **Integrations**. Then run the sync again.
+If a Google or Meta sign-in expires or is revoked while a sync runs, the sync fails with a
+message that says so, and Linkrunner marks the ad account as needing a reconnect. Syncs of its
+destinations, including scheduled ones, then stop until you reconnect. After you reconnect the
+account they run again. On Meta, **Reconnect Meta** opens the same **Allow AI apps to make changes
+in Meta** dialog.
 
 </Accordion>
 <Accordion title="Nobody is ever removed from the Google audience">
