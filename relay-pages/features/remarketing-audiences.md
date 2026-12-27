@@ -113,7 +113,8 @@ same place on every segment. The ID you paste must belong to a Customer list.
 </Note>
 
 Set **Default Country** if your phone numbers are stored without a country code. See
-[Match rate](#sync-match-rate).
+[Match rate](#sync-match-rate). Use a two-letter country code such as `IN` or `GB`. Linkrunner
+refuses codes it does not support, and `UK` is not one: use `GB` for the United Kingdom.
 
 When you add a Google destination, a note headed **Good to know about this audience** says
 which kind of member the list takes and that members with only the other kind are not sent.
@@ -127,9 +128,9 @@ the sync finishes, the chip shows the result and the lines beneath it explain an
 left out. If a sync is already running for that destination, **Sync now** says so and does not
 start another. **Sync now** is off while a destination is **Paused**. Resume it first.
 
-Linkrunner runs one audience sync at a time on each server, and scheduled syncs use the same
-slot. If another sync is running, **Sync now** answers **Other syncs are running** and asks you to
-try again in a minute. If the server is restarting, it says so, and you try again in a minute.
+Linkrunner runs one audience sync at a time on each server. If another sync is running, **Sync now** shows **Another sync is running**. Wait a few
+minutes and try again. If Linkrunner is restarting, it shows **Linkrunner is restarting**. Try
+again in a minute.
 
 <img src="/images/audience_sync/ad-network-sync.png" alt="Ad network sync panel showing a Google Ads destination, its status and the add destination form" />
 
@@ -143,14 +144,24 @@ try again in a minute. If the server is restarting, it says so, and you try agai
 | ------------------------ | -------------------------------------------------------------- |
 | **Never synced**         | Mapped, but nothing has been sent yet                           |
 | **Syncing...**           | A sync is running                                               |
-| **Up to date**           | The last sync succeeded                                         |
-| **Cohort unchanged**     | Nobody joined or left, so nothing was re-uploaded               |
-| **Last sync failed**     | The reason is shown underneath                                  |
+| **Up to date**           | The last sync succeeded. Underneath you see either how many members were uploaded or that the cohort was unchanged, so nothing was sent again |
+| **Last sync failed**     | The sync failed or was stopped. The reason is shown underneath. See [Troubleshooting](#sync-troubleshooting) |
 | **Paused**               | Syncing is off until you resume it                              |
 | **Permission needed**    | Google Ads has not granted the Data Manager permission. Select **Reconnect with Data Manager access**, then sync again |
 | **Reconnect ad account** | The ad account authorisation expired. Reconnect it from the destination (**Reconnect Google Ads** or **Reconnect Meta**) |
 | **Change access needed** | Meta can read the ad account but not change it. Select **Reconnect Meta with change access** |
 | **Account disconnected** | The ad account was disconnected or replaced by a reconnect. See [Pausing and removing](#sync-pausing-and-removing) |
+
+**Members uploaded** is the number of members Linkrunner sent, minus the ones the ad platform
+reported as rejected. For Google that is the rejected records Google reports when Linkrunner
+checks the upload requests. For Meta it is the entries Meta refused as invalid, and the line
+under the destination says how many. It is not the number of people the platform matched, so
+check the audience size in Google Ads or Meta Ads Manager for that. If Meta refuses more than
+half of what it received, the next sync uploads again instead of skipping.
+
+On Meta, an unchanged cohort is skipped only after Linkrunner asks Meta about the audience. If
+the audience was deleted, or emptied by hand in Ads Manager, the next sync uploads the whole
+cohort again.
 
 ### How long it takes to reflect {#sync-how-long}
 
@@ -231,6 +242,15 @@ audience as a destination. The next sync sends the whole cohort.
 Deleting a cohort, or the project, stops its syncs and removes its destinations too. The
 audiences already in Google and Meta are left untouched.
 
+A sync that is already running checks its destination about every 30 seconds. It stops if you
+pause or remove the destination, delete its cohort or project, or disconnect or replace its ad
+account. It shows as failed with a reason, nothing more is sent, and the destination is not marked
+as failing. A sync
+that runs longer than 2 hours is stopped, and the next sync tries again.
+
+Adding, changing (pausing, resuming, audience name, default country) and removing a destination
+are recorded in **Settings → Change History**.
+
 If you disconnect an ad account, or reconnect it so that the old connection is replaced, the
 destinations on the old connection stop syncing, and the chip shows **Account disconnected**
 with a **Remove destination** button. Add the same cohort and audience again with the connected
@@ -273,10 +293,11 @@ apps to make changes in Meta** dialog, and ticks the ad account in Meta's window
 sync again. See [Connect Meta Ad Account](/ad-networks/meta-ads#step-4-connect-meta-ad-account).
 
 </Accordion>
-<Accordion title="Sync now says syncing is paused or that other syncs are running">
+<Accordion title="Sync now says syncing is paused or that another sync is running">
 
-A paused destination does not sync, so resume it first. If **Sync now** says **Other syncs are
-running**, or that the server is restarting, wait a minute and try again.
+A paused destination does not sync, so resume it first. If **Sync now** shows **Another sync is
+running**, wait a few minutes and try again. If it shows **Linkrunner is restarting**, try again in
+a minute.
 
 </Accordion>
 <Accordion title="The upload to Meta stopped partway">
@@ -286,6 +307,55 @@ before it stopped. Meta can apply the part of the list it received after about 9
 the audience can briefly hold only part of the cohort. Linkrunner holds further syncs of that
 Meta audience until then, and **Sync now** says **Meta is still settling an earlier upload**.
 Wait about 90 minutes, then run the sync again. The next sync sends the full list.
+
+</Accordion>
+<Accordion title="A sync failed, was stopped or was interrupted">
+
+The chip says **Last sync failed** and the line under it gives the reason in plain words. The
+usual ones are these.
+
+- The server was restarting. The sync was interrupted, and the next sync runs it again. A sync
+  whose process died without recording a result shows as failed with a message that it was
+  abandoned.
+- The destination or its cohort was paused or removed while the sync ran, or the ad account was
+  disconnected, replaced or needs a new sign-in. Nothing more was sent. Fix the cause, then sync
+  again.
+- The sync ran longer than the time allowed (2 hours). The next sync tries again.
+- Google or Meta did not answer in time, or Meta's request limit for Linkrunner as a whole was
+  hit. The message says the platform could not process the request right now. Run **Sync now**
+  again later.
+
+</Accordion>
+<Accordion title="Meta is limiting requests for this ad account">
+
+Meta is limiting requests for the ad account, so the sync stopped without sending. The sync
+fails with that message, and the destination is not marked as failing. Run **Sync now** again
+later.
+
+</Accordion>
+<Accordion title="Meta will not let this ad account fill audiences">
+
+Meta refuses the upload until the ad account accepts Meta's terms. The message names the Custom
+Audience terms or the Meta Business Tools terms. In Meta Ads Manager, open **Audiences** and agree
+to the Custom Audience terms, or accept the Meta Business Tools terms, then sync again.
+Reconnecting Meta does not change this.
+
+</Accordion>
+<Accordion title="The Meta user who connected this ad account is not allowed to change its audiences">
+
+The person who connected Meta can read the ad account but has no write access to its audiences.
+Ask an admin of the ad account to give that user access to it in Meta Business Settings, then sync
+again. This is different from **Change access needed**, which is about the permission Linkrunner
+asked for when connecting.
+
+</Accordion>
+<Accordion title="Google would not let this connection use that Google Ads account">
+
+The Google user who connected Linkrunner has lost access to the Google Ads account, or the
+account is not enabled, is suspended or no longer exists, or the sign-in is dead. Adding the
+destination or **Sync now** is refused with that message, and a sync stops with it. Make sure the
+Google user who connected the account still has access to it, or reconnect the account. Then sync
+again.
 
 </Accordion>
 <Accordion title="That audience is already in use">
@@ -332,8 +402,8 @@ The stored authorisation expired. For Google Ads, select **Reconnect Google Ads*
 destination. For Meta, reconnect the account from **Integrations**. Then run the sync again.
 If a Google or Meta sign-in expires or is revoked while a sync runs, the sync fails with a
 message that says so, and Linkrunner marks the ad account as needing a reconnect. Syncs of its
-destinations, including scheduled ones, then stop until you reconnect. After you reconnect the
-account they run again. On Meta, **Reconnect Meta** opens the same **Allow AI apps to make changes
+destinations are then refused until you reconnect. After you reconnect the account, they run
+again. On Meta, **Reconnect Meta** opens the same **Allow AI apps to make changes
 in Meta** dialog.
 
 </Accordion>
