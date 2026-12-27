@@ -99,6 +99,8 @@ Desktop visitors are redirected through a different fallback chain since they ca
 2. **Project website**: Your project's default website (with the deep link path appended if a deferred deep link is configured)
 3. **Store link**: Falls back to the appropriate store page if no website is configured
 
+To count these visitors in Web Campaigns, turn on **Track app and website with one link** when you create the link. See [Track your app and website with one link](/features/create-trackable-link#track-your-app-and-website-with-one-link).
+
 </Tab>
 
 </Tabs>

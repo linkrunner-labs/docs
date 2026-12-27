@@ -240,6 +240,7 @@ token decides the project, and the overview and account tools are not offered.
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `get_project_info`         | Project name, timezone, display currency.                                                                                                                                                                                                                                     |
 | `get_metrics`              | App performance, grouped by `group_by`: `total` (lifetime and current-month KPIs), `day` (daily trend, or one campaign day by day with `display_id`), `channel`, `campaign` (one row per campaign, or a fast name-to-`display_id` lookup with `identity_only`), or `organic`. |
+| `get_install_breakdown`    | Installs split by country, state, city, platform, phone brand, or connectivity. State and city cover the whole project; the other splits can also cover one ad network.                                                                                                       |
 | `get_cohort_ltv`           | LTV, ROAS, and payback day for a cohort of installs at day-since-install marks (D0, D1, D7, D14, D30 by default), for all installs or only those that did an event, in total or by campaign. A mark the cohort has not reached yet is reported as not reached, not as zero.   |
 | `list_event_names`         | Custom and revenue event names you've defined. With `source: web`, the Web SDK's custom event names.                                                                                                                                                                          |
 | `search_event_log`         | Individual event rows with timestamp, user, campaign, platform, and device.                                                                                                                                                                                                   |
@@ -262,6 +263,14 @@ mistakes "not fetched" for "measured zero". Ask for a metric by name and it
 will fetch it.
 
 </Note>
+
+#### Ask about one country, state, or city
+
+Name the place in your question, for example "installs by state in India this month" or "sign-ups from Maharashtra by campaign". Your assistant can filter campaigns, organic installs, and app funnels by region, like the **Region** filter on App Campaigns.
+
+- **Linkrunner's spend, ROAS, cost per install, and cost per sign-up cannot be filtered by region.** The answer leaves them out instead of showing zero. For spend by country, use the [ad-account tools](#what-the-connector-can-read-from-your-ad-accounts).
+- **Clicks and impressions count Linkrunner tracking links only.** Clicks and impressions reported by ad networks have no region.
+- **iOS installs that Meta and Google report themselves have no region.** Their iOS campaigns show fewer installs, or no install figure, when you filter by region.
 
 ### Website data
 
@@ -295,9 +304,10 @@ These tools read from the Meta Marketing API, the Google Ads API and the Apple
 Ads API using the ad accounts already connected to the project under Settings,
 and nothing else. They cannot change anything in those accounts. To let your
 assistant ask for changes, see
-[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts)
+[Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts),
+[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts)
 and
-[Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+[Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
 
 | Tool                               | Use it for                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -518,7 +528,7 @@ fixed to one project.
      Meta, Google and Apple Search Ads accounts. See
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
    - **Change connected ad accounts** lets the assistant ask for changes in
-     Meta ad accounts that allow them. It turns on **Read connected ad
+     Meta, Apple Search Ads and Google Ads accounts that allow them. It turns on **Read connected ad
      accounts** too. Each change waits for approval, and deletes are approved
      only on the review page. See
      [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).

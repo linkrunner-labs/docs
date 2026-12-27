@@ -18,7 +18,7 @@ channels:
     link: /ad-networks/google-ads
     logo: /images/logos/google.webp
   - text: Google ICM
-    detail: Recover Google App Campaign attribution on iOS
+    detail: Recover Google Ads attribution on iOS
     link: /features/google-icm
     logo: /images/logos/google.webp
   - text: Apple Search Ads
@@ -49,6 +49,10 @@ channels:
     detail: ShareChat and Moj installs with Conversions API postbacks
     link: /ad-networks/sharechat-ads
     logo: /images/logos/sharechat.svg
+  - text: Moloco
+    detail: Installs by channel, campaign, ad group and creative
+    link: /ad-networks/moloco
+    logo: /images/logos/moloco.png
 tools:
   - text: Amplitude
     link: /analytics-integrations/amplitude

@@ -72,6 +72,10 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "1-ask-a-customer-to-invite-you-as-an-agency": "use-a-customer-invitation-instead",
     "2-open-the-invitation": "use-a-customer-invitation-instead",
   },
+  // The access panel became the agency's Configure page (LIN-5737).
+  "/agency-partners/control-agency-access": {
+    "1-open-the-access-panel": "1-open-the-agency-page",
+  },
   // A campaign with no network is allowed under a network limit now, so that refusal is gone (LIN-2877).
   "/agency-partners/create-campaign-link": {
     "your-access-is-limited-to-specific-networks":
@@ -270,6 +274,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/sdk/android": { label: "Android" },
   "/sdk/expo": { label: "Expo" },
   "/sdk/appbrew": { label: "Appbrew" },
+  "/sdk/lovable": { label: "Lovable" },
   "/sdk/web": { label: "Web" },
   "/sdk/unity": { title: "Unity SDK", label: "Unity" },
   "/sdk/shopify": { title: "Shopify app", label: "Shopify" },
@@ -337,6 +342,7 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
 
   "/billing/overview": { title: "How billing works" },
   "/billing/wallet": { title: "Linkrunner wallet", label: "Wallet" },
+  "/billing/auto-pay": { title: "Auto-pay", label: "Auto-pay" },
   "/billing/finance-role": { title: "Add your finance team", label: "Finance team access" },
 
   "/ad-networks/meta-ads": { label: "Setup" },

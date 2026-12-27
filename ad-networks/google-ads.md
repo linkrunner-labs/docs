@@ -324,11 +324,15 @@ events.
 
 <Note>
 
-Running App Campaigns for an iOS app? Set up [Google Integrated Conversion
+Running Google campaigns that drive installs of an iOS app? Set up [Google Integrated Conversion
 Measurement](/features/google-icm) so Google can attribute installs from users who declined App Tracking
 Transparency.
 
 </Note>
+
+## Let your AI assistant change Search campaigns
+
+Ask AI and AI apps connected through the [Linkrunner MCP server](/features/mcp) can read your connected Google Ads accounts. They can also ask to build Search campaigns, ad groups, keywords and responsive search ads (created paused), pause or turn things on, change budgets, bids and target CPA, add negative keywords, and remove items. Only Search campaigns can be changed. Every change waits for a person to approve it. A project admin has to click **Allow changes** on the account in the **AI access** column of the account table; **Turn off** makes it read only again. See [Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
 
 ## FAQ and Discrepancies
 

@@ -75,9 +75,9 @@ An agency invited by email needs to complete its workspace setup and pass Linkru
 
 ## 4. Give them access
 
-An active engagement grants nothing on its own. Click the sliders icon on the agency's row to choose the screens, actions, and data they reach. Until you do, they see an access message instead of your project.
+An active engagement grants nothing on its own. Click the sliders icon on the agency's row to open its page, then choose the screens, actions, and data they reach. Until you do, they see an access message instead of your project.
 
-Connecting an agency from **Integrations → Agencies** opens the same panel the moment the engagement is created. Either way the sliders icon on this page reopens it, so what you decided is never out of reach.
+Connecting an agency from **Integrations → Agencies** opens the same page straight away. **Configure** on the agency's card opens it again later.
 
 [Control agency access](/agency-partners/control-agency-access) covers each switch and what the agency sees when one is off.
 
@@ -85,13 +85,14 @@ Connecting an agency from **Integrations → Agencies** opens the same panel the
 
 Everything above has a second home: **Integrations → Agencies** lists the same agencies as cards.
 
-![Connect (1), Disconnect (2), and Invite Agency (3) on the Agencies section of the Integrations page](/images/agency-partners/integrations-agencies-connect.png)
+![Connect (1), Configure (2), Invite Agency (3) and Access for all agencies (4) in the Agencies section of the Integrations page](/images/agency-partners/integrations-agencies-configure.webp)
 
-| Control               | What it does                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Connect** (1)       | Engages an agency already on Linkrunner, the same as ticking it in the directory. The access panel opens straight away, so you choose what they see without leaving the page. |
-| **Disconnect** (2)    | On a card you have already engaged. Offers to limit their access first, see below.                                                                                            |
-| **Invite Agency** (3) | Sends an email invitation to an agency that is not on Linkrunner yet, the same invitation as step 2.                                                                          |
+| Control                        | What it does                                                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connect** (1)                | Engages an agency already on Linkrunner, the same as ticking it in the directory. The agency's page opens next, so you choose what they see.     |
+| **Configure** (2)              | On a card you have already engaged. Opens the agency's page, where you change what they see or disconnect them.                                  |
+| **Invite Agency** (3)          | Sends an email invitation to an agency that is not on Linkrunner yet, the same invitation as step 2.                                             |
+| **Access for all agencies** (4) | Turns one switch on or off for every agency. See [Change one switch for all agencies](/agency-partners/control-agency-access#change-one-switch-for-all-agencies). |
 
 A card you have engaged shows **Active**, or **Invited** until someone there signs up, so the section doubles as the list of who you work with.
 
@@ -113,9 +114,9 @@ Click the remove icon on the agency's row, then **End Engagement**.
 
 Everyone at that agency loses access to this project immediately. The campaigns they created stay with your project, along with all of their historical data. The agency's other customers are unaffected.
 
-On the agency's card under **Integrations → Agencies**, **Disconnect** asks first whether you would rather narrow what they see. **Limit access** (1) opens the access panel, and **Disconnect** (2) ends the engagement as above.
+You can also do this from the agency's page. Click **Configure** on its card under **Integrations → Agencies**, then **Disconnect** (1), and confirm. To keep the agency and share less, change the switches on that page instead.
 
-![Limit access (1) opens the access panel, Disconnect (2) ends the engagement](/images/agency-partners/agency-disconnect-choice.png)
+![Disconnect marked 1 at the top of the agency's page](/images/agency-partners/agency-configure-disconnect.webp)
 
 ## Troubleshooting
 
@@ -129,6 +130,6 @@ You are viewing the project as a partner rather than as an admin. Agencies are m
 That address already belongs to an agency, or already has a pending invitation for this project. The error message names the company involved.
 
 **The agency says they cannot see a screen.**
-They only get what you have granted them, and a new engagement starts with everything off, **Sign-ups** included. Open **Settings → Members**, click the sliders icon on their row, and turn on what they need. See [Control agency access](/agency-partners/control-agency-access).
+They only get what you have granted them, and a new engagement starts with everything off, **Sign-ups** included. Open **Integrations → Agencies**, click **Configure** on their card, and turn on what they need. See [Control agency access](/agency-partners/control-agency-access).
 
 **Need help?** Contact <support@linkrunner.io>

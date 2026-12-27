@@ -17,6 +17,7 @@ A finance member sees one page in the dashboard: **Usage & Billing**. On it, the
 - View and download invoices
 - Pay invoices, by bank transfer or payment link
 - Add or update the billing details, such as company name, address and GSTIN
+- Set the [TDS rate you deduct](/billing/overview#pay-after-deducting-tds), for accounts billed in INR
 - Use the [Linkrunner Wallet](/billing/wallet), if your account has it enabled
 
 They also receive every billing email, along with your admins:

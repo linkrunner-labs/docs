@@ -90,9 +90,11 @@ If Meta stops the login with **The following business assets were not granted th
 
 ### Step 5: Configure CAPI
 
+If your app's page in Meta Events Manager shows **Link to dataset**, [link a dataset to your app](#link-a-dataset-to-your-app) first.
+
 1. Click **Configure Now** for the connected ad account
 2. In Meta Events Manager, open the dataset that should receive your events, go to **Settings → Conversions API**, generate an access token, and paste it into **CAPI access token** in Linkrunner
-3. Under **Dataset**, choose the dataset. Linkrunner lists the datasets in your connected Meta ad accounts and selects the one your token was created for, marked **Matches your token**
+3. Under **Dataset**, check the dataset Linkrunner filled in. It is the one linked to your Meta app, marked **Linked to your app**, or the one your token was created for, marked **Matches your token**. If neither is found, choose one from the list
 4. Click **Save**
 
 If your dataset is not in the list, click **Enter a Dataset ID instead** and paste its ID from Events Manager. An App ID is not a Dataset ID. If the save is refused, see [CAPI dataset errors](#capi-dataset-access-errors).
@@ -165,7 +167,7 @@ Use Meta Events Manager to verify that Meta receives events from Linkrunner.
 
 1. Go to [Meta Ads Dashboard](https://business.facebook.com/)
 2. Open **Events Manager** → **Datasets**
-3. Select your app dataset, or click **Create Dataset**
+3. Select your app's dataset. If your app has none yet, see [Link a dataset to your app](#link-a-dataset-to-your-app)
 4. Go to **Settings** → **Conversions API** and confirm the dataset can receive Conversions API events
 5. Open the **Events** tab to view events from Linkrunner
 6. Create custom conversion events for the events you want to optimize campaigns on
@@ -438,12 +440,26 @@ For answers to common questions and an explanation of why numbers in Meta Ads Ma
 
 ## Troubleshooting
 
+### Link a dataset to your app
+
+Linkrunner sends your events to a dataset linked to your Meta app. If the app's page in Events Manager shows **Link to dataset**, create one:
+
+1. In [Events Manager](https://business.facebook.com/events_manager2), open the account menu at the top left and choose the **business portfolio** that owns your app, not an ad account. The page URL should show `business_id=`, not `act=`
+2. Under **Datasets**, open your app and click **Link to dataset**
+3. Choose **Create new** to make a dataset for the app, or **Create from a pixel ID** to reuse a website pixel, then follow Meta's steps
+4. Copy the new **Dataset ID** and continue with [Configure CAPI](#step-5-configure-capi)
+
+If **Create new** is greyed out, or **Create from a pixel ID** shows **No results found**, you are usually still in the ad account view, which only lists that ad account's datasets. Switch to the business portfolio as in step 1. If it is still greyed out, check in [Business Settings](https://business.facebook.com/settings):
+
+- **Accounts → Apps** lists your app. If not, add it with its App ID. If another business (for example your developer or agency) owns the app, create the dataset from that business
+- You have **full control** of the business portfolio. With partial access you may not be able to create a dataset
+
 ### CAPI dataset access errors
 
 If the modal refuses the configuration, nothing was saved.
 
 - **This is your Meta App ID:** the Dataset ID you chose or saved is your app's ID, not a dataset. Click the suggested dataset, or choose the dataset that should receive your events. You do not need a new token.
-- **This token belongs to another dataset:** the ID you entered is not one of your datasets, and your token was created for one that is. Use the suggested dataset, or generate a token from the dataset you want in Events Manager.
+- **This token belongs to another dataset:** your token was created for a different dataset in your ad accounts than the one you chose or entered. Use the suggested dataset, or generate a token from the dataset you want in Events Manager.
 - **Meta rejected this token or it has expired:** generate a new token for the same dataset in Events Manager under **Settings → Conversions API**, then replace it in Linkrunner.
 - **Meta unavailable, rate limited, or unexpected response:** your saved configuration is unchanged. Wait and retry.
 - **Save could not be confirmed:** click **Reload configuration** and review the saved values before retrying.
@@ -454,7 +470,7 @@ Two notes can appear without blocking the save:
 - **Your token was created for a different dataset:** Meta lists another of your datasets for this token. You can save, but Meta may reject events sent to this dataset. Pick the suggested dataset unless you are sure.
 - **Meta doesn't say which dataset this token belongs to:** some tokens do not report their dataset. You can save, and the setup is confirmed when Meta accepts the first live event.
 
-If your datasets do not load, your Meta login may not have access to them. Enter the Dataset ID from Events Manager instead, or reconnect the ad account with a login that can see the dataset. If the list says it may be missing a dataset, one of your ad accounts did not answer; enter the ID if yours is not shown.
+If your datasets do not load, your Meta login may not have access to them. Enter the Dataset ID from Events Manager instead, or reconnect the ad account with a login that can see the dataset. If the form says it couldn't list every dataset, one of your ad accounts did not answer; enter the ID if yours is not shown.
 
 **Conversions API is set up** means the token matches the dataset. Delivery is confirmed only when Meta accepts a live event, so continue with [event mapping](#2-set-up-event-mapping) and check **Test Events** or **Overview** in Meta Events Manager.
 

@@ -53,7 +53,7 @@ If a link on a Linkrunner sub-domain refuses a website, the project may be under
 
 **Fix:** you can append your own parameters to the generated link. Keep the campaign identifier unchanged, and add the first parameter with `&` if the link already has a `?`. After install, your app reads them in the `deeplink` from `getAttributionData()`. See [Track the link as a campaign](/features/deep-link-management#track-the-link-as-a-campaign).
 
-You don't need a separate campaign for each screen or product. Append the value to one link instead.
+You don't need a separate campaign for each screen or product. Append the value to one link instead. To keep those links short, see [Create short links at scale](/features/short-links-at-scale).
 
 ### 7. Clicks aren't showing on the link?
 

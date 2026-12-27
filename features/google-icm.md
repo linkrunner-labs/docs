@@ -1,11 +1,11 @@
 ---
 title: "Google Integrated Conversion Measurement"
-description: "Recover Google App Campaign attribution on iOS when no click identifier or advertising ID is available"
+description: "Recover Google Ads attribution on iOS when no click identifier or advertising ID is available"
 ---
 
 # Google Integrated Conversion Measurement
 
-<p class="vp-lead">Recover Google App Campaign attribution on iOS when no click identifier or advertising ID is available</p>
+<p class="vp-lead">Recover Google Ads attribution on iOS when no click identifier or advertising ID is available</p>
 
 <Note>
 
@@ -21,11 +21,11 @@ See [Linkrunner Agent Skills](/ai-agent-skills).
 
 ## What it is
 
-Google App Campaigns lose iOS installs when there is no click identifier and no IDFA to match on, which is the normal state once a user declines App Tracking Transparency. Integrated Conversion Measurement (ICM) closes that gap.
+Google Ads campaigns lose iOS installs when there is no click identifier and no IDFA to match on, which is the normal state once a user declines App Tracking Transparency. Integrated Conversion Measurement (ICM) closes that gap.
 
 Google's [On-Device Measurement (ODM) SDK](https://github.com/googleads/google-ads-on-device-conversion-ios-sdk) keeps the ad click context on the device and turns it into an encrypted value, `odm_info`. Linkrunner reads that value when the SDK initializes and sends it with the install, so Google can match the conversion without an identifier ever leaving the device.
 
-Set this up if you run Google App Campaigns for your iOS app. Google's SDK requires iOS 12 or later, and Google reports the improved coverage for users on iOS 14 and later.
+Set this up if you run Google campaigns that drive installs of your iOS app. App campaigns are the most common case, but Google also credits installs to Search, Performance Max, and Demand Gen campaigns through ICM. Google's SDK requires iOS 12 or later, and Google reports the improved coverage for users on iOS 14 and later.
 
 <Warning>
 
@@ -41,13 +41,38 @@ ICM complements SKAdNetwork, it does not replace it. Keep your [SKAdNetwork inte
 
 </Note>
 
+## What data you get
+
+Each ICM install is an individual install in Linkrunner, not an aggregated count like SKAN. It carries the Google campaign and, in most cases, the ad group. The creative is often missing. Later events and payments from that user are credited to the same campaign.
+
+Google labels how it matched each install:
+
+| Type              | What it means                                                  | How to use it                                                                                       |
+| ----------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Deterministic** | Google matched the install to a real signal                    | Treat it like any other attributed install                                                          |
+| **Modeled**       | Google estimated the match because no exact signal was available | Use it to judge campaign performance, not as proof that a specific person clicked a specific ad |
+
+The split differs a lot between apps, and most of an app's ICM installs can be modeled. To see it per campaign, turn on **Deterministic Installs** and **Modeled Installs** in **Edit columns** on [Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns). They cover every iOS install Google credited, not only ICM installs. An install that Google did not label is in neither column.
+
+<Warning>
+
+For Google campaigns that run only on iOS, the **Installs** column is Google's own SKAdNetwork count, so it does not include your ICM installs. Use the **ICM** tag, **Deterministic Installs**, and **Modeled Installs** for these campaigns instead.
+
+</Warning>
+
+If another network has a stronger match for the same install, such as a click, that network gets the credit instead of a modeled ICM match. See [how an install is credited](/features/campaign-metrics#how-it-is-credited-to-a-campaign).
+
+ICM does not give you the IDFA of a user who declined tracking.
+
 ## Prerequisites
 
-ICM requires a supported Linkrunner SDK version and three setup steps. It stays inactive until everything is in place, and it fails quietly rather than loudly.
+ICM on iOS needs a supported Linkrunner SDK version, an iOS link ID, and Google's ODM SDK in your app. If any of them is missing, ICM records nothing and shows no error, so [check that it works](#check-that-it-works) after your release.
+
+Reporting consent is recommended. ICM can credit installs without it.
 
 ### Minimum SDK versions
 
-Older versions do not collect `odm_info` or provide the consent API.
+Older versions can miss `odm_info` or the consent API. The Capacitor and Cordova plugins do not expose the consent API.
 
 | Platform                                                                            | Minimum supported version                                 |
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -56,6 +81,8 @@ Older versions do not collect `odm_info` or provide the consent API.
 | [React Native](/sdk/react-native#google-integrated-conversion-measurement-optional) | `rn-linkrunner` 3.1.0                                     |
 | [Flutter](/sdk/flutter#google-integrated-conversion-measurement-optional)           | `linkrunner` 4.1.1                                        |
 | [Expo](/sdk/expo#google-integrated-conversion-measurement-optional)                 | `rn-linkrunner` 3.1.0                                     |
+| [Capacitor](/sdk/capacitor)                                                         | `capacitor-linkrunner` 3.3.2                              |
+| [Cordova](/sdk/cordova)                                                             | `cordova-linkrunner` 2.3.2                                |
 | [Unity](/sdk/unity#google-integrated-conversion-measurement-optional)               | LinkrunnerKit 4.1.0 and `io.linkrunner:android-sdk:4.1.0` |
 
 <Steps>
@@ -68,23 +95,23 @@ In Google Ads, go to **Tools** → **Data Manager** → **Third-party app analyt
 
 Then in Linkrunner, go to [Integrations → Google Ads](https://dashboard.linkrunner.io/dashboard/integrations/google-ads), open the three-dot menu on the Google Ads row, choose **Setup Link IDs**, and paste it into **iOS Link ID**. Click **Save Link IDs**.
 
-Full walkthrough with screenshots: [Create Link ID for Android/iOS App](/ad-networks/google-ads#2-create-link-id-for-android/ios-app).
+Full walkthrough with screenshots: [Create Link ID for Android/iOS App](/ad-networks/google-ads#2-create-link-id-for-android/ios-app). Allow 12 hours after you save the link ID before you expect ICM installs.
 
 </Step>
 
 <Step title="Add Google's ODM SDK to your iOS app">
 
-Linkrunner does not bundle it. The SDK is detected at runtime, so apps that skip ICM carry no extra dependency and no size increase.
+Linkrunner does not bundle it, so updating the Linkrunner SDK alone does not turn ICM on. The SDK is detected at runtime, so apps that skip ICM carry no extra dependency and no size increase.
 
-Your SDK's installation section has the exact pod or package to add, along with any linker flags: [iOS](/sdk/ios#google-integrated-conversion-measurement-optional), [React Native](/sdk/react-native#google-integrated-conversion-measurement-optional), [Flutter](/sdk/flutter#google-integrated-conversion-measurement-optional), [Expo](/sdk/expo#google-integrated-conversion-measurement-optional), [Unity](/sdk/unity#google-integrated-conversion-measurement-optional).
+On Capacitor and Cordova, add the pod or package to the iOS project as described for [iOS](/sdk/ios#google-integrated-conversion-measurement-optional). For the other SDKs, the installation section has the exact pod or package to add, along with any linker flags: [iOS](/sdk/ios#google-integrated-conversion-measurement-optional), [React Native](/sdk/react-native#google-integrated-conversion-measurement-optional), [Flutter](/sdk/flutter#google-integrated-conversion-measurement-optional), [Expo](/sdk/expo#google-integrated-conversion-measurement-optional), [Unity](/sdk/unity#google-integrated-conversion-measurement-optional).
 
 If your app already uses the Firebase iOS SDK 11.14.0 or later, the `FirebaseAnalytics` pod brings it in and there is nothing to add.
 
 </Step>
 
-<Step title="Report consent with setConsent">
+<Step title="Report consent with setConsent (recommended)">
 
-Google's App Conversion API treats the consent parameters as required whenever their value is known, so an install that arrives with no consent state is matched with less information. Call `setConsent` with your consent values before you initialize the SDK, and again whenever the user changes their choice.
+Google asks for consent signals whenever you know them. ICM can credit installs without them, but Google also uses these signals for its other attribution, and they matter most for users in the EEA, the UK, or Switzerland. Call `setConsent` with your consent values before you initialize the SDK, and again whenever the user changes their choice.
 
 This applies on Android too, even though there is no ODM SDK to add there. See [Consent signals](#consent-signals) below for what each parameter means, and [Send Consent](/features/send-consent) for what to report and how to collect it.
 
@@ -103,8 +130,9 @@ Everything else is automatic. There is no ICM API to call and attribution still 
 | [React Native](/sdk/react-native#google-integrated-conversion-measurement-optional) | Yes (iOS)           | `setConsent`                   |
 | [Flutter](/sdk/flutter#google-integrated-conversion-measurement-optional)           | Yes (iOS)           | `setConsent`                   |
 | [Expo](/sdk/expo#google-integrated-conversion-measurement-optional)                 | Yes (iOS)           | `setConsent`                   |
+| [Capacitor](/sdk/capacitor)                                                         | Yes (iOS)           | Not available                  |
+| [Cordova](/sdk/cordova)                                                             | Yes (iOS)           | Not available                  |
 | [Unity](/sdk/unity#google-integrated-conversion-measurement-optional)               | Yes (iOS)           | `setConsent` on both platforms |
-| Capacitor, Cordova                                                                  | Not yet supported   | No                             |
 
 <Note>
 
@@ -158,6 +186,23 @@ Add the pod and report consent
 
 </CardGroup>
 
+## Check that it works
+
+**Before you release:** run the app with `debug: true` and look for `odm_available=true` in the Xcode console. `odm_available=false` means Google's ODM SDK is not linked. See [Verifying your setup](/sdk/ios#verifying-your-setup).
+
+**After you release:** let the campaign get installs from the new build. Then open [Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns) and filter by **Google**. ICM works when a campaign shows the **ICM** tag next to its name. Hover over the tag to see how many installs Google credited through ICM in the selected date range.
+
+If no campaign shows the tag, check these in order:
+
+| What you see                                                      | What to do                                                                                                                                                                                                                         |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Few or no iOS installs in Linkrunner, from any source             | Confirm the build that is live on the App Store includes the Linkrunner SDK and calls `init`                                                                                                                                       |
+| **iOS Link ID** is empty in **Setup Link IDs**                    | [Create an iOS link ID](/ad-networks/google-ads#2-create-link-id-for-android/ios-app), save it, and allow 12 hours                                                                                                                 |
+| iOS installs arrive and the link ID is saved, but there is no tag | Run the `odm_available` check above on the same code as your live build, and confirm it uses a [supported Linkrunner SDK version](#minimum-sdk-versions). With Swift Package Manager, a missing `-ObjC` linker flag is a common cause |
+| Most of your users are in the EEA, the UK, or Switzerland         | Nothing to fix. Google keeps ODM inactive there. Use [SKAdNetwork](/features/skadnetwork-integration) for these users                                                                                                              |
+
+No tag can also mean that Google credited no installs through ICM in that date range. Try a longer range before you change your app.
+
 ## Deferred deep links
 
 An install that Google credits through ICM can open a specific screen on first launch, the same as any other Google install. You set the deep link on the Google campaign in Linkrunner, and your app reads it from `getAttributionData()`. There is no ICM-specific code to write.
@@ -202,7 +247,7 @@ On first launch, call `getAttributionData()` and route the user with the `deepli
 
 <Warning>
 
-Set the deep link on the campaign, not on an ad set. Ad set deep links are not available for Google iOS campaigns, and Google often credits an ICM install to the campaign without naming an ad group.
+Set the deep link on the campaign, not on an ad set. Ad set deep links are not available for Google iOS campaigns.
 
 </Warning>
 
@@ -303,7 +348,7 @@ Then complete the [Unity ICM setup](/sdk/unity#google-integrated-conversion-meas
 
 <Note>
 
-Capacitor and Cordova do not support ICM yet.
+On Capacitor and Cordova, update to `capacitor-linkrunner` 3.3.2 or `cordova-linkrunner` 2.3.2 or later, then add Google's ODM SDK to the iOS project. These plugins do not expose `setConsent`.
 
 </Note>
 

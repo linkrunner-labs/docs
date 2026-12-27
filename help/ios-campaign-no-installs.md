@@ -9,7 +9,7 @@ description: "Find out why an iOS campaign on Meta or Google shows clicks and sp
 
 <Info>
 
-**At a glance:** most iOS users deny App Tracking Transparency (ATT), so most iOS installs from paid campaigns can't be matched to a user. Their data comes from Apple's SKAdNetwork (SKAN) instead: aggregated, delayed by 24 to 48 hours, and shown in the SKAN dashboard. Zero installs usually means SKAN isn't fully set up, the campaign doesn't use SKAN, or the postbacks haven't arrived yet.
+**At a glance:** most iOS users deny App Tracking Transparency (ATT), so most iOS installs from paid campaigns can't be matched to a user. [Google ICM](/features/google-icm) and [Meta Web to App](/ad-networks/meta-web-to-app) are the exceptions. Without them, the data comes from Apple's SKAdNetwork (SKAN): aggregated, delayed by 24 to 48 hours, and shown in the SKAN dashboard. Zero installs usually means SKAN isn't fully set up, the campaign doesn't use SKAN, or the postbacks haven't arrived yet.
 
 </Info>
 
@@ -19,7 +19,7 @@ description: "Find out why an iOS campaign on Meta or Google shows clicks and sp
 
 ### 1. Are you looking in the SKAN dashboard?
 
-Installs from users who deny tracking don't appear as user-level installs on the campaign. They arrive as SKAN postbacks.
+Installs from users who deny tracking usually don't appear as user-level installs on the campaign. They arrive as SKAN postbacks. The exception is Google campaigns with [ICM](/features/google-icm) set up, where Google can credit these installs individually.
 
 **Check:** open the [SKAN dashboard](/features/skan-dashboard/overview) and filter by the network and dates of the campaign. If installs are there, attribution is working and the gap is Apple's privacy limit, not missing data.
 
@@ -61,11 +61,12 @@ If the **SKAdNetwork for the Facebook SDK** toggle is on for your dataset, Meta 
 
 Google iOS campaigns need their own iOS link ID in Linkrunner. For campaigns that run only on iOS, the **Installs** column shows Google's own SKAN count.
 
-**Fix:** follow [Create an iOS Link ID](/features/google-skan-setup#2-create-an-ios-link-id). To recover more Google iOS installs from users who deny tracking, set up [Google ICM](/features/google-icm).
+**Fix:** follow [Create an iOS Link ID](/features/google-skan-setup#2-create-an-ios-link-id). To recover more Google iOS installs from users who deny tracking, set up [Google ICM](/features/google-icm). If it is set up but records nothing, see [Check that it works](/features/google-icm#check-that-it-works).
 
 ## Want user-level iOS data or no ATT prompt?
 
 - For user-level attribution of iOS installs from Meta, use [Meta Web to App](/ad-networks/meta-web-to-app). The click goes through your Linkrunner link, so Linkrunner can match the install.
+- For user-level attribution of iOS installs from Google, set up [Google ICM](/features/google-icm). It works without the ATT prompt, but part of the installs are Google's estimates.
 - Your app needs the ATT prompt only if you plan to use the IDFA. To stop the iOS SDK from collecting the IDFA, set `disableIdfa` to `true` at initialization. See [SDK Signing Parameters](/sdk/ios#sdk-signing-parameters-optional).
 
 ## Confirm it's fixed
