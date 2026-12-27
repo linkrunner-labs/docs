@@ -56,7 +56,7 @@ Social media apps like Instagram and TikTok open links in their own built-in bro
 
 ### Timeout behavior
 
-- **iOS**: 300ms timeout before falling back to the App Store.
+- **iOS**: 2-second timeout in Instagram, Facebook, LinkedIn, and X (Twitter), or 300ms in other browsers, before falling back to the App Store.
 - **Android**: 2-second timeout with a visible countdown before falling back to the Play Store.
 
 <Note>
