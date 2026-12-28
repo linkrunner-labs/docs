@@ -120,7 +120,7 @@ This is the most common direction of discrepancy, and most of it is by design:
 - **Meta self-attributes.** Meta claims every install with a Meta ad engagement inside its window, even when the user's last touch was another network. Linkrunner uses last-touch attribution across all networks and credits one source per install.
 - **View-through conversions.** Meta counts installs after an ad view (1-day view window) by default. Linkrunner measures view-through only on Android, and only when [Meta Install Referrer](/features/meta-install-referrer) is set up. Meta also shares view-through data only for App promotion campaigns with broad targeting; see the [Meta View-Through Attribution FAQ](/ad-networks/meta-view-through-attribution). iOS view-through installs land as organic in Linkrunner.
 - **Cross-device attribution.** Meta can credit an ad click on one device for an install on another. Linkrunner matches signals on the same device only.
-- **Modeled results on iOS.** Meta's iOS reporting (Aggregated Event Measurement and SKAdNetwork) includes modeled and aggregated conversions. Linkrunner's SDK attribution on iOS is deterministic, and users who deny App Tracking Transparency often can't be matched, so those installs show as organic.
+- **Modeled results on iOS.** Meta's iOS reporting (Aggregated Event Measurement and SKAdNetwork) includes modeled and aggregated conversions. Linkrunner credits an iOS install to Meta only when it matches a click on your Linkrunner link, so installs from App promotion campaigns show as organic.
 
 </Accordion>
 
@@ -143,7 +143,7 @@ If you do integrate the Facebook SDK alongside Linkrunner, disable its automatic
 <Accordion title="How Android and iOS attribution differs">
 
 - **Android:** Deterministic. Linkrunner decrypts the Meta campaign metadata in the Google Play install referrer using your Referrer Decryption Key. With [Meta Install Referrer](/features/meta-install-referrer) enabled, it also reads campaign metadata from the Facebook or Instagram app on the device, which adds view-through measurement.
-- **iOS:** There is no install referrer. Linkrunner attributes deterministically by matching the install to a Meta click (deep-link click, or IDFA when the user grants App Tracking Transparency). Meta itself measures iOS through Aggregated Event Measurement and SKAdNetwork, which are aggregated, modeled, and delayed by 24+ hours.
+- **iOS:** There is no install referrer. Linkrunner credits an install to Meta when it matches a click on your Linkrunner link, as in [Meta Web-to-App](/ad-networks/meta-web-to-app) campaigns. App promotion campaigns do not pass through a Linkrunner link, and Linkrunner does not receive the campaign, ad set, or ad for those installs, even when the user allows tracking and your app sends the IDFA. Those users show as organic. Meta itself measures iOS through Aggregated Event Measurement and SKAdNetwork, which are aggregated, modeled, and delayed by 24+ hours.
 
 For iOS Meta App campaigns where Linkrunner has no SDK-attributed installs, the dashboard shows the install counts Meta reports through its Marketing API, so those figures follow Meta's SKAN reporting and timing. See [iOS Campaign Data Limitations](/features/ios-campaign-data-limitations).
 
@@ -181,7 +181,7 @@ Meta is a self-attributing network: it claims every install with a Meta engageme
 
 <Card title="iOS (AEM / SKAN)" icon="apple">
 
-Meta measures iOS through Aggregated Event Measurement and SKAdNetwork: aggregated, partly modeled, and delayed 24+ hours. Linkrunner's iOS attribution is deterministic and depends on ATT consent or a deep-link click.
+Meta measures iOS through Aggregated Event Measurement and SKAdNetwork: aggregated, partly modeled, and delayed 24+ hours. Linkrunner credits iOS installs to Meta from clicks on your Linkrunner link, so App promotion installs show as organic at user level.
 
 </Card>
 
