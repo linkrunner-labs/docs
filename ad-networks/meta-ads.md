@@ -181,7 +181,7 @@ correct.
 
 ## 4. Create Your First Campaign
 
-With the integration configured, launch an App Promotion campaign in Meta Ads Manager. No tracking links are needed. Linkrunner attributes installs through the Meta install referrer (Android) and SKAdNetwork (iOS), and campaigns appear in Linkrunner automatically as installs come in.
+With the integration configured, launch an App Promotion campaign in Meta Ads Manager. No tracking links are needed. On Android, Linkrunner attributes each install through the Meta install referrer. On iOS, results come at campaign level through SKAdNetwork, see [How Android and iOS attribution differs](/ad-networks/meta-ads-discrepancies#how-android-and-ios-attribution-differs). Campaigns appear in Linkrunner automatically as installs come in.
 
 <Note>
 

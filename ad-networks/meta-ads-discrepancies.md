@@ -120,7 +120,7 @@ This is the most common direction of discrepancy, and most of it is by design:
 - **Meta self-attributes.** Meta claims every install with a Meta ad engagement inside its window, even when the user's last touch was another network. Linkrunner uses last-touch attribution across all networks and credits one source per install.
 - **View-through conversions.** Meta counts installs after an ad view (1-day view window) by default. Linkrunner measures view-through only on Android, and only when [Meta Install Referrer](/features/meta-install-referrer) is set up. Meta also shares view-through data only for App promotion campaigns with broad targeting; see the [Meta View-Through Attribution FAQ](/ad-networks/meta-view-through-attribution). iOS view-through installs land as organic in Linkrunner.
 - **Cross-device attribution.** Meta can credit an ad click on one device for an install on another. Linkrunner matches signals on the same device only.
-- **Modeled results on iOS.** Meta's iOS reporting (Aggregated Event Measurement and SKAdNetwork) includes modeled and aggregated conversions. Linkrunner credits an iOS install to Meta only when it matches a click on your Linkrunner link, so installs from App promotion campaigns show as organic.
+- **Modeled results on iOS.** Meta's iOS reporting (Aggregated Event Measurement and SKAdNetwork) includes modeled and aggregated conversions. Linkrunner credits an iOS install to Meta only when it matches a click on your Linkrunner link, so installs from App promotion campaigns show as organic at user level.
 
 </Accordion>
 
@@ -143,9 +143,9 @@ If you do integrate the Facebook SDK alongside Linkrunner, disable its automatic
 <Accordion title="How Android and iOS attribution differs">
 
 - **Android:** Deterministic. Linkrunner decrypts the Meta campaign metadata in the Google Play install referrer using your Referrer Decryption Key. With [Meta Install Referrer](/features/meta-install-referrer) enabled, it also reads campaign metadata from the Facebook or Instagram app on the device, which adds view-through measurement.
-- **iOS:** There is no install referrer. Linkrunner credits an install to Meta when it matches a click on your Linkrunner link, as in [Meta Web-to-App](/ad-networks/meta-web-to-app) campaigns. App promotion campaigns do not pass through a Linkrunner link, and Linkrunner does not receive the campaign, ad set, or ad for those installs, even when the user allows tracking and your app sends the IDFA. Those users show as organic. Meta itself measures iOS through Aggregated Event Measurement and SKAdNetwork, which are aggregated, modeled, and delayed by 24+ hours.
+- **iOS:** There is no install referrer. Linkrunner credits an install to Meta when it matches a click on your Linkrunner link. App promotion campaigns do not use a Linkrunner link, and Linkrunner does not receive the campaign, ad set, or ad for their installs, even when the user allows tracking and your app sends the IDFA. At user level, installs from App promotion campaigns show as organic. For user-level data on iOS, run [Meta Web-to-App](/ad-networks/meta-web-to-app). Meta itself measures iOS through Aggregated Event Measurement and SKAdNetwork, which are aggregated, modeled, and delayed by 24+ hours.
 
-For iOS Meta App campaigns where Linkrunner has no SDK-attributed installs, the dashboard shows the install counts Meta reports through its Marketing API, so those figures follow Meta's SKAN reporting and timing. See [iOS Campaign Data Limitations](/features/ios-campaign-data-limitations).
+For iOS App promotion campaigns, the campaign row in the dashboard shows the install counts Meta reports through its Marketing API, so those figures follow Meta's SKAN reporting and timing. See [iOS Campaign Data Limitations](/features/ios-campaign-data-limitations).
 
 </Accordion>
 
@@ -200,7 +200,7 @@ Meta measures iOS through Aggregated Event Measurement and SKAdNetwork: aggregat
 | Reinstalls               | Install events deduplicated within a 90-day window                  | Reinstalls within 90 days are detected and credited again to the campaign that matches now             |
 | Time zones               | Ad account time zone                                                | Project time zone (synced Meta spend and clicks stay on Meta's calendar day)                            |
 | Events sent to Meta      | Only mapped events, and only when under 7 days old                  | All SDK events appear in Linkrunner                                                                     |
-| iOS installs             | AEM and SKAN, includes modeled results, delayed 24+ hours           | SDK-attributed installs; Meta-reported counts shown for iOS App campaigns without SDK attribution       |
+| iOS installs             | AEM and SKAN, includes modeled results, delayed 24+ hours           | Web-to-App: installs matched to a link click. App promotion: the counts Meta reports, per campaign      |
 | Processing delay         | CAPI events appear within \~1 hour; SKAN adds 24+ hours             | Near real time                                                                                          |
 
 ## Troubleshooting checklist
