@@ -35,7 +35,7 @@ Tools are grouped into toolsets. An assistant works better with fewer tools, so 
 | `landing_pages` | Custom landing pages | No |
 | `setup` | Get Started answers, SDK test devices and the test link | No |
 | `exports` | Data exports by email | No |
-| `ads_write` | Changes in connected Meta ad accounts, Apple Search Ads accounts and Google Ads accounts. Listed only when your token has **Change connected ad accounts** | Yes |
+| `ads_write` | Changes in connected Meta ad accounts, Apple Search Ads accounts and Google Ads accounts. Listed on a sign-in connection that allows ad accounts, or a token with **Change connected ad accounts** | Yes |
 
 The [change management tools](#change-management-tools) are listed whatever toolsets you pick. A toolset also lists the read tools its changes need to find ids, so `toolsets=fraud` works without `reads`.
 
@@ -154,7 +154,7 @@ Saving a webhook sends a real payload to the new URL, because Linkrunner only sa
 
 ## Meta ad accounts
 
-These tools change the Meta ad accounts connected to your project. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, and an ad account that shows **Can change** in Integrations. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
+These tools change the Meta ad accounts connected to your project. They need a sign-in connection that allows ad accounts or a token with **Change connected ad accounts**, **Ad account changes** on in **Settings → MCP**, and an ad account that shows **Can change** in Integrations. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 
 | Tool | What it asks for | Type | Who can approve | In the chat |
 | --- | --- | --- | --- | --- |
@@ -174,7 +174,7 @@ Members can also approve these changes when a teammate asked for them, on the re
 
 ## Apple Search Ads accounts
 
-These tools change the Apple Search Ads accounts connected to your project. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, an account connected with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
+These tools change the Apple Search Ads accounts connected to your project. They need a sign-in connection that allows ad accounts or a token with **Change connected ad accounts**, **Ad account changes** on in **Settings → MCP**, an account connected with the **API Campaign Manager** or **API Account Manager** role in Apple Ads, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Apple Search Ads accounts](/features/mcp-changes#changes-in-your-apple-search-ads-accounts).
 
 | Tool | What it asks for | Type | Who can approve | In the chat |
 | --- | --- | --- | --- | --- |
@@ -194,7 +194,7 @@ Money is in whole units of the account's currency. These tools are in the `ads_w
 
 ## Google Ads accounts
 
-These tools change the Google Ads accounts connected to your project. They work on **Search** campaigns only. They need **Change connected ad accounts** on your token, **Ad account changes** on in **Settings → MCP**, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
+These tools change the Google Ads accounts connected to your project. They work on **Search** campaigns only. They need a sign-in connection that allows ad accounts or a token with **Change connected ad accounts**, **Ad account changes** on in **Settings → MCP**, and changes allowed on that account by a project admin. **Type** here is the kind switch under **Ad account changes**. See [Changes in your Google Ads accounts](/features/mcp-changes#changes-in-your-google-ads-accounts).
 
 | Tool | What it asks for | Type | Who can approve | In the chat |
 | --- | --- | --- | --- | --- |

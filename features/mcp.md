@@ -205,7 +205,7 @@ This section lists the tools that read. The tools that ask for changes are in
 the [AI change tool reference](/features/mcp-tools). Which tools your assistant
 sees depends on your connection's permissions and the toolsets you pick (see
 [Choose which tools your assistant sees](/features/mcp-tools#choose-which-tools-your-assistant-sees)).
-A token with **Read connected ad accounts** also gets 7 read-only
+A sign-in connection, or a token with **Read connected ad accounts**, also gets 7 read-only
 [ad-account tools](#what-the-connector-can-read-from-your-ad-accounts).
 
 Your assistant reads each tool's description and decides which to call. You
@@ -296,9 +296,11 @@ Range totals dedupe visitors across the whole window while the daily series coun
 
 ## What the connector can read from your ad accounts
 
-Ad-account tools are not available on a sign-in connection yet. To use them,
-[connect with a token](#connect-with-a-token-existing-setups-and-chatgpt) and
-turn on **Read connected ad accounts** when you generate it.
+A [sign-in connection](#connect) can read your ad accounts once you allow it on
+Linkrunner's consent page. If you signed in before 28th December 2026,
+disconnect Linkrunner in your assistant and connect it again. On a
+[token connection](#connect-with-a-token-existing-setups-and-chatgpt), turn on
+**Read connected ad accounts** when you generate the token.
 
 These tools read from the Meta Marketing API, the Google Ads API and the Apple
 Ads API using the ad accounts already connected to the project under Settings,
@@ -580,6 +582,11 @@ On Free, Pro, or Max:
 1. Open **Customize → Connectors**.
 2. Select **+ → Add custom connector** and name it `Linkrunner`.
 3. Paste the Server URL from the dashboard.
+4. If Claude shows **Authentication**, choose the option without a sign-in.
+
+If a Linkrunner sign-in window opens, close it. When you sign in, Claude uses
+the sign-in instead of your token, and the permissions you ticked on the token
+do not apply.
 
 On Team or Enterprise, an Owner or Primary Owner first adds the Server URL
 under **Organization settings → Connectors**. Members then open
@@ -682,8 +689,11 @@ revoke an unused token before creating a new one.
 - The connection acts as you. It can use the projects where you are an Admin
   or Member, and it can create new projects in your account.
 - It can ask for changes of the **Changes** type, and each one waits for
-  approval. It cannot ask for deletes or team and settings changes, and it
-  cannot read your ad accounts. Use a token for those.
+  approval. It cannot ask for deletes in Linkrunner or team and settings
+  changes. Use a token for those.
+- It can read your connected Meta, Google and Apple Search Ads accounts, and
+  ask for changes in the ones where a project admin allows changes. The
+  consent page lists this. Each change waits for approval.
 - To revoke access, disconnect or remove the Linkrunner connector in your
   assistant. That ends the session.
 
@@ -807,10 +817,23 @@ payload, and it must answer directly rather than redirecting. An endpoint that
 returns `202` or `204` cannot be saved.
 
 **The assistant says it cannot read your ad accounts.**
-Ad-account tools need a token generated with **Read connected ad accounts**.
-Sign-in connections do not offer them yet. Generate a token with that option
-turned on and add it as a separate connection. Capabilities cannot be added to
-an existing token.
+If you signed in to connect, disconnect Linkrunner in your assistant, connect it
+again, and allow ad accounts on the consent page. Connections made before 28th
+December 2026 do not have this access. If you connected with a token, it needs
+**Read connected ad accounts**: generate a new token with that option, because
+capabilities cannot be added to an existing one.
+
+**The assistant says it cannot create or change ads in Meta or Google.**
+Check these in order:
+
+1. Your connection has ad account access. Reconnect if you signed in before
+   28th December 2026, or generate a token with **Change connected ad accounts**.
+2. **Ad account changes** is on in **Settings → MCP**.
+3. The ad account shows **Can change** in **Integrations**.
+
+If you pasted a token Server URL and Claude still asked you to sign in, Claude
+is using the sign-in, not the token. Remove the connector and
+[connect by signing in](#connect) again.
 
 **The assistant says the Meta or Google connection has expired.**
 The stored ad-network credential is no longer valid. Open Settings, reconnect
