@@ -202,7 +202,7 @@ After you fix the cause, open the report and use **Resume** on the destination. 
 
 **Pull API** and **Webhooks** are under **Data access**. They are the same sections as in **Settings → Data Export**.
 
-- **Pull API** shows your project key, which you send as the `linkrunner-key` header, and the endpoints you can call, such as `GET /reporting/web-campaigns`, `GET /campaigns` and `GET /attributed-users`. See the [Reporting API](/api-reference/reporting-campaigns) and the [Web Campaigns Reporting API](/api-reference/reporting-web-campaigns).
+- **Pull API** shows your project key, which you send as the `linkrunner-key` header, and the endpoints you can call, such as `GET /reporting/web-campaigns`, `GET /campaigns` and `GET /attributed-users`. See the [Reporting API](/api-reference/reporting-campaigns), the [Web Campaigns Reporting API](/api-reference/reporting-web-campaigns) and the [Links Reporting API](/api-reference/reporting-links).
 - **Webhooks** sends installs, sign-ups and payments to your own server as they happen. Set the **Webhook URL**, and turn on **Send webhooks for organic users**, **Send web events** or **Send SKAN postbacks** if you want them. See [Webhooks](/features/webhooks).
 
 ## Troubleshooting

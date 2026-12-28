@@ -7,7 +7,7 @@ description: "Programmatic access to campaign analytics: clicks, installs, signu
 
 <p class="vp-lead">Programmatic access to campaign analytics: clicks, installs, signups, spend, revenue, ROAS, ad sets, ad creatives, and keywords.</p>
 
-The Reporting API returns the same campaign analytics shown on the Linkrunner dashboard. For website traffic, use the [Web Campaigns Reporting API](/api-reference/reporting-web-campaigns).
+The Reporting API returns the same campaign analytics shown on the Linkrunner dashboard. For website traffic, use the [Web Campaigns Reporting API](/api-reference/reporting-web-campaigns). To split a campaign by link, use the [Links Reporting API](/api-reference/reporting-links).
 
 ## Base URL
 

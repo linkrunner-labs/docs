@@ -182,13 +182,13 @@ The same card has a fourth switch, **Approve in the AI chat**. It is on by defau
 A change also needs your connection to allow its type:
 
 - **Token connections** choose this when you generate the token in **Settings → MCP**. **Make changes in Linkrunner** allows Changes. **Deletes** and **Team and settings** each need it too. A new token can only read until you tick one. To change a token's permissions, generate a new token. See [Generate a token](/features/mcp#_1-generate-a-token).
-- **Sign-in connections** can ask for Changes. To ask for deletes, or team and settings changes, connect with a token that has those permissions.
+- **Sign-in connections** can ask for Changes, and for changes in your connected ad accounts. To ask for other deletes, or team and settings changes, connect with a token that has those permissions.
 
 If you use the API directly, the token scopes are `linkrunner:write` (Changes), `linkrunner:delete` (Deletes), `linkrunner:manage` (Team and settings) and `ads:write` (**Change connected ad accounts**, see [Changes in your Meta ad accounts](#changes-in-your-meta-ad-accounts)).
 
 ## Changes in your Meta ad accounts
 
-Your assistant can also ask to change the Meta ad accounts connected to your project. This works from Claude, ChatGPT, Codex and other AI apps on a token connection, and from Ask AI in the dashboard. Each change follows the same flow as any other: a preview, then a person approves it, then Linkrunner makes the change in Meta.
+Your assistant can also ask to change the Meta ad accounts connected to your project. This works from Claude, ChatGPT, Codex and other AI apps, and from Ask AI in the dashboard. Each change follows the same flow as any other: a preview, then a person approves it, then Linkrunner makes the change in Meta.
 
 For example: "Pause the Diwali retargeting ad set" or "Copy the Summer Sale campaign with a ₹5,000 daily budget".
 
@@ -219,7 +219,7 @@ To allow changes on an account that is already connected, a project admin clicks
 
 <Step title="Connect your AI app">
 
-Ask AI in the dashboard works once the two steps above are done. For Claude, ChatGPT, Codex and other AI apps, [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. Sign-in connections cannot ask for ad account changes yet.
+Ask AI in the dashboard works once the two steps above are done. For Claude, ChatGPT, Codex and other AI apps, [connect by signing in](/features/mcp#connect), or [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. If you signed in before 28th December 2026, disconnect Linkrunner in your AI app and connect it again to add ad accounts.
 
 </Step>
 
@@ -298,7 +298,7 @@ Ask your assistant which Apple Search Ads accounts it can change: it says why fo
 
 <Step title="Connect your AI app">
 
-Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Apple tools are in the `ads_write` toolset, which is on by default when your token allows it. Sign-in connections cannot ask for ad account changes yet.
+Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [connect by signing in](/features/mcp#connect), or [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Apple tools are in the `ads_write` toolset, which is on by default when your connection allows it. If you signed in before 28th December 2026, disconnect Linkrunner in your AI app and connect it again to add ad accounts.
 
 </Step>
 
@@ -367,7 +367,7 @@ Ask your assistant which Google Ads accounts it can change: it says why for each
 
 <Step title="Connect your AI app">
 
-Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Google tools are in the `ads_write` toolset, which is on by default when your token allows it. Sign-in connections cannot ask for ad account changes yet.
+Ask AI in the dashboard works once the steps above are done. For Claude, ChatGPT, Codex and other AI apps, [connect by signing in](/features/mcp#connect), or [generate a token](/features/mcp#_1-generate-a-token) with **Change connected ad accounts** ticked. The Google tools are in the `ads_write` toolset, which is on by default when your connection allows it. If you signed in before 28th December 2026, disconnect Linkrunner in your AI app and connect it again to add ad accounts.
 
 </Step>
 
@@ -413,7 +413,7 @@ The assistant can also read this history for you ("What changed in my project th
 A project admin turns it on in **Settings → MCP → AI changes**. See [Turn change types on or off](#turn-change-types-on-or-off).
 
 **The assistant cannot find a tool for a delete or a team change.**
-Your connection does not allow that type. Sign-in connections can only ask for Changes. Generate a token with **Deletes** or **Team and settings** ticked. The assistant also lists only the tools in the toolsets your connection uses. See [Choose which tools your assistant sees](/features/mcp-tools#choose-which-tools-your-assistant-sees).
+Your connection does not allow that type. Sign-in connections can ask for Changes and for ad account changes. Generate a token with **Deletes** or **Team and settings** ticked. The assistant also lists only the tools in the toolsets your connection uses. See [Choose which tools your assistant sees](/features/mcp-tools#choose-which-tools-your-assistant-sees).
 
 **I don't see an Approve button.**
 The page says why. If your role cannot approve the change, send the review link to a project admin. If only the person who asked can approve it (a data export, hiding Get Started, or a change asked for in the dashboard chat), that person must approve it. Nobody else can, an admin included.
