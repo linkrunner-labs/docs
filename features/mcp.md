@@ -500,8 +500,8 @@ your own mapping for the same event.
 ## Connect with a token (existing setups and ChatGPT)
 
 Connections made with a dashboard token keep working. Use a token for ChatGPT,
-for Codex CLI, or when you need the ad-account tools. A token connection is
-fixed to one project.
+for Codex CLI, or when your assistant needs to ask for deletes or team and
+settings changes. A token connection is fixed to one project.
 
 ### Prerequisites
 
