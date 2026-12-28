@@ -68,7 +68,7 @@ To see every change waiting in a project, open [AI changes](https://dashboard.li
 
 ### In the approval card
 
-Some AI apps can show an approval card right under the assistant's reply, or a prompt that asks you to approve. The card shows the same preview with **Approve** and **Reject** buttons, and after you click it shows the result.
+Some AI apps can show an approval card right under the assistant's reply, or a prompt that asks you to approve. The card shows the same preview with **Approve** and **Reject** buttons, and after you click it shows the result. For a delete that cannot be undone, the button says **Delete** and asks you to confirm once more.
 
 ![Approval card in an AI app, with the change table and the Approve, Reject and Open in Linkrunner buttons](/images/mcp/ai-change-approval-card.webp)
 
@@ -81,8 +81,9 @@ You can also confirm a change by replying in your AI app's chat. How depends on 
 | Change | How you confirm it in the chat |
 | --- | --- |
 | Creating something new: a campaign whose link id Linkrunner picks and that names no Meta or Google campaign id, a funnel, cohort, store listing, or fraud rule (a new fraud rule starts switched off) | The assistant asks, and you say yes. |
-| Every other edit or delete | You type the short code shown with that change, for example `confirm 7Q4K`. Each change has its own code. |
-| Team and settings changes: members, partners, agencies, webhooks, domains, SDK keys, project settings, sharing | Never in the chat. Approve on the review page or in the approval card. |
+| Every other edit or delete in Linkrunner, and edits in an ad account | You type the short code shown with that change, for example `confirm 7Q4K`. Each change has its own code. |
+| Team and settings changes: members, partners, agencies, webhooks, domains, SDK keys, project settings, sharing | Never in the AI app. Approve on the review page in Linkrunner. |
+| Deletes in a Meta, Google or Apple ad account | Never by a reply. Click **Delete** on the approval card, or approve on the review page. |
 
 Every other create needs the code, including a web campaign, a deep link, a test device and a postback mapping. So does a campaign with a link id you chose or a Meta or Google campaign id, because a deleted campaign may have held that id and its links or ad traffic could move to the new one, and any create that would also change something that already exists.
 
@@ -99,7 +100,7 @@ Otherwise the assistant gives you the approve link. A confirmed change goes thro
 
 <Warning>
 
-Your AI app passes your yes or your code on to Linkrunner, so Linkrunner cannot see that you typed it yourself. The approve link and the approval card are the most secure way to approve. A project admin who wants every change approved that way can turn off **Approve in the AI chat**.
+Your AI app passes your yes or your code on to Linkrunner, so Linkrunner cannot see that you typed it yourself. The approve link and the approval card are the most secure way to approve. A project admin who wants every change approved in Linkrunner can turn off **Approve in the AI chat**.
 
 </Warning>
 
@@ -111,7 +112,7 @@ To withdraw a change you asked for, ask the assistant to cancel it, or click **R
 
 A change can be approved by:
 
-- **The person who asked**, if their project role lets them make the same change in the dashboard. They can approve on the review page or in the approval card, or confirm in the chat.
+- **The person who asked**, if their project role lets them make the same change in the dashboard. They can approve on the review page or in the approval card, or confirm in the chat. Team and settings changes are approved on the review page only.
 - **A project admin**, on the review page.
 
 Only admins and members can approve. Limited members, influencers, finance members, affiliate partners and agencies cannot.
@@ -175,7 +176,7 @@ The [tool reference](/features/mcp-tools) lists the type of every change.
 
 ### Approve in the AI chat
 
-The same card has a fourth switch, **Approve in the AI chat**. It is on by default, so people can [confirm changes in the chat](#confirm-in-the-chat). Only project admins can change it. Turn it off to have every change approved on the review page or in the approval card.
+The same card has a fourth switch, **Approve in the AI chat**. It is on by default, so people can [confirm changes in the chat](#confirm-in-the-chat). Only project admins can change it. Turn it off to have every change approved on the review page in Linkrunner. The approval card is off too.
 
 ### What your connection is allowed to ask for
 
@@ -231,9 +232,9 @@ Ask AI in the dashboard works once the two steps above are done. For Claude, Cha
 | --- | --- |
 | **Create** (except an automated rule) | The person who asked says yes in the chat, or approves on the card or the review page. |
 | **Edit live ads**, **Account settings**, and new automated rules | The person who asked types the change's code in the chat, or approves on the card or the review page. |
-| **Delete** | Only on the review page in Linkrunner. In Ask AI or another AI app, the assistant gives you the review link. |
+| **Delete** | The person who asked clicks **Delete** on the approval card, if their AI app shows one, or anyone who can approve does it on the review page. Never by a reply in the chat. In Ask AI, the assistant gives you the review link. |
 
-Project admins and members can approve. A member can also approve a change a teammate asked for, on the review page. A change asked for in Ask AI can only be approved by the person who asked. If **Approve in the AI chat** is off, every change is approved on the review page or the approval card.
+Project admins and members can approve. A member can also approve a change a teammate asked for, on the review page. A change asked for in Ask AI can only be approved by the person who asked. If **Approve in the AI chat** is off, every change is approved on the review page.
 
 Things to know before you approve:
 
@@ -310,7 +311,7 @@ Project admins and members can approve, also when a teammate asked, on the revie
 
 - New campaigns, ad groups, creatives and ads are confirmed with a yes, because they are created paused.
 - Keywords, edits and negative keywords need the change's code, because they can change spend right away.
-- Deleting a campaign, ad group, keyword or ad is approved only on the review page, never in the chat. Removing a negative keyword needs the code.
+- Deleting a campaign, ad group, keyword or ad is approved on the approval card or the review page, never by a reply. Removing a negative keyword needs the code.
 
 Things to know before you approve:
 
@@ -379,7 +380,7 @@ Project admins and members can approve, also when a teammate asked, on the revie
 
 - New campaigns, ad groups and ads are confirmed with a yes, because they are created paused.
 - Keywords, edits and negative keywords need the change's code, because they can change spend right away.
-- Removing anything is approved only on the review page, never in the chat.
+- Removing anything is approved on the approval card or the review page, never by a reply.
 
 Things to know before you approve:
 
@@ -422,7 +423,7 @@ The page says why. If your role cannot approve the change, send the review link 
 The account shows **Read only** in the **AI access** column of [Integrations → Meta Ads](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=ad_account), or the kind of change is off in **Settings → MCP → Ad account changes**. Hover **Read only** to see Meta's reason. See [Set it up](#set-it-up).
 
 **The assistant gave me a link instead of deleting an ad.**
-Deletes in an ad account are approved only on the review page. Open the link, check the preview and click **Approve**. Nothing changes in Meta until you do.
+Deletes in an ad account are never confirmed by a reply. If your AI app shows the approval card, click **Delete** on it. Otherwise open the link, check the preview and click **Approve**. Nothing changes in the ad account until you do.
 
 **The change is Out of date or Expired.**
 Ask the assistant to propose it again. It builds a new preview from your current data.

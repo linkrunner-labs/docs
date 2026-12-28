@@ -12,7 +12,7 @@ Every change tool on this page only proposes a change. Nothing happens until a p
 How to read the tables:
 
 - **Type** is the change type a project admin turns on in **Settings → MCP → AI changes**: **Change**, **Delete**, or **Team and settings**. Your connection must also allow it (see [What your connection is allowed to ask for](/features/mcp-changes#what-your-connection-is-allowed-to-ask-for)).
-- **In the chat** is how the person who asked can [confirm it in their AI app's chat](/features/mcp-changes#confirm-in-the-chat): **Yes** (they say yes), **Code** (they type the code shown with the change, like `confirm 7Q4K`), or **No** (approve in Linkrunner or the approval card only).
+- **In the chat** is how the person who asked can [confirm it in their AI app's chat](/features/mcp-changes#confirm-in-the-chat): **Yes** (they say yes), **Code** (they type the code shown with the change, like `confirm 7Q4K`), or **No** (approve on the review page in Linkrunner; a delete in an ad account can also be approved on the approval card).
 - **Who can approve** is who may approve when they asked for the change themselves. A project admin can also approve any change on the review page, except those marked **Person who asked**. **Admin or member** means a member who asked can approve it. **Admin** means only an admin can. **Depends** is explained under the table. **Person who asked** means nobody else can approve it.
 
 The tools for read-only questions (reports, campaigns, attribution lookups) are listed in the [MCP tool reference](/features/mcp#tool-reference).
@@ -165,7 +165,7 @@ These tools change the Meta ad accounts connected to your project. They need a s
 | `meta_create_ad` | Create an ad in an ad set, paused | Create | Admin or member | Yes |
 | `meta_copy_item` | Copy a campaign, ad set or ad, paused | Create | Admin or member | Yes |
 | `meta_create_audience` | Create a custom or lookalike audience | Create | Admin or member | Yes |
-| `meta_delete_item` | Delete a campaign, ad set, ad, audience or automated rule | Delete | Admin or member | No, review page only |
+| `meta_delete_item` | Delete a campaign, ad set, ad, audience or automated rule | Delete | Admin or member | No, card or review page |
 | `meta_set_spend_cap` | Set the ad account's spending limit | Account settings | Admin or member | Code |
 | `meta_create_ad_rule` | Create a Meta automated rule, switched off | Account settings | Admin or member | Code |
 | `meta_set_ad_rule_status` | Turn an automated rule on or off | Account settings | Admin or member | Code |
@@ -188,7 +188,7 @@ These tools change the Apple Search Ads accounts connected to your project. They
 | `add_apple_ads_keywords` | Add up to 100 keywords to an ad group, all or none | Edit live ads | Admin or member | Code |
 | `create_apple_ads_creative` | Create a creative from your default or a custom product page | Create | Admin or member | Yes |
 | `create_apple_ads_ad` | Create an ad from an approved creative, paused | Create | Admin or member | Yes |
-| `delete_apple_ads_item` | Delete a campaign, ad group, keyword or ad | Delete | Admin or member | No, review page only |
+| `delete_apple_ads_item` | Delete a campaign, ad group, keyword or ad | Delete | Admin or member | No, card or review page |
 
 Money is in whole units of the account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
 
@@ -207,7 +207,7 @@ These tools change the Google Ads accounts connected to your project. They work 
 | `update_google_ads_keyword` | Pause or turn on a keyword, or change its max CPC | Edit live ads | Admin or member | Code |
 | `update_google_ads_ad` | Pause or turn on an ad | Edit live ads | Admin or member | Code |
 | `add_google_ads_negative_keywords` | Add negative keywords to a campaign or an ad group | Edit live ads | Admin or member | Code |
-| `delete_google_ads_item` | Remove a campaign, ad group, keyword, ad or negative keyword | Delete | Admin or member | No, review page only |
+| `delete_google_ads_item` | Remove a campaign, ad group, keyword, ad or negative keyword | Delete | Admin or member | No, card or review page |
 
 Money is in whole units of the account's currency. These tools are in the `ads_write` toolset, which is on by default when your token allows it.
 
