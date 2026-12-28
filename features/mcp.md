@@ -532,8 +532,8 @@ settings changes. A token connection is fixed to one project.
      [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
    - **Change connected ad accounts** lets the assistant ask for changes in
      Meta, Apple Search Ads and Google Ads accounts that allow them. It turns on **Read connected ad
-     accounts** too. Each change waits for approval, and deletes are approved
-     only on the review page. See
+     accounts** too. Each change waits for approval, and a delete is never
+     confirmed by a reply in the chat. See
      [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
 4. Click **Generate Token**.
 5. The dashboard shows a one-time **Server URL** with the token already
