@@ -130,7 +130,7 @@ You get the link's browser clicks, app opens, installs, sign-ups, events and rev
 
 If you use the [Linkrunner MCP](/features/mcp), ask your AI assistant: "How did the link with `d=x7Kp2QmR` do this month?"
 
-App opens are counted when your app passes the link to `handleDeeplink`, as in [step 3](#_3-open-the-right-record).
+App opens are counted when your app passes the link to `handleDeeplink`, as in [step 3](#_3-open-the-right-record). Links that open the app through its own scheme, such as `yourapp://inv?d=x7Kp2QmR`, are not counted. See [When app opens are missing](/api-reference/reporting-links#when-app-opens-are-missing).
 
 To get one row per click, app open or install, download [Raw data](/features/raw-data) and search the file for the code:
 

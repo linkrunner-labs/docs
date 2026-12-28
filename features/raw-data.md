@@ -30,7 +30,7 @@ Choose one of the four datasets.
 | **Installs** | One install, with its attribution, device and click details. |
 | **Events** | One sign-up, payment or custom event, with the user, campaign and device it came from. |
 | **Re-engagements** | Retargeting rows: every re-engagement, then every reinstall, in one file. |
-| **Clicks** | One tracked link click, with its click IDs, source, link and device. A link that opened your installed app is also here, with **Source** `deeplink`. |
+| **Clicks** | One tracked link click, with its click IDs, source, link and device. A link your installed app passed to `handleDeeplink` is also here, with **Source** `deeplink`. |
 
 </Step>
 
