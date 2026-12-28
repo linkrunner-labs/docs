@@ -60,7 +60,7 @@ After an install from an Apple Search Ads ad:
 - Spend, taps and impressions appear within 3 hours of the campaign being created in Linkrunner.
 - The **Campaigns** column in the account table changes from **None** to **Active**.
 
-To test with a real install, install the App Store version of your app from an Apple Search Ads ad on a device that has never had the app. Development builds don't return real Apple Search Ads attribution.
+To test with a real install, install the App Store version of your app from an Apple Search Ads ad on a device that has never had the app. For development, TestFlight and App Review builds, Apple returns a fixed test record (campaign `1234567890`). Linkrunner doesn't count it as an Apple Search Ads install, so those installs show under organic or another channel.
 
 ## What you see in the dashboard
 
