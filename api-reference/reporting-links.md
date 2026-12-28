@@ -152,7 +152,7 @@ Wait a minute between pages. If you have lakhs of links, export one day at a tim
 | `401` | Missing or invalid `linkrunner-key`. |
 | `402` | Billing account suspended. The body includes `payment_link`. |
 | `404` | No campaign has that `display_id`. |
-| `422` | A parameter is missing or invalid. `msg` says which one. |
+| `422` | A parameter is missing, misspelled or invalid. `msg` says which one. |
 | `429` | Rate limit exceeded. Wait 60 seconds. |
 | `503` | Too much link traffic to read at once. Use a shorter date range, one campaign, a smaller `limit` or fewer events. |
 
