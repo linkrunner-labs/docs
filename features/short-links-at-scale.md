@@ -23,9 +23,10 @@ https://get.example.com/inv?d=x7Kp2QmR
 | **Example** | `get.example.com/inv?d=x7Kp2QmR` | `get.example.com/?c=AbCdEf` |
 | **How you create each link** | Add the code in your backend | [Create Campaign API](/api-reference/campaign-apis#2-create-campaign) with `is_shortlink: true`, or the dashboard |
 | **Dashboard** | One row for all links | One row per link |
+| **Results per link** | [Links Reporting API](/api-reference/reporting-links) or MCP | Dashboard |
 | **Campaign limit** | Uses one campaign | Every link counts toward it |
 
-Use one campaign per link only when you want to compare the links with each other in the dashboard. The rest of this page covers the first approach.
+Use one campaign per link only when you want to compare the links with each other in the dashboard itself. The rest of this page covers the first approach.
 
 ## Before you start
 
@@ -116,14 +117,25 @@ For `handleDeeplink` code, see your SDK guide: [Android](/sdk/android#handle-dee
 3. Uninstall the app, tap the link, then install and open the app. The right invoice opens again.
 4. Check that the clicks show on your one campaign in [App Campaigns](https://dashboard.linkrunner.io/dashboard/campaigns).
 
-## See activity for one record
+## See results for each link
 
-The dashboard adds up all the links. To see a single invoice, download [Raw data](/features/raw-data) as a CSV and search the file for its code:
+The dashboard adds up all the links. To see one link, or compare them, use the [Links Reporting API](/api-reference/reporting-links):
 
-- **Clicks**: the **Link** field.
+```bash
+curl 'https://api.linkrunner.io/api/v1/reporting/links?from=2026-12-01&to=2026-12-28&parameter=d&value=x7Kp2QmR&events=*' \
+  -H 'linkrunner-key: YOUR_API_KEY'
+```
+
+You get the link's browser clicks, app opens, installs, sign-ups, events and revenue. Leave out `value` to list every link.
+
+If you use the [Linkrunner MCP](/features/mcp), ask your AI assistant: "How did the link with `d=x7Kp2QmR` do this month?"
+
+App opens are counted when your app passes the link to `handleDeeplink`, as in [step 3](#_3-open-the-right-record).
+
+To get one row per click, app open or install, download [Raw data](/features/raw-data) and search the file for the code:
+
+- **Clicks**: the **Link** field. Rows whose **Source** is `deeplink` are app opens.
 - **Installs**: the **Click link** field. It is not picked by default, so add it.
-
-When the app is already installed, the link can open it directly, without a click in **Clicks**. To count every open, log the code each time your app or website asks your backend for the record.
 
 ## Troubleshooting
 
