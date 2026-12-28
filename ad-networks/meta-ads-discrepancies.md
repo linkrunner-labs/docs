@@ -193,7 +193,7 @@ Meta measures iOS through Aggregated Event Measurement and SKAdNetwork: aggregat
 | ------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Install record time      | Date of the ad click or view                                        | First app open                                                                                          |
 | In-app event record time | Date of the ad interaction                                          | Campaigns tab: the day the event happened, in the project time zone, credited to the install's campaign |
-| Attribution windows      | 7-day click, 1-day view by default (set per ad set)                 | Android: install referrer read at first open. iOS and Web-to-App: clicks matched up to 30 days          |
+| Attribution windows      | 7-day click, 1-day view by default (set per ad set)                 | Android: install referrer read at first open. Web-to-App: clicks matched up to 30 days                  |
 | View-through conversions | Counted by default                                                  | Android only, requires Meta Install Referrer; not measured on iOS                                       |
 | Attribution scope        | Meta engagements only; claims installs regardless of other networks | Last-touch across all networks; one source per install                                                  |
 | Cross-device             | Credits installs on a different device from the ad interaction      | Same-device signals only                                                                                |
