@@ -52,7 +52,11 @@
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "vitepress": "^1.6.4",
-    "vue": "^3.5.34",
+    "vue": "^3.5.48",
     "yaml": "^2.9.0"
+  },
+  "overrides": {
+    "vite": "6.4.6",
+    "fflate": "0.7.5"
   }
 }
