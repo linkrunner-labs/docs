@@ -16,7 +16,7 @@ https://get.example.com/s_Ab3dEf7hIj
 
 A tap on the short link works like a tap on the long one. Your app gets the long link back, so you don't store codes yourself. Every link counts under the one campaign named in `c`.
 
-If you would rather generate and store the codes in your own backend, see [Create short links at scale](/features/short-links-at-scale).
+For the full setup, from the campaign to your app, see [Create short links at scale](/features/short-links-at-scale). It also covers [using your own codes](/features/short-links-at-scale#use-your-own-codes), for links that must work for more than 180 days.
 
 ## Before you start
 
