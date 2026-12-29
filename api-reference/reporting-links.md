@@ -9,7 +9,7 @@ description: "Results for one link, or a list by link, when many links share one
 
 Use this API when your links differ by a URL parameter, such as `d` in `https://get.example.com/inv?d=x7Kp2QmR`. It splits your results by the value of that parameter. To create links like these, see [Create short links at scale](/features/short-links-at-scale). For one row per campaign, use the [Reporting API](/api-reference/reporting-campaigns).
 
-It also works with links that carry an ID directly, such as `?invoice_id=INV-2026-004512`.
+It also works with links that carry an ID directly, such as `?invoice_id=INV-2026-004512`. For links from the [Short Links API](/api-reference/short-links), use a parameter of the long link.
 
 ## Authentication
 
