@@ -26,6 +26,8 @@ https://get.example.com/inv?d=x7Kp2QmR
 | **Results per link** | [Links Reporting API](/api-reference/reporting-links) or MCP | Dashboard |
 | **Campaign limit** | Uses one campaign | Every link counts toward it |
 
+If you would rather not generate and store codes, the [Short Links API](/api-reference/short-links) turns a long link into a short one for you. It also uses one campaign for all links.
+
 Use one campaign per link only when you want to compare the links with each other in the dashboard itself. The rest of this page covers the first approach.
 
 ## Before you start
