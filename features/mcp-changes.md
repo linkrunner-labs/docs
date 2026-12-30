@@ -74,6 +74,8 @@ Some AI apps can show an approval card right under the assistant's reply, or a p
 
 The approval card works only for the person who asked, and only on a [sign-in connection](/features/mcp#connect) in an AI app that supports it. Everywhere else, the assistant gives you the approve link, or you [confirm in the chat](#confirm-in-the-chat). The link is always there.
 
+Use one approval method per change. If you approve on a card, ask your assistant to check the result. If you [reconnect Linkrunner](/features/mcp#connect) in Claude Duet, stay in the same conversation and use the review link for any change that was already waiting.
+
 ### Confirm in the chat
 
 You can also confirm a change by replying in your AI app's chat. How depends on the change:
@@ -238,7 +240,7 @@ Project admins and members can approve. A member can also approve a change a tea
 
 Things to know before you approve:
 
-- **Everything new starts paused.** New campaigns, ad sets, ads and copies are created paused, and new automated rules are created switched off. They spend nothing until someone turns them on, which is an edit that needs its own approval.
+- **New campaigns, ad sets, ads and copies appear in Meta as paused items.** They spend nothing until someone turns them on. Unpublished drafts are unavailable through Linkrunner. New automated rules start switched off. Turning an item on through your assistant requires its own approval.
 - **Money is in the ad account's currency**, in whole units. A daily budget of 5000 on an INR account is ₹5,000. Linkrunner sets no budget limit of its own, so check the amounts in the preview.
 - **Deletes cannot be undone.** Meta cannot bring back a deleted item. If a campaign or ad might be needed again, ask the assistant to pause it instead.
 - **The preview is read live from Meta.** If someone changes the item in Ads Manager before you approve, the change ends as [Out of date](#out-of-date-changes) and nothing runs.

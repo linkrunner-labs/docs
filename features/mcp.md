@@ -48,6 +48,11 @@ These steps are the same in Claude on the web, desktop, and mobile.
 In a chat, select **+ → Connectors** and enable Linkrunner for that
 conversation.
 
+**Claude Duet:** Keep using your existing conversation. If Linkrunner needs ad-account
+access, disconnect it once in Claude's connector settings, reconnect, and choose
+**Allow** on the Linkrunner consent page. Return to Duet and ask it to check
+Linkrunner's ad-account access for your project.
+
 The Claude Free plan allows one custom connector.
 
 On Team or Enterprise, an Owner adds the connector under
@@ -88,8 +93,8 @@ You can ask what Linkrunner is, or search the documentation, before you sign in.
 
 1. Click **Connect**. A window opens at `auth.linkrunner.io`.
 2. Sign in, or sign up if you are new, with Google or an email link.
-3. Review the consent page. It reads "claude.ai wants to access your Linkrunner account", shows the email you signed in with, and lists what the connector can do: see your projects and reports, and create projects and make changes.
-4. Approve. The chat continues with your request.
+3. Review the email you signed in with and the permissions Claude is requesting. If you need ad-account access, check that the page lists it.
+4. Select **Allow**. The chat continues with your request.
 
 Claude keeps you signed in and refreshes the session automatically. To end the session, disconnect or remove the connector.
 
@@ -648,10 +653,10 @@ Enterprise/Edu workspaces.
    **Workspace settings → Apps → Create** instead.
 3. Name the app `Linkrunner` and paste the Server URL as the MCP endpoint.
 4. Choose no authentication, then select **Scan tools** and **Create**.
-5. Test the draft in a new chat. To make it available to workspace members,
+5. Test the draft in ChatGPT. To make it available to workspace members,
    an admin or owner opens **Workspace settings → Apps → Drafts** and
    selects **Publish**.
-6. Start a chat, select **Apps**, and choose Linkrunner.
+6. In a chat, select **Apps** and choose Linkrunner.
 
 See [OpenAI's MCP apps guide](https://help.openai.com/en/articles/12584461)
 for current plan and role requirements.
@@ -668,7 +673,7 @@ connection with a clear name. Tokens are scoped to a single project.
 
 </Note>
 
-Open a new chat or CLI session, make sure Linkrunner is enabled, and ask one of
+With Linkrunner enabled in your chat or CLI session, ask one of
 the questions under [What you can ask](#what-you-can-ask).
 
 ### Manage tokens
@@ -804,8 +809,9 @@ Linkrunner. On a sign-in connection, check that the URL is
 
 **The client does not show Linkrunner tools.**
 Make sure Linkrunner is enabled in the current chat or session. Open the
-client's app, tool, or connector menu and turn it on. New chats do not always
-inherit connector state from previous chats.
+client's app, tool, or connector menu and turn it on. If Claude still shows an
+outdated tool list, refresh it in the connector settings if that option is
+available. Otherwise reconnect Linkrunner there, then return to your conversation.
 
 **Numbers don't match the dashboard.**
 The connector reads the same data the dashboard does. If you see a mismatch,
@@ -836,12 +842,15 @@ December 2026 do not have this access. If you connected with a token, it needs
 capabilities cannot be added to an existing one.
 
 **The assistant says it cannot create or change ads in Meta or Google.**
-Check these in order:
+Ask your assistant to check Linkrunner's ad-account access for your project.
+It can report the connection, project, and account settings together.
 
 1. Your connection has ad account access. Reconnect if you signed in before
    28th December 2026, or generate a token with **Change connected ad accounts**.
-2. **Ad account changes** is on in **Settings → MCP**.
-3. The ad account shows **Can change** in **Integrations**.
+2. **Ad account changes** and the switch for your type of change are on in
+   [**Settings → MCP**](https://dashboard.linkrunner.io/dashboard/settings/mcp).
+3. The ad account shows **Can change** in
+   [**Integrations**](https://dashboard.linkrunner.io/dashboard/integrations).
 
 If you pasted a token Server URL and Claude still asked you to sign in, Claude
 is using the sign-in, not the token. Remove the connector and
