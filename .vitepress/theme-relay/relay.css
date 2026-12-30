@@ -1292,7 +1292,14 @@ body {
 }
 
 .vp-doc .mcp-connect-tabs [class*="language-"] > pre {
-  padding-right: 56px;
+  margin-right: 56px;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .mcp-connect-tabs [class*="language-"] > pre code {
+    padding-inline: 16px;
+    font-size: 13px;
+  }
 }
 
 .vp-doc .mcp-connect-tabs #try-it-in-your-assistant + div pre code {
