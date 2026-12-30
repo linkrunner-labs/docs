@@ -442,8 +442,8 @@ its own.
 - The [AI change tool reference](/features/mcp-tools) lists every change the
   assistant can ask for: campaigns, links, funnels, cohorts, postbacks,
   attribution settings, integrations, project settings, fraud rules, Signals,
-  team, partners, agencies, landing pages, setup, exports and Meta ad
-  accounts.
+  team, partners, agencies, landing pages, setup, exports and Meta Ads,
+  Google Ads and Apple Search Ads accounts.
 
 The sections below cover the changes with side effects you should know about
 before you approve.
@@ -768,8 +768,6 @@ behind, which changes the channel's reporting name and splits its history.
   [Linkrunner data API](/api-reference/data-apis) for programmatic writes.
 - Not a way to change things without a person. Every change waits for
   approval.
-- Not a way to edit ads. The ad-account tools read from Meta and Google; they
-  cannot pause a campaign, change a budget, or edit targeting there.
 - Not a generic SQL/Postgres bridge. It calls the same endpoints the
   dashboard uses, with the same access controls.
 - Not a substitute for webhooks. Use [webhooks](/features/webhooks) for
