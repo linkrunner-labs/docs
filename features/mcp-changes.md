@@ -72,7 +72,7 @@ Some AI apps can show an approval card right under the assistant's reply, or a p
 
 ![Approval card in an AI app, with the change table and the Approve, Reject and Open in Linkrunner buttons](/images/mcp/ai-change-approval-card.webp)
 
-When Claude shows its built-in approval prompt, review the change, select **Apply this change**, and submit.
+When Claude shows its built-in approval prompt, review the change and accept it to approve.
 
 The approval card works only for the person who asked, and only on a [sign-in connection](/features/mcp#connect) in an AI app that supports it. Everywhere else, the assistant gives you the approve link, or you [confirm in the chat](#confirm-in-the-chat). The link is always there.
 
