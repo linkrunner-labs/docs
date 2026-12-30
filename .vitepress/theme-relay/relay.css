@@ -1283,6 +1283,29 @@ body {
   border-radius: var(--lr-radius-sm);
 }
 
+.vp-doc .mcp-connect-tabs [class*="language-"] > button.copy {
+  opacity: 1;
+}
+
+.vp-doc .mcp-connect-tabs [class*="language-"] > span.lang {
+  display: none;
+}
+
+.vp-doc .mcp-connect-tabs [class*="language-"] > pre {
+  margin-right: 56px;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .mcp-connect-tabs [class*="language-"] > pre code {
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+}
+
+.vp-doc .mcp-connect-tabs #try-it-in-your-assistant + div pre code {
+  white-space: pre-wrap;
+}
+
 .vp-code-group .tabs {
   border: 1px solid var(--vp-c-divider);
   border-bottom: 0;

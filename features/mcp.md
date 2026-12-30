@@ -1,102 +1,113 @@
 ---
 title: "Set up and use Linkrunner from Claude and other AI assistants"
-description: "Connect the Linkrunner MCP server to Claude to set up mobile attribution for your app and ask about your installs and campaigns from a chat."
+description: "Connect the Linkrunner MCP server to your AI assistant to ask about your projects, reports and ad accounts."
 ---
 
 # Set up and use Linkrunner from Claude and other AI assistants
 
-<p class="vp-lead">Connect the Linkrunner MCP server to Claude to set up mobile attribution for your app and ask about your installs and campaigns from a chat.</p>
-
-Add the Linkrunner connector to Claude and you can create your Linkrunner project, get your SDK token, and ask how your campaigns perform, all from a chat. You sign in to Linkrunner in a popup, so there is no token to copy. If you don't have a Linkrunner account yet, you create one in the same popup.
-
-The connector address is:
-
-```text
-https://mcp.linkrunner.io/mcp
-```
+<p class="vp-lead">Connect the Linkrunner MCP server to your AI assistant to ask about your projects, reports and ad accounts.</p>
 
 <Note>
 
 Your assistant never changes your project by itself. When you ask for a
 change, it proposes it and shows you what will change. Linkrunner applies it
-only after a person approves it in Linkrunner or the approval card, or you
-confirm it in the chat. See
+only after a person approves it. See
 [Approve changes your AI assistant asks for](/features/mcp-changes).
 
 </Note>
 
 ## Connect
 
-Add the connector once. Your assistant asks you to sign in the first time it needs your Linkrunner account.
+Sign in once to use your Linkrunner projects and connected ad accounts. Choose your assistant below. Website projects connect the same way and can use the [website tools](#website-data).
 
-**Website projects can connect too.** A project with no app is set up the same way, and its assistant answers about website visitors, conversions and revenue through the [website tools](#website-data). Set it up in **Settings → MCP** in the [dashboard](https://dashboard.linkrunner.io/dashboard/settings/mcp).
-
-![The MCP settings section on a website project, with the token scopes and the four connection steps](/images/mcp/mcp-website-project.webp)
-
-<Tabs>
+<Tabs label="AI assistant" class="mcp-connect-tabs">
 
 <Tab title="Claude">
 
-These steps are the same in Claude on the web, desktop, and mobile.
+1. Open [Connectors](https://claude.ai/customize/connectors) and choose **+ Add → Add custom connector**.
+2. Paste the server URL below and select **Continue**. Name it Linkrunner, choose **OAuth** and **Claude’s OAuth client**, then select **Add**.
+3. Select **Connect** and sign in to Linkrunner. In a chat, enable Linkrunner under **+ → Connectors**.
 
-1. Open **Customize → Connectors**.
-2. Select **Add custom connector** and name it `Linkrunner`.
-3. Enter `https://mcp.linkrunner.io/mcp` as the URL.
-4. Under **Authentication**, choose **Sign in when needed**.
-5. Under **OAuth client**, choose **Use Claude's published identity**.
+```text
+https://mcp.linkrunner.io/mcp
+```
 
-In a chat, select **+ → Connectors** and enable Linkrunner for that
-conversation.
+The Claude Free plan allows one custom connector. On Team or Enterprise, an authorized workspace owner adds it in **Organization settings → Connectors → Add → Custom → Web**. Then members select **Connect**. [Claude connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-**Claude Duet:** Keep using your existing conversation. If Linkrunner needs ad-account
-access, disconnect it once in Claude's connector settings, reconnect, and choose
-**Allow** on the Linkrunner consent page. Return to Duet and ask it to check
-Linkrunner's ad-account access for your project.
+</Tab>
 
-The Claude Free plan allows one custom connector.
+<Tab title="Claude Duet">
 
-On Team or Enterprise, an Owner adds the connector under
-**Organization settings → Connectors → Add → Custom**. Members then click
-**Connect** next to Linkrunner.
+1. Connect Linkrunner in Claude using the same Claude account as Duet. Skip this if it’s already connected.
+2. Return to your Duet conversation.
+
+```text
+https://mcp.linkrunner.io/mcp
+```
+
+If ad access is missing, disconnect Linkrunner in [Claude connectors](https://claude.ai/customize/connectors) once, reconnect and allow ad-account access. Return to the same Duet conversation. [Claude Duet guide](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+
+</Tab>
+
+<Tab title="ChatGPT">
+
+Custom MCP connections require ChatGPT Business or Enterprise/Edu on the web and permission to create them.
+
+1. Open [Plugins](https://chatgpt.com/plugins) on the web and choose **+ → Add custom MCP server**.
+2. Name it Linkrunner, paste the server URL below, and choose **OAuth**. Accept the risk prompt, select **Create as a plugin**, and sign in to Linkrunner when prompted.
+3. Install the plugin. In a new chat, type **@** and select Linkrunner.
+
+```text
+https://mcp.linkrunner.io/mcp
+```
+
+If your workspace serves the legacy Apps screen, see the legacy setup and workspace permissions in [OpenAI’s custom MCP guide](https://help.openai.com/en/articles/12584461).
+
+</Tab>
+
+<Tab title="Cursor">
+
+1. Choose [Add to Cursor](https://cursor.com/install-mcp?name=Linkrunner&config=eyJ1cmwiOiJodHRwczovL21jcC5saW5rcnVubmVyLmlvL21jcCJ9) and confirm the install in Cursor.
+2. Connect Linkrunner when prompted and sign in. [Cursor MCP install guide](https://docs.grok.com/build/agents-window/mcp/install-links)
 
 </Tab>
 
 <Tab title="Claude Code">
 
-Run this in a terminal:
+1. Run the command below in your terminal.
+2. Run `/mcp` in Claude Code, select Linkrunner, and sign in. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
 
 ```bash
-claude mcp add --transport http linkrunner https://mcp.linkrunner.io/mcp
+claude mcp add --transport http --scope user linkrunner https://mcp.linkrunner.io/mcp
 ```
 
-Then run `/mcp` in Claude Code to sign in. You can also skip this and ask
-for something that needs your account. Claude Code asks you to sign in at
-that point.
-
 </Tab>
 
-<Tab title="Other MCP clients">
+<template #footer>
 
-Any MCP client that supports OAuth sign-in can connect. Add
-`https://mcp.linkrunner.io/mcp` as a remote MCP server. The server supports
-Client ID Metadata Documents and Dynamic Client Registration.
+### Try it in your assistant
 
-For ChatGPT, use [Connect with a token](#connect-with-a-token-existing-setups-and-chatgpt).
+```text
+Which projects can I access in Linkrunner?
+```
 
-</Tab>
+</template>
 
 </Tabs>
 
 ### What happens when you sign in
 
-You can ask what Linkrunner is, or search the documentation, before you sign in. Any other request needs your account. Claude then shows a **Connect** button in the chat.
+On `auth.linkrunner.io`, sign in with Google or an email link. Review the account and permissions on the consent page, then select **Allow**. If you need ad access, check that the consent page lists it.
 
-1. Click **Connect**. A window opens at `auth.linkrunner.io`.
-2. Sign in, or sign up if you are new, with Google or an email link.
-3. Review the email you signed in with and the permissions Claude is requesting. If you need ad-account access, check that the page lists it.
-4. Select **Allow**. The chat continues with your request.
+### Check if you can change ad accounts
 
-Claude keeps you signed in and refreshes the session automatically. To end the session, disconnect or remove the connector.
+Open [Settings → MCP](https://dashboard.linkrunner.io/dashboard/settings/mcp) for your project. Under **Ad account changes**, check the project switch and the account you want to use.
+
+- If the project switch is off, a project admin turns it on and enables the actions you need.
+- If the account needs setup, follow the fix next to the account. For a read-only connection, use the linked integration to reconnect with the required permissions or have a project admin select **Allow changes**.
+- If the assistant still lacks ad access, disconnect Linkrunner once in your assistant, reconnect and allow the ad-account access listed on the consent page.
+
+A person still approves each requested change. Approve ad deletes in Linkrunner or, if you asked, confirm twice in Claude. Chat replies can’t approve ad deletes. [Approval rules](/features/mcp-changes)
 
 ## Set up a new app from a chat
 
@@ -428,9 +439,8 @@ and search queries use `search_term_view`. The assistant picks these through
 Ask in plain language ("create a campaign for the Diwali sale") and your
 assistant picks the right tool. Apart from creating a project, every change
 is only a proposal: you see what will change, and Linkrunner applies it only
-after a person approves it in Linkrunner or the approval card, or confirms it
-in the chat with a yes or the change's code. The assistant cannot approve on
-its own.
+after a person approves it. Your AI app or the review page shows the available
+approval options.
 
 - [Approve changes your AI assistant asks for](/features/mcp-changes) explains
   the approval flow, who can approve, and the switches that turn each type of
@@ -438,8 +448,8 @@ its own.
 - The [AI change tool reference](/features/mcp-tools) lists every change the
   assistant can ask for: campaigns, links, funnels, cohorts, postbacks,
   attribution settings, integrations, project settings, fraud rules, Signals,
-  team, partners, agencies, landing pages, setup, exports and Meta ad
-  accounts.
+  team, partners, agencies, landing pages, setup, exports and Meta Ads,
+  Google Ads and Apple Search Ads accounts.
 
 The sections below cover the changes with side effects you should know about
 before you approve.
@@ -514,172 +524,44 @@ An ad network's built-in defaults also appear in `list_postback_event_maps`.
 They are always active and cannot be changed or removed. To override one, add
 your own mapping for the same event.
 
-## Connect with a token (existing setups and ChatGPT)
+## Connect with a token {#connect-with-a-token-existing-setups-and-chatgpt}
 
-Connections made with a dashboard token keep working. Use a token for ChatGPT,
-for Codex CLI, or when your assistant needs to ask for deletes or team and
-settings changes. A token connection is fixed to one project.
+Use a project token for a client that needs one, or to request Linkrunner deletes or team and settings changes. Each token covers one project.
+
+<Warning>
+
+In Claude, a connector that offers sign-in uses your sign-in and ignores the token. Use the [sign-in setup](#connect) when Claude offers it.
+
+</Warning>
 
 ### Prerequisites
 
-- A project on Linkrunner that you have access to.
-- The **Admin** role on that project. Other roles cannot generate MCP tokens.
-  Members can connect with [sign-in](#connect) instead.
-- A change asked for through the connector runs as the person who approves
-  it, using that person's project permissions. See
-  [Who can approve](/features/mcp-changes#who-can-approve).
+- You have an existing Linkrunner project and hold its **Admin**, **Owner** or **Manager** role. Members can [sign in](#connect).
+- A requested change uses the project permissions of the person who approves it. [Who can approve](/features/mcp-changes#who-can-approve)
 
 ### 1. Generate a token
 
-1. Open the [Linkrunner dashboard](https://dashboard.linkrunner.io) and switch
-   to the project you want to connect.
-2. Click **MCP** in the sidebar.
-3. Choose what the token may do:
-   - **Read Linkrunner data** is always on. A new token can only read until
-     you tick another option.
-   - **Make changes in Linkrunner** lets the assistant ask for changes, such
-     as creating and editing campaigns, funnels and postback mappings. Each
-     change waits for approval.
-   - **Deletes** lets it also ask to delete things.
-   - **Team and settings** lets it also ask for team, sharing, webhook and
-     project settings changes.
-   - **Read connected ad accounts** lets the assistant read your connected
-     Meta, Google and Apple Search Ads accounts. See
-     [What the connector can read from your ad accounts](#what-the-connector-can-read-from-your-ad-accounts).
-   - **Change connected ad accounts** lets the assistant ask for changes in
-     Meta, Apple Search Ads and Google Ads accounts that allow them. It turns on **Read connected ad
-     accounts** too. Each change waits for approval, and a delete is never
-     confirmed by a reply in the chat. See
-     [Changes in your Meta ad accounts](/features/mcp-changes#changes-in-your-meta-ad-accounts).
-4. Click **Generate Token**.
-5. The dashboard shows a one-time **Server URL** with the token already
-   embedded as a query parameter. Copy it now. The full URL will not be shown
-   again.
+1. In [Settings → MCP](https://dashboard.linkrunner.io/dashboard/settings/mcp), choose your project and expand **Connect with a token**.
+2. Choose what the token can do. Read access is included. Add **Change connected ad accounts** only if you need to request changes in a connected account.
+3. Select **Generate Token** and copy the **Server URL**. It contains the token and appears once. Keep it private and revoke it if it leaks.
 
-Capabilities are fixed once a token exists. To change them, generate a new
-token and revoke the old one. Tokens created before capabilities existed keep
-read and change access, and no ad-account access.
-
-<Warning>
-
-The URL contains the token as a query parameter. Treat it like a password:
-don't paste it into shared documents, screenshots, or chat threads. Revoke it
-from the dashboard if it leaks, and generate a new one.
-
-</Warning>
+To change the permissions, generate a new token and revoke the old one.
 
 ### 2. Connect your client
 
-Choose your client in the dashboard to see its setup instructions. The
-token is part of the Server URL, so no separate authentication step is needed.
+Paste the Server URL as the remote MCP endpoint. Choose **No authentication** if the client asks. The token is already in the URL.
 
-![Choose a client for the Linkrunner MCP connection](/images/mcp/connect-linkrunner.png)
-
-<Tabs>
-
-<Tab title="Claude Code">
-
-Copy the command under **Register the Linkrunner MCP server** and run it in
-a terminal:
+For Codex CLI, use the command shown in Settings. In Claude Code, use this command with your Server URL inside the quotes.
 
 ```bash
-claude mcp add linkrunner --scope user --transport http "<YOUR_SERVER_URL>"
+claude mcp add --transport http --scope user linkrunner "<YOUR_SERVER_URL>"
 ```
 
-Start a new Claude Code session and run `/mcp` to verify the connection.
-
-</Tab>
-
-<Tab title="Claude Desktop and web">
-
-These steps work in Claude Desktop and at [claude.ai](https://claude.ai).
-
-On Free, Pro, or Max:
-
-1. Open **Customize → Connectors**.
-2. Select **+ → Add custom connector** and name it `Linkrunner`.
-3. Paste the Server URL from the dashboard.
-4. If Claude shows **Authentication**, choose the option without a sign-in.
-
-If a Linkrunner sign-in window opens, close it. When you sign in, Claude uses
-the sign-in instead of your token, and the permissions you ticked on the token
-do not apply.
-
-On Team or Enterprise, an Owner or Primary Owner first adds the Server URL
-under **Organization settings → Connectors**. Members then open
-**Customize → Connectors** and connect Linkrunner.
-
-In a chat, select **+ → Connectors** and enable Linkrunner for that
-conversation.
-
-See [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-for current plan and organization details.
-
-</Tab>
-
-<Tab title="Codex CLI">
-
-Copy the command under **Register the Linkrunner MCP server** and run it in
-a terminal:
-
-```bash
-codex mcp add linkrunner --url "<YOUR_SERVER_URL>"
-```
-
-Start a new Codex session and run `/mcp` to verify the connection.
-
-</Tab>
-
-<Tab title="ChatGPT web">
-
-<Warning>
-
-Custom MCP apps currently work in ChatGPT on the web. ChatGPT Desktop is
-not supported. Pro apps can use read and fetch tools only. Turn off
-**Make changes in Linkrunner** before generating a token on Pro. Full MCP
-support, including write tools, is rolling out in beta to Business and
-Enterprise/Edu workspaces.
-
-</Warning>
-
-1. Enable Developer mode:
-   - On Pro, open **Settings → Apps → Advanced settings**.
-   - On Business, an admin or owner enables Developer mode from
-     **Workspace settings → Apps → Create**.
-   - On Enterprise/Edu, an admin grants access under **Permissions & Roles
-     → Connected Data**. Enabled users then turn on Developer mode under
-     **Settings → Apps → Advanced settings**.
-2. Open **Settings → Apps → Create**. On Business, an admin or owner uses
-   **Workspace settings → Apps → Create** instead.
-3. Name the app `Linkrunner` and paste the Server URL as the MCP endpoint.
-4. Choose no authentication, then select **Scan tools** and **Create**.
-5. Test the draft in ChatGPT. To make it available to workspace members,
-   an admin or owner opens **Workspace settings → Apps → Drafts** and
-   selects **Publish**.
-6. In a chat, select **Apps** and choose Linkrunner.
-
-See [OpenAI's MCP apps guide](https://help.openai.com/en/articles/12584461)
-for current plan and role requirements.
-
-</Tab>
-
-</Tabs>
-
-<Note>
-
-You only need one connection per client and project. If you manage several
-Linkrunner projects, generate a token for each project and add a separate
-connection with a clear name. Tokens are scoped to a single project.
-
-</Note>
-
-With Linkrunner enabled in your chat or CLI session, ask one of
-the questions under [What you can ask](#what-you-can-ask).
+Run `/mcp` to check the connection.
 
 ### Manage tokens
 
-Click **MCP** in the sidebar to see all active tokens for the
-project. For each token you can see:
+In **Settings → MCP**, expand **Connect with a token** to see active project tokens. For each token you can see:
 
 - A masked preview of the token.
 - The date it was created.
@@ -687,7 +569,7 @@ project. For each token you can see:
 - The last time it was used (helps spot stale tokens).
 
 Each token also shows its capabilities: **Read**, **Changes**, **Deletes**,
-**Team and settings**, and **Ad accounts**.
+**Team and settings**, **Ad accounts**, and **Ad account changes**.
 
 Click the trash icon next to a token to revoke it. Anyone using that token will
 be disconnected immediately. Revocation is not reversible. Mint a new token if
@@ -725,7 +607,7 @@ revoke an unused token before creating a new one.
   in which app, and who approved it. Every ad-account read is recorded with
   the account, the query type and the date range, but never the returned
   data.
-- Ad-account access is read-only and opt-in per token. The ad network
+- Ad-account access is opt-in per token. The ad network
   credentials stay on Linkrunner's servers; the connector never receives them,
   and they are removed from every response and log.
 - An ad-account token can only reach accounts connected to its own project.
@@ -746,10 +628,8 @@ the [read-only address](/features/mcp-tools#read-only-connection).
 
 - The connector never changes a project by itself. Every change waits for a
   person to approve or confirm it, and it can be rejected or left to expire.
-- When you confirm a change in the chat, your AI app passes your yes or code on
-  to Linkrunner, so the approve link and the approval card are the most secure
-  way to approve. Admins who want only those can turn off **Approve in the AI
-  chat** in **Settings → MCP → AI changes**.
+- Project admins can turn off **Approve in the AI chat** in
+  **Settings → MCP → AI changes** to require approval in Linkrunner.
 - Deletes and team and settings changes are off for every project until a
   project admin turns them on in **Settings → MCP → AI changes**.
 - Projects cannot be deleted through the connector.
@@ -793,8 +673,7 @@ A sign-in connection can only use projects where you are an Admin or Member.
 Ask an Admin of that project to change your role, then ask again.
 
 **The assistant says a change is waiting for approval.**
-That is expected. Open the approve link it gives you, or the approval card if
-your AI app shows one. See
+Follow the approval instructions in your AI app or open the review link. See
 [Approve changes your AI assistant asks for](/features/mcp-changes).
 
 **Claude shows Connect again, or Claude Code asks you to sign in.**
@@ -892,8 +771,6 @@ behind, which changes the channel's reporting name and splits its history.
   [Linkrunner data API](/api-reference/data-apis) for programmatic writes.
 - Not a way to change things without a person. Every change waits for
   approval.
-- Not a way to edit ads. The ad-account tools read from Meta and Google; they
-  cannot pause a campaign, change a budget, or edit targeting there.
 - Not a generic SQL/Postgres bridge. It calls the same endpoints the
   dashboard uses, with the same access controls.
 - Not a substitute for webhooks. Use [webhooks](/features/webhooks) for
