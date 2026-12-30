@@ -229,7 +229,7 @@ const init = async () => {
 };
 ```
 
-For testing, registering your device in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) is enough. Set `debug` to `true` only if GAID collection is turned off on Android or the ATT prompt is turned off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+Leave `debug` as `false`. You do not need it to test your setup. See [Verify your setup](/quickstart#verify-your-setup).
 
 ## SDK Signing Parameters (Optional)
 

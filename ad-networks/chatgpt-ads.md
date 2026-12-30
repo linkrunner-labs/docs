@@ -506,7 +506,7 @@ Yes. Map your purchase event to `order_created` and enable **Send Revenue** with
 
 <Accordion title="How do I verify Linkrunner is sending events to OpenAI?">
 
-Use the **Validate** action on the Pixel Management tab to confirm credentials, then use Linkrunner's test-event action for a mapped event. Verify installs and events through the Linkrunner SDK testing flow first, then confirm delivery in the Ads Manager Conversions tab after 24 to 48 hours.
+Use the **Validate** action on the Pixel Management tab to confirm credentials, then use Linkrunner's test-event action for a mapped event. Also check that installs and events reach Linkrunner: [audit your Android build](/testing/sdk-health), or run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup) on iOS. Then confirm delivery in the Ads Manager Conversions tab after 24 to 48 hours.
 
 </Accordion>
 

@@ -320,7 +320,7 @@ appear.
 You should see page views for the visit, one sign-up, and a `purchase` event carrying
 the order value, all attributed to `utm_campaign=test`.
 
-For a guided check from your own browser, follow [Test the Web SDK](/testing/web-sdk-testing).
+For an automated check with a report, [audit your website](/testing/website-sdk-audit).
 
 <Tip>
 

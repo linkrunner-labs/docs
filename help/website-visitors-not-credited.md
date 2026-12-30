@@ -51,7 +51,7 @@ Website sign-ups, purchases and custom events show on Web Campaigns, not on the 
 
 ## Confirm it's fixed
 
-Open your landing page with test ad parameters on a phone without your app, tap the download button, install the app and open it. The install should appear against the matching campaign on the Campaigns page. For website events, use [Test the Web SDK](/testing/web-sdk-testing).
+Open your landing page with test ad parameters on a phone without your app, tap the download button, install the app and open it. The install should appear against the matching campaign on the Campaigns page. For website events, [audit your website](/testing/website-sdk-audit).
 
 ## Still stuck?
 

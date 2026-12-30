@@ -28,13 +28,13 @@ Then ask your agent to "integrate Linkrunner". See [Linkrunner Agent Skills](htt
 
 This guide walks you through the six steps every Linkrunner integration follows. Each step links out to platform-specific instructions when you need them.
 
-For mobile SDK testing, [Open SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) in the dashboard. It helps you register a test device and verify SDK events.
+When you finish, [audit your Android build](/testing/sdk-health) or [audit your website](/testing/website-sdk-audit) to check the setup.
 
 ## 1. Create a Project & Get Your Token
 
 1. Sign in to the [Linkrunner Dashboard](https://dashboard.linkrunner.io).
 2. Create a new project (or open an existing one).
-3. Copy your **Project Token** from the [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device). For a website, copy the **Web project token** from [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details) instead. See [Set up a website project](/features/website-projects).
+3. Copy your **Project token** from [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details). For a website, copy the **Web project token** from the same page instead. See [Set up a website project](/features/website-projects).
 4. (Optional, recommended for production) Grab your **Secret Key** and **Key ID** from [Dashboard → Settings → SDK Signing](https://dashboard.linkrunner.io/settings?s=sdk-signing) to enable request signing.
 
 ## 2. Install the SDK
@@ -313,11 +313,13 @@ Route brand-new installs to the right in-app screen.
 
 ## 6. Verify Your Setup
 
-For mobile SDKs, use SDK Console to register a test device, verify SDK initialization, check attribution data, and test signup, custom events, and revenue events.
+For an automated check, [audit your Android build](/testing/sdk-health) or [audit your website](/testing/website-sdk-audit). You get a report with a fix for each problem.
+
+On iOS, run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup).
 
 <Note>
 
-For normal testing, registering the device in SDK Console is enough. Set `debug = true` in SDK init only if GAID collection is disabled on Android, or the ATT prompt is disabled on iOS so IDFA is unavailable. Remove `debug = true` before production.
+You do not need `debug = true` to test your setup. Leave `debug` as `false`, in production too.
 
 </Note>
 
