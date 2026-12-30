@@ -244,9 +244,11 @@ token decides the project, and the overview and account tools are not offered.
 | `get_link_performance`     | Results per link when many links share one campaign and differ by a URL parameter, such as `d` in `/inv?d=x7Kp2QmR`: clicks, app opens, installs, sign-ups, events and revenue, for links you name or as a sorted list.                                                       |
 | `get_cohort_ltv`           | LTV, ROAS, and payback day for a cohort of installs at day-since-install marks (D0, D1, D7, D14, D30 by default), for all installs or only those that did an event, in total or by campaign. A mark the cohort has not reached yet is reported as not reached, not as zero.   |
 | `list_event_names`         | Custom and revenue event names you've defined. With `source: web`, the Web SDK's custom event names.                                                                                                                                                                          |
-| `search_event_log`         | Individual event rows with timestamp, user, campaign, platform, and device.                                                                                                                                                                                                   |
+| `get_event_parameters`     | The [event parameters](/features/event-parameters) your app sends with an event, such as `plan` or `category`, and their most common values. |
+| `count_events`             | How many times an event happened and on how many devices, filtered or split by an event parameter. |
+| `search_event_log`         | Individual event rows with timestamp, user, campaign, platform, and device. Filtered by an event parameter, rows show the day and campaign but leave out who the user is. |
 | `list_funnels`             | Names and step definitions of the funnels saved in your dashboard.                                                                                                                                                                                                            |
-| `run_funnel`               | Step-to-step conversion and drop-off, for a saved funnel or an ad-hoc one you describe in chat.                                                                                                                                                                               |
+| `run_funnel`               | Step-to-step conversion and drop-off, for a saved funnel or an ad-hoc one you describe in chat. Steps can be filtered by event parameters. |
 | `lookup_attribution`       | Attribution result for a single user or device: campaign, ad network, ad set, creative, keyword (Apple Search Ads), organic vs inorganic flag, device IDs (gaid/idfa), and click/install timestamps.                                                                          |
 | `get_billing_usage`        | Free-install allowance and current-month usage. Only fetched when you explicitly ask about billing.                                                                                                                                                                           |
 | `list_domains`             | Tracking domains on the project, and which one is primary.                                                                                                                                                                                                                    |
@@ -264,6 +266,15 @@ mistakes "not fetched" for "measured zero". Ask for a metric by name and it
 will fetch it.
 
 </Note>
+
+#### Ask about event parameters
+
+Ask about the details you send with an event, for example "how many devices started episode 2 of this series last week" or "purchases by plan this month". Your assistant looks up the event's parameters first, then counts.
+
+- **Personal details are hidden.** Your assistant can't read, filter by, or search names, phone numbers, emails, addresses, IDs of people or orders, links, or text people typed. Linkrunner recognizes them by the parameter's key and value, so name your keys clearly, for example `customer_name` rather than `label`.
+- **Rare values are left out.** A value sent by fewer than 5 events in the last 30 days isn't shown, except for catalog details such as product, series, or category.
+- **Payment events cover completed payments.** Details sent only with failed payments aren't listed.
+- **Counts go back 186 days.** Website events aren't covered.
 
 #### Ask about one country, state, or city
 
