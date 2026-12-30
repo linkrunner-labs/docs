@@ -124,5 +124,6 @@ onMounted(() => {
       </button>
     </div>
     <div class="lr-tabs__panels"><Panels /></div>
+    <div v-if="slots.footer" class="lr-tabs__panel"><slot name="footer" /></div>
   </div>
 </template>

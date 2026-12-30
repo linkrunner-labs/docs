@@ -11,8 +11,7 @@ description: "Connect the Linkrunner MCP server to your AI assistant to ask abou
 
 Your assistant never changes your project by itself. When you ask for a
 change, it proposes it and shows you what will change. Linkrunner applies it
-only after a person approves it in Linkrunner or the approval card, or you
-confirm it in the chat. See
+only after a person approves it. See
 [Approve changes your AI assistant asks for](/features/mcp-changes).
 
 </Note>
@@ -21,7 +20,7 @@ confirm it in the chat. See
 
 Sign in once to use your Linkrunner projects and connected ad accounts. Choose your assistant below. Website projects connect the same way and can use the [website tools](#website-data).
 
-<Tabs>
+<Tabs label="AI assistant" class="mcp-connect-tabs">
 
 <Tab title="Claude">
 
@@ -40,7 +39,11 @@ The Claude Free plan allows one custom connector. On Team or Enterprise, an auth
 <Tab title="Claude Duet">
 
 1. Connect Linkrunner in Claude using the same Claude account as Duet. Skip this if it’s already connected.
-2. Return to your Duet conversation and paste the [starter question](#try-it-in-your-assistant).
+2. Return to your Duet conversation.
+
+```text
+https://mcp.linkrunner.io/mcp
+```
 
 If ad access is missing, disconnect Linkrunner in [Claude connectors](https://claude.ai/customize/connectors) once, reconnect and allow ad-account access. Return to the same Duet conversation. [Claude Duet guide](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
 
@@ -80,6 +83,16 @@ claude mcp add --transport http --scope user linkrunner https://mcp.linkrunner.i
 
 </Tab>
 
+<template #footer>
+
+### Try it in your assistant
+
+```text
+Which projects can I access in Linkrunner?
+```
+
+</template>
+
 </Tabs>
 
 ### What happens when you sign in
@@ -94,13 +107,7 @@ Open [Settings → MCP](https://dashboard.linkrunner.io/dashboard/settings/mcp) 
 - If the account needs setup, follow the fix next to the account. For a read-only connection, use the linked integration to reconnect with the required permissions or have a project admin select **Allow changes**.
 - If the assistant still lacks ad access, disconnect Linkrunner once in your assistant, reconnect and allow the ad-account access listed on the consent page.
 
-A person still approves each requested change. [Approval rules](/features/mcp-changes)
-
-### Try it in your assistant
-
-```text
-Which projects can I access in Linkrunner?
-```
+A person still approves each requested change. Approve ad deletes in Linkrunner or, if you asked, confirm twice in Claude. Chat replies can’t approve ad deletes. [Approval rules](/features/mcp-changes)
 
 ## Set up a new app from a chat
 
@@ -432,9 +439,8 @@ and search queries use `search_term_view`. The assistant picks these through
 Ask in plain language ("create a campaign for the Diwali sale") and your
 assistant picks the right tool. Apart from creating a project, every change
 is only a proposal: you see what will change, and Linkrunner applies it only
-after a person approves it in Linkrunner or the approval card, or confirms it
-in the chat with a yes or the change's code. The assistant cannot approve on
-its own.
+after a person approves it. Your AI app or the review page shows the available
+approval options.
 
 - [Approve changes your AI assistant asks for](/features/mcp-changes) explains
   the approval flow, who can approve, and the switches that turn each type of
@@ -622,10 +628,8 @@ the [read-only address](/features/mcp-tools#read-only-connection).
 
 - The connector never changes a project by itself. Every change waits for a
   person to approve or confirm it, and it can be rejected or left to expire.
-- When you confirm a change in the chat, your AI app passes your yes or code on
-  to Linkrunner, so the approve link and the approval card are the most secure
-  way to approve. Admins who want only those can turn off **Approve in the AI
-  chat** in **Settings → MCP → AI changes**.
+- Project admins can turn off **Approve in the AI chat** in
+  **Settings → MCP → AI changes** to require approval in Linkrunner.
 - Deletes and team and settings changes are off for every project until a
   project admin turns them on in **Settings → MCP → AI changes**.
 - Projects cannot be deleted through the connector.
@@ -669,8 +673,7 @@ A sign-in connection can only use projects where you are an Admin or Member.
 Ask an Admin of that project to change your role, then ask again.
 
 **The assistant says a change is waiting for approval.**
-That is expected. Open the approve link it gives you, or the approval card if
-your AI app shows one. See
+Follow the approval instructions in your AI app or open the review link. See
 [Approve changes your AI assistant asks for](/features/mcp-changes).
 
 **Claude shows Connect again, or Claude Code asks you to sign in.**

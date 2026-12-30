@@ -24,7 +24,7 @@ const attr = (tag: string, name: string) =>
 const abs = (url: string) => (url.startsWith("/") ? SITE_URL + url : url);
 const CALLOUTS: Record<string, string> = { Note: "Note", Tip: "Tip", Warning: "Warning", Info: "Info" };
 // Wrappers that only group their children.
-const DROP = /^<\/?(Steps|Tabs|CardGroup|AccordionGroup|Frame|Step|Tab|Accordion|Card)\b[^>]*>$/;
+const DROP = /^<\/?(Steps|Tabs|CardGroup|AccordionGroup|Frame|Step|Tab|Accordion|Card|template)\b[^>]*>$/;
 
 function inline(line: string, url: string): string {
   return (
