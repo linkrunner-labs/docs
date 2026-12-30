@@ -59,6 +59,13 @@ export const RELAY_REMOVED = Object.keys(RELAY_REDIRECTS).map((p) => p.slice(1) 
  * theme-relay/legacy-hash.ts applies these on the page.
  */
 export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
+  "/features/mcp": {
+    "other-mcp-clients": "connect",
+    "claude-code-2": "2-connect-your-client",
+    "claude-desktop-and-web": "2-connect-your-client",
+    "codex-cli": "2-connect-your-client",
+    "chatgpt-web": "chatgpt",
+  },
   // Step headings lost their em dash (LIN-4588).
   "/features/subdomain-setup": {
     "step-1-\u2014-choose-a-subdomain": "step-1-choose-a-branded-sub-domain",
