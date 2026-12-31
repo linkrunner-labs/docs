@@ -357,7 +357,7 @@ For purchase or revenue events, enable **Send Revenue** in the Reddit event mapp
 
 <Accordion title="How do I verify Linkrunner is sending events to Reddit?">
 
-Use Linkrunner's SDK testing flow to verify installs and events first. Then use [Reddit's event verification workflow for test events](https://ads-api.reddit.com/docs/v3/capi-verify-events) to confirm events are reaching Reddit Events Manager.
+First check that installs and events reach Linkrunner: [audit your Android build](/testing/sdk-health), or run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup) on iOS. Then use [Reddit's event verification workflow for test events](https://ads-api.reddit.com/docs/v3/capi-verify-events) to confirm events are reaching Reddit Events Manager.
 
 </Accordion>
 

@@ -27,7 +27,7 @@ Sign in to the dashboard and create a project. You will use its project token wh
 
 1. Sign in to the [Linkrunner Dashboard](https://dashboard.linkrunner.io).
 2. Create a new project, or open an existing one.
-3. Copy your **Project Token** from the [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device). For a website, copy the **Web project token** from [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details) instead. See [Set up a website project](/features/website-projects).
+3. Copy your **Project token** from [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details). For a website, copy the **Web project token** from the same page instead. See [Set up a website project](/features/website-projects).
 4. Optional, recommended for production: copy your **Secret Key** and **Key ID** from [Dashboard → Settings → SDK Signing](https://dashboard.linkrunner.io/settings?s=sdk-signing) to turn on request signing.
 
 ## Install the SDK {#install-the-sdk .lr-step-heading}
@@ -333,11 +333,11 @@ Route brand-new installs to the right in-app screen.
 
 Use a test device to check the click, install, app open, events and postbacks before you launch.
 
-For mobile SDKs, register a test device in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device), then check that the SDK starts, check attribution data, and test signup, custom events and revenue events.
+For an automated check, [audit your Android build](/testing/sdk-health) or [audit your website](/testing/website-sdk-audit). You get a report with a fix for each problem. On iOS, run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup).
 
 <Note>
 
-For normal testing, registering the device in SDK Console is enough. Set `debug = true` in SDK init only if GAID collection is turned off on Android, or the ATT prompt is turned off on iOS so IDFA is not available. Remove `debug = true` before production.
+You do not need `debug = true` to test your setup. Leave `debug` as `false`, in production too.
 
 </Note>
 

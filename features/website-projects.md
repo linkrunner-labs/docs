@@ -27,7 +27,7 @@ Under **What do you want to track?**, select **Website**, then enter your compan
 
 <Step title="Create the project">
 
-Click **Create project**. Linkrunner opens **SDK Testing → Web SDK** with your Web SDK snippet ready. Follow [Test the Web SDK](/testing/web-sdk-testing) to install it and check that it works.
+Click **Create project**. Then open [Set up the Web SDK](https://dashboard.linkrunner.io/dashboard/sdk-console?m=web-sdk-setup), copy the snippet and add it to your website. Your token is already in it. To check that it works, [audit your website](/testing/website-sdk-audit).
 
 </Step>
 
@@ -45,7 +45,8 @@ If your project already tracks an app, a project admin can add website tracking 
 
 1. Go to [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details).
 2. Turn on **Web Campaigns**. Once Web Campaigns is on, it can't be turned off.
-3. Click **Set up and test in SDK Testing**, then follow [Test the Web SDK](/testing/web-sdk-testing).
+3. Click **Set up the Web SDK** and add the snippet to your website.
+4. [Audit your website](/testing/website-sdk-audit) to check that it works.
 
 ![Project Details with the Web Campaigns switch turned on and locked](/images/website-projects/project-details-web-campaigns-switch.webp)
 

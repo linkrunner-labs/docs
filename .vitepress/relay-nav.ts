@@ -212,7 +212,6 @@ const setup: Group[] = [
       "/testing/integration-testing",
       "/testing/event-and-revenue-testing",
       "/testing/sdk-health",
-      "/testing/web-sdk-testing",
       "/testing/website-sdk-audit",
       "/testing/meta-android-attribution-testing"
     ),

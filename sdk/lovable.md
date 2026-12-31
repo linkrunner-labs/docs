@@ -177,7 +177,7 @@ Checking the project in **Chat** mode uses a small part of Lovable's free chat a
 
 **Lovable says it can't find the tool.** Check that Linkrunner shows **Connected** under **Connectors**, then send the message again in **Chat** mode.
 
-**No SDK token in the checklist.** The project may be set up for a website only. Check the project token in the [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device).
+**No SDK token in the checklist.** The project may be set up for a website only. Check the **Project token** in [Settings → Project Details](https://dashboard.linkrunner.io/dashboard/settings/project-details).
 
 **The app won't install or crashes on an Android emulator.** The build we tested was made for real phones (arm64) only. Use a real phone, which you need for attribution testing anyway.
 

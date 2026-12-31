@@ -50,15 +50,13 @@ Skip these if you don't use the feature.
 
 ### 6. Is `debug = true` removed?
 
-You only need `debug = true` when SDK Console can't read the device's advertising ID. Remove it before your production build.
+You do not need `debug = true` to test. Remove it before your production build.
 
-### 7. Did the test flow pass on a clean device?
+### 7. Did your build pass a check?
 
-**Check:** follow [Test with SDK Console](/testing/integration-testing#test-with-sdk-console-beta). Open the generated test link on the device first, then install and open the app. If you open the app before the link, SDK Console keeps waiting.
+**Check:** on Android, [audit your build with SDK Health](/testing/sdk-health), which reports problems with fixes. Its installs and events count in the project you run it from.
 
-If your device never appears, see [Test device not showing in SDK Console](/testing/integration-testing#test-device-not-showing-in-sdk-console).
-
-On Android, you can also [check a build with SDK Health](/testing/sdk-health), which reports problems with fixes. Its installs and events count in the project you run it from.
+On iOS, run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup) on a clean device. Open the test link first, then install and open the app.
 
 ### 8. Is the build you're releasing the one you tested?
 
@@ -74,7 +72,7 @@ Email support with:
 
 - Your project name
 - Your platform and SDK version
-- Which SDK Console step is waiting, or which count didn't go up
+- What the audit reported, or which count didn't go up
 - The SDK debug log from app launch to sign-up
 
 ## Related
