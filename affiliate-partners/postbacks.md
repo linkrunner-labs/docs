@@ -68,7 +68,7 @@ If your endpoint restricts incoming traffic by source IP, allowlist this range. 
 
 This is one range of four addresses: `4.213.10.200`, `4.213.10.201`, `4.213.10.202` and `4.213.10.203`. If your firewall only accepts single addresses, add all four, because a postback can come from any of them. Do it before you test or activate your integration.
 
-Remove any other Linkrunner address you allowed in the past. The same applies to [webhooks](/features/webhooks#allowlisting-linkrunner-ips).
+Remove any other address you allowed for Linkrunner webhooks or postbacks. The same applies to [webhooks](/features/webhooks#allowlisting-linkrunner-ips).
 
 <Note>
 

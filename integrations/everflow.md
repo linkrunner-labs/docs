@@ -165,7 +165,7 @@ In Everflow, open your offer, edit **Tracking**, and paste the link as the **Def
 
 1. On a phone, open your offer's **Advertiser Test Link**.
 2. Install and open your app, then trigger a mapped event.
-3. In Everflow, open **Reporting → Conversions** and filter by your offer. The install and events appear within a few minutes, sent from Linkrunner's postback IP.
+3. In Everflow, open **Reporting → Conversions** and filter by your offer. The install and events appear within a few minutes, sent from one of Linkrunner's postback IPs.
 
 <img src="/images/integrations/everflow/everflow-conversions.png" alt="Everflow Conversion Report with install and event conversions sent by Linkrunner" />
 

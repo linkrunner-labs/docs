@@ -80,7 +80,7 @@ If your endpoint sits behind a firewall or IP allowlist, allow this range. Linkr
 
 This is one range of four addresses: `4.213.10.200`, `4.213.10.201`, `4.213.10.202` and `4.213.10.203`. If your firewall only accepts single addresses, add all four, because a webhook can come from any of them.
 
-Remove any other Linkrunner address you allowed in the past. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
+Remove any other address you allowed for Linkrunner webhooks or postbacks. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
 
 ## Webhook Events
 

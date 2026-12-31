@@ -108,8 +108,8 @@ for (const f of all.filter((f) => f.startsWith("relay-pages/"))) {
 // Customers copy these into their firewall. The range today is in features/webhooks.md.
 const OLD_ADDRESS = /\b8\.234\.(?:94\.188|80\.204)\b/;
 const textFiles = (dir: string): string[] =>
-  readdirSync(join(ROOT, dir), { recursive: true, encoding: "utf8" }).map((f) => `${dir}/${f}`).filter((f) => /\.(?:json|md)$/.test(f));
-for (const file of [...all, ...textFiles("i18n"), ...textFiles("skills"), ...textFiles("public")])
+  readdirSync(join(ROOT, dir), { recursive: true, encoding: "utf8" }).map((f) => `${dir}/${f}`).filter((f) => /\.(?:json|md|csv|svg|ts|vue)$/.test(f) && !/^\.vitepress\/(?:dist|cache)/.test(f));
+for (const file of [...all, ...textFiles("i18n"), ...textFiles("skills"), ...textFiles("public"), ...textFiles(".vitepress")])
   readFileSync(join(ROOT, file), "utf8").split("\n").forEach((line, i) => {
     if (OLD_ADDRESS.test(line)) hit("old-address", file, `line ${i + 1}: Linkrunner no longer sends from ${line.match(OLD_ADDRESS)![0]}, see features/webhooks.md`);
   });
