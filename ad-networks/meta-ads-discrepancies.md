@@ -104,7 +104,7 @@ Events can take up to **1 hour** to appear in Meta Events Manager after Linkrunn
 
 <Accordion title="Installs show in Linkrunner but not in Meta">
 
-Linkrunner sends `MobileAppInstall` to Meta only for installs it attributes to a Meta campaign. Organic installs and installs attributed to other networks are never sent, so they can't appear in Meta's numbers.
+By default, Linkrunner sends `MobileAppInstall` to Meta only for installs it attributes to a Meta campaign, so organic installs and installs from other networks don't appear in Meta's numbers. To send them too, turn on **Send all installs to Meta** below the table in [Integrations → Meta Ads → Event Mapping](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=event_mapping). Ads Manager can then show more installs than Linkrunner attributes to Meta.
 
 Two more common causes:
 
