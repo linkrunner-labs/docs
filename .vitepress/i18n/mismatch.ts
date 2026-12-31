@@ -14,6 +14,8 @@ const numbersIn = (text: string) =>
     .replace(/\b(\d{4})-\d\d-(\d\d)\b/g, (_, year: string, day: string) => `${year} ${Number(day)}`)
     .replace(/\]\(\d+\)/g, " ")
     .replace(/<[^>]*>/g, " ")
+    // S2S, W2A: a word.
+    .replace(/[A-Za-z]\d[A-Za-z]/g, " ")
     .match(/\d+(?:[.,]\d+)*/g) ?? [];
 /** How an English number may be written: "25,000" and "1000" as 25.000 and 1.000, "1.5" as 1,5. A version stays. */
 const spellings = (number: string) => {
@@ -82,7 +84,14 @@ export function mismatch(
   const shown = withoutCode(translated);
   for (const name of namesIn(english)) {
     const own = labelFor(name, labels);
-    if (own && !shown.includes(name)) return `the button name "${name}" is gone: write ${own} (${name})`;
+    if (!own) continue;
+    if (!shown.includes(name)) return `the button name "${name}" is gone: write ${own} (${name})`;
+    // The dashboard renamed it since.
+    const written = shown.split(` (${name})`).slice(0, -1).map((before) => /(?:\*\*([^*]+)\*\*|\[([^\]]+)\]\(\d+\))$/.exec(before));
+    for (const match of written) {
+      const label = (match?.[1] ?? match?.[2])?.replace(/\*\*/g, "").trim();
+      if (label && label !== own) return `the button "${name}" is called ${own}, not ${label}`;
+    }
   }
   return lostName(english.replace(CODE, " "), translated, neverTranslate);
 }

@@ -17,7 +17,7 @@ export type DocsLocale = {
 };
 
 export const LOCALES: readonly DocsLocale[] = [
-  { code: "de", name: "Deutsch", englishName: "German", listed: false },
+  { code: "de", name: "Deutsch", englishName: "German", listed: true },
 ];
 
 export const findLocale = (code: string | undefined) => LOCALES.find((l) => l.code === code);

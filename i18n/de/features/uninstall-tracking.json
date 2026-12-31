@@ -1,0 +1,17 @@
+{
+  "Track uninstalls": "Deinstallationen erfassen",
+  "Measure when users remove your app, with a daily silent push check through FCM and APNs.": "Erfassen Sie Deinstallationen Ihrer App mit einer täglichen Prüfung per stiller Push-Benachrichtigung über FCM und APNs.",
+  "How does it work": "Funktionsweise",
+  "Linkrunner sends a daily API request to Firebase Cloud Messaging (FCM) and Apple Push Notification Services (APNS).": "Linkrunner sendet täglich eine API-Anfrage an Firebase Cloud Messaging (FCM) und den Apple Push Notification Service (APNS).",
+  "FCM and APNS then send a silent push notification to verify if an app is still installed on a given device.": "FCM und APNS senden daraufhin eine stille Push-Benachrichtigung, um zu prüfen, ob die App auf dem jeweiligen Gerät noch installiert ist.",
+  "An uninstall is recorded after FCM or APNS reports that the push token is no longer valid on three daily checks in a row. A successful check, or a new push token from the app, starts the count again. Temporary errors, such as rate limits or server errors, are not counted.": "Eine Deinstallation wird erfasst, wenn FCM oder APNS bei drei täglichen Prüfungen in Folge meldet, dass das Push-Token nicht mehr gültig ist. Die Zählung beginnt von vorn, wenn eine Prüfung erfolgreich ist oder die App ein neues Push-Token sendet. Vorübergehende Fehler, etwa wegen Anfragelimits oder Serverfehlern, werden nicht mitgezählt.",
+  "Uninstalls show about three days after the user removes the app, dated on the day of the third failed check.": "Deinstallationen werden etwa drei Tage nach dem Entfernen der App angezeigt. Als Datum gilt der Tag der dritten fehlgeschlagenen Prüfung.",
+  "Setup": "Einrichtung",
+  "Refer to the following guides to enable uninstall tracking for your application:": "Die folgenden Anleitungen zeigen Ihnen, wie Sie die Erfassung von Deinstallationen für Ihre App aktivieren:",
+  "[Flutter](1)": "[Flutter](1)",
+  "[React Native](1)": "[React Native](1)",
+  "[Capacitor](1)": "[Capacitor](1)",
+  "[iOS](1)": "[iOS](1)",
+  "[Android](1)": "[Android](1)",
+  "**Need help?** Contact <support@linkrunner.io>.": "**Brauchen Sie Hilfe?** Schreiben Sie an <support@linkrunner.io>."
+}

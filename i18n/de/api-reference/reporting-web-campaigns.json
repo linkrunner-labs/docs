@@ -1,5 +1,5 @@
 {
-  "Web campaigns reporting API": "Berichts-API für Web-Kampagnen",
+  "Web campaigns reporting API": "Reporting-API für Web-Kampagnen",
   "Programmatic access to web campaign analytics: visitors, sessions, signups, purchases, revenue, spend and ROAS, by campaign, channel, source or ad network hierarchy.": "Programmatischer Zugriff auf die Analysedaten von Web-Kampagnen: Besucher, Sitzungen, Registrierungen, Käufe, Umsatz, Ausgaben und ROAS, aufgeschlüsselt nach Kampagne, Kanal, Quelle oder Hierarchie des Werbenetzwerks.",
   "This API returns the numbers shown on the **Web Campaigns** page of the Linkrunner dashboard. For app campaigns (clicks, installs), use the [Reporting API](1).": "Diese API liefert die Zahlen, die auf der Seite **Web-Kampagnen** (Web Campaigns) im Linkrunner-Dashboard angezeigt werden. Verwenden Sie für App-Kampagnen (Klicks, Installationen) die [Reporting-API](1).",
   "Your project needs **Web Campaigns** turned on. Otherwise every request returns `403`.": "**Web-Kampagnen** (Web Campaigns) müssen für Ihr Projekt aktiviert sein. Andernfalls antwortet die API auf jede Anfrage mit `403`.",

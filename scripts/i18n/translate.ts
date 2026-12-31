@@ -3,7 +3,7 @@
  *
  *   bun run i18n:translate --locale de sdk help/
  *
- * Environment: LITELLM_BASE_URL, LITELLM_API_KEY or LITELLM_API_KEY_FILE, I18N_TRANSLATE_MODEL,
+ * Environment: I18N_GATEWAY_URL, I18N_GATEWAY_KEY or I18N_GATEWAY_KEY_FILE, I18N_TRANSLATE_MODEL,
  * I18N_REVIEW_MODEL (the second reader; without it nobody reads the result) and I18N_LOG (a file that
  * gets a line per run with its cost). This repository is public, so none of them has a default here.
  *
@@ -37,20 +37,20 @@ const { values: args, positionals } = parseArgs({
     dry: { type: "boolean", default: false },
   },
 });
-const { LITELLM_BASE_URL: url, I18N_TRANSLATE_MODEL: translator, I18N_REVIEW_MODEL: reviewer, I18N_LOG: log } = process.env;
+const { I18N_GATEWAY_URL: url, I18N_TRANSLATE_MODEL: translator, I18N_REVIEW_MODEL: reviewer, I18N_LOG: log } = process.env;
 const UI = "_ui.md";
 
 const glossary = JSON.parse(readFileSync("scripts/i18n/glossary.json", "utf8"));
 const allLabels = JSON.parse(readFileSync("scripts/i18n/dashboard-labels.json", "utf8")) as Record<string, Labels>;
 const apiKey = () => {
   const key =
-    process.env.LITELLM_API_KEY ||
-    (process.env.LITELLM_API_KEY_FILE && readFileSync(process.env.LITELLM_API_KEY_FILE, "utf8"));
-  if (!key) throw new Error("Set LITELLM_API_KEY or LITELLM_API_KEY_FILE.");
+    process.env.I18N_GATEWAY_KEY ||
+    (process.env.I18N_GATEWAY_KEY_FILE && readFileSync(process.env.I18N_GATEWAY_KEY_FILE, "utf8"));
+  if (!key) throw new Error("Set I18N_GATEWAY_KEY or I18N_GATEWAY_KEY_FILE.");
   return key.trim();
 };
 if (!args.dry && (!url || !translator)) {
-  console.error("Set LITELLM_BASE_URL and I18N_TRANSLATE_MODEL.");
+  console.error("Set I18N_GATEWAY_URL and I18N_TRANSLATE_MODEL.");
   process.exit(2);
 }
 const gateway = createGateway({ url, apiKey, maxUsd: Number(args["max-usd"]) });
