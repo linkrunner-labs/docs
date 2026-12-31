@@ -8,17 +8,32 @@ import { lostName } from "../../scripts/i18n/engine.mjs";
 const sorted = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).sort().join(" ");
 const CODE = /(`+)(?:(?!\1)[\s\S])+?\1/g;
 const withoutCode = (text: string) => text.replace(CODE, " ");
-/**
- * "25,000" and "25.000" are the same number, and "2026-09-11" is "11. September 2026". Link numbers and
- * tag attributes don't count.
- */
-const numbers = (text: string) =>
-  (withoutCode(text)
+/** The numbers of a text. "2026-09-11" counts as its year and day, which is what a written date keeps. */
+const numbersIn = (text: string) =>
+  withoutCode(text)
     .replace(/\b(\d{4})-\d\d-(\d\d)\b/g, (_, year: string, day: string) => `${year} ${Number(day)}`)
-    .replace(/\]\(\d+\)/g, " ").replace(/<[^>]*>/g, " ").match(/\d[\d.,]*/g) ?? [])
-    .map((number) => number.replace(/[.,]/g, ""))
-    .sort()
-    .join(" ");
+    .replace(/\]\(\d+\)/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .match(/\d+(?:[.,]\d+)*/g) ?? [];
+/** How an English number may be written: "25,000" and "1000" as 25.000 and 1.000, "1.5" as 1,5. A version stays. */
+const spellings = (number: string) => {
+  if (/\..*\./.test(number)) return [number];
+  const swapped = number.replace(/[.,]/g, (mark) => (mark === "," ? "." : ","));
+  const digits = number.replaceAll(",", "");
+  // A year has no separator.
+  const grouped = /^(?:19|20)\d\d$/.test(number) || digits.includes(".") ? number : digits.replace(/\B(?=(?:\d{3})+$)/g, ".");
+  return [number, swapped, digits, grouped];
+};
+/** The first number that is not in both texts, or null. */
+function lostNumber(english: string, translated: string): string | null {
+  const left = numbersIn(translated);
+  for (const number of numbersIn(english)) {
+    const at = left.findIndex((own) => spellings(number).includes(own));
+    if (at < 0) return `the number ${number} is gone or changed`;
+    left.splice(at, 1);
+  }
+  return left.length ? `the number ${left[0]} is not in the English text` : null;
+}
 /** What Markdown would read as the start of a list, heading, table or quote. */
 const BLOCK = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||`{3}|<)/;
 /** Names a reader looks for on screen: bold words, and paths such as [Settings → Integrations](1). */
@@ -49,12 +64,14 @@ export function mismatch(
     ["code", CODE],
     ["links", /\]\(\d+\)/g],
     ["tags", /<\/?[A-Za-z][^>]*>/g],
+    ["values", /(?<!\{)\{\w+\}/g],
   ];
   for (const [what, pattern] of checks)
     if (sorted(english, pattern) !== sorted(translated, pattern))
       return `the ${what} are ${sorted(translated, pattern) || "gone"}, expected ${sorted(english, pattern) || "none"}`;
-  if (numbers(english) !== numbers(translated))
-    return `the numbers are ${numbers(translated) || "gone"}, expected ${numbers(english) || "none"}`;
+  const number = lostNumber(english, translated);
+  if (number) return number;
+  if (/\]\((?!\d+\))/.test(withoutCode(translated)) && !/\]\((?!\d+\))/.test(withoutCode(english))) return "it has a link of its own";
   const count = (text: string, mark: string) => withoutCode(text).split(mark).length;
   if (count(english, "**") !== count(translated, "**")) return "the bold marks changed";
   if (count(english.replace(/\\\|/g, ""), "|") !== count(translated.replace(/\\\|/g, ""), "|")) return "the table cells changed";

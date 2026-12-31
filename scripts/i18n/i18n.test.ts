@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { splitLocale } from "../../.vitepress/i18n/locales";
 import { labelFor, mismatch } from "../../.vitepress/i18n/mismatch";
-import { coverageOf, localizeLink } from "../../.vitepress/i18n/pages";
+import { coverageOf, localizeLink, shareOf } from "../../.vitepress/i18n/pages";
 import { parsePage, renderPage, textsOf } from "../../.vitepress/i18n/segments";
 
 const PAGE = `---
@@ -84,9 +84,26 @@ describe("a page", () => {
 
   test("knows how much of it is translated", () => {
     const every = Object.fromEntries(textsOf(page).map(({ text }) => [text, text]));
-    expect(coverageOf(page, every)).toBe("full");
-    expect(coverageOf(page, { ...every, "Send events": "" })).toBe("partial");
-    expect(coverageOf(page, {})).toBe("none");
+    expect(coverageOf(shareOf(page, every))).toBe("full");
+    expect(coverageOf(shareOf(page, { ...every, "Send events": "" }))).toBe("partial");
+    expect(coverageOf(shareOf(page, {}))).toBe("none");
+  });
+});
+
+describe("Markdown shapes", () => {
+  const keys = (source: string) => textsOf(parsePage(source)).map(({ text }) => text);
+  const same = (source: string) => renderPage(parsePage(source), () => undefined, (target) => target).replace(/^---\n[\s\S]*?---\n/, "");
+
+  test("headings over two lines, rules and hard breaks stay as they are", () => {
+    const source = "New section\n---\n\nOne line\\\nnext line  \nlast line\n\n* * *\n\nEnd\n";
+    expect(keys(source)).toEqual(["New section", "One line", "next line", "last line", "End"]);
+    expect(same(source)).toBe(source);
+  });
+
+  test("attributes are escaped once", () => {
+    const source = '<Step title="A &lt; B &amp; C &quot;D&quot;">\n';
+    expect(keys(source)).toEqual(['A < B & C "D"']);
+    expect(same(source)).toBe(source);
   });
 });
 
@@ -112,6 +129,7 @@ describe("a translation is refused when it lost", () => {
 
   test("nothing: it fits", () => {
     expect(refused("Wait 1,000 ms for `init` in [Linkrunner](1).", "Warten Sie in [Linkrunner](1) 1.000 ms auf `init`.")).toBeNull();
+    expect(refused("Between 1 and 1000, up to ₹5,00,000 or 1.5%.", "Zwischen 1 und 1.000, bis zu 500.000 ₹ oder 1,5 %.")).toBeNull();
     expect(refused("Changed on 2026-09-01.", "Geändert am 1. September 2026.")).toBeNull();
     expect(refused("Open **Settings → Save**.", "Öffnen Sie **Einstellungen → Speichern** (Settings → Save).")).toBeNull();
   });
@@ -119,12 +137,16 @@ describe("a translation is refused when it lost", () => {
   test.each([
     ["Call `init` once.", "Rufen Sie `Init` einmal auf.", "code"],
     ["See [the guide](1).", "Siehe Leitfaden.", "links"],
-    ["Keep 30 days.", "20 Tage aufbewahren.", "numbers"],
+    ["Keep 30 days.", "20 Tage aufbewahren.", "number 30"],
     ["| a1 | b |", "| a1 b |", "cells"],
     ["Open **Settings**.", "Öffnen Sie **Einstellungen**.", "button"],
     ["Linkrunner sends it.", "Wir senden es.", "Linkrunner"],
     ["Line<br>break", "Zeilenumbruch", "tags"],
-    ["May start", "1. Mai", "numbers"],
+    ["May start", "1. Mai", "number 1"],
+    ["Version v1.2.3", "Version v12.3", "number 1.2.3"],
+    ["Wait 1.5 s", "15 s warten", "number 1.5"],
+    ["See the guide.", "Siehe [Leitfaden](https://x.io).", "link of its own"],
+    ["In {time}.", "Gleich.", "values"],
     ["A list", "- Eine Liste", "starts"],
   ])("%s", (english, translated, reason) => {
     expect(refused(english, translated)).toContain(reason);

@@ -7,7 +7,6 @@ import { BUILD_LABELS } from "../relay-labels";
 import { SITE_URL } from "../site";
 import { pagePath } from "../theme-relay/page-path";
 import { LOCALES, splitLocale } from "./locales";
-import type { Coverage } from "./pages";
 
 const words = new Map<string, Record<string, string>>();
 /** A word of the site itself (i18n/<code>/_ui.json) while building. */
@@ -52,27 +51,22 @@ export function localeAnchors(md: MarkdownRenderer, parse: Parse, english: Parse
   };
 }
 
-/** Pages search engines should list: in a language that is on offer, and mostly translated. */
-const isListed = (relativePath: string, coverage: Map<string, Coverage>) => {
+/** Pages search engines should list: in a language that is on offer, and at least 80% translated. */
+const isListed = (relativePath: string, shares: Map<string, number>) => {
   const twin = splitLocale(relativePath);
-  return !!twin?.locale.listed && coverage.get(relativePath) !== "none";
+  return !!twin?.locale.listed && (shares.get(relativePath) ?? 0) >= 0.8;
 };
 const url = (path: string) => SITE_URL + (path === "/" ? "/" : path);
 
-/**
- * hreflang for an English page and its twins. A page that is still mostly English names the English
- * one as its address and stays out of search.
- */
-export function localeHead({ pageData }: TransformContext, coverage: Map<string, Coverage>): HeadConfig[] {
+/** hreflang for an English page and its twins. A page that is not listed only says so. */
+export function localeHead({ pageData }: TransformContext, shares: Map<string, number>): HeadConfig[] {
   if (pageData.isNotFound || pageData.relativePath === "404.md") return [];
   const twin = splitLocale(pageData.relativePath);
   const english = twin?.path ?? pageData.relativePath;
-  const versions = LOCALES.map(({ code }) => ({ code, file: `${code}/${english}` })).filter(({ file }) => isListed(file, coverage));
-  const listed = !twin || isListed(pageData.relativePath, coverage);
+  const versions = LOCALES.map(({ code }) => ({ code, file: `${code}/${english}` })).filter(({ file }) => isListed(file, shares));
+  const listed = !twin || isListed(pageData.relativePath, shares);
   return [
-    ...(twin
-      ? ([["link", { rel: "canonical", href: url(pagePath(listed ? pageData.relativePath : english)) }]] as HeadConfig[])
-      : []),
+    ...(twin && listed ? ([["link", { rel: "canonical", href: url(pagePath(pageData.relativePath)) }]] as HeadConfig[]) : []),
     ...(listed ? [] : ([["meta", { name: "robots", content: "noindex, follow" }]] as HeadConfig[])),
     ...(listed && versions.length
       ? ([
@@ -88,8 +82,8 @@ type SitemapItem = { url: string; links?: { lang: string; url: string }[] };
 const fileOf = (address: string) => `${address.replace(/\/$/, "/index").replace(/^$/, "index")}.md`;
 
 /** The sitemap without the pages search engines should not list. */
-export function localeSitemap<T extends SitemapItem>(items: T[], coverage: Map<string, Coverage>): T[] {
-  const open = (address: string) => !splitLocale(fileOf(address)) || isListed(fileOf(address), coverage);
+export function localeSitemap<T extends SitemapItem>(items: T[], shares: Map<string, number>): T[] {
+  const open = (address: string) => !splitLocale(fileOf(address)) || isListed(fileOf(address), shares);
   return items
     .filter((item) => open(item.url))
     .map((item) => {

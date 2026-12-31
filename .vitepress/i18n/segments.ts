@@ -52,7 +52,9 @@ const segment = (raw: string, role: string): Part => {
   return { text, targets, role };
 };
 
-const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const unescape = (s: string) =>
+  s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** A tag, or several on one line, with its readable attributes cut out. */
 function tagParts(line: string): Part[] {
@@ -96,12 +98,20 @@ const HEADING = /^(#{1,6}\s+)(.*?)(\s*\{[#.][^}]*\})?\s*$/;
 const LIST_ITEM = /^(\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?)(.*)$/;
 const TABLE_RULE = /^\s*\|?[\s:|-]+\|?\s*$/;
 const QUOTE = /^(\s*(?:>\s?)+)(.*)$/;
+/** `---`, `* * *` or `___` on its own. */
+const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/;
+/** The line under a heading written over two lines. */
+const UNDERLINE = /^\s*(?:=+|-+)\s*$/;
+/** What ends a line that has to break there: two spaces or a backslash. */
+const BREAK = /(?: {2,}|\\)$/;
 const IMAGE = /^(\s*!\[)([^\]]*)(\]\([^)]+\)\s*)$/;
 
 /** A line that can't be the next line of the paragraph above it. */
 const startsBlock = (line: string) =>
   !line.trim() ||
   FENCE.test(line) ||
+  RULE.test(line) ||
+  UNDERLINE.test(line) ||
   /^\s*(?:#{1,6}\s|\||<|>|!\[)/.test(line) ||
   LIST_ITEM.test(line);
 
@@ -127,8 +137,13 @@ function bodyParts(body: string): Part[] {
       i = j;
       continue;
     }
-    if (!line.trim()) {
+    if (!line.trim() || RULE.test(line)) {
       parts.push(line + end(i));
+      continue;
+    }
+    if (i + 1 < lines.length && !startsBlock(line) && UNDERLINE.test(lines[i + 1])) {
+      parts.push(segment(line.trim(), "heading"), `\n${lines[i + 1]}${end(i + 1)}`);
+      i++;
       continue;
     }
     // A component tag spread over several lines (<HelpBox\n  title="…"\n/>).
@@ -168,10 +183,10 @@ function bodyParts(body: string): Part[] {
     const text = [lead ? lead[2] : line.trimStart()];
     const indent = lead ? lead[1] : line.match(/^\s*/)![0];
     let j = i;
-    while (!/ {2}$/.test(lines[j]) && j + 1 < lines.length && !startsBlock(lines[j + 1])) text.push(lines[++j].trim());
+    while (!BREAK.test(lines[j]) && j + 1 < lines.length && !startsBlock(lines[j + 1])) text.push(lines[++j].trim());
     const joined = text.join(" ");
-    const hardBreak = joined.match(/ {2,}$/)?.[0] ?? "";
-    parts.push(indent, segment(joined.trimEnd(), role), hardBreak + end(j));
+    const hardBreak = joined.match(BREAK)?.[0] ?? "";
+    parts.push(indent, segment(joined.slice(0, joined.length - hardBreak.length).trimEnd(), role), hardBreak + end(j));
     i = j;
   }
   return parts;
@@ -229,7 +244,7 @@ export function renderPage(
         return linkAttributes(part.replace(TARGET, (_, open: string, target: string, close: string) => open + link(target) + close), link);
       if ("raw" in part) return part.raw;
       const text = translate(part.text) ?? part.text;
-      if (part.attribute) return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      if (part.attribute) return escape(text);
       const linked = text.replace(TARGET, (whole, open: string, n: string, close: string) => {
         const target = part.targets[Number(n) - 1];
         return target === undefined ? whole : open + link(target) + close;

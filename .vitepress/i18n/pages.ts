@@ -59,13 +59,15 @@ export function readCatalog(locale: string, path: string, root = process.cwd()):
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Catalog) : {};
 }
 
-/** How much of a page is translated. Search engines only hear about a page that is mostly there. */
-export type Coverage = "full" | "partial" | "none";
-export function coverageOf(page: Page, catalog: Catalog): Coverage {
+/** The share of a page that is translated, from 0 to 1. */
+export function shareOf(page: Page, catalog: Catalog): number {
   const texts = textsOf(page);
-  const done = texts.filter(({ text }) => catalog[text]).length;
-  return done === texts.length ? "full" : done >= texts.length * 0.8 ? "partial" : "none";
+  return texts.length ? texts.filter(({ text }) => catalog[text]).length / texts.length : 1;
 }
+
+/** What the note on the page says about it. A few stray sentences don't make a page translated. */
+export type Coverage = "full" | "partial" | "none";
+export const coverageOf = (share: number): Coverage => (share === 1 ? "full" : share >= 0.1 ? "partial" : "none");
 
 /** `/sdk/flutter#init` -> `/de/sdk/flutter#init` when that page exists. Files, old URLs and other sites stay. */
 export function localizeLink(target: string, locale: string, routes: Set<string>): string {
@@ -87,21 +89,21 @@ const withNote = (markdown: string, note: string): string => {
   return `${markdown.slice(0, at)}\n\n${note}\n${markdown.slice(at)}`;
 };
 
-/** Writes the pages of every language. Returns how much of each is translated. */
-export function writeLocalePages(root = process.cwd()): Map<string, Coverage> {
+/** Writes the pages of every language. Returns the share of each that is translated. */
+export function writeLocalePages(root = process.cwd()): Map<string, number> {
   const pages = englishPages(root);
   const routes = new Set([...pages.keys()].map((path) => routeOf(path) || "/"));
-  const coverage = new Map<string, Coverage>();
+  const shares = new Map<string, number>();
   for (const { code } of LOCALES) {
     const written = new Set<string>();
     for (const [path, source] of pages) {
       const page = englishPage(path, source, root);
       const catalog = readCatalog(code, path, root);
-      const state = coverageOf(page, catalog);
-      coverage.set(`${code}/${path}`, state);
+      const share = shareOf(page, catalog);
+      shares.set(`${code}/${path}`, share);
       const markdown = withNote(
         renderPage(page, (text) => catalog[text], (target) => localizeLink(target, code, routes)),
-        `<TranslationNote state="${state}" />`,
+        `<TranslationNote state="${coverageOf(share)}" />`,
       );
       const file = join(root, code, path);
       written.add(file);
@@ -120,5 +122,5 @@ export function writeLocalePages(root = process.cwd()): Map<string, Coverage> {
     };
     drop(join(root, code));
   }
-  return coverage;
+  return shares;
 }

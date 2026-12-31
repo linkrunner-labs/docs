@@ -72,13 +72,20 @@ export default {
     // data as a readonly proxy, so write through toRaw or the sidebar is
     // silently dropped and `dev:relay` renders every page without one.
     toRaw(siteData.value).themeConfig.sidebar = buildRelaySidebar();
-    // The words of another language load with its first page, before that page renders.
+    // The words of another language load with its first page, before that page renders. If the file
+    // does not come (a bad connection, an old tab after a release), the page shows English words and
+    // the next page tries again.
     const before = router.onBeforePageLoad;
+    let latest = 0;
     router.onBeforePageLoad = async (to) => {
+      const own = ++latest;
       const code = splitLocale(new URL(to, "http://a.com").pathname)?.locale.code;
       if (code) {
-        await loadLanguage(code);
-        toRaw(siteData.value).locales[code].themeConfig ??= localeTheme(code);
+        const locale = toRaw(siteData.value).locales[code];
+        const isNew = await loadLanguage(code).catch(() => true);
+        // The reader went on to another page meanwhile: drop this one.
+        if (own !== latest) return false;
+        if (isNew || !locale.themeConfig) locale.themeConfig = localeTheme(code);
       }
       return before?.(to);
     };

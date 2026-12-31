@@ -14,9 +14,12 @@ export type Translate = (text: string, values?: Values) => string;
 const files = import.meta.glob<Record<string, string>>("../../i18n/*/_ui.json", { import: "default" });
 const loaded = shallowReactive(new Map<string, Record<string, string>>());
 
-export async function loadLanguage(code: string): Promise<void> {
+/** Loads a language once. True when its words were not there before. */
+export async function loadLanguage(code: string): Promise<boolean> {
   const file = files[`../../i18n/${code}/_ui.json`];
-  if (file && !loaded.has(code)) loaded.set(code, await file());
+  if (!file || loaded.has(code)) return false;
+  loaded.set(code, await file());
+  return true;
 }
 
 export const translatorFor =

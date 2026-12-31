@@ -90,7 +90,7 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
   const { agentHead, writeAgentFiles } = await import("./agent-files");
   const { englishPages, writeLocalePages } = await import("./i18n/pages");
   const { localeAnchors, localeHead, localeSitemap, sourceTime } = await import("./i18n/build");
-  const coverage = writeLocalePages();
+  const shares = writeLocalePages();
   const sources = englishPages();
   return {
     ...shared,
@@ -147,8 +147,8 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
     cacheDir: ".vitepress/cache-relay",
     // Share previews: per-page Open Graph / Twitter tags and cards (og.ts),
     // and a link to the page's Markdown copy for agents (agent-files.ts).
-    transformHead: (ctx) => [...ogHead(ctx), ...agentHead(ctx), ...localeHead(ctx, coverage)],
-    sitemap: { hostname: SITE_URL, transformItems: (items) => localeSitemap(items, coverage) },
+    transformHead: (ctx) => [...ogHead(ctx), ...agentHead(ctx), ...localeHead(ctx, shares)],
+    sitemap: { hostname: SITE_URL, transformItems: (items) => localeSitemap(items, shares) },
     transformPageData(pageData) {
       const twin = splitLocale(pageData.relativePath);
       if (twin) pageData.lastUpdated = sourceTime(sources.get(twin.path)!, twin.locale.code, twin.path);

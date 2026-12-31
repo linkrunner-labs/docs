@@ -36,7 +36,7 @@
   "iOS Setup": "Einrichtung für iOS",
   "Step 1: Add the SDK": "Schritt 1: SDK hinzufügen",
   "After building your Unity project for iOS and opening the generated Xcode project:": "Nachdem Sie den iOS-Build Ihres Unity-Projekts erstellt und das generierte Xcode-Projekt geöffnet haben:",
-  "In Xcode, select **File** → **Add Package Dependencies...**": "Wählen Sie in Xcode **Datei** (File) → **Add Package Dependencies...**.",
+  "In Xcode, select **File** → **Add Package Dependencies...**": "Wählen Sie in Xcode **File** → **Add Package Dependencies...**.",
   "Enter the repository URL:": "Geben Sie die Repository-URL ein:",
   "Select the latest version (5.1.0+). The bridge below passes `privacyMode` to `initialize`, which needs 5.1.0 or later": "Wählen Sie die neueste Version (5.1.0+). Die folgende Bridge übergibt `privacyMode` an `initialize`. Dafür ist Version 5.1.0 oder neuer erforderlich",
   "Click **Add Package** and choose the **LinkrunnerKitStatic** library": "Klicken Sie auf **Add Package** und wählen Sie die Bibliothek **LinkrunnerKitStatic** aus",
