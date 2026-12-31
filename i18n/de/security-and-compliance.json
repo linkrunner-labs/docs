@@ -1,0 +1,13 @@
+{
+  "Security and compliance": "Sicherheit und Compliance",
+  "Where to find Linkrunner's data processing agreement (DPA), privacy policy, terms of service and security policy, and how to get a signed DPA.": "Hier finden Sie den Auftragsverarbeitungsvertrag (DPA), die Datenschutzerklärung, die Nutzungsbedingungen und die Sicherheitsrichtlinie von Linkrunner sowie Hinweise dazu, wie Sie einen unterzeichneten DPA erhalten.",
+  "Data processing agreement (DPA)": "Auftragsverarbeitungsvertrag (DPA)",
+  "The DPA covers how Linkrunner processes personal data on your behalf, including GDPR terms, sub-processors, security measures and breach notification. Read it at [linkrunner.io/legal/dpa](1).": "Der DPA regelt, wie Linkrunner in Ihrem Auftrag personenbezogene Daten verarbeitet. Er enthält Bestimmungen zur DSGVO, zu Unterauftragsverarbeitern, zu Sicherheitsmaßnahmen und zur Meldung von Datenschutzverletzungen. Sie finden ihn unter [linkrunner.io/legal/dpa](1).",
+  "To get a signed copy of the DPA, email [support@linkrunner.io](1).": "Wenn Sie eine unterzeichnete Fassung des DPA benötigen, schreiben Sie an [support@linkrunner.io](1).",
+  "Privacy policy and terms": "Datenschutzerklärung und Nutzungsbedingungen",
+  "[Privacy policy](1): how Linkrunner collects and uses data.": "[Datenschutzerklärung](1): So erhebt und verwendet Linkrunner Daten.",
+  "[Terms of service](1): the terms that apply when you use Linkrunner.": "[Nutzungsbedingungen](1): Diese Bedingungen gelten bei der Nutzung von Linkrunner.",
+  "Security": "Sicherheit",
+  "Linkrunner's [security policy](1) explains how to report a vulnerability.": "Die [Sicherheitsrichtlinie](1) von Linkrunner erklärt, wie Sie eine Schwachstelle melden.",
+  "**Need help?** Contact [support@linkrunner.io](1)": "**Benötigen Sie Hilfe?** Schreiben Sie an [support@linkrunner.io](1)"
+}

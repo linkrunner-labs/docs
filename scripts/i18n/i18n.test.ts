@@ -112,6 +112,7 @@ describe("a translation is refused when it lost", () => {
 
   test("nothing: it fits", () => {
     expect(refused("Wait 1,000 ms for `init` in [Linkrunner](1).", "Warten Sie in [Linkrunner](1) 1.000 ms auf `init`.")).toBeNull();
+    expect(refused("Changed on 2026-09-01.", "Geändert am 1. September 2026.")).toBeNull();
     expect(refused("Open **Settings → Save**.", "Öffnen Sie **Einstellungen → Speichern** (Settings → Save).")).toBeNull();
   });
 

@@ -8,9 +8,14 @@ import { lostName } from "../../scripts/i18n/engine.mjs";
 const sorted = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).sort().join(" ");
 const CODE = /(`+)(?:(?!\1)[\s\S])+?\1/g;
 const withoutCode = (text: string) => text.replace(CODE, " ");
-/** "25,000" and "25.000" are the same number. Link numbers and tag attributes don't count. */
+/**
+ * "25,000" and "25.000" are the same number, and "2026-09-11" is "11. September 2026". Link numbers and
+ * tag attributes don't count.
+ */
 const numbers = (text: string) =>
-  (withoutCode(text).replace(/\]\(\d+\)/g, " ").replace(/<[^>]*>/g, " ").match(/\d[\d.,]*/g) ?? [])
+  (withoutCode(text)
+    .replace(/\b(\d{4})-\d\d-(\d\d)\b/g, (_, year: string, day: string) => `${year} ${Number(day)}`)
+    .replace(/\]\(\d+\)/g, " ").replace(/<[^>]*>/g, " ").match(/\d[\d.,]*/g) ?? [])
     .map((number) => number.replace(/[.,]/g, ""))
     .sort()
     .join(" ");
@@ -23,10 +28,12 @@ export const namesIn = (text: string) =>
 /** Dashboard labels by their English name (scripts/i18n/dashboard-labels.json). */
 export type Labels = Record<string, string>;
 
-/** The dashboard's words for "Settings" or "Settings → Integrations", when it has all of them. */
+/** The dashboard's words for "Settings" or "Settings → Integrations", when it has all of them and they differ. */
 export function labelFor(name: string, labels: Labels): string | undefined {
   const parts = name.split(/(\s*(?:→|>|\/)\s*)/);
-  return parts.every((part, i) => i % 2 || labels[part]) ? parts.map((part, i) => (i % 2 ? part : labels[part])).join("") : undefined;
+  if (!parts.every((part, i) => i % 2 || labels[part])) return undefined;
+  const own = parts.map((part, i) => (i % 2 ? part : labels[part])).join("");
+  return own === name ? undefined : own;
 }
 
 export function mismatch(

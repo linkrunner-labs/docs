@@ -35,7 +35,8 @@ function checkSources() {
   execFileSync("node", ["scripts/i18n/sync.mjs", "--check"], { stdio: "inherit" });
   for (const { code, name } of LOCALES) {
     const known = new Set(["_ui.md", ...pages.keys()].map((path) => catalogFile(code, path)));
-    for (const file of files(`i18n/${code}`)) if (!known.has(file)) problems.push(`${file}: its English page is gone, delete it.`);
+    // Only said, so that removing an English page never waits for this.
+    for (const file of files(`i18n/${code}`)) if (!known.has(file)) console.log(`${file} is not used any more: its English page is gone.`);
     const count: Record<Coverage, number> = { full: 0, partial: 0, none: 0 };
     let waiting = 0;
     for (const [path, source] of pages) {

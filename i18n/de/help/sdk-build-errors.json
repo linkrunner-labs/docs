@@ -24,7 +24,7 @@
   "5. Is `debug = true` still on in production?": "5. `debug = true` im Produktions-Build",
   "**Fix:** set `debug = true` only while testing, and remove it from your production build.": "**Beheben:** Setzen Sie `debug = true` nur für Tests und entfernen Sie die Einstellung aus Ihrem Produktions-Build.",
   "Confirm it's fixed": "Lösung überprüfen",
-  "Build the app, install it on a test device and open it. Then register the device in [SDK Console](1) and confirm the **SDK Initialization** step completes.": "Erstellen Sie einen App-Build, installieren Sie ihn auf einem Testgerät und öffnen Sie die App. Registrieren Sie dann das Gerät in der [SDK Console](1) und prüfen Sie, ob der Schritt **SDK-Initialisierung** (SDK Initialization) abgeschlossen wird.",
+  "Build the app, install it on a test device and open it. On Android, [audit the build](1) and confirm the **SDK setup** checks pass. On iOS, run the [click → install → signup test](2) and confirm the install count goes up.": "Erstellen Sie den App-Build, installieren Sie ihn auf einem Testgerät und öffnen Sie die App. [Prüfen Sie unter Android den Build](1) und stellen Sie sicher, dass alle Prüfungen unter **SDK setup** erfolgreich sind. Führen Sie unter iOS den [Testablauf „Klick → Installation → Registrierung“](2) durch und prüfen Sie, ob die Zahl der Installationen steigt.",
   "Still stuck?": "Hilfe bei weiteren Problemen",
   "Email support with:": "Senden Sie dem Support eine E-Mail mit folgenden Angaben:",
   "Your platform, framework version and Linkrunner SDK version": "Ihre Plattform, Framework-Version und Linkrunner-SDK-Version",
