@@ -18,6 +18,7 @@
   "Enter your public webhook URL, then click **Update Webhook**.": "Geben Sie Ihre öffentlich erreichbare Webhook-URL ein und klicken Sie auf **Update Webhook**.",
   "Test the endpoint": "Endpunkt testen",
   "Click **Test Webhook**. Your endpoint must accept JSON POST requests and return a direct 2xx response.": "Klicken Sie auf **Test Webhook**. Ihr Endpunkt muss POST-Anfragen mit JSON akzeptieren und direkt mit einem 2xx-Statuscode antworten.",
+  "To receive webhooks for real test installs, use [Test mode](1). It has its own webhook URL, and its payloads have `environment: \"test\"`.": "Um Webhooks für tatsächliche Testinstallationen zu empfangen, nutzen Sie den [Testmodus](1). Der Testmodus hat eine eigene Webhook-URL. Die Payloads enthalten `environment: \"test\"`.",
   "Include organic users": "Organische Nutzer einbeziehen",
   "Turn on **Send webhooks for organic users** to receive install and signup webhooks for organic users. These payloads use `network_name: \"ORGANIC\"`.": "Aktivieren Sie **Send webhooks for organic users**, um Webhooks für Installationen und Registrierungen organischer Nutzer zu erhalten. Diese Payloads enthalten `network_name: \"ORGANIC\"`.",
   "Your endpoint must be publicly accessible. Linkrunner retries failed requests up to three times, but does not follow redirects.": "Ihr Endpunkt muss öffentlich erreichbar sein. Linkrunner wiederholt fehlgeschlagene Anfragen bis zu dreimal, folgt aber keinen Weiterleitungen.",

@@ -23,6 +23,19 @@ export const lostName = (source, translated, neverTranslate = []) => {
 };
 
 /**
+ * Why the translation uses a word that says something else, or null: "Neuinstallation" is a new install,
+ * so it can't stand for a reinstall. `wrong` is the language's list in glossary.json.
+ */
+export const wrongWord = (source, translated, wrong = []) => {
+  for (const { english, unless, never, say } of wrong) {
+    if (!new RegExp(english, "i").test(source) || (unless && new RegExp(unless, "i").test(source))) continue;
+    const found = new RegExp(`[\\p{L}-]*(?:${never})[\\p{L}-]*`, "iu").exec(translated)?.[0];
+    if (found) return `"${found}" is the wrong word here, write "${say}"`;
+  }
+  return null;
+};
+
+/**
  * The model gateway with a spending limit. Dollars are the gateway's own figure per call. Calls that
  * are on their way when the limit is reached still finish.
  * @param apiKey gives the key when the first call needs it
@@ -93,6 +106,10 @@ export const rulesFor = ({ locale, glossary, about, format }) => {
           .map(([en, own]) => `${en} = ${own}`)
           .join("; ")}.`
       : "Pick one term for each of install, click, attribution, campaign, ad set, creative, spend, revenue, event and use it everywhere.",
+    ...(language.wrong ?? []).map(
+      ({ what, say, never }) =>
+        `For ${what} write "${say}", not a word with ${never.replace(/[-?]/g, "").replaceAll("|", " or ")}, which means something else.`
+    ),
     ...format
   ].join("\n\n");
 };

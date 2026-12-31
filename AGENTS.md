@@ -76,6 +76,7 @@ Every page also exists in German at `/de/<page>`. **Edit the English page only.*
 - Code, link targets, image paths, tabs, steps and anchors always come from the English page. A German page keeps the English `#anchors`, so links work in both languages.
 - Never edit `de/` in the repository root: it is written by the build and ignored by git. To correct a German sentence, edit its value in `i18n/de/<page>.json`. The script does not touch values that are there.
 - The site's own words (navigation, Ask AI, search) are in `i18n/de/_ui.json`. In a Relay component, use `const t = useT()` and `t("Copy page")` for any text a reader sees.
+- `bun run scripts/i18n/dashboard-labels.ts <dashboard checkout>` takes over button names that are new or changed in the dashboard.
 - `bun run i18n:translate` translates what is missing. It needs our model gateway, so it does not run in CI: this repository is public. A PR that changes English pages does not have to wait for it.
 - `bun run check` refuses a translation that lost code, a link, a number or a dashboard label. `build:relay` compares every German page with its English one.
 - `scripts/i18n/engine.mjs` and `glossary.json` are copies from `linkrunner-dashboard` (`scripts/i18n/sync.mjs`). Dashboard labels in `dashboard-labels.json` come from the dashboard's own catalog (`scripts/i18n/dashboard-labels.ts`).

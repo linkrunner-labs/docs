@@ -5,6 +5,8 @@ type Gateway = {
   ask(model: string, system: string, payload: unknown): Promise<Map<number, string>>;
 };
 
+export type WrongWord = { what: string; english: string; unless?: string; never: string; say: string };
+export function wrongWord(source: string, translated: string, wrong?: WrongWord[]): string | null;
 export function lostName(source: string, translated: string, neverTranslate?: string[]): string | null;
 export function createGateway(options: { url: string | undefined; apiKey: () => string; maxUsd: number }): Gateway;
 export function rulesFor(options: {
