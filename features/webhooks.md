@@ -52,6 +52,8 @@ Enter your public webhook URL, then click **Update Webhook**.
 
 Click **Test Webhook**. Your endpoint must accept JSON POST requests and return a direct 2xx response.
 
+To receive webhooks for real test installs, use [Test mode](/testing/test-mode#test-your-webhook). It has its own webhook URL, and its payloads have `environment: "test"`.
+
 </Step>
 
 <Step title="Include organic users">
