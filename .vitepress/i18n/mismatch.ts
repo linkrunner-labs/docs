@@ -3,7 +3,7 @@
  * instructions, so everything a reader copies or follows has to be there: code, links, numbers and
  * the names of buttons.
  */
-import { lostName } from "../../scripts/i18n/engine.mjs";
+import { lostName, wrongWord, type WrongWord } from "../../scripts/i18n/engine.mjs";
 
 const sorted = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).sort().join(" ");
 const CODE = /(`+)(?:(?!\1)[\s\S])+?\1/g;
@@ -55,10 +55,32 @@ export function labelFor(name: string, labels: Labels): string | undefined {
   return own === name ? undefined : own;
 }
 
+/**
+ * A translation with the dashboard's names of today: a button it renamed, and one it had no name for before
+ * (`previous`). An English name that had a German one all along stays: someone meant another product's button.
+ * So does a new name in a text that may be about another product: "Website URL" is also a field in Meta.
+ */
+const OTHER_PRODUCT =
+  /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|\bad\b/;
+export function relabel(english: string, translated: string, labels: Labels, previous: Labels): string {
+  let text = translated;
+  for (const name of namesIn(english)) {
+    const own = labelFor(name, labels);
+    if (!own) continue;
+    const written = `(\\*\\*|\\[(?:\\*\\*)?)`;
+    const end = `(\\*\\*(?!\\])|(?:\\*\\*)?\\]\\(\\d+\\))`;
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const old = labelFor(name, previous);
+    if (old && old !== own) text = text.replace(new RegExp(`${written}${old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${end} \\(${escaped}\\)`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
+    if (!old && !OTHER_PRODUCT.test(english)) text = text.replace(new RegExp(`${written}${escaped}${end}(?! \\()`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
+  }
+  return text;
+}
+
 export function mismatch(
   english: string,
   translated: unknown,
-  { neverTranslate = [], labels = {} }: { neverTranslate?: string[]; labels?: Labels } = {},
+  { neverTranslate = [], labels = {}, wrong = [] }: { neverTranslate?: string[]; labels?: Labels; wrong?: WrongWord[] } = {},
 ): string | null {
   if (typeof translated !== "string" || !translated.trim()) return "it is empty";
   if (translated !== translated.trim()) return "it has spaces around it";
@@ -98,5 +120,5 @@ export function mismatch(
         if (labels[part] && written[i] !== labels[part]) return `the button "${part}" is called ${labels[part]}, not ${written[i]}`;
     }
   }
-  return lostName(english.replace(CODE, " "), translated, neverTranslate);
+  return lostName(english.replace(CODE, " "), translated, neverTranslate) ?? wrongWord(withoutCode(english), withoutCode(translated), wrong);
 }

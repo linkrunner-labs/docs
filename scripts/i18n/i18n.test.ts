@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { splitLocale } from "../../.vitepress/i18n/locales";
-import { labelFor, mismatch } from "../../.vitepress/i18n/mismatch";
+import { labelFor, mismatch, relabel } from "../../.vitepress/i18n/mismatch";
 import { coverageOf, localizeLink, shareOf } from "../../.vitepress/i18n/pages";
 import { parsePage, renderPage, textsOf } from "../../.vitepress/i18n/segments";
 
@@ -171,4 +171,22 @@ describe("a translation is refused when it lost", () => {
     expect(labelFor("Settings → Save", labels)).toBe("Einstellungen → Speichern");
     expect(labelFor("Settings → Other", labels)).toBeUndefined();
   });
+});
+
+test("new and renamed dashboard labels reach the translations", () => {
+  const before = { Settings: "Optionen", Save: "Speichern" };
+  const now = { Settings: "Einstellungen", Save: "Speichern", "Test mode": "Testmodus" };
+  const put = (english: string, translated: string) => relabel(english, translated, now, before);
+  expect(put("Open **Settings**.", "Öffnen Sie **Optionen** (Settings).")).toBe("Öffnen Sie **Einstellungen** (Settings).");
+  expect(put("Open [Settings → Test mode](1).", "Öffnen Sie [Settings → Test mode](1).")).toBe("Öffnen Sie [Einstellungen → Testmodus](1) (Settings → Test mode).");
+  expect(put("Turn on **Test mode**.", "Aktivieren Sie **Testmodus** (Test mode).")).toBe("Aktivieren Sie **Testmodus** (Test mode).");
+  expect(put("In Meta, turn on **Test mode**.", "Aktivieren Sie in Meta **Test mode**.")).toBe("Aktivieren Sie in Meta **Test mode**.");
+  // Shopify's own button, left in English on purpose.
+  expect(put("In Shopify, click **Save**.", "Klicken Sie in Shopify auf **Save**.")).toBe("Klicken Sie in Shopify auf **Save**.");
+});
+
+test("a reinstall is not a new install", () => {
+  const wrong = [{ what: "a reinstall", english: "\\bre-?install", unless: "\\bnew\\b", never: "Neu-?install", say: "erneute Installation" }];
+  expect(mismatch("Reinstall date", "Neuinstallationsdatum", { wrong })).toContain("wrong word");
+  expect(mismatch("Reinstall date", "Datum der erneuten Installation", { wrong })).toBeNull();
 });

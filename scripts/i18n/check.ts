@@ -15,12 +15,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALES } from "../../.vitepress/i18n/locales";
 import { mismatch, type Labels } from "../../.vitepress/i18n/mismatch";
+import type { WrongWord } from "./engine.mjs";
 import { catalogFile, coverageOf, shareOf, englishPage, englishPages, readCatalog, type Coverage } from "../../.vitepress/i18n/pages";
 import { textsOf } from "../../.vitepress/i18n/segments";
 import { uiTexts } from "../../.vitepress/i18n/ui-texts";
 
 const DIST = join(process.cwd(), ".vitepress/dist-relay");
 const pages = englishPages();
+const { languages } = JSON.parse(readFileSync("scripts/i18n/glossary.json", "utf8")) as { languages: Record<string, { wrong?: WrongWord[] }> };
 const labels = JSON.parse(readFileSync("scripts/i18n/dashboard-labels.json", "utf8")) as Record<string, Labels>;
 const problems: string[] = [];
 
@@ -46,7 +48,7 @@ function checkSources() {
       count[coverageOf(shareOf(page, catalog))]++;
       waiting += textsOf(page).filter(({ text }) => !catalog[text]).length;
       for (const [english, translated] of Object.entries(catalog)) {
-        const problem = mismatch(english, translated, { labels: labels[code] });
+        const problem = mismatch(english, translated, { labels: labels[code], wrong: languages[code]?.wrong });
         if (problem) problems.push(`${catalogFile(code, path)}: "${english.slice(0, 80)}": ${problem}.`);
       }
     }

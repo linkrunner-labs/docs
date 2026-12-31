@@ -4,13 +4,14 @@
  *
  *   bun run scripts/i18n/dashboard-labels.ts <linkrunner-dashboard checkout>
  *
- * Writes scripts/i18n/dashboard-labels.json: only labels the docs use, per language.
+ * Writes scripts/i18n/dashboard-labels.json: only labels the docs use, per language. Then puts names that
+ * are new or changed since the last run into the translations.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALES } from "../../.vitepress/i18n/locales";
-import { englishPage, englishPages } from "../../.vitepress/i18n/pages";
-import { namesIn } from "../../.vitepress/i18n/mismatch";
+import { catalogFile, englishPage, englishPages, type Catalog } from "../../.vitepress/i18n/pages";
+import { namesIn, relabel, type Labels } from "../../.vitepress/i18n/mismatch";
 import { textsOf } from "../../.vitepress/i18n/segments";
 
 const dashboard = process.argv[2];
@@ -27,7 +28,8 @@ for (const [path, source] of englishPages())
       // "Settings → Integrations" is a path of labels.
       [name, ...name.split(/\s*(?:→|>|\/)\s*/)].forEach((part) => names.add(part.trim()));
 
-const out: Record<string, Record<string, string>> = {};
+const previous = JSON.parse(readFileSync("scripts/i18n/dashboard-labels.json", "utf8")) as Record<string, Labels>;
+const out: Record<string, Labels> = {};
 for (const { code } of LOCALES) {
   const catalog = JSON.parse(readFileSync(join(dashboard, `src/locales/${code}.json`), "utf8")) as Record<string, string>;
   // A key can carry a note for the translator: "On||is it switched on". The one without a note is the usual one.
@@ -35,6 +37,16 @@ for (const { code } of LOCALES) {
   out[code] = Object.fromEntries([...names]
       // "Need help?" closes every page and is no label there.
       .filter((name) => own.has(name) && !NOT_LABELS.has(name) && !/[{<?]/.test(name)).sort().map((name) => [name, own.get(name)!]));
-  console.log(`${code}: ${Object.keys(out[code]).length} labels.`);
+  let changed = 0;
+  for (const path of englishPages().keys()) {
+    const file = catalogFile(code, path);
+    if (!existsSync(file)) continue;
+    const texts = JSON.parse(readFileSync(file, "utf8")) as Catalog;
+    const next = Object.fromEntries(Object.entries(texts).map(([english, translated]) => [english, relabel(english, translated, out[code], previous[code] ?? {})]));
+    const count = Object.keys(texts).filter((english) => texts[english] !== next[english]).length;
+    if (count) writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
+    changed += count;
+  }
+  console.log(`${code}: ${Object.keys(out[code]).length} labels, ${changed} translations changed.`);
 }
 writeFileSync("scripts/i18n/dashboard-labels.json", `${JSON.stringify(out, null, 2)}\n`);

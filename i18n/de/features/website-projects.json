@@ -20,6 +20,6 @@
   "[Audit your website](1) to check that it works.": "[Prüfen Sie Ihre Website](1), um sicherzustellen, dass die Einrichtung funktioniert.",
   "Project Details with the Web Campaigns switch turned on and locked": "Projektdetails mit aktiviertem und gesperrtem Schalter für Web-Kampagnen (Web Campaigns)",
   "Find your Web project token": "Token für Ihr Web-Projekt",
-  "Your Web project token is in [Settings → Project Details](1), under **Web project token**. Use it for the [Web SDK](2). The app SDK's **Project token** does not work on a website.": "Sie finden das Token für Ihr Web-Projekt unter [Einstellungen → Projektdetails](1) (Settings → Project Details) unter **Web project token**. Verwenden Sie es für das [Web-SDK](2). Das **Project token** des App-SDK funktioniert auf Websites nicht.",
+  "Your Web project token is in [Settings → Project Details](1), under **Web project token**. Use it for the [Web SDK](2). The app SDK's **Project token** does not work on a website.": "Sie finden das Token für Ihr Web-Projekt unter [Einstellungen → Projektdetails](1) (Settings → Project Details) unter **Web-Projekt-Token** (Web project token). Verwenden Sie es für das [Web-SDK](2). Das **Projekt-Token** (Project token) des App-SDK funktioniert auf Websites nicht.",
   "**Need help?** Contact <support@linkrunner.io>.": "**Brauchen Sie Hilfe?** Schreiben Sie an <support@linkrunner.io>."
 }

@@ -101,6 +101,7 @@
         "store listing": "Store-Eintrag",
         "remarketing": "Remarketing",
         "uninstall": "Deinstallation",
+        "reinstall": "erneute Installation",
         "fraud": "Betrug",
         "suspicious installs": "verdächtige Installationen",
         "admin": "Admin",
@@ -129,7 +130,16 @@
         "apply a change": "eine Änderung übernehmen",
         "undo": "rückgängig machen",
         "review page": "Prüfseite"
-      }
+      },
+      "wrong": [
+        {
+          "what": "a reinstall or redownload",
+          "english": "\\bre-?(?:install|download)",
+          "unless": "\\b(?:new(?:ly)?|fresh|first)\\b",
+          "never": "Neu-?install|Wieder-?install",
+          "say": "erneute Installation"
+        }
+      ]
     }
   }
 }

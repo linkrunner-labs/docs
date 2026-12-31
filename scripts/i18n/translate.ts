@@ -74,7 +74,8 @@ const textsFor = (path: string): Map<string, string> =>
 
 async function translateLocale(locale: DocsLocale) {
   const labels = allLabels[locale.code] ?? {};
-  const check = (english: string, translated: unknown) => mismatch(english, translated, { neverTranslate: glossary.neverTranslate, labels });
+  const wrong = glossary.languages[locale.code]?.wrong;
+  const check = (english: string, translated: unknown) => mismatch(english, translated, { neverTranslate: glossary.neverTranslate, labels, wrong });
   const everywhere = new Map<string, string>();
   const catalogs = new Map<string, Catalog>();
   for (const path of [UI, ...pages.keys()]) {
@@ -101,8 +102,8 @@ async function translateLocale(locale: DocsLocale) {
   for (const [path, own] of texts) {
     const catalog = catalogs.get(path)!;
     for (const [english, role] of own) {
-      // A name a person changed on purpose stays; a lost link, code or number does not.
-      if (catalog[english] && !mismatch(english, catalog[english]) && !redo?.test(english)) continue;
+      // A product name a person changed on purpose stays; what the check refuses does not.
+      if (catalog[english] && !mismatch(english, catalog[english], { labels, wrong }) && !redo?.test(english)) continue;
       const known = everywhere.get(english);
       if (known && !redo?.test(english) && !check(english, known)) catalog[english] = known;
       else if (!asked.has(english)) {
