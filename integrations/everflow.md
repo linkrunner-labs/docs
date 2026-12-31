@@ -165,11 +165,11 @@ In Everflow, open your offer, edit **Tracking**, and paste the link as the **Def
 
 1. On a phone, open your offer's **Advertiser Test Link**.
 2. Install and open your app, then trigger a mapped event.
-3. In Everflow, open **Reporting → Conversions** and filter by your offer. The install and events appear within a few minutes, sent from Linkrunner's postback IP.
+3. In Everflow, open **Reporting → Conversions** and filter by your offer. The install and events appear within a few minutes, sent from one of Linkrunner's postback IPs.
 
 <img src="/images/integrations/everflow/everflow-conversions.png" alt="Everflow Conversion Report with install and event conversions sent by Linkrunner" />
 
-If your Everflow network restricts postbacks by IP, allowlist `8.234.94.188`, `8.234.80.204` and the range `4.213.10.200/30` (`4.213.10.200` to `4.213.10.203`). Add the range by 14 December 2026. From that date, Linkrunner sends postbacks only from the range, so you can remove the two older addresses then. See [Allowlist Linkrunner postback IPs](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
+If your Everflow network restricts postbacks by IP, allowlist the range `4.213.10.200/30`. These are the four addresses `4.213.10.200` to `4.213.10.203`, and Linkrunner sends postbacks from no other address. See [Allowlist Linkrunner postback IPs](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
 
 ### Postbacks Linkrunner sends
 

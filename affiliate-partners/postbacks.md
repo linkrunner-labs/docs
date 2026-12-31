@@ -60,23 +60,15 @@ If your endpoint needs one of the empty macros, use a separate **Web Postback UR
 
 ## Allowlist Linkrunner postback IPs
 
-If your endpoint restricts incoming traffic by source IP, allowlist all Linkrunner production egress addresses:
-
-<Warning>
-
-Add `4.213.10.200/30` by **14 December 2026**. From that date, Linkrunner sends postbacks only from this range, and a firewall that does not accept it will reject them. Until then, keep `8.234.94.188` and `8.234.80.204` too. The same applies to [webhooks](/features/webhooks#allowlisting-linkrunner-ips).
-
-</Warning>
+If your endpoint restricts incoming traffic by source IP, allowlist this range. Linkrunner sends postbacks from no other address:
 
 ```
-8.234.94.188/32
-8.234.80.204/32
 4.213.10.200/30
 ```
 
-`4.213.10.200/30` is one range of four addresses (`4.213.10.200` to `4.213.10.203`). If your firewall only accepts single addresses, add all four.
+This is one range of four addresses: `4.213.10.200`, `4.213.10.201`, `4.213.10.202` and `4.213.10.203`. If your firewall only accepts single addresses, add all four, because a postback can come from any of them. Do it before you test or activate your integration.
 
-Postbacks may originate from any of these addresses. Add all of them before testing or activating your integration.
+Remove any other address you allowed for Linkrunner webhooks or postbacks. The same applies to [webhooks](/features/webhooks#allowlisting-linkrunner-ips).
 
 <Note>
 
