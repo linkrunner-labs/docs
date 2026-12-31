@@ -1,5 +1,5 @@
 {
-  "Reporting API": "Berichts-API",
+  "Reporting API": "Reporting-API",
   "Programmatic access to campaign analytics: clicks, installs, signups, spend, revenue, ROAS, ad sets, ad creatives, and keywords.": "Programmatischer Zugriff auf Kampagnenanalysen: Klicks, Installationen, Registrierungen, Ausgaben, Umsatz, ROAS, Anzeigengruppen, Anzeigen-Creatives und Keywords.",
   "The Reporting API returns the same campaign analytics shown on the Linkrunner dashboard. For website traffic, use the [Web Campaigns Reporting API](1). To split a campaign by link, use the [Links Reporting API](2).": "Die Reporting-API liefert dieselben Kampagnenanalysen wie das Linkrunner-Dashboard. Verwenden Sie für Website-Traffic die [Reporting-API für Web-Kampagnen](1). Verwenden Sie die [Reporting-API für Links](2), um eine Kampagne nach Links aufzuschlüsseln.",
   "Base URL": "Basis-URL",

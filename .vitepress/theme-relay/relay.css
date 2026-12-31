@@ -981,6 +981,13 @@ body {
   margin: 0;
 }
 
+/* Longer words than in English: the buttons go below instead of past the edge. */
+@media (max-width: 639px) {
+  html:not([lang^="en"]) .lr-doc-top {
+    flex-wrap: wrap;
+  }
+}
+
 /* Right side of the doc header: "Ask AI about this page" (AskAboutPage.vue)
    and "Copy page". The Ask AI button is a quiet text button, so the bordered
    Copy page stays the main control. */
@@ -2808,6 +2815,10 @@ body {
 
 /* SDK guides: required vs optional sections (relay-markdown.ts). */
 .lr-checklist {
+  display: grid;
+  /* The label column is as wide as the longest label: "Erforderlich" is wider than "Required". */
+  grid-template-columns: minmax(64px, max-content) minmax(0, 1fr);
+  gap: 6px 16px;
   margin: 0 0 32px;
   padding: 12px 20px;
   border: 1px solid var(--border-status-info);
@@ -2816,20 +2827,12 @@ body {
 }
 
 .vp-doc .lr-checklist__row {
-  display: flex;
-  gap: 16px;
-  margin: 0;
+  display: contents;
   font-size: 14px;
   line-height: 22px;
 }
 
-.vp-doc .lr-checklist__row + .lr-checklist__row {
-  margin-top: 6px;
-}
-
 .lr-checklist__title {
-  flex: none;
-  width: 64px;
   font-weight: 600;
   color: var(--vp-c-text-1);
 }

@@ -18,6 +18,8 @@ if (!dashboard) {
   console.error("Usage: bun run scripts/i18n/dashboard-labels.ts <linkrunner-dashboard checkout>");
   process.exit(2);
 }
+/** Words these docs set in bold for stress, or use for another product, that the dashboard uses for something else. */
+const NOT_LABELS = new Set(["You", "Click", "Primary", "Required", "Optional", "Note", "Before"]);
 const names = new Set<string>();
 for (const [path, source] of englishPages())
   for (const { text } of textsOf(englishPage(path, source)))
@@ -28,11 +30,11 @@ for (const [path, source] of englishPages())
 const out: Record<string, Record<string, string>> = {};
 for (const { code } of LOCALES) {
   const catalog = JSON.parse(readFileSync(join(dashboard, `src/locales/${code}.json`), "utf8")) as Record<string, string>;
-  // A key can carry a note for the translator: "Open||a button that opens a link".
-  const own = new Map(Object.entries(catalog).map(([english, translated]) => [english.split("||")[0], translated]));
+  // A key can carry a note for the translator: "On||is it switched on". The one without a note is the usual one.
+  const own = new Map([...Object.entries(catalog).map(([english, translated]) => [english.split("||")[0], translated] as const), ...Object.entries(catalog)]);
   out[code] = Object.fromEntries([...names]
       // "Need help?" closes every page and is no label there.
-      .filter((name) => own.has(name) && !/[{<?]/.test(name)).sort().map((name) => [name, own.get(name)!]));
+      .filter((name) => own.has(name) && !NOT_LABELS.has(name) && !/[{<?]/.test(name)).sort().map((name) => [name, own.get(name)!]));
   console.log(`${code}: ${Object.keys(out[code]).length} labels.`);
 }
 writeFileSync("scripts/i18n/dashboard-labels.json", `${JSON.stringify(out, null, 2)}\n`);
