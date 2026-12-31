@@ -20,7 +20,7 @@
   "You need to be an admin or member of the Linkrunner project, and the Google login you connected needs **Admin** access to the Google Ads account.": "Sie müssen Admin oder Mitglied des Linkrunner-Projekts sein. Das verbundene Google-Konto benötigt **Admin**-Zugriff auf das Google Ads-Konto.",
   "If you connected one account, the **Link IDs** window opens after you import it. Otherwise, go to [Integrations → Google Ads](1) and click **Finish setup** on the account's row": "Wenn Sie nur ein Konto verbunden haben, öffnet sich nach dem Import das Fenster **Link IDs**. Andernfalls öffnen Sie [Integrations → Google Ads](1) und klicken in der Zeile des Kontos auf **Finish setup**",
   "Keep the apps you advertise from this account ticked. If another ad account in the project already has a link ID for an app, that app starts unticked. Leave it that way unless you also run app campaigns from this account, because two link IDs for one app can count conversions twice": "Lassen Sie die Apps ausgewählt, für die Sie über dieses Konto Anzeigen schalten. Hat ein anderes Werbekonto im Projekt bereits eine Link-ID für eine App, ist diese App standardmäßig nicht ausgewählt. Wählen Sie sie nur aus, wenn Sie auch über dieses Konto App-Kampagnen für die App schalten. Zwei Link-IDs für dieselbe App können dazu führen, dass Conversions doppelt gezählt werden",
-  "Click **Finish setup**": "Klicken Sie auf **Finish setup**",
+  "Click **Finish setup**": "Klicken Sie auf **Einrichtung abschließen** (Finish setup)",
   "Link IDs window with the Android app and iOS app ticked and the Finish setup button": "Fenster „Link IDs“: Die Android-App und die iOS-App sind ausgewählt. Die Schaltfläche „Finish setup“ ist sichtbar.",
   "Linkrunner uses the link ID your account already has for the app, or creates one, and saves it. Nothing else in your Google Ads account changes. The window then shows the result for each app.": "Linkrunner übernimmt die vorhandene Link-ID Ihres Kontos für die App oder erstellt eine neue und speichert sie. Ansonsten ändert sich nichts an Ihrem Google Ads-Konto. Anschließend zeigt das Fenster das Ergebnis für jede App an.",
   "If an app could not be finished, the window says why:": "Wenn die Einrichtung für eine App nicht abgeschlossen werden konnte, zeigt das Fenster den Grund an:",
@@ -55,7 +55,7 @@
   "Linkrunner Google Ad Accounts table with the three-dot menu on the account row highlighted": "Tabelle „Google Ad Accounts“ in Linkrunner mit hervorgehobenem Drei-Punkte-Menü in der Kontozeile",
   "Choose **Setup Link IDs**": "Wählen Sie **Setup Link IDs** aus.",
   "Account row menu open showing the Setup Link IDs option": "Geöffnetes Menü in der Kontozeile mit der Option „Setup Link IDs“",
-  "If you see **Paste a link ID instead**, click it": "Wenn **Paste a link ID instead** angezeigt wird, klicken Sie darauf",
+  "If you see **Paste a link ID instead**, click it": "Wenn **Stattdessen Link-ID einfügen** (Paste a link ID instead) angezeigt wird, klicken Sie darauf",
   "Paste the link ID into **Android Link ID** or **iOS Link ID**, matching the platform you selected in Google Ads": "Fügen Sie die Link-ID unter **Android-Link-ID** (Android Link ID) oder **iOS-Link-ID** (iOS Link ID) ein, je nachdem, welche Plattform Sie in Google Ads ausgewählt haben.",
   "Click **Save Link IDs**": "Klicken Sie auf **Link-IDs speichern** (Save Link IDs).",
   "Setup Link IDs dialog with the Android field, iOS field, and Save Link IDs button highlighted in order": "Dialog „Setup Link IDs“ mit hervorgehobenen Elementen in dieser Reihenfolge: Android-Feld, iOS-Feld und Schaltfläche „Link-IDs speichern“ (Save Link IDs)",
@@ -177,7 +177,7 @@
   "Refresh App Event Mapping afterward. Re-enabling the action does not establish campaign bidding eligibility.": "Aktualisieren Sie anschließend die Ansicht App Event Mapping. Die erneute Aktivierung allein stellt nicht sicher, dass die Aktion für die Gebotsoptimierung der Kampagne verwendet werden kann.",
   "Link ID Creation Issues": "Probleme beim Erstellen der Link-ID",
   "Check your app's platform, store listing, and provider ID.": "Prüfen Sie die Plattform Ihrer App, den Store-Eintrag und die Anbieter-ID.",
-  "If **Finish setup** could not create the link ID, the window says why. See [Finish setup in one click](1).": "Wenn die Link-ID über **Finish setup** nicht erstellt werden konnte, zeigt das Fenster den Grund an. Siehe [Einrichtung mit einem Klick abschließen](1).",
+  "If **Finish setup** could not create the link ID, the window says why. See [Finish setup in one click](1).": "Wenn die Link-ID über **Einrichtung abschließen** (Finish setup) nicht erstellt werden konnte, zeigt das Fenster den Grund an. Siehe [Einrichtung mit einem Klick abschließen](1).",
   "When you create it by hand, select the correct platform, **Android** or **iOS**, and verify your app is published and searchable in its app store. Use provider ID `9936233049`.": "Wählen Sie beim manuellen Erstellen die richtige Plattform aus: **Android** oder **iOS**. Prüfen Sie, ob Ihre App im jeweiligen Store veröffentlicht und über die Suche auffindbar ist. Verwenden Sie die Anbieter-ID `9936233049`.",
   "**Need help?** Contact <support@linkrunner.io>": "**Brauchen Sie Hilfe?** Schreiben Sie an <support@linkrunner.io>"
 }

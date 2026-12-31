@@ -21,7 +21,7 @@
   "Open the customer's project": "Kundenprojekt öffnen",
   "Sign in to [Linkrunner Dashboard](1), pick the customer's project from the project picker, open [**All Campaigns**](2) and click **Create Link**.": "Melden Sie sich im [Linkrunner-Dashboard](1) an und wählen Sie das Projekt des Kunden in der Projektauswahl aus. Öffnen Sie [**Alle Kampagnen**](2) (All Campaigns) und klicken Sie auf **Link erstellen** (Create Link).",
   "Name the campaign": "Kampagne benennen",
-  "Enter a **Campaign Name** that names the affiliate, so everyone recognises it.": "Geben Sie unter **Campaign Name** einen Kampagnennamen ein, der den Namen des Affiliates enthält. So können alle die Kampagne leicht erkennen.",
+  "Enter a **Campaign Name** that names the affiliate, so everyone recognises it.": "Geben Sie unter **Kampagnenname** (Campaign Name) einen Kampagnennamen ein, der den Namen des Affiliates enthält. So können alle die Kampagne leicht erkennen.",
   "Campaign name and display ID in the agency's Create Link form": "Kampagnenname und Anzeige-ID im Formular „Link erstellen“ (Create Link) der Agentur",
   "Pick the affiliate as Ad Channel": "Affiliate als Werbekanal auswählen",
   "Start typing the affiliate's name under **Ad Channel**, right below deep linking, and pick it. Affiliates appear in the list only once the customer has connected them.": "Geben Sie unter **Werbekanal** (Ad Channel) direkt unter den Deep-Link-Einstellungen die ersten Buchstaben des Affiliate-Namens ein und wählen Sie den Affiliate aus. Affiliates erscheinen erst in der Liste, wenn der Kunde sie verbunden hat.",

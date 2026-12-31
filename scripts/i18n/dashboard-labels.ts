@@ -19,8 +19,8 @@ if (!dashboard) {
   console.error("Usage: bun run scripts/i18n/dashboard-labels.ts <linkrunner-dashboard checkout>");
   process.exit(2);
 }
-/** Words these docs set in bold for stress, or use for another product, that the dashboard uses for something else. */
-const NOT_LABELS = new Set(["You", "Click", "Primary", "Required", "Optional", "Note", "Before"]);
+/** Words these docs set in bold for stress, or use for another product, that the dashboard uses for something else. "Health" is a tab without a German name yet. */
+const NOT_LABELS = new Set(["You", "Click", "Primary", "Required", "Optional", "Note", "Before", "Example", "Show", "Add", "Signup", "App Open", "Health", "Network"]);
 const names = new Set<string>();
 for (const [path, source] of englishPages())
   for (const { text } of textsOf(englishPage(path, source)))
@@ -35,14 +35,14 @@ for (const { code } of LOCALES) {
   // A key can carry a note for the translator: "On||is it switched on". The one without a note is the usual one.
   const own = new Map([...Object.entries(catalog).map(([english, translated]) => [english.split("||")[0], translated] as const), ...Object.entries(catalog)]);
   out[code] = Object.fromEntries([...names]
-      // "Need help?" closes every page and is no label there.
-      .filter((name) => own.has(name) && !NOT_LABELS.has(name) && !/[{<?]/.test(name)).sort().map((name) => [name, own.get(name)!]));
+      // "Need help?" closes every page and is no label there, nor is "1 day".
+      .filter((name) => own.has(name) && !NOT_LABELS.has(name) && !/[{<?]|^\d/.test(name)).sort().map((name) => [name, own.get(name)!]));
   let changed = 0;
   for (const path of englishPages().keys()) {
     const file = catalogFile(code, path);
     if (!existsSync(file)) continue;
     const texts = JSON.parse(readFileSync(file, "utf8")) as Catalog;
-    const next = Object.fromEntries(Object.entries(texts).map(([english, translated]) => [english, relabel(english, translated, out[code], previous[code] ?? {})]));
+    const next = Object.fromEntries(Object.entries(texts).map(([english, translated]) => [english, relabel(english, translated, out[code], previous[code] ?? {}, path)]));
     const count = Object.keys(texts).filter((english) => texts[english] !== next[english]).length;
     if (count) writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
     changed += count;

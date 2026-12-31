@@ -18,7 +18,7 @@
  * is already translated on another page is copied. Translations in the files are never touched, so
  * corrections by hand stay. The model calls and passes are the dashboard's (engine.mjs, see sync.mjs).
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { LOCALES, type DocsLocale } from "../../.vitepress/i18n/locales";
@@ -88,8 +88,8 @@ async function translateLocale(locale: DocsLocale) {
   const save = (path: string, texts: Map<string, string>) => {
     const catalog = catalogs.get(path)!;
     const ordered = Object.fromEntries([...texts.keys()].filter((text) => catalog[text]).map((text) => [text, catalog[text]]));
-    if (!Object.keys(ordered).length) return;
     const file = catalogFile(locale.code, path);
+    if (!Object.keys(ordered).length) return rmSync(file, { force: true });
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, `${JSON.stringify(ordered, null, 2)}\n`);
   };
@@ -103,10 +103,14 @@ async function translateLocale(locale: DocsLocale) {
     const catalog = catalogs.get(path)!;
     for (const [english, role] of own) {
       // A product name a person changed on purpose stays; what the check refuses does not.
-      if (catalog[english] && !mismatch(english, catalog[english], { labels, wrong }) && !redo?.test(english)) continue;
+      const refused = catalog[english] && mismatch(english, catalog[english], { labels, wrong, settled: true });
+      if (catalog[english] && !refused && !redo?.test(english)) continue;
       const known = everywhere.get(english);
       if (known && !redo?.test(english) && !check(english, known)) catalog[english] = known;
-      else if (!asked.has(english)) {
+      else {
+        // Refused by the check: better the English text than one that blocks every build, should no new one fit.
+        if (refused) delete catalog[english];
+        if (asked.has(english)) continue;
         asked.add(english);
         items.push({ en: english, where: path === UI ? role : `${role}, ${path.replace(/\.md$/, "")}` });
       }

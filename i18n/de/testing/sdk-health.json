@@ -58,7 +58,7 @@
   "**5 minutes** wait after an audit ends without a report because of your build or listing, or is stopped after the phone started but before checking.": "**5 Minuten** Wartezeit, wenn ein Audit wegen Ihres Builds oder Store-Eintrags ohne Bericht endet oder wenn es nach dem Start des Testgeräts, aber vor Beginn der Prüfung gestoppt wird.",
   "**2 hours** at most per audit, and **24 hours** at most in the queue. An audit that never starts doesn't count.": "Ein Audit dauert höchstens **2 Stunden** und bleibt höchstens **24 Stunden** in der Warteschlange. Ein Audit, das nicht startet, zählt nicht.",
   "Audit each new version": "Audit für jede neue Version",
-  "In [SDK Console → Health](1), click **Version monitoring**.": "Klicken Sie unter [SDK Console → Health](1) auf **Version monitoring**.",
+  "In [SDK Console → Health](1), click **Version monitoring**.": "Klicken Sie unter [SDK-Konsole → Health](1) (SDK Console → Health) auf **Version monitoring**.",
   "Version monitoring form": "Formular für die Versionsüberwachung",
   "Check the **Google Play URL**.": "Prüfen Sie die **Google Play URL**.",
   "Turn on **Automatic checks**, with the next and last check in your project's time zone.": "Aktivieren Sie **Automatic checks**. Die nächste und die letzte Prüfung werden in der Zeitzone Ihres Projekts angezeigt.",
