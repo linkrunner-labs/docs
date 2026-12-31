@@ -25,6 +25,12 @@ You'll confirm that:
 
 </Note>
 
+<Tip>
+
+**Keep test data out of your live numbers.** Turn on [Test mode](/testing/test-mode) first. Your debug builds and test devices then go to a separate Test space. Switch the dashboard to **Test**, create the campaign link there, and check the results there. A test install is never credited to a live link.
+
+</Tip>
+
 ## Video walkthrough
 
 <iframe width="100%" height="420" src="https://www.youtube.com/embed/tX05ioHJ6bc?start=315" title="Linkrunner SDK Integration Testing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -208,6 +214,7 @@ This test verifies that a user who uninstalls and reinstalls the app is attribut
 
 ### Install count not increasing
 
+- If [Test mode](/testing/test-mode) is on, installs from debug builds and test devices show in **Test**, not in **Live**. Create the campaign link in Test too.
 - Confirm the app was **uninstalled before the test**.
 - Confirm you **clicked the link before opening the app**. A click that lands after the install is never matched to
   it. The click stays eligible for the campaign's full attribution window (7 days by default, 30 for Google and

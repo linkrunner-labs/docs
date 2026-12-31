@@ -50,6 +50,7 @@ If you record a failed or cancelled payment, send its final state once. Linkrunn
 
 ## Before you test
 
+- To keep test events and revenue out of your live numbers, turn on [Test mode](/testing/test-mode). Then check the results with the dashboard switched to **Test**.
 - Complete the [click → install → signup flow](/testing/integration-testing) so the test user is attributed.
 - Use the same `user_id` that your app registered through `signup`.
 - Generate a fresh `payment_id` for each real transaction.
