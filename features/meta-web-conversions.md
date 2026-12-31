@@ -72,7 +72,7 @@ Linkrunner sends every mapped event from your website, not only the ones from Me
 
 ## Troubleshooting
 
-**Add Mapping is missing.** Your Meta ad account has no CAPI credentials yet. Click **Configure CAPI** and add the dataset and access token. See [Meta Ads setup](/ad-networks/meta-ads#step-5-configure-capi).
+**Add Mapping is missing.** Conversions API is not set up for your Meta ad account yet. Click **Configure CAPI**, choose the dataset and save. See [Meta Ads setup](/ad-networks/meta-ads#step-5-configure-capi).
 
 **The test event doesn't show in Events Manager.** Wait up to an hour. Then check that the dataset in your CAPI settings is the one you are looking at in Events Manager.
 

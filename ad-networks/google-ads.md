@@ -40,9 +40,37 @@ Once connected, your account appears in the **Google Ad Accounts** table with **
 
 ## 2. Create Link ID for Android/iOS App
 
-To connect your mobile app with Google Ads, you'll need to create a link ID that enables data sharing between Linkrunner and Google Ads.
+A link ID connects your Google Ads account to your app. Without it, installs from Google Ads show as organic and Google receives no conversions from Linkrunner. Linkrunner can create it for you.
 
-### Step 1: Access Third-party App Analytics
+### Finish setup in one click
+
+You need to be an admin or member of the Linkrunner project, and the Google login you connected needs **Admin** access to the Google Ads account.
+
+1. If you connected one account, the **Link IDs** window opens after you import it. Otherwise, go to [Integrations → Google Ads](https://dashboard.linkrunner.io/dashboard/integrations/google-ads) and click **Finish setup** on the account's row
+2. Keep the apps you advertise from this account ticked. If another ad account in the project already has a link ID for an app, that app starts unticked. Leave it that way unless you also run app campaigns from this account, because two link IDs for one app can count conversions twice
+3. Click **Finish setup**
+
+![Link IDs window with the Android app and iOS app ticked and the Finish setup button](/images/google_ads/link-ids/finish-setup.png)
+
+Linkrunner uses the link ID your account already has for the app, or creates one, and saves it. Nothing else in your Google Ads account changes. The window then shows the result for each app.
+
+If an app could not be finished, the window says why:
+
+| Message | What to do |
+| --- | --- |
+| The connected Google login isn't an admin | Ask an admin of the Google Ads account to [create the link ID by hand](#create-the-link-id-by-hand), or connect with an admin login |
+| Google can't find your app in the store yet | Publish the app, then click **Finish setup** again |
+| Add your app's store link in Project Details | Add the Google Play or App Store link in [Project Details](https://dashboard.linkrunner.io/settings), then try again |
+| A manager account tracks conversions | [Create the link ID by hand](#create-the-link-id-by-hand) in the manager account, then paste it |
+| Another ad account already has a link ID, or uses this one | Nothing to do for this account. You can [share one link ID across accounts](https://support.google.com/google-ads/answer/3030657) in Google Ads |
+
+Allow 12 hours after a new link ID is saved before it is used, and longer if Google is slow to activate it. Google installs before then can show as organic.
+
+### Create the link ID by hand
+
+Use these steps if you work for an agency, your Google login is not an admin, or a manager account tracks your conversions.
+
+#### Step 1: Access Third-party App Analytics
 
 1. Go to your Google Ads dashboard
 2. Navigate to **Tools** (side panel) → **Data Manager** → **Third-party app Analytics**
@@ -50,7 +78,7 @@ To connect your mobile app with Google Ads, you'll need to create a link ID that
 
 ![Google Ads Dashboard - Third-party App Analytics](/images/google_ads/google-ads-dashboard-1.webp)
 
-### Step 2: Add App Analytics Provider
+#### Step 2: Add App Analytics Provider
 
 1. In the Third-party app analytics section, click on the **"+ Create link ID"**
 2. Select **"Other provider"** from the App analytics provider dropdown menu
@@ -66,9 +94,7 @@ Google Ads then shows the generated link ID. Copy it.
 
 <Note>Link IDs are per platform. Repeat Step 2 for your other platform if you ship both Android and iOS.</Note>
 
-Allow 12 hours after you save a new link ID in Linkrunner before it is used, and longer if Google is slow to activate it. Google installs before then can show as organic.
-
-### Step 3: Configure in Linkrunner Dashboard
+#### Step 3: Configure in Linkrunner Dashboard
 
 Now paste that link ID into Linkrunner.
 
@@ -81,8 +107,9 @@ Now paste that link ID into Linkrunner.
 
 ![Account row menu open showing the Setup Link IDs option](/images/google_ads/link-ids/setup-link-ids-menu.png)
 
-4. Paste the link ID into **Android Link ID** or **iOS Link ID**, matching the platform you selected in Google Ads
-5. Click **Save Link IDs**
+4. If you see **Paste a link ID instead**, click it
+5. Paste the link ID into **Android Link ID** or **iOS Link ID**, matching the platform you selected in Google Ads
+6. Click **Save Link IDs**
 
 ![Setup Link IDs dialog with the Android field, iOS field, and Save Link IDs button highlighted in order](/images/google_ads/link-ids/setup-link-ids-modal.png)
 
@@ -381,7 +408,9 @@ Refresh App Event Mapping afterward. Re-enabling the action does not establish c
 
 <Accordion title="Link ID Creation Issues" description="Check your app's platform, store listing, and provider ID.">
 
-Select the correct platform, **Android** or **iOS**, and verify your app is published and searchable in its app store. Use provider ID `9936233049`.
+If **Finish setup** could not create the link ID, the window says why. See [Finish setup in one click](#finish-setup-in-one-click).
+
+When you create it by hand, select the correct platform, **Android** or **iOS**, and verify your app is published and searchable in its app store. Use provider ID `9936233049`.
 
 </Accordion>
 
