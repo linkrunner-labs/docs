@@ -27,7 +27,7 @@
   "[Flutter SDK](1)": "[Flutter-SDK](1)",
   "[Expo SDK](1)": "[Expo-SDK](1)",
   "Audit your setup": "Integration prüfen",
-  "An audit uses your app or website like a real person, checks what the SDK sends, and gives you a report with a fix for each problem. Start one from [SDK Console → Health](1).": "Die Prüfung simuliert, wie eine Person Ihre App oder Website nutzt, und kontrolliert, was das SDK sendet. Sie erhalten einen Bericht mit einer Lösung für jedes Problem. Starten Sie die Prüfung unter [SDK-Konsole → Event-Qualität](1) (SDK Console → Health).",
+  "An audit uses your app or website like a real person, checks what the SDK sends, and gives you a report with a fix for each problem. Start one from [SDK Console → Health](1).": "Die Prüfung simuliert, wie eine Person Ihre App oder Website nutzt, und kontrolliert, was das SDK sendet. Sie erhalten einen Bericht mit einer Lösung für jedes Problem. Starten Sie die Prüfung unter [SDK-Konsole → Health](1) (SDK Console → Health).",
   "| Platform | Audit |": "| Plattform | Prüfung |",
   "| Android | [Check your Android build with SDK Health](1) |": "| Android | [Android-Build mit SDK Health prüfen](1) |",
   "| Website | [Audit your website's SDK setup](1) |": "| Website | [SDK-Integration Ihrer Website prüfen](1) |",

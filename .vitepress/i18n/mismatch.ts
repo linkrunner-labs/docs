@@ -55,16 +55,20 @@ export function labelFor(name: string, labels: Labels): string | undefined {
   return own === name ? undefined : own;
 }
 
+/** Texts that may be about another product, and pages where a name of one word, such as "Create", is often another product's. */
+const OTHER_PRODUCT =
+  /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|Ads Manager|Events manager|X Pixel|[Bb]rowser|\bad\b/;
+const OTHER_PRODUCT_PAGE =
+  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations|sdk)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|mcp/;
+const maybeOurs = (name: string, english: string, path: string) =>
+  !OTHER_PRODUCT.test(english) && (/\s/.test(name) || !OTHER_PRODUCT_PAGE.test(path));
+
 /**
  * A translation with the dashboard's names of today: a button it renamed, and one it had no name for before
  * (`previous`). An English name that had a German one all along stays: someone meant another product's button.
  * So does a new name in a text that may be about another product: "Website URL" is also a field in Meta. On
  * a page about another product (`path`) that goes for every new name of one word, such as "Create".
  */
-const OTHER_PRODUCT =
-  /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|\bad\b/;
-const OTHER_PRODUCT_PAGE =
-  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|mcp/;
 export function relabel(english: string, translated: string, labels: Labels, previous: Labels, path = ""): string {
   let text = translated;
   for (const name of namesIn(english)) {
@@ -80,8 +84,7 @@ export function relabel(english: string, translated: string, labels: Labels, pre
       return `${before}${now.map((part, i) => labels[parts[i]] ?? part).join("")}${after} (${name})`;
     });
     const old = labelFor(name, previous);
-    const ours = !OTHER_PRODUCT.test(english) && (/\s/.test(name) || !OTHER_PRODUCT_PAGE.test(path));
-    if (!old && ours) text = text.replace(new RegExp(`${written}${escaped}${end}(?! \\()`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
+    if (!old && maybeOurs(name, english, path)) text = text.replace(new RegExp(`${written}${escaped}${end}(?! \\()`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
   }
   return text;
 }
@@ -118,7 +121,7 @@ export function mismatch(
   for (const name of namesIn(english)) {
     const own = labelFor(name, labels);
     // `settled`: the German name alone will do, the text may be older than the button's German name.
-    if (own && !shown.includes(name) && !(settled && shown.toLowerCase().includes(own.toLowerCase()))) return `the button name "${name}" is gone: write ${own} (${name})`;
+    if (own && !shown.includes(name) && !(settled && [...namesIn(translated)].some((shownName) => shownName.toLowerCase().includes(own.toLowerCase())))) return `the button name "${name}" is gone: write ${own} (${name})`;
     // The dashboard renamed it since. In a path, a part without a label of its own stays as it is.
     const parts = name.split(SEPARATOR);
     if (!parts.some((part) => labels[part])) continue;

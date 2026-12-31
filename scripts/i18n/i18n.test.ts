@@ -170,6 +170,8 @@ describe("a translation is refused when it lost", () => {
   test("an older text may have the German name without the English one", () => {
     expect(mismatch("Open **Settings**.", "Öffnen Sie **Einstellungen**.", { labels, settled: true })).toBeNull();
     expect(mismatch("Open **Settings**.", "Öffnen Sie **Optionen**.", { labels, settled: true })).toContain("button");
+    // The word alone in the sentence is not the button.
+    expect(mismatch("Open **Settings**.", "Öffnen Sie **Optionen** für Einstellungen.", { labels, settled: true })).toContain("button");
   });
 
   test("a path of labels needs all of them", () => {
@@ -188,6 +190,8 @@ test("new and renamed dashboard labels reach the translations", () => {
   expect(put("In Meta, turn on **Test mode**.", "Aktivieren Sie in Meta **Test mode**.")).toBe("Aktivieren Sie in Meta **Test mode**.");
   expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "ad-networks/meta-ads.md")).toBe("Klicken Sie auf **Create**.");
   expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "features/reports.md")).toBe("Klicken Sie auf **Erstellen** (Create).");
+  expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "sdk/android.md")).toBe("Klicken Sie auf **Create**.");
+  expect(relabel("Open **Ads Manager** and click **Create**.", "Klicken Sie im **Ads Manager** auf **Create**.", { Create: "Erstellen" }, {}, "features/a.md")).toContain("**Create**");
   // Shopify's own button, left in English on purpose.
   expect(put("In Shopify, click **Save**.", "Klicken Sie in Shopify auf **Save**.")).toBe("Klicken Sie in Shopify auf **Save**.");
 });
