@@ -17,7 +17,7 @@
   "Every export is one of these two views.": "Jeder Export basiert auf einer dieser beiden Ansichten.",
   "| View                    | What it covers                                                           |": "| Ansicht | Was sie umfasst |",
   "| **Install Attribution** | How users first arrived. New installs and the campaigns that drove them. |": "| **Installationsattribution** (Install Attribution) | Wie Nutzer erstmals zur App gelangt sind: neue Installationen und die Kampagnen, die sie ausgelöst haben. |",
-  "| **Retargeting**         | Returning users you brought back: reinstalls and reengagements only.     |": "| **Retargeting** | Zurückgewonnene Nutzer: nur Wiederinstallationen und Re-Engagements. |",
+  "| **Retargeting**         | Returning users you brought back: reinstalls and reengagements only.     |": "| **Retargeting** | Zurückgewonnene Nutzer: nur erneute Installationen und Re-Engagements. |",
   "The four datasets": "Die vier Datensätze",
   "Overall Data (Campaign)": "Gesamtdaten nach Kampagne",
   "One row per campaign per day. Use this when you want numbers that match the Campaigns dashboard.": "Eine Zeile pro Kampagne und Tag. Wählen Sie diesen Datensatz, wenn die Zahlen mit denen im Kampagnen-Dashboard übereinstimmen sollen.",

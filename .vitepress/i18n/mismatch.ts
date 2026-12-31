@@ -45,9 +45,11 @@ export const namesIn = (text: string) =>
 /** Dashboard labels by their English name (scripts/i18n/dashboard-labels.json). */
 export type Labels = Record<string, string>;
 
+const SEPARATOR = /(\s*(?:→|>|\/)\s*)/;
+
 /** The dashboard's words for "Settings" or "Settings → Integrations", when it has all of them and they differ. */
 export function labelFor(name: string, labels: Labels): string | undefined {
-  const parts = name.split(/(\s*(?:→|>|\/)\s*)/);
+  const parts = name.split(SEPARATOR);
   if (!parts.every((part, i) => i % 2 || labels[part])) return undefined;
   const own = parts.map((part, i) => (i % 2 ? part : labels[part])).join("");
   return own === name ? undefined : own;
@@ -84,13 +86,16 @@ export function mismatch(
   const shown = withoutCode(translated);
   for (const name of namesIn(english)) {
     const own = labelFor(name, labels);
-    if (!own) continue;
-    if (!shown.includes(name)) return `the button name "${name}" is gone: write ${own} (${name})`;
-    // The dashboard renamed it since.
-    const written = shown.split(` (${name})`).slice(0, -1).map((before) => /(?:\*\*([^*]+)\*\*|\[([^\]]+)\]\(\d+\))$/.exec(before));
-    for (const match of written) {
-      const label = (match?.[1] ?? match?.[2])?.replace(/\*\*/g, "").trim();
-      if (label && label !== own) return `the button "${name}" is called ${own}, not ${label}`;
+    if (own && !shown.includes(name)) return `the button name "${name}" is gone: write ${own} (${name})`;
+    // The dashboard renamed it since. In a path, a part without a label of its own stays as it is.
+    const parts = name.split(SEPARATOR);
+    if (!parts.some((part) => labels[part])) continue;
+    for (const before of shown.split(` (${name})`).slice(0, -1)) {
+      const match = /(?:\*\*([^*]+)\*\*|\[([^\]]+)\]\(\d+\))$/.exec(before);
+      const written = (match?.[1] ?? match?.[2])?.replace(/\*\*/g, "").trim().split(SEPARATOR);
+      if (written?.length !== parts.length) continue;
+      for (const [i, part] of parts.entries())
+        if (labels[part] && written[i] !== labels[part]) return `the button "${part}" is called ${labels[part]}, not ${written[i]}`;
     }
   }
   return lostName(english.replace(CODE, " "), translated, neverTranslate);

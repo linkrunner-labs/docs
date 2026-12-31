@@ -38,7 +38,7 @@
   "| `eventsMapper`, `paramsMapper`, `eventsWhitelist`, `paramsWhitelist` | unset    | Rename or restrict events and params (JSON).                                                            |": "| `eventsMapper`, `paramsMapper`, `eventsWhitelist`, `paramsWhitelist` | nicht gesetzt | Events und Parameter umbenennen oder einschränken (JSON). |",
   "4. Native setup": "4. Native Einrichtung",
   "Android": "Android",
-  "Exclude the SDK's preferences from auto-backup in `AndroidManifest.xml`, or a reinstall reads as an existing install:": "Schließen Sie die SDK-Einstellungen in `AndroidManifest.xml` von der automatischen Sicherung aus. Andernfalls wird eine Neuinstallation als bestehende Installation erkannt:",
+  "Exclude the SDK's preferences from auto-backup in `AndroidManifest.xml`, or a reinstall reads as an existing install:": "Schließen Sie die SDK-Einstellungen in `AndroidManifest.xml` von der automatischen Sicherung aus. Andernfalls wird eine erneute Installation als bestehende Installation erkannt:",
   "Both resource files ship inside `rn-linkrunner`. Permissions and the Play Install Referrer dependency are merged automatically.": "Beide Ressourcendateien sind in `rn-linkrunner` enthalten. Die Berechtigungen und die Abhängigkeit von Play Install Referrer werden automatisch übernommen.",
   "iOS": "iOS",
   "`pod install` only. Appbrew already presents the ATT prompt before trackers start, so no ATT handling is needed. Confirm `NSUserTrackingUsageDescription` is in `Info.plist`.": "`pod install` genügt. Appbrew zeigt die ATT-Abfrage bereits an, bevor die Tracker starten. Sie müssen ATT daher nicht selbst einbinden. Prüfen Sie, ob `NSUserTrackingUsageDescription` in `Info.plist` steht.",

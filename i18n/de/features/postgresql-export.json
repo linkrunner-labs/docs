@@ -10,7 +10,7 @@
   "| Requirement | Details |": "| Anforderung | Details |",
   "| **Version** | PostgreSQL 12 or newer, with UTF8 encoding. |": "| **Version** | PostgreSQL 12 oder neuer, mit UTF8-Kodierung. |",
   "| **Address** | A public host name, such as `db.example.com`. IP addresses and private hosts are not accepted. |": "| **Adresse** | Ein öffentlicher Hostname wie `db.example.com`. IP-Adressen und private Hosts werden nicht akzeptiert. |",
-  "| **Port** | Between 1024 and 65535. The default is `5432`. |": "| **Port** | Zwischen 1.024 und 65.535. Der Standardport ist `5432`. |",
+  "| **Port** | Between 1024 and 65535. The default is `5432`. |": "| **Port** | Zwischen 1024 und 65535. Der Standardport ist `5432`. |",
   "| **TLS** | Turned on, with a certificate issued for the host name you enter. See [Certificates on Amazon RDS and Cloud SQL](1). |": "| **TLS** | Aktiviert, mit einem Zertifikat, das auf den von Ihnen eingegebenen Hostnamen ausgestellt ist. Siehe [Zertifikate für Amazon RDS und Cloud SQL](1). |",
   "| **Server** | The primary, not a read replica. |": "| **Server** | Der Primärserver, keine Lesereplik. |",
   "How the connection works": "Funktionsweise der Verbindung",

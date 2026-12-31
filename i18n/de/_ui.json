@@ -361,7 +361,7 @@
   "A list of the in-app actions that matter most to your business": "Eine Liste der In-App-Aktionen, die für Ihr Unternehmen am wichtigsten sind",
   "A rough idea of which actions bring in revenue or keep users coming back": "Eine grobe Einschätzung, welche Aktionen Umsatz bringen oder dafür sorgen, dass Nutzer wiederkommen",
   "Deep links and the SDK's handleDeeplink call set up in your app (see Set up deep links)": "In Ihrer App eingerichtete Deep Links und der konfigurierte Aufruf der SDK-Methode handleDeeplink (siehe „Deep Links einrichten“)",
-  "Android backup rules in your app, so reinstalls are detected": "Android-Backup-Regeln in Ihrer App, damit Neuinstallationen nach einer Deinstallation erkannt werden",
+  "Android backup rules in your app, so reinstalls are detected": "Android-Backup-Regeln in Ihrer App, damit erneute Installationen erkannt werden",
   "An audience in Meta or Google Ads (see Build a remarketing audience)": "Eine Zielgruppe bei Meta oder in Google Ads (siehe „Remarketing-Zielgruppe erstellen“)",
   "Access to Meta Ads Manager or Google Ads": "Zugriff auf Meta Ads Manager oder Google Ads",
   "For a customer list: a CSV downloaded from an Audience Cohort in Linkrunner": "Für eine Kundenliste: eine CSV-Datei, die Sie aus einer Zielgruppen-Kohorte in Linkrunner heruntergeladen haben",

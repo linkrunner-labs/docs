@@ -78,19 +78,28 @@ export function localeHead({ pageData }: TransformContext, shares: Map<string, n
   ];
 }
 
-type SitemapItem = { url: string; links?: { lang: string; url: string }[] };
+type SitemapItem = { url: string; lastmod?: string | number | Date; links?: { lang: string; url: string }[] };
 const fileOf = (address: string) => `${address.replace(/\/$/, "/index").replace(/^$/, "index")}.md`;
 
-/** The sitemap without the pages search engines should not list. */
-export function localeSitemap<T extends SitemapItem>(items: T[], shares: Map<string, number>): T[] {
+/** "de/" redirects to "de", the address in the canonical tag. */
+const address = (url: string) => (/^[^/]+\/$/.test(url) && splitLocale(url) ? url.slice(0, -1) : url);
+
+/** The sitemap without the pages search engines should not list. `changed` dates a page in another language. */
+export function localeSitemap<T extends SitemapItem>(
+  items: T[],
+  shares: Map<string, number>,
+  changed: (file: string) => number | undefined = () => undefined,
+): T[] {
   const open = (address: string) => !splitLocale(fileOf(address)) || isListed(fileOf(address), shares);
   return items
     .filter((item) => open(item.url))
     .map((item) => {
       const links = item.links
         ?.filter((link) => open(link.url))
-        .map((link) => ({ ...link, lang: splitLocale(fileOf(link.url))?.locale.code ?? "en" }));
-      const { links: _, ...rest } = item;
+        .map((link) => ({ ...link, url: address(link.url), lang: splitLocale(fileOf(link.url))?.locale.code ?? "en" }));
+      const { links: _, ...own } = item;
+      const time = splitLocale(fileOf(item.url)) && changed(fileOf(item.url));
+      const rest = { ...own, url: address(item.url), ...(time && { lastmod: new Date(time).toISOString() }) };
       return (links && links.length > 1 ? { ...rest, links } : rest) as T;
     });
 }

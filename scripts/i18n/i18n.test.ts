@@ -157,6 +157,12 @@ describe("a translation is refused when it lost", () => {
     expect(refused("Click **Save**.", "Klicken Sie auf **Speichern** (Save).")).toBeNull();
   });
 
+  test("a renamed part of a path, next to a part that has no label", () => {
+    expect(refused("Open **Settings → Meta**.", "Öffnen Sie **Optionen → Meta** (Settings → Meta).")).toContain("Einstellungen, not Optionen");
+    expect(refused("Open **Settings → Meta**.", "Öffnen Sie **Einstellungen → Meta** (Settings → Meta).")).toBeNull();
+    expect(refused("Open **Settings → Meta**.", "Öffnen Sie **Settings → Meta**.")).toBeNull();
+  });
+
   test("S2S is a word, not the number 2", () => {
     expect(refused("Open **S2S**.", "Öffnen Sie **S2S-Zugang** (S2S).")).toBeNull();
   });

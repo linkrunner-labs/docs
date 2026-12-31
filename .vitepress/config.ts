@@ -91,6 +91,8 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
   const { englishPages, writeLocalePages } = await import("./i18n/pages");
   const { localeAnchors, localeHead, localeSitemap, sourceTime } = await import("./i18n/build");
   const shares = writeLocalePages();
+  /** When each page in another language last changed, for the sitemap. */
+  const changed = new Map<string, number>();
   const sources = englishPages();
   return {
     ...shared,
@@ -148,10 +150,13 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
     // Share previews: per-page Open Graph / Twitter tags and cards (og.ts),
     // and a link to the page's Markdown copy for agents (agent-files.ts).
     transformHead: (ctx) => [...ogHead(ctx), ...agentHead(ctx), ...localeHead(ctx, shares)],
-    sitemap: { hostname: SITE_URL, transformItems: (items) => localeSitemap(items, shares) },
+    sitemap: { hostname: SITE_URL, transformItems: (items) => localeSitemap(items, shares, (file) => changed.get(file)) },
     transformPageData(pageData) {
       const twin = splitLocale(pageData.relativePath);
-      if (twin) pageData.lastUpdated = sourceTime(sources.get(twin.path)!, twin.locale.code, twin.path);
+      if (twin) {
+        pageData.lastUpdated = sourceTime(sources.get(twin.path)!, twin.locale.code, twin.path);
+        if (pageData.lastUpdated) changed.set(pageData.relativePath, pageData.lastUpdated);
+      }
       const route = routeOf(pageData.relativePath);
       const title = PAGE_TITLES[route]?.title;
       if (title) {
