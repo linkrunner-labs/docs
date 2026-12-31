@@ -197,7 +197,7 @@
   "In **Enter property name or value** field, enter `cloudmessaging.messages.create` and select it from the search results.": "Geben Sie im Feld **Enter property name or value** `cloudmessaging.messages.create` ein und wählen Sie den Eintrag in den Suchergebnissen aus.",
   "Google Cloud Permission": "Google Cloud-Berechtigung",
   "Check the **cloudmessaging.messages.create** option and click **Add**.": "Aktivieren Sie die Option **cloudmessaging.messages.create** und klicken Sie auf **Add**.",
-  "Click **Create**.": "Klicken Sie auf **Create**.",
+  "Click **Create**.": "Klicken Sie auf **Erstellen** (Create).",
   "**Assign Linkrunner the FCM uninstall role:**": "**Linkrunner die FCM-Rolle für das Deinstallations-Tracking zuweisen:**",
   "In the side menu, select **IAM**.": "Wählen Sie im Seitenmenü **IAM** aus.",
   "Open the **View by Principals** tab.": "Öffnen Sie den Tab **View by Principals**.",

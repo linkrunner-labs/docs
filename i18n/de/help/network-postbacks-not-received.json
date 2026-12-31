@@ -29,7 +29,7 @@
   "Confirm it's fixed": "Lösung überprüfen",
   "**TikTok:** the event appears in TikTok Events Manager for your pixel.": "**TikTok:** Das Event wird im TikTok Events Manager für Ihr Pixel angezeigt.",
   "**Snapchat:** **Last Event Received** on your Snap App shows the test event (on the Pixel if the test went there instead). Real installs from your Snapchat campaign link then show on the Pixel.": "**Snapchat:** Unter **Last Event Received** sehen Sie das Test-Event in Ihrer Snap App oder im Pixel, falls der Test dorthin gesendet wurde. Tatsächliche Installationen über Ihren Snapchat-Kampagnen-Link werden dann im Pixel angezeigt.",
-  "**Affiliates:** the partner sees the install with its click ID in [Postback logs](1), with the status **Delivered**.": "**Affiliate-Partner:** Unter [Postback-Protokolle](1) sieht der Partner die Installation mit der zugehörigen Klick-ID und dem Status **Delivered**.",
+  "**Affiliates:** the partner sees the install with its click ID in [Postback logs](1), with the status **Delivered**.": "**Affiliate-Partner:** Unter [Postback-Protokolle](1) sieht der Partner die Installation mit der zugehörigen Klick-ID und dem Status **Zugestellt** (Delivered).",
   "Still stuck?": "Hilfe bei weiteren Problemen",
   "Email support with:": "Senden Sie dem Support eine E-Mail mit folgenden Angaben:",
   "Your project name and the network or partner name": "Name Ihres Projekts und Name des Werbenetzwerks oder Partners",

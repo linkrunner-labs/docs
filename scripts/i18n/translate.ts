@@ -103,10 +103,13 @@ async function translateLocale(locale: DocsLocale) {
     const catalog = catalogs.get(path)!;
     for (const [english, role] of own) {
       // A product name a person changed on purpose stays; what the check refuses does not.
-      if (catalog[english] && !mismatch(english, catalog[english], { labels, wrong }) && !redo?.test(english)) continue;
+      if (catalog[english] && !mismatch(english, catalog[english], { labels, wrong, settled: true }) && !redo?.test(english)) continue;
       const known = everywhere.get(english);
       if (known && !redo?.test(english) && !check(english, known)) catalog[english] = known;
-      else if (!asked.has(english)) {
+      else {
+        // Refused by the check: better the English text than one that blocks every build, should no new one fit.
+        if (catalog[english] && !redo?.test(english)) delete catalog[english];
+        if (asked.has(english)) continue;
         asked.add(english);
         items.push({ en: english, where: path === UI ? role : `${role}, ${path.replace(/\.md$/, "")}` });
       }

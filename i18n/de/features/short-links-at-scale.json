@@ -21,7 +21,7 @@
   "1. Create one campaign": "1. Eine Kampagne erstellen",
   "In [App Campaigns](1), click **Create Link** and fill in:": "Klicken Sie unter [App Campaigns](1) auf **Link erstellen** (Create Link) und füllen Sie die folgenden Felder aus:",
   "| Field | Example | Why |": "| Feld | Beispiel | Zweck |",
-  "| **Campaign Name** | `Invoice links` | The row you see in the dashboard |": "| **Campaign Name** | `Invoice links` | Unter diesem Namen erscheint die Kampagne im Dashboard |",
+  "| **Campaign Name** | `Invoice links` | The row you see in the dashboard |": "| **Kampagnenname** (Campaign Name) | `Invoice links` | Unter diesem Namen erscheint die Kampagne im Dashboard |",
   "| **Display ID** | `inv` | Goes in every long link as `c=inv` |": "| **Display-ID** (Display ID) | `inv` | Steht in jedem langen Link als `c=inv` |",
   "| **Enable Deferred deeplinking?** | Off | Each long link already has its own screen. The API refuses a campaign with a **Deeplink Destination**, because it would open the same screen for every link |": "| **Enable Deferred deeplinking?** | Aus | Jeder lange Link führt bereits zu einer eigenen Ansicht. Die API lehnt Kampagnen mit **Deeplink Destination** ab, weil sonst alle Links dieselbe Ansicht öffnen würden |",
   "| **Desktop URL**, under **Custom Redirection** | `https://www.example.com/invoice` | Where people on a computer see the invoice |": "| **Desktop-URL** (Desktop URL) unter **Benutzerdefinierte Weiterleitung** (Custom Redirection) | `https://www.example.com/invoice` | Hier sehen Nutzer am Computer die Rechnung |",

@@ -167,6 +167,11 @@ describe("a translation is refused when it lost", () => {
     expect(refused("Open **S2S**.", "Öffnen Sie **S2S-Zugang** (S2S).")).toBeNull();
   });
 
+  test("an older text may have the German name without the English one", () => {
+    expect(mismatch("Open **Settings**.", "Öffnen Sie **Einstellungen**.", { labels, settled: true })).toBeNull();
+    expect(mismatch("Open **Settings**.", "Öffnen Sie **Optionen**.", { labels, settled: true })).toContain("button");
+  });
+
   test("a path of labels needs all of them", () => {
     expect(labelFor("Settings → Save", labels)).toBe("Einstellungen → Speichern");
     expect(labelFor("Settings → Other", labels)).toBeUndefined();
@@ -181,6 +186,8 @@ test("new and renamed dashboard labels reach the translations", () => {
   expect(put("Open [Settings → Test mode](1).", "Öffnen Sie [Settings → Test mode](1).")).toBe("Öffnen Sie [Einstellungen → Testmodus](1) (Settings → Test mode).");
   expect(put("Turn on **Test mode**.", "Aktivieren Sie **Testmodus** (Test mode).")).toBe("Aktivieren Sie **Testmodus** (Test mode).");
   expect(put("In Meta, turn on **Test mode**.", "Aktivieren Sie in Meta **Test mode**.")).toBe("Aktivieren Sie in Meta **Test mode**.");
+  expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "ad-networks/meta-ads.md")).toBe("Klicken Sie auf **Create**.");
+  expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "features/reports.md")).toBe("Klicken Sie auf **Erstellen** (Create).");
   // Shopify's own button, left in English on purpose.
   expect(put("In Shopify, click **Save**.", "Klicken Sie in Shopify auf **Save**.")).toBe("Klicken Sie in Shopify auf **Save**.");
 });

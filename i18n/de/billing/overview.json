@@ -4,7 +4,7 @@
   "Pricing Plans": "Tarife",
   "Linkrunner offers three plans based on your stage and scale:": "Linkrunner bietet drei Tarife, je nach Entwicklungsphase und Installationsvolumen:",
   "| Plan           | Best For               | Price                                       |": "| Tarif | Geeignet für | Preis |",
-  "| **Free**       | Testing and evaluation | $0 (up to 25,000 installs)                  |": "| **Free** | Tests und Evaluierung | 0 $ (bis zu 25.000 Installationen) |",
+  "| **Free**       | Testing and evaluation | $0 (up to 25,000 installs)                  |": "| **Kostenlos** (Free) | Tests und Evaluierung | 0 $ (bis zu 25.000 Installationen) |",
   "| **Growth**     | Production apps        | From $0.012/install, decreasing with volume |": "| **Growth** | Apps im Produktivbetrieb | Ab 0,012 $ pro Installation, bei höherem Volumen günstiger |",
   "| **Enterprise** | High-volume apps       | Custom pricing                              |": "| **Enterprise** | Apps mit hohem Installationsvolumen | Individuelle Preise |",
   "You can start on the Free plan and upgrade anytime from your [dashboard billing page](1).": "Sie können mit dem Free-Tarif starten und jederzeit auf der [Abrechnungsseite im Dashboard](1) in einen höheren Tarif wechseln.",

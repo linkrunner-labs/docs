@@ -48,7 +48,7 @@ function checkSources() {
       count[coverageOf(shareOf(page, catalog))]++;
       waiting += textsOf(page).filter(({ text }) => !catalog[text]).length;
       for (const [english, translated] of Object.entries(catalog)) {
-        const problem = mismatch(english, translated, { labels: labels[code], wrong: languages[code]?.wrong });
+        const problem = mismatch(english, translated, { labels: labels[code], wrong: languages[code]?.wrong, settled: true });
         if (problem) problems.push(`${catalogFile(code, path)}: "${english.slice(0, 80)}": ${problem}.`);
       }
     }

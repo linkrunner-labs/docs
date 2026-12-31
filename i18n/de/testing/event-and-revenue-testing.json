@@ -44,7 +44,7 @@
   "Open [**Events → Events Log**](1), then filter by your test user or event name.": "Öffnen Sie [**Events → Events Log**](1) und filtern Sie nach Ihrem Testnutzer oder dem Event-Namen.",
   "`checkout_started` appears as a custom event.": "`checkout_started` erscheint als benutzerdefiniertes Event.",
   "The transaction appears as a payment event.": "Die Transaktion erscheint als Zahlungs-Event.",
-  "The payment row contains the expected **Amount**, **Payment ID**, and **Payment Status**.": "In der Zeile für die Zahlung stehen die erwarteten Werte für **Betrag** (Amount), **Payment ID** und **Payment Status**.",
+  "The payment row contains the expected **Amount**, **Payment ID**, and **Payment Status**.": "In der Zeile für die Zahlung stehen die erwarteten Werte für **Betrag** (Amount), **Zahlungs-ID** (Payment ID) und **Zahlungsstatus** (Payment Status).",
   "Expanded Events Log row showing event details and payment fields": "Aufgeklappte Zeile im Events Log mit Event-Details und Zahlungsfeldern",
   "Verify payment deduplication": "Erkennung doppelter Zahlungen prüfen",
   "Send the same payment again with the same event name, `payment_id`, and `status`.": "Senden Sie dieselbe Zahlung erneut mit demselben Event-Namen, derselben `payment_id` und demselben `status`.",

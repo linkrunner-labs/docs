@@ -39,7 +39,7 @@
   "Map each event": "Events zuordnen",
   "For each event in your SKAN schema, select the Meta event it should map to.": "Wählen Sie für jedes Event in Ihrem SKAN-Schema das passende Meta-Event aus.",
   "Enable revenue": "Umsatzübermittlung aktivieren",
-  "Turn on **Send Revenue** for revenue events and select the currency.": "Aktivieren Sie **Send Revenue** für Umsatz-Events und wählen Sie die Währung aus.",
+  "Turn on **Send Revenue** for revenue events and select the currency.": "Aktivieren Sie **Umsatz senden** (Send Revenue) für Umsatz-Events und wählen Sie die Währung aus.",
   "Save": "Speichern",
   "Click **Save**.": "Klicken Sie auf **Save**.",
   "Every event in your SKAN schema except `signup` must be mapped. Until it is, the **Meta SKAN Configuration** tab lists the events that still need a mapping instead of your conversion values.": "Jedes Event in Ihrem SKAN-Schema außer `signup` muss zugeordnet sein. Solange Zuordnungen fehlen, zeigt der Tab **Meta SKAN Configuration** statt der Conversion-Werte die Events an, die noch zugeordnet werden müssen.",

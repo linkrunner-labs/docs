@@ -58,11 +58,14 @@ export function labelFor(name: string, labels: Labels): string | undefined {
 /**
  * A translation with the dashboard's names of today: a button it renamed, and one it had no name for before
  * (`previous`). An English name that had a German one all along stays: someone meant another product's button.
- * So does a new name in a text that may be about another product: "Website URL" is also a field in Meta.
+ * So does a new name in a text that may be about another product: "Website URL" is also a field in Meta. On
+ * a page about another product (`path`) that goes for every new name of one word, such as "Create".
  */
 const OTHER_PRODUCT =
   /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|\bad\b/;
-export function relabel(english: string, translated: string, labels: Labels, previous: Labels): string {
+const OTHER_PRODUCT_PAGE =
+  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|mcp/;
+export function relabel(english: string, translated: string, labels: Labels, previous: Labels, path = ""): string {
   let text = translated;
   for (const name of namesIn(english)) {
     const own = labelFor(name, labels);
@@ -70,9 +73,15 @@ export function relabel(english: string, translated: string, labels: Labels, pre
     const written = `(\\*\\*|\\[(?:\\*\\*)?)`;
     const end = `(\\*\\*(?!\\])|(?:\\*\\*)?\\]\\(\\d+\\))`;
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // "**Alle / Attributed** (All / Attributed)": each part gets the name it has today.
+    text = text.replace(new RegExp(`${written}([^*\\[\\]]+)${end} \\(${escaped}\\)`, "g"), (whole, before, german, after) => {
+      const [now, parts] = [german.split(SEPARATOR) as string[], name.split(SEPARATOR)];
+      if (now.length !== parts.length) return whole;
+      return `${before}${now.map((part, i) => labels[parts[i]] ?? part).join("")}${after} (${name})`;
+    });
     const old = labelFor(name, previous);
-    if (old && old !== own) text = text.replace(new RegExp(`${written}${old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${end} \\(${escaped}\\)`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
-    if (!old && !OTHER_PRODUCT.test(english)) text = text.replace(new RegExp(`${written}${escaped}${end}(?! \\()`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
+    const ours = !OTHER_PRODUCT.test(english) && (/\s/.test(name) || !OTHER_PRODUCT_PAGE.test(path));
+    if (!old && ours) text = text.replace(new RegExp(`${written}${escaped}${end}(?! \\()`, "g"), (_, a, b) => `${a}${own}${b} (${name})`);
   }
   return text;
 }
@@ -80,7 +89,7 @@ export function relabel(english: string, translated: string, labels: Labels, pre
 export function mismatch(
   english: string,
   translated: unknown,
-  { neverTranslate = [], labels = {}, wrong = [] }: { neverTranslate?: string[]; labels?: Labels; wrong?: WrongWord[] } = {},
+  { neverTranslate = [], labels = {}, wrong = [], settled = false }: { neverTranslate?: string[]; labels?: Labels; wrong?: WrongWord[]; settled?: boolean } = {},
 ): string | null {
   if (typeof translated !== "string" || !translated.trim()) return "it is empty";
   if (translated !== translated.trim()) return "it has spaces around it";
@@ -108,7 +117,8 @@ export function mismatch(
   const shown = withoutCode(translated);
   for (const name of namesIn(english)) {
     const own = labelFor(name, labels);
-    if (own && !shown.includes(name)) return `the button name "${name}" is gone: write ${own} (${name})`;
+    // `settled`: the German name alone will do, the text may be older than the button's German name.
+    if (own && !shown.includes(name) && !(settled && shown.toLowerCase().includes(own.toLowerCase()))) return `the button name "${name}" is gone: write ${own} (${name})`;
     // The dashboard renamed it since. In a path, a part without a label of its own stays as it is.
     const parts = name.split(SEPARATOR);
     if (!parts.some((part) => labels[part])) continue;

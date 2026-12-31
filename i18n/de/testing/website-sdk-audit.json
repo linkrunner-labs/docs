@@ -10,7 +10,7 @@
   "The audit uses your site like a visitor and may sign up with a test account. Its traffic is marked as bot traffic and kept out of your reports.": "Das Audit nutzt Ihre Website wie ein Besucher und registriert sich gegebenenfalls mit einem Testkonto. Der dabei entstehende Traffic wird als Bot-Traffic markiert und fließt nicht in Ihre Berichte ein.",
   "Start an audit": "Audit starten",
   "Open SDK Console → Health → Web": "SDK Console → Health → Web (Web) öffnen",
-  "Open [SDK Console → Health](1) and select **Web** (1). A project with only a website has no switch and opens on its website audits.": "Öffnen Sie [SDK Console → Health](1) und wählen Sie **Web** (1). In einem reinen Website-Projekt gibt es keinen Umschalter. Dort öffnet sich direkt die Ansicht für Website-Audits.",
+  "Open [SDK Console → Health](1) and select **Web** (1). A project with only a website has no switch and opens on its website audits.": "Öffnen Sie [SDK-Konsole → Event-Qualität](1) (SDK Console → Health) und wählen Sie **Web** (1). In einem reinen Website-Projekt gibt es keinen Umschalter. Dort öffnet sich direkt die Ansicht für Website-Audits.",
   "SDK Console with the Web switch, Daily check, and Audit website marked": "SDK Console mit markiertem Umschalter Web (Web) und den markierten Schaltflächen Daily check und Audit website",
   "**Web** shows your website audits.": "Unter **Web** sehen Sie Ihre Website-Audits.",
   "**Daily check** audits your site again on its own. See [Audit your site every day](1).": "Mit **Daily check** wird Ihre Website täglich automatisch erneut geprüft. Siehe [Website täglich prüfen](1).",
