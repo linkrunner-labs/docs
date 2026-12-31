@@ -42,25 +42,25 @@ This process connects your app and Meta ad account with Linkrunner.
 
 <img src="/images/meta-app-id.png" alt="Meta App ID and Referrer Key" />
 
-1. Go to [Meta for Developers](https://developers.facebook.com/)
-2. Navigate to your App Dashboard
-3. Go to **Settings** → **Basic**
-4. Copy your **App ID**
+1. Open [Meta App Integration](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=integration) in Linkrunner. If you already connected your Meta ad account, Linkrunner looks for your Meta app, fills in the **App ID** when it matches your store listing, and links to the app's settings
+2. If no app is shown, go to [Meta for Developers](https://developers.facebook.com/), choose your app and open **App settings** → **Basic**
+3. Copy your **App ID**
 
 ### Step 2: Get Your Referrer Decryption Key
 
 <img src="/images/referrer_key.png" alt="Meta App ID and Referrer Key" />
 
-1. In the same App Dashboard under **Settings** → **Basic**
-2. Scroll down to the **Android** section
-3. Copy the **Install Referrer Decryption Key**
+1. In the same page, **App settings** → **Basic**, scroll down to the **Android** section
+2. If there is no Android section, click **Add platform**, choose **Android**, then **Google Play**. Enter your package name and class name, and save. The class name is your app's main activity, often your package name followed by `.MainActivity`. Your developer can confirm it
+3. Copy the **Install Referrer Decryption Key**. It has 64 characters. The App Secret and the Key Hash are different values
 
 <Note>
 
-The Install Referrer Decryption Key is required for Android attribution tracking. Make sure you have this configured
-in your Meta app settings.
+Android installs from Meta ads show as organic without this key. iOS apps do not need it.
 
 </Note>
+
+If someone else manages your Meta app, click **Copy steps for your developer** in Linkrunner and send them the message. It has the link to your app's settings, your package name, and where to paste the key.
 
 ### Step 3: Configure in Linkrunner Dashboard
 
@@ -93,13 +93,15 @@ If Meta stops the login with **The following business assets were not granted th
 If your app's page in Meta Events Manager shows **Link to dataset**, [link a dataset to your app](#link-a-dataset-to-your-app) first.
 
 1. Click **Configure Now** for the connected ad account
-2. In Meta Events Manager, open the dataset that should receive your events, go to **Settings → Conversions API**, generate an access token, and paste it into **CAPI access token** in Linkrunner
-3. Under **Dataset**, check the dataset Linkrunner filled in. It is the one linked to your Meta app, marked **Linked to your app**, or the one your token was created for, marked **Matches your token**. If neither is found, choose one from the list
-4. Click **Save**
+2. Under **Send events with**, keep **Your connected Meta login**. You do not need an access token
+3. Under **Dataset**, check the dataset Linkrunner filled in. It is the one linked to your Meta app, marked **Linked to your app**. If none is filled in, choose one from the list
+4. Click **Save**. Linkrunner first checks with Meta that your login can send to this dataset. No test event is sent
 
 If your dataset is not in the list, click **Enter a Dataset ID instead** and paste its ID from Events Manager. An App ID is not a Dataset ID. If the save is refused, see [CAPI dataset errors](#capi-dataset-access-errors).
 
-<img src="/images/meta/configure-capi-dataset-picker.png" alt="Configure CAPI modal with the token pasted and the matching dataset selected" />
+<img src="/images/meta/configure-capi-meta-login.png" alt="Conversions API window sending events with the connected Meta login, with the app's dataset selected" />
+
+To use an access token instead, click **Use a token instead**. In Meta Events Manager, open the dataset that should receive your events, go to **Settings → Conversions API**, generate an access token, and paste it into **CAPI access token**. The dataset your token was created for is marked **Matches your token**. Accounts that already have a token keep using it.
 
 After you save, the **Conversions API** column for the ad account shows **Waiting for first event**. It changes to **Sending** once Meta accepts your next conversion event. If it shows **Paused**, see [CAPI delivery paused](#capi-delivery-paused).
 
@@ -459,6 +461,8 @@ If **Create new** is greyed out, or **Create from a pixel ID** shows **No result
 If the modal refuses the configuration, nothing was saved.
 
 - **This is your Meta App ID:** the Dataset ID you chose or saved is your app's ID, not a dataset. Click the suggested dataset, or choose the dataset that should receive your events. You do not need a new token.
+- **Your Meta login can't send events to this dataset:** choose a dataset your login can access, or paste an access token generated from this dataset in Events Manager.
+- **Your Meta login has expired:** click **Reconnect** in the ad account's **Auth Status** column, then configure CAPI again.
 - **This token belongs to another dataset:** your token was created for a different dataset in your ad accounts than the one you chose or entered. Use the suggested dataset, or generate a token from the dataset you want in Events Manager.
 - **Meta rejected this token or it has expired:** generate a new token for the same dataset in Events Manager under **Settings → Conversions API**, then replace it in Linkrunner.
 - **Meta unavailable, rate limited, or unexpected response:** your saved configuration is unchanged. Wait and retry.
@@ -472,7 +476,7 @@ Two notes can appear without blocking the save:
 
 If your datasets do not load, your Meta login may not have access to them. Enter the Dataset ID from Events Manager instead, or reconnect the ad account with a login that can see the dataset. If the form says it couldn't list every dataset, one of your ad accounts did not answer; enter the ID if yours is not shown.
 
-**Conversions API is set up** means the token matches the dataset. Delivery is confirmed only when Meta accepts a live event, so continue with [event mapping](#2-set-up-event-mapping) and check **Test Events** or **Overview** in Meta Events Manager.
+**Conversions API is set up** means your Meta login can send to the dataset, or your token matches it. Delivery is confirmed only when Meta accepts a live event, so continue with [event mapping](#2-set-up-event-mapping) and check **Test Events** or **Overview** in Meta Events Manager.
 
 If the error persists, contact <support@linkrunner.io> with the dataset ID, ad account ID, exact error, and a screenshot with the token masked. Never send access tokens, app secrets, or referrer decryption keys in WhatsApp, email, or screenshots.
 
@@ -492,7 +496,7 @@ To fix a paused dataset:
 2. Click **Update token** in the alert, paste the token, choose the dataset and click **Save**. Project admins and members see this button.
 3. The status changes to **Waiting for first event**, then to **Sending** when Meta accepts your next conversion event.
 
-Reconnecting the ad account with **Reconnect** in the **Auth Status** column does not fix a paused dataset. Only a new token or dataset does.
+If the ad account sends events with your connected Meta login, click **Reconnect** in the **Auth Status** column and sign in with a Meta account that can access the dataset. If it uses an access token, reconnecting does not help. Only a new token or dataset does.
 
 <Warning>
 

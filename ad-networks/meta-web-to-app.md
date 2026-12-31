@@ -127,19 +127,22 @@ Even though the conversion location is set to Website, the Linkrunner link autom
 
 ## Set Up Conversions API for Event Sending
 
-Linkrunner sends Web to App conversions to Meta only through the Conversions API. Without a saved **Dataset ID** and access token, no install, sign-up, or in-app event reaches Meta, and you have nothing to optimize on.
+Linkrunner sends Web to App conversions to Meta only through the Conversions API. Until it is set up for your ad account, no install, sign-up, or in-app event reaches Meta, and you have nothing to optimize on.
 
 ### Generate an Access Token
 
-Complete the access token setup in Facebook Events Manager:
+You usually do not need a token. Linkrunner can send with the Meta login you connected:
+
+1. Go to [Ad Account Integration](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=ad_account) and click **Configure Now** for the ad account
+2. Choose the dataset that should receive your events and click **Save**
+
+See [Configure CAPI](/ad-networks/meta-ads#step-5-configure-capi) for each step.
+
+If Meta refuses your login for that dataset, or you prefer a token, click **Use a token instead** and generate one in [Meta Events Manager](https://business.facebook.com/events_manager2/list):
 
 ![Meta Access Token - Step 1](/images/meta/access-token-1.webp)
 
 ![Meta Access Token - Step 2](/images/meta/access-token-2.webp)
-
-1. Navigate to [Facebook Events Manager](https://business.facebook.com/events_manager2/list)
-2. Follow the [CAPI token generation steps](/ad-networks/meta-ads#2-generate-access-token) as shown in the Meta Ads setup guide
-3. Paste the token into your Linkrunner [Meta Integration settings](https://dashboard.linkrunner.io/settings?s=meta-integration)
 
 <Tip>
 
