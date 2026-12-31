@@ -290,7 +290,7 @@ Future<void> initLinkrunner() async {
 }
 ```
 
-Leave `debug` as `false`. Registering your device in SDK Console is enough for testing; set it to `true` only if GAID collection is off on Android or the ATT prompt is off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+Leave `debug` as `false`. You do not need it to test your setup. See [Verify your setup](/quickstart#verify-your-setup).
 
 `init` catches and logs its own errors, except a missing project token, which throws.
 

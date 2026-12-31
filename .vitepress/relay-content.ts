@@ -32,6 +32,8 @@ export const RELAY_REDIRECTS: Record<string, string> = {
   "/features/skan-dashboard/conversion-values": "/features/skan-dashboard/overview#conversion-values",
   "/features/skan-dashboard/trend-graph": "/features/skan-dashboard/overview#trend-graph",
   "/features/skan-dashboard/conversion-table": "/features/skan-dashboard/overview#conversion-table",
+  // SDK Console lost its Testing tab; the website audit replaces the step-by-step Web SDK test.
+  "/testing/web-sdk-testing": "/testing/website-sdk-audit",
   // Setup without an SDK is hidden: customers should install an SDK.
   ...Object.fromEntries(
     [
@@ -212,6 +214,12 @@ export const RELAY_ANCHOR_ALIASES: Record<string, Record<string, string>> = {
     "request-body-2": "request-body",
     "responses-2": "responses",
   },
+  // The SDK Console test device steps became audits.
+  "/testing/integration-testing": {
+    "3-register-a-test-device-in-sdk-console": "audit-your-setup",
+    "test-with-sdk-console-beta": "audit-your-setup",
+    "test-device-not-showing-in-sdk-console": "audit-your-setup",
+  },
   "/testing/event-and-revenue-testing": {
     "usually-send-with-capturepayment": "usually-send-as-a-payment",
     "test-payment-removal": "troubleshooting",
@@ -292,7 +300,6 @@ export const PAGE_TITLES: Record<string, PageTitle> = {
   "/testing/integration-testing": { title: "Test your SDK setup" },
   "/testing/event-and-revenue-testing": { title: "Test events and payments" },
   "/testing/sdk-health": { label: "Check your Android build" },
-  "/testing/web-sdk-testing": { title: "Test the Web SDK" },
   "/testing/website-sdk-audit": { label: "Audit your website" },
   "/testing/meta-android-attribution-testing": { title: "Test Meta attribution on Android", label: "Test Meta on Android" },
   "/testing/testing-attribution-troubleshooting": {

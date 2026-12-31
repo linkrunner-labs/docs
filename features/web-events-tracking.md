@@ -43,11 +43,9 @@ Give custom events short, lowercase names with `_`, such as `add_to_cart` or `tr
 
 ## Check that events arrive
 
-Open [SDK Console → Testing](https://dashboard.linkrunner.io/dashboard/sdk-console/web-sdk-setup). Register your browser, then work through **Sign-up Tracking**, **Custom Events Tracking** and **Revenue Event Tracking**. Each step shows the event as soon as your website sends it.
+Open [SDK Console → Health](https://dashboard.linkrunner.io/dashboard/sdk-console?kind=website), select **Web** and click **Audit website**. The audit visits your website like a customer and reports which sign-ups, custom events and purchases reach Linkrunner. See [Audit your website's SDK setup](/testing/website-sdk-audit).
 
-![SDK Console Testing steps: Register Test Browser, Sign-up Tracking, Attribution Testing, Custom Events Tracking and Revenue Event Tracking](/images/web-events-tracking/sdk-testing.webp)
-
-Step-by-step instructions are in [Test the Web SDK](/testing/web-sdk-testing).
+The audit never places an order. To check a real purchase, make a test order and look for it under [Where your events show up](#where-your-events-show-up).
 
 ## Where your events show up
 
@@ -78,7 +76,7 @@ If a purchase is confirmed on your server, such as after a payment webhook, send
 
 ## Troubleshooting
 
-**Sign-ups show 0.** Your website doesn't send the event yet, or its name doesn't match the table above. Check what arrives in SDK Console → Testing.
+**Sign-ups show 0.** Your website doesn't send the event yet, or its name doesn't match the table above. [Audit your website](/testing/website-sdk-audit) to see what it sends.
 
 **Revenue shows 0 but Purchases don't.** The purchase event has no `value` or `amount` field. Add the amount as a number.
 

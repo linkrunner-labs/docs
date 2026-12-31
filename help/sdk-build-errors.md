@@ -55,7 +55,7 @@ A call made before `init` has finished can fail or be silently dropped, dependin
 
 ## Confirm it's fixed
 
-Build the app, install it on a test device and open it. Then register the device in [SDK Console](/testing/integration-testing#test-with-sdk-console-beta) and confirm the **SDK Initialization** step completes.
+Build the app, install it on a test device and open it. On Android, [audit the build](/testing/sdk-health) and confirm the **SDK setup** checks pass. On iOS, run the [click → install → signup test](/testing/integration-testing#test-flow-click-→-install-→-signup) and confirm the install count goes up.
 
 ## Still stuck?
 
