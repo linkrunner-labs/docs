@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useData } from "vitepress";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // "8th September 2026", in IST so the date matches the team's working day.
-const { page } = useData();
+const { page, lang } = useData();
 
 function ordinal(n: number): string {
   const v = n % 100;
@@ -14,6 +17,8 @@ function ordinal(n: number): string {
 const label = computed(() => {
   const ts = page.value.lastUpdated;
   if (!ts) return "";
+  if (lang.value !== "en-US")
+    return new Intl.DateTimeFormat(lang.value, { timeZone: "Asia/Kolkata", dateStyle: "long" }).format(new Date(ts));
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     day: "numeric",
@@ -26,5 +31,5 @@ const label = computed(() => {
 </script>
 
 <template>
-  <p v-if="label" class="lr-last-updated">Last updated {{ label }}</p>
+  <p v-if="label" class="lr-last-updated">{{ t("Last updated") }} {{ label }}</p>
 </template>

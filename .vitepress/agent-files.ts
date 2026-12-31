@@ -18,6 +18,7 @@ import { dirname, join } from "node:path";
 import type { DefaultTheme, HeadConfig, SiteConfig, TransformContext } from "vitepress";
 import nav from "./nav.json";
 import { markdownPath } from "./agent-markdown";
+import { splitLocale } from "./i18n/locales";
 import { SITE_URL } from "./og";
 import { relayNav, relaySidebars } from "./relay-nav";
 import { pagePath, plainText } from "./theme-relay/page-path";
@@ -33,7 +34,8 @@ const MCP_URL = "https://mcp.linkrunner.io/mcp";
 export function agentHead({ pageData, siteData }: TransformContext): HeadConfig[] {
   if (pageData.isNotFound || pageData.relativePath === "404.md") return [];
   const route = pagePath(pageData.relativePath);
-  meta.set(route, {
+  // llms.txt lists the English pages; the other languages only link their own Markdown copy.
+  if (!splitLocale(pageData.relativePath)) meta.set(route, {
     title: pageData.title || siteData.title,
     description: pageData.description || pageData.frontmatter.description || "",
   });

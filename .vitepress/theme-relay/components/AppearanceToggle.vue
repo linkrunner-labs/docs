@@ -2,6 +2,9 @@
 import { onMounted, ref, watch } from "vue";
 import { useData } from "vitepress";
 import PhIcon from "./PhIcon.vue";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // The drawer's appearance switch (below 960px; the top bar has its own).
 // The server render can't know the reader's stored appearance, and Vue doesn't
@@ -17,6 +20,6 @@ watch(isDark, (d) => (pressed.value = d));
   <button type="button" class="lr-appearance" :aria-pressed="pressed" @click="isDark = !isDark">
     <PhIcon name="sun" class="lr-appearance__light" />
     <PhIcon name="moon" class="lr-appearance__dark" />
-    Dark mode
+    {{ t("Dark mode") }}
   </button>
 </template>

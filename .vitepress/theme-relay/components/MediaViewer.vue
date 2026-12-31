@@ -3,6 +3,9 @@ import { onMounted, onBeforeUnmount, ref, watch, nextTick } from "vue";
 import { useRoute } from "vitepress";
 import PhIcon from "./PhIcon.vue";
 import { icons } from "../icons";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // Content images open full size in a dialog with a download button, and
 // videos get a download link underneath. Markdown pages render plain <img>
@@ -35,7 +38,7 @@ function decorate() {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
     img.setAttribute("aria-haspopup", "dialog");
-    img.setAttribute("aria-label", `View full size: ${img.alt || "image"}`);
+    img.setAttribute("aria-label", t("View full size: {image}", { image: img.alt || t("image") }));
   }
   for (const video of document.querySelectorAll<HTMLVideoElement>(".vp-doc video")) {
     const url = video.currentSrc || video.src || video.querySelector("source")?.src;
@@ -50,7 +53,7 @@ function decorate() {
     a.rel = "noopener";
     a.setAttribute("download", fileName(url));
     const label = document.createElement("span");
-    label.textContent = "Download video";
+    label.textContent = t("Download video");
     a.append(icon("download-simple"), label);
     video.insertAdjacentElement("afterend", a);
   }
@@ -107,17 +110,17 @@ onBeforeUnmount(() => {
   <dialog
     ref="dialog"
     class="lr-media-viewer"
-    :aria-label="alt ? `Image: ${alt}` : 'Image'"
+    :aria-label="alt ? t('Image: {description}', { description: alt }) : t('Image')"
     @click="onBackdrop"
     @close="onClosed"
   >
     <div class="lr-media-viewer__bar">
-      <p class="lr-media-viewer__title">{{ alt || "Image" }}</p>
+      <p class="lr-media-viewer__title">{{ alt || t("Image") }}</p>
       <a class="lr-media-viewer__btn" :href="src" :download="fileName(src)">
         <PhIcon name="download-simple" />
-        <span>Download</span>
+        <span>{{ t("Download") }}</span>
       </a>
-      <button type="button" class="lr-media-viewer__btn lr-media-viewer__close" aria-label="Close image" @click="close">
+      <button type="button" class="lr-media-viewer__btn lr-media-viewer__close" :aria-label="t('Close image')" @click="close">
         <PhIcon name="x" />
       </button>
     </div>

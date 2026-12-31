@@ -33,6 +33,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { LOCALES } from "../.vitepress/i18n/locales";
 import { RELAY_PAGES, RELAY_REMOVED } from "../.vitepress/relay-content";
 import { relaySidebars } from "../.vitepress/relay-nav";
 
@@ -42,7 +43,8 @@ const BASELINE = join(ROOT, "scripts/check-pages-baseline.json");
 const args = new Set(process.argv.slice(2));
 const BUILT = args.has("--built");
 // Top-level folders that hold no docs pages.
-const SKIP_TOP = new Set(["node_modules", "public", "scripts", "skills"]);
+// Pages in other languages come from the English ones and have their own check (scripts/i18n/check.ts).
+const SKIP_TOP = new Set(["node_modules", "public", "scripts", "skills", "i18n", ...LOCALES.map(({ code }) => code)]);
 const SKIP_FILES = new Set(["README.md", "AGENTS.md", "CLAUDE.md"]);
 const PLATFORMS = ["Android", "iOS", "React Native", "Flutter", "Expo", "Capacitor", "Cordova", "Web", "Unity"];
 

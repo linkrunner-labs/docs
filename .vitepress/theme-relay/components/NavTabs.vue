@@ -2,7 +2,10 @@
 import { computed } from "vue";
 import { useData } from "vitepress";
 import PhIcon from "./PhIcon.vue";
-import { pagePath } from "../page-path";
+import { englishPath } from "../page-path";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // Section tabs in the top bar, right after the logo (960px and up). They are
 // rendered before search in the page so keyboard order matches what you see;
@@ -12,13 +15,13 @@ const { theme, page } = useData();
 
 type NavLink = { text: string; link: string; activeMatch?: string };
 const items = computed(() => (theme.value.nav || []) as NavLink[]);
-const current = computed(() => pagePath(page.value.relativePath));
+const current = computed(() => englishPath(page.value.relativePath));
 const external = (link: string) => /^https?:/.test(link);
 const isActive = (it: NavLink) => !!it.activeMatch && new RegExp(it.activeMatch).test(current.value);
 </script>
 
 <template>
-  <nav class="lr-nav-tabs" aria-label="Sections">
+  <nav class="lr-nav-tabs" :aria-label="t('Sections')">
     <a
       v-for="it in items"
       :key="it.text"

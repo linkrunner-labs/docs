@@ -33,12 +33,44 @@ function headingText(children: Token[] = []): string {
  */
 export const HEADING_REF = "lr-heading:";
 
+/** Swap `HEADING_REF` links for the anchors of their headings. */
+function fillRefs(tokens: Token[], bySource: Map<string, string>) {
+  const ref = new RegExp(`href="#${HEADING_REF}([^"]*)"`, "g");
+  for (const t of tokens) {
+    if (t.type !== "html_block" || !t.content.includes(HEADING_REF)) continue;
+    t.content = t.content.replace(ref, (m, enc: string) => {
+      const id = bySource.get(decodeURIComponent(enc));
+      return id ? `href="#${escape(id)}"` : m;
+    });
+  }
+}
+
 const unescape = (s: string) =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+/**
+ * The anchors of an English page, in page order. A page in another language is given them as
+ * `env.sourceAnchors`, so its sections, tabs and accordions keep the English ones: links work in every
+ * language, and switching the language stays on the section.
+ */
+export type PageAnchors = {
+  headings: string[];
+  bySource: Map<string, string>;
+  components: { id: string; title: string }[];
+};
+type AnchorEnv = { sourceAnchors?: PageAnchors; collectAnchors?: PageAnchors };
+
 export function legacyAnchors(md: MarkdownRenderer) {
   md.core.ruler.before("anchor", "lr-mintlify-heading-ids", (state) => {
+    const { sourceAnchors, collectAnchors } = state.env as AnchorEnv;
+    if (sourceAnchors) {
+      const headings = state.tokens.filter((t) => t.type === "heading_open");
+      if (headings.length !== sourceAnchors.headings.length)
+        throw new Error(`${state.env.relativePath}: ${headings.length} headings, the English page has ${sourceAnchors.headings.length}`);
+      headings.forEach((t, i) => t.attrSet("id", sourceAnchors.headings[i]));
+      return fillRefs(state.tokens, sourceAnchors.bySource);
+    }
     // Mintlify ids levels 1 to 4; deeper headings get ids from their own
     // counter so they don't shift the numbering of the others.
     const next = headingIds();
@@ -64,26 +96,31 @@ export function legacyAnchors(md: MarkdownRenderer) {
       const source = t.map ? lines[t.map[0]]?.replace(/^#{1,6}\s+/, "").replace(/\s*\{[^}]*\}\s*$/, "").trim() : undefined;
       if (source && t.attrGet("id") && !bySource.has(source)) bySource.set(source, t.attrGet("id")!);
     }
-    if (!bySource.size) return;
-    const ref = new RegExp(`href="#${HEADING_REF}([^"]*)"`, "g");
-    for (const t of tokens) {
-      if (t.type !== "html_block" || !t.content.includes(HEADING_REF)) continue;
-      t.content = t.content.replace(ref, (m, enc: string) => {
-        const id = bySource.get(decodeURIComponent(enc));
-        return id ? `href="#${escape(id)}"` : m;
-      });
+    if (collectAnchors) {
+      collectAnchors.headings = tokens.filter((t) => t.type === "heading_open").map((t) => t.attrGet("id") ?? "");
+      collectAnchors.bySource = bySource;
     }
+    fillRefs(tokens, bySource);
   });
 
   md.core.ruler.push("lr-mintlify-component-ids", (state) => {
+    const { sourceAnchors, collectAnchors } = state.env as AnchorEnv;
     const tab = tabIds();
     const accordion = accordionIds();
+    let nth = 0;
     const tag = (html: string) =>
       html.replace(/<(Tab|Accordion)(\s[^>]*?)?(\/?)>/g, (m, name: string, attrs = "", close: string) => {
         if (/\s(anchor|:anchor)=/.test(attrs)) return m;
         const title = attrs.match(/\stitle="([^"]*)"/)?.[1];
         if (title == null) return m;
+        if (sourceAnchors) {
+          const source = sourceAnchors.components[nth++];
+          // The accordion's own id comes from its title, so it gets the English one too.
+          const own = name === "Accordion" ? ` source-title="${escape(source.title)}"` : "";
+          return `<${name} anchor="${escape(source.id)}"${own}${attrs}${close}>`;
+        }
         const id = name === "Tab" ? tab(unescape(title)) : accordion(unescape(title));
+        collectAnchors?.components.push({ id, title: unescape(title) });
         return `<${name} anchor="${escape(id)}"${attrs}${close}>`;
       });
     for (const t of state.tokens) {

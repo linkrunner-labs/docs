@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, useSlots, useId, cloneVNode, Fragment, provide, onMounted, onBeforeUnmount, nextTick, type VNode } from "vue";
+import { ref, computed, inject, useSlots, useId, cloneVNode, Fragment, provide, onMounted, onBeforeUnmount, nextTick, type VNode } from "vue";
 import { chosenTabs, chooseTab, restoreChosenTabs } from "./tabs-choice";
 
 const props = defineProps<{ label?: string }>();
@@ -69,7 +69,9 @@ function onKey(e: KeyboardEvent) {
 // Name the tab list for screen readers: "Code examples" when the panels hold
 // code samples, otherwise a neutral "Options" (e.g. DNS provider tabs).
 const root = ref<HTMLElement>();
-const label = ref(props.label || "Code examples");
+// The Relay theme has other languages; the classic one shows the English.
+const t = inject<(text: string) => string>("lr-translate", (text) => text);
+const label = ref(props.label || t("Code examples"));
 
 // A link to a tab (/page#android-2) selects it and scrolls it into view, when
 // the link resolves to this group's marker (the first element with that id,
@@ -97,7 +99,7 @@ onMounted(() => {
   selectFromHash();
   window.addEventListener("hashchange", selectFromHash);
   const panels = root.value ? [...root.value.querySelectorAll(":scope > .lr-tabs__panels > *")] : [];
-  if (!props.label && panels.length && !panels.some((p) => p.querySelector('div[class*="language-"]'))) label.value = "Options";
+  if (!props.label && panels.length && !panels.some((p) => p.querySelector('div[class*="language-"]'))) label.value = t("Options");
 });
 </script>
 

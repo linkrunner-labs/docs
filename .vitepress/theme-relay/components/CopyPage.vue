@@ -3,6 +3,9 @@ import { computed, ref, watch } from "vue";
 import { useData } from "vitepress";
 import PhIcon from "./PhIcon.vue";
 import { pagePath } from "../page-path";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // Copies this page as Markdown (built by agent-markdown.ts) so readers can
 // paste it into an AI coding agent.
@@ -56,7 +59,7 @@ async function copy() {
 }
 
 const label = computed(() =>
-  state.value === "copied" ? "Copied" : state.value === "failed" ? "Couldn't copy" : "Copy page"
+  state.value === "copied" ? t("Copied") : state.value === "failed" ? t("Couldn't copy") : t("Copy page")
 );
 </script>
 
@@ -65,7 +68,7 @@ const label = computed(() =>
     type="button"
     class="lr-copy-page"
     :class="`is-${state}`"
-    title="Copy this page as Markdown to paste into an AI coding agent"
+    :title="t('Copy this page as Markdown to paste into an AI coding agent')"
     @pointerenter="load"
     @focus="load"
     @click="copy"
