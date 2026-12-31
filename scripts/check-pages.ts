@@ -5,6 +5,7 @@
  * Source rules (generated pages and relay-pages/, minus what docs.v2 doesn't serve):
  * - frontmatter: a non-empty `title` and `description`.
  * - em-dash: no em dashes outside code, frontmatter included.
+ * - old-address: no address webhooks and postbacks came from before December 2026, in any language.
  * - docs-link: product-doc links are root-relative (`/sdk/android`), not
  *   https://docs.linkrunner.io/... or docs.v2. Downloadable files may use the full URL.
  * - relative-link: no `./page`, `../page` or bare `page` links.
@@ -48,7 +49,7 @@ const SKIP_TOP = new Set(["node_modules", "public", "scripts", "skills", "i18n",
 const SKIP_FILES = new Set(["README.md", "AGENTS.md", "CLAUDE.md"]);
 const PLATFORMS = ["Android", "iOS", "React Native", "Flutter", "Expo", "Capacitor", "Cordova", "Web", "Unity"];
 
-type Rule = "frontmatter" | "em-dash" | "docs-link" | "relative-link" | "support-line" | "image" | "tab-order" | "relay-page" | "sidebar" | "internal-link" | "component-markdown" | "raw-markdown";
+type Rule = "frontmatter" | "em-dash" | "old-address" | "docs-link" | "relative-link" | "support-line" | "image" | "tab-order" | "relay-page" | "sidebar" | "internal-link" | "component-markdown" | "raw-markdown";
 type Baseline = Partial<Record<Rule, Record<string, number>>>;
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -103,6 +104,15 @@ const pages = all.filter((f) => !notServed.has(f)).sort();
 for (const f of all.filter((f) => f.startsWith("relay-pages/"))) {
   if (!RELAY_PAGES.includes(f.slice("relay-pages/".length))) hit("relay-page", f, `add "${f.slice("relay-pages/".length)}" to RELAY_PAGES in .vitepress/relay-content.ts`);
 }
+
+// Customers copy these into their firewall. The range today is in features/webhooks.md.
+const OLD_ADDRESS = /\b8\.234\.(?:94\.188|80\.204)\b/;
+const textFiles = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { recursive: true, encoding: "utf8" }).map((f) => `${dir}/${f}`).filter((f) => /\.(?:json|md)$/.test(f));
+for (const file of [...all, ...textFiles("i18n"), ...textFiles("skills"), ...textFiles("public")])
+  readFileSync(join(ROOT, file), "utf8").split("\n").forEach((line, i) => {
+    if (OLD_ADDRESS.test(line)) hit("old-address", file, `line ${i + 1}: Linkrunner no longer sends from ${line.match(OLD_ADDRESS)![0]}, see features/webhooks.md`);
+  });
 
 const inSidebar = new Set<string>();
 const collect = (items: { link?: string; items?: unknown[] }[] = []) => {
