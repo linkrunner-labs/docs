@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/linkrunner-labs/linkrunner-dashboard",
+  "revision": "03c25cddd8666fb60efb0d5b980aa887ae2a87e4",
+  "files": {
+    "engine.mjs": "501a1b4db1671057bb69aa0f6eb33da5baa8033e903e13915b9725ac021dfcf5",
+    "glossary.json": "eb6d0a093c74989aebe1c0facbbe161d58b00d96f45ddd5078839b3ab3d8ed3b"
+  }
+}

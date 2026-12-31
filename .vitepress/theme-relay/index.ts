@@ -7,6 +7,9 @@ import "./tokens.css";
 import "./relay.css";
 import "./chrome-icons.css";
 import Layout from "./Layout.vue";
+import { splitLocale } from "../i18n/locales";
+import { loadLanguage, translatorFor } from "../i18n/ui";
+import { localeTheme } from "./locale";
 import { buildRelaySidebar } from "./sidebar";
 
 // Mintlify-style content components shared with the classic theme. Their
@@ -32,6 +35,7 @@ import LinkGrid from "./components/LinkGrid.vue";
 import HelpBox from "./components/HelpBox.vue";
 import SectionLabel from "./components/SectionLabel.vue";
 import BeforeYouStart from "./components/BeforeYouStart.vue";
+import TranslationNote from "./components/TranslationNote.vue";
 
 const callout = (type: "note" | "tip" | "warning" | "info") =>
   defineComponent({ setup: (_, { slots }) => () => h(RelayCallout, { type }, slots) });
@@ -57,16 +61,31 @@ const components = {
   HelpBox,
   SectionLabel,
   BeforeYouStart,
+  TranslationNote,
 };
 
 export default {
   extends: DefaultTheme,
   Layout,
-  enhanceApp({ app, siteData }) {
+  enhanceApp({ app, router, siteData }) {
     // Runs before the first render (client and SSR build). Dev serves site
     // data as a readonly proxy, so write through toRaw or the sidebar is
     // silently dropped and `dev:relay` renders every page without one.
     toRaw(siteData.value).themeConfig.sidebar = buildRelaySidebar();
+    // The words of another language load with its first page, before that page renders.
+    const before = router.onBeforePageLoad;
+    router.onBeforePageLoad = async (to) => {
+      const code = splitLocale(new URL(to, "http://a.com").pathname)?.locale.code;
+      if (code) {
+        await loadLanguage(code);
+        toRaw(siteData.value).locales[code].themeConfig ??= localeTheme(code);
+      }
+      return before?.(to);
+    };
+    // For the tabs shared with the classic theme, which has one language.
+    app.provide("lr-translate", (text: string) =>
+      translatorFor(splitLocale(router.route.data.relativePath)?.locale.code)(text),
+    );
     for (const [name, component] of Object.entries(components)) {
       app.component(name, component);
     }

@@ -15,6 +15,8 @@ import { dirname, join } from "node:path";
 import type { SiteConfig } from "vitepress";
 import { rewrite, routeOf } from "./relay-markdown";
 import { SITE_URL } from "./og";
+import { splitLocale } from "./i18n/locales";
+import { uiWord } from "./i18n/build";
 import beforeYouStart from "./relay-before-you-start.json";
 
 type Entry = { for: string; needs: string[]; time: string };
@@ -43,17 +45,27 @@ function inline(line: string, url: string): string {
   );
 }
 
-function beforeBox(route: string): string[] {
+function beforeBox(route: string, t: (word: string) => string): string[] {
   const e = (beforeYouStart as Record<string, Entry>)[route];
   if (!e) return [];
-  return ["**Before you start**", "", `- For: ${e.for}`, `- Time: ${e.time}`, ...e.needs.map((n) => `- You need: ${n}`), ""];
+  return [
+    `**${t("Before you start")}**`,
+    "",
+    `- ${t("For")}: ${t(e.for)}`,
+    `- ${t("Time")}: ${t(e.time)}`,
+    ...e.needs.map((n) => `- ${t("You need")}: ${t(n)}`),
+    "",
+  ];
 }
 
 /** Agent-friendly Markdown for one page. `src` is the page's raw source. */
 export function toAgentMarkdown(src: string, relativePath: string): string {
   const route = routeOf(relativePath);
   const pageUrl = SITE_URL + (route === "/" ? "/" : route);
-  let text = rewrite(src, relativePath);
+  // Pages in other languages are written from the rewritten source (i18n/pages.ts).
+  const twin = splitLocale(relativePath);
+  const t = twin ? (word: string) => uiWord(twin.locale.code, word) : (word: string) => word;
+  let text = twin ? src : rewrite(src, relativePath);
 
   const fmTitle = text.match(/^---\n[\s\S]*?^title:\s*"?(.*?)"?\s*$/m)?.[1];
   // Frontmatter and page scripts carry nothing a reader needs.
@@ -104,7 +116,7 @@ export function toAgentMarkdown(src: string, relativePath: string): string {
     // One-line forms: <Note>text</Note>, <Step title="X">text</Step>.
     const oneCallout = line.match(/^<(Note|Tip|Warning|Info)\b[^>]*>(.*)<\/\1>$/);
     if (oneCallout) {
-      push(`> **${CALLOUTS[oneCallout[1]]}:** ${inline(oneCallout[2], pageUrl)}`);
+      push(`> **${t(CALLOUTS[oneCallout[1]])}:** ${inline(oneCallout[2], pageUrl)}`);
       continue;
     }
     const oneItem = line.match(/^<(Step|Tab|Accordion)\b([^>]*)>(.*)<\/\1>$/);
@@ -118,7 +130,7 @@ export function toAgentMarkdown(src: string, relativePath: string): string {
     const open = line.match(/^<(Note|Tip|Warning|Info)\b[^>]*>$/);
     if (open) {
       quote.push(open[1]);
-      push(`**${CALLOUTS[open[1]]}:**`);
+      push(`**${t(CALLOUTS[open[1]])}:**`);
       push("");
       continue;
     }
@@ -128,7 +140,12 @@ export function toAgentMarkdown(src: string, relativePath: string): string {
       continue;
     }
     if (line === "<BeforeYouStart />") {
-      beforeBox(route).forEach(push);
+      beforeBox(twin ? routeOf(twin.path) : route, t).forEach(push);
+      continue;
+    }
+
+    if (twin && /^<TranslationNote\b/.test(line)) {
+      push(`> ${t("This page was translated automatically. The English version is binding:")} ${SITE_URL}${markdownPath(routeOf(twin.path) || "/")}`);
       continue;
     }
 
@@ -205,7 +222,7 @@ export function writeAgentMarkdown(site: SiteConfig): Map<string, string> {
     const file = join(site.outDir, markdownPath(route));
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, INDEX_NOTE + md);
-    pages.set(route, md);
+    if (!splitLocale(dest)) pages.set(route, md);
   }
   return pages;
 }

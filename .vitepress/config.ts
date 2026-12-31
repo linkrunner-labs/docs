@@ -4,6 +4,8 @@ import { defineConfig, type DefaultTheme, type HeadConfig, type UserConfig } fro
 import nav from "./nav.json";
 import { RELAY_PAGES, RELAY_REMOVED, PAGE_TITLES } from "./relay-content";
 import { legacyAnchors } from "./legacy-anchors";
+import { LOCALES, splitLocale } from "./i18n/locales";
+import { RELAY_LABELS } from "./relay-labels";
 
 /**
  * Two builds share this content:
@@ -20,6 +22,8 @@ const themeDir = fileURLToPath(
 
 // Contributor files (agent policy and skills) are not docs pages.
 const CONTRIBUTOR_FILES = ["AGENTS.md", "CLAUDE.md", "skills/**", ".agents/**", ".claude/**"];
+// Pages in other languages are for the Relay build (.vitepress/i18n/pages.ts writes them).
+const LOCALE_PAGES = LOCALES.map(({ code }) => `${code}/**`);
 
 const shared: UserConfig<DefaultTheme.Config> = {
   title: "Linkrunner",
@@ -52,7 +56,7 @@ const classic: UserConfig<DefaultTheme.Config> = {
   ...shared,
   // Default to the dark theme (matches the public docs); toggle still works.
   appearance: "dark",
-  srcExclude: ["README.md", "**/README.md", ...CONTRIBUTOR_FILES, "relay-pages/**"],
+  srcExclude: ["README.md", "**/README.md", ...CONTRIBUTOR_FILES, ...LOCALE_PAGES, "relay-pages/**"],
   head: [
     ["link", { rel: "icon", href: "/favicon.svg" }],
     ["meta", { name: "theme-color", content: "#7a77ff" }],
@@ -84,8 +88,19 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
   const { ogHead, renderOgImages, SITE_URL } = await import("./og");
   const { MAIN_SITE } = await import("./site");
   const { agentHead, writeAgentFiles } = await import("./agent-files");
+  const { englishPages, writeLocalePages } = await import("./i18n/pages");
+  const { localeAnchors, localeHead, localeSitemap, sourceTime } = await import("./i18n/build");
+  const coverage = writeLocalePages();
+  const sources = englishPages();
   return {
     ...shared,
+    // Each language's navigation and labels load with its pages (theme-relay/locale.ts).
+    locales: {
+      // Without a label VitePress leaves out its own language menu: LanguageMenu.vue has it, and only
+      // offers languages that are listed.
+      root: { label: "", lang: "en-US" },
+      ...Object.fromEntries(LOCALES.map(({ code }) => [code, { label: "", lang: code, link: `/${code}/` }])),
+    },
     // The desktop top bar is two rows (112px), so anchor jumps land below it.
     scrollOffset: 160,
     vite: {
@@ -108,7 +123,10 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
         // Relay-only titles, "Before you start" boxes and SDK checklists
         // (relay-markdown.ts). Search indexes the same rewritten source.
         const parse = md.parse.bind(md);
-        md.parse = (src, env) => parse(env?.relativePath ? rewrite(src, env.relativePath) : src, env);
+        const english = (src: string, env: { relativePath?: string }) =>
+          parse(env?.relativePath ? rewrite(src, env.relativePath) : src, env);
+        // Pages in other languages are written from the rewritten source already (i18n/pages.ts).
+        md.parse = localeAnchors(md, parse, english, sources);
         // Headings written as `## Title {#id .class}` would otherwise read that
         // attribute syntax aloud in the permalink's label.
         md.core.ruler.push("lr-anchor-label", (state) => {
@@ -129,9 +147,11 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
     cacheDir: ".vitepress/cache-relay",
     // Share previews: per-page Open Graph / Twitter tags and cards (og.ts),
     // and a link to the page's Markdown copy for agents (agent-files.ts).
-    transformHead: (ctx) => [...ogHead(ctx), ...agentHead(ctx)],
-    sitemap: { hostname: SITE_URL },
+    transformHead: (ctx) => [...ogHead(ctx), ...agentHead(ctx), ...localeHead(ctx, coverage)],
+    sitemap: { hostname: SITE_URL, transformItems: (items) => localeSitemap(items, coverage) },
     transformPageData(pageData) {
+      const twin = splitLocale(pageData.relativePath);
+      if (twin) pageData.lastUpdated = sourceTime(sources.get(twin.path)!, twin.locale.code, twin.path);
       const route = routeOf(pageData.relativePath);
       const title = PAGE_TITLES[route]?.title;
       if (title) {
@@ -168,31 +188,13 @@ async function relayConfig(): Promise<UserConfig<DefaultTheme.Config>> {
       logo: { light: "/logo/light.svg", dark: "/logo/dark.svg", alt: "Linkrunner" },
       siteTitle: false,
       nav: relayNav,
-      outline: { level: [2, 3], label: "On this page" },
-      docFooter: { prev: "Previous", next: "Next" },
-      returnToTopLabel: "Back to top",
-      sidebarMenuLabel: "Menu",
-      darkModeSwitchLabel: "Appearance",
-      lastUpdated: { text: "Last updated", formatOptions: { dateStyle: "long" } },
-      search: {
-        provider: "local",
-        options: {
-          translations: {
-            button: { buttonText: "Search documentation", buttonAriaLabel: "Search documentation" },
-            modal: {
-              displayDetails: "Show details",
-              resetButtonTitle: "Clear search",
-              backButtonTitle: "Close search",
-              noResultsText: "No results for",
-              footer: {
-                selectText: "to open",
-                navigateText: "to move",
-                closeText: "to close",
-              },
-            },
-          },
-        },
-      },
+      outline: { level: [2, 3], label: RELAY_LABELS.outline },
+      docFooter: RELAY_LABELS.docFooter,
+      returnToTopLabel: RELAY_LABELS.returnToTopLabel,
+      sidebarMenuLabel: RELAY_LABELS.sidebarMenuLabel,
+      darkModeSwitchLabel: RELAY_LABELS.darkModeSwitchLabel,
+      lastUpdated: { text: RELAY_LABELS.lastUpdated, formatOptions: { dateStyle: "long" } },
+      search: { provider: "local", options: { translations: RELAY_LABELS.search } },
     },
   };
 }

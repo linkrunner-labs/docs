@@ -9,6 +9,7 @@
  */
 import { cleanHeadingId } from "../mintlify-slug";
 import { RELAY_ANCHOR_ALIASES } from "../relay-content";
+import { splitLocale } from "../i18n/locales";
 
 const decode = (s: string) => {
   try {
@@ -64,7 +65,8 @@ export function landOnHash(path: string) {
   const raw = location.hash.slice(1);
   if (!raw) return;
   const route = path.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
-  const el = findTarget(route, raw);
+  // Pages in other languages keep the English anchors, the renamed ones too.
+  const el = findTarget(splitLocale(route)?.path ?? route, raw);
   if (!el) return;
   const renamed = el.id !== decode(raw);
   if (renamed) history.replaceState(history.state, "", location.pathname + location.search + "#" + el.id);

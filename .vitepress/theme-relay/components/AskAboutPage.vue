@@ -3,6 +3,9 @@ import { ref } from "vue";
 import PhIcon from "./PhIcon.vue";
 import { ASK_AI_ENABLED } from "../ask-ai/config";
 import { askOpen, captureSelection, openAsk } from "../ask-ai/state";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // A quiet "Ask AI" next to "Copy page" on every doc page. It opens the Ask AI
 // box in page mode: the page context stays on and the starter questions are
@@ -26,14 +29,14 @@ function open() {
     ref="button"
     type="button"
     class="lr-ask-page"
-    title="Ask AI about this page"
-    aria-label="Ask AI about this page"
+    :title="t('Ask AI about this page')"
+    :aria-label="t('Ask AI about this page')"
     aria-haspopup="dialog"
     :aria-expanded="askOpen"
     @pointerdown="captureSelection"
     @click="open"
   >
     <PhIcon name="sparkle" />
-    <span>Ask AI<span class="lr-ask-page__long"> about this page</span></span>
+    <span>Ask AI<span class="lr-ask-page__long">{{ ` ${t("about this page")}` }}</span></span>
   </button>
 </template>

@@ -3,6 +3,9 @@ import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import PhIcon from "./PhIcon.vue";
 import { ASK_AI_ENABLED } from "../ask-ai/config";
 import { askLoaded, askOpen, captureSelection, closeAsk, openAsk } from "../ask-ai/state";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // "Ask AI" in the top bar, right after search. VitePress renders search
 // inside its own component with no slot after it, so the button is moved
@@ -63,10 +66,10 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
     type="button"
     class="lr-ask-fab"
     :class="{ 'is-open': askOpen }"
-    :aria-label="askOpen ? 'Close Ask AI' : 'Ask AI'"
+    :aria-label="askOpen ? t('Close Ask AI') : 'Ask AI'"
     aria-haspopup="dialog"
     :aria-expanded="askOpen"
-    :title="askOpen ? 'Close' : 'Ask AI (Ctrl+I / ⌘I)'"
+    :title="askOpen ? t('Close') : 'Ask AI (Ctrl+I / ⌘I)'"
     @pointerdown="captureSelection"
     @click="toggle(fab)"
   >

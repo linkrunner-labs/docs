@@ -11,6 +11,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { splitLocale } from "../.vitepress/i18n/locales";
 import { RELAY_ANCHOR_ALIASES } from "../.vitepress/relay-content";
 
 const ROOT = process.cwd();
@@ -205,7 +206,8 @@ for (const f of walk("")) {
     }
     const ids = idsOf(target.file);
     const id = decode(target.hash);
-    const alias = RELAY_ANCHOR_ALIASES[target.path]?.[id];
+    // Pages in other languages have the anchors of their English page.
+    const alias = RELAY_ANCHOR_ALIASES[splitLocale(target.path)?.path ?? target.path]?.[id];
     if (ids.has(id) || (alias && ids.has(alias))) continue;
     // Mintlify-era spellings ("#step-4%3A-android-backup-configuration") that
     // the theme matches ignoring punctuation (legacy-hash.ts).

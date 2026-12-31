@@ -10,6 +10,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { splitLocale } from "../.vitepress/i18n/locales";
 import { SITE_URL } from "../.vitepress/og";
 import { MAIN_SITE } from "../.vitepress/site";
 
@@ -29,7 +30,9 @@ const isStub = (html: string) => html.includes("<title>Redirecting…</title>");
 const pages = walk(DIST)
   .filter((f) => f.endsWith(".md") && existsSync(f.replace(/\.md$/, ".html")))
   .filter((f) => !isStub(readFileSync(f.replace(/\.md$/, ".html"), "utf8")))
-  .map((f) => "/" + relative(DIST, f));
+  .map((f) => "/" + relative(DIST, f))
+  // The agent files hold the English docs.
+  .filter((p) => !splitLocale(p));
 
 for (const f of ["llms.txt", ".well-known/llms.txt", "llms-full.txt", "skill.md", ".well-known/skills/linkrunner/SKILL.md", ".well-known/skills/index.json", "robots.txt", "sitemap.xml"]) {
   if (!existsSync(join(DIST, f))) fail(`missing ${f}`);
@@ -79,7 +82,9 @@ for (const p of pages) {
 
 // Sitemap: every page, no redirect stubs.
 const sitemap = read("sitemap.xml");
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => m[1])
+  .filter((url) => !splitLocale(new URL(url).pathname));
 if (locs.length !== pages.length) fail(`sitemap.xml: ${locs.length} URLs, expected ${pages.length}`);
 if (!read("robots.txt").includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail("robots.txt: no Sitemap line");
 

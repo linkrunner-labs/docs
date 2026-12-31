@@ -8,6 +8,12 @@ import { clip, currentSection } from "../ask-ai/page-context";
 import { internalPath, renderMarkdown } from "../ask-ai/markdown";
 import { copyText } from "../ask-ai/copy";
 import { MAX_MESSAGES, MAX_QUESTION_CHARS } from "../ask-ai/config";
+import { splitLocale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+import { relaySidebarKeys } from "../../relay-nav";
+import { englishPath } from "../page-path";
+
+const t = useT();
 
 // The Ask AI drawer. Loaded on first open (defineAsyncComponent in
 // AskAiButton.vue). Structure follows shadcn's AI Elements chat: a
@@ -48,24 +54,24 @@ const PAGE_SUGGESTIONS = [
   "Walk me through the steps",
   "What usually goes wrong here?",
 ];
-const suggestions = computed(() => (pageMode.value ? PAGE_SUGGESTIONS : SUGGESTIONS));
+const suggestions = computed(() => (pageMode.value ? PAGE_SUGGESTIONS : SUGGESTIONS).map((text) => t(text)));
 
 // The conversation lives in memory, and in sessionStorage so it survives a
 // reload in the same tab. Never localStorage.
 const STORE_KEY = "lr-ask-ai";
 const turns = reactive<Turn[]>(restore());
-let nextId = turns.reduce((m, t) => Math.max(m, t.id), 0) + 1;
+let nextId = turns.reduce((m, turn) => Math.max(m, turn.id), 0) + 1;
 
 function restore(): Turn[] {
   try {
     const raw = sessionStorage.getItem(STORE_KEY);
     const saved = raw ? (JSON.parse(raw) as Turn[]) : [];
     return saved
-      .filter((t) => t && typeof t.question === "string" && typeof t.answer === "string")
-      .map((t) => ({
-        ...t,
-        sources: Array.isArray(t.sources) ? t.sources : [],
-        status: t.status === "pending" || t.status === "streaming" ? "stopped" : t.status,
+      .filter((turn) => turn && typeof turn.question === "string" && typeof turn.answer === "string")
+      .map((turn) => ({
+        ...turn,
+        sources: Array.isArray(turn.sources) ? turn.sources : [],
+        status: turn.status === "pending" || turn.status === "streaming" ? "stopped" : turn.status,
       }));
   } catch {
     return [];
@@ -100,7 +106,8 @@ const showPageChip = computed(() => !pageDropped.value && !!pageTitle.value);
 function pageContext(): PageContext | undefined {
   const selection = askSelection.value ? askSelection.value.slice(0, 500) : "";
   if (pageDropped.value && !selection) return undefined;
-  const ctx: PageContext = { path: route.path.slice(0, 200) };
+  // The answers come from the English docs, so say which English page this is.
+  const ctx: PageContext = { path: englishPath(pageData.value.relativePath).slice(0, 200) };
   if (!pageDropped.value) {
     if (pageTitle.value) ctx.title = pageTitle.value;
     const sec = askSelection.value ? askSelectionSection.value : currentSection();
@@ -141,26 +148,26 @@ const atBottom = ref(true);
 let stick = true;
 let controller: AbortController | null = null;
 
-const busy = computed(() => turns.some((t) => t.status === "pending" || t.status === "streaming"));
+const busy = computed(() => turns.some((turn) => turn.status === "pending" || turn.status === "streaming"));
 const nearLimit = computed(() => draft.value.length > MAX_QUESTION_CHARS - 150);
 
 // Re-render an answer only when its text changed.
 const htmlCache = new Map<number, { src: string; html: string }>();
-function html(t: Turn): string {
-  const hit = htmlCache.get(t.id);
-  if (hit && hit.src === t.answer) return hit.html;
-  const out = renderMarkdown(t.answer);
-  htmlCache.set(t.id, { src: t.answer, html: out });
+function html(turn: Turn): string {
+  const hit = htmlCache.get(turn.id);
+  if (hit && hit.src === turn.answer) return hit.html;
+  const out = renderMarkdown(turn.answer);
+  htmlCache.set(turn.id, { src: turn.answer, html: out });
   return out;
 }
 
 function history(upTo: Turn): ChatMessage[] {
   const out: ChatMessage[] = [];
-  for (const t of turns) {
-    if (t === upTo) break;
-    if ((t.status === "done" || t.status === "stopped") && t.answer.trim()) {
-      out.push({ role: "user", content: t.question });
-      out.push({ role: "assistant", content: t.answer.slice(0, 4000) });
+  for (const turn of turns) {
+    if (turn === upTo) break;
+    if ((turn.status === "done" || turn.status === "stopped") && turn.answer.trim()) {
+      out.push({ role: "user", content: turn.question });
+      out.push({ role: "assistant", content: turn.answer.slice(0, 4000) });
     }
   }
   out.push({ role: "user", content: upTo.question });
@@ -173,44 +180,44 @@ function plainText(markdownHtml: string): string {
   return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
 }
 
-async function run(t: Turn) {
+async function run(turn: Turn) {
   controller?.abort();
   const ctrl = new AbortController();
   controller = ctrl;
-  t.status = "pending";
-  t.answer = "";
-  t.sources = [];
-  t.error = undefined;
-  t.answered = undefined;
-  t.questionId = undefined;
-  t.rating = undefined;
+  turn.status = "pending";
+  turn.answer = "";
+  turn.sources = [];
+  turn.error = undefined;
+  turn.answered = undefined;
+  turn.questionId = undefined;
+  turn.rating = undefined;
   announcement.value = "";
   stick = true;
   scrollToBottom();
   try {
-    await ask(history(t), t.page, ctrl.signal, {
-      onSources: (s) => (t.sources = s),
+    await ask(history(turn), turn.page, ctrl.signal, {
+      onSources: (s) => (turn.sources = s),
       onDelta: (text) => {
-        t.status = "streaming";
-        t.answer += text;
+        turn.status = "streaming";
+        turn.answer += text;
       },
       onDone: (answered, questionId) => {
-        t.questionId = questionId;
-        t.status = "done";
-        t.answered = answered;
+        turn.questionId = questionId;
+        turn.status = "done";
+        turn.answered = answered;
       },
     });
-    if (t.status !== "done") t.status = "done";
-    announcement.value = `Answer ready. ${plainText(html(t))}`;
+    if (turn.status !== "done") turn.status = "done";
+    announcement.value = `${t("Answer ready.")} ${plainText(html(turn))}`;
   } catch (e) {
     if (ctrl.signal.aborted) {
-      t.status = "stopped";
-      announcement.value = "Answer stopped.";
+      turn.status = "stopped";
+      announcement.value = t("Answer stopped.");
     } else {
       const err = e instanceof AskError ? e : new AskError("network", String(e));
-      t.status = "error";
-      t.error = { kind: err.kind, retryAfterSeconds: err.retryAfterSeconds };
-      announcement.value = errorText(t.error);
+      turn.status = "error";
+      turn.error = { kind: err.kind, retryAfterSeconds: err.retryAfterSeconds };
+      announcement.value = errorText(turn.error);
     }
   } finally {
     if (controller === ctrl) controller = null;
@@ -230,9 +237,9 @@ function send(text?: string) {
   run(turns[turns.length - 1]);
 }
 
-function retry(t: Turn) {
+function retry(turn: Turn) {
   if (busy.value) return;
-  run(t);
+  run(turn);
 }
 
 function stop() {
@@ -243,40 +250,40 @@ function newChat() {
   controller?.abort();
   turns.splice(0);
   htmlCache.clear();
-  announcement.value = "Started a new chat.";
+  announcement.value = t("Started a new chat.");
   persist();
   nextTick(() => input.value?.focus());
 }
 
 // One rating per answer; picking the other one switches it.
-function rate(t: Turn, rating: 1 | -1) {
-  if (!t.questionId || t.rating === rating) return;
-  t.rating = rating;
-  announcement.value = "Thanks for the feedback.";
+function rate(turn: Turn, rating: 1 | -1) {
+  if (!turn.questionId || turn.rating === rating) return;
+  turn.rating = rating;
+  announcement.value = t("Thanks for the feedback.");
   persist();
-  sendFeedback(t.questionId, rating);
+  sendFeedback(turn.questionId, rating);
 }
 
 function minutes(s?: number) {
-  if (!s || s <= 0) return "a few minutes";
+  if (!s || s <= 0) return t("a few minutes");
   const m = Math.max(1, Math.ceil(s / 60));
-  return m === 1 ? "1 minute" : `${m} minutes`;
+  return m === 1 ? t("1 minute") : t("{count} minutes", { count: m });
 }
 
 function errorText(err: TurnError): string {
   switch (err.kind) {
     case "rate_limited":
-      return `You've asked a lot of questions. Try again in ${minutes(err.retryAfterSeconds)}.`;
+      return t("You've asked a lot of questions. Try again in {time}.", { time: minutes(err.retryAfterSeconds) });
     case "busy":
-      return "Ask AI is resting for today. Use search instead.";
+      return t("Ask AI is resting for today. Use search instead.");
     case "unavailable":
-      return "Ask AI isn't available right now. Try again later.";
+      return t("Ask AI isn't available right now. Try again later.");
     case "network":
-      return "Couldn't reach Ask AI. Check your connection and try again.";
+      return t("Couldn't reach Ask AI. Check your connection and try again.");
     case "invalid":
-      return "That question couldn't be sent. Try a shorter question.";
+      return t("That question couldn't be sent. Try a shorter question.");
     default:
-      return "Something went wrong while answering. Try again.";
+      return t("Something went wrong while answering. Try again.");
   }
 }
 const canRetry = (err: TurnError) => err.kind === "network" || err.kind === "failed";
@@ -286,16 +293,33 @@ function openSearch() {
   setTimeout(() => document.querySelector<HTMLElement>(".DocSearch-Button")?.click());
 }
 
-async function copyAnswer(t: Turn) {
+async function copyAnswer(turn: Turn) {
   try {
-    await copyText(t.answer);
-    t.copied = true;
-    announcement.value = "Answer copied.";
-    setTimeout(() => (t.copied = false), 2000);
+    await copyText(turn.answer);
+    turn.copied = true;
+    announcement.value = t("Answer copied.");
+    setTimeout(() => (turn.copied = false), 2000);
   } catch {
-    announcement.value = "Couldn't copy the answer.";
+    announcement.value = t("Couldn't copy the answer.");
   }
 }
+
+// Answers and their sources link to the English docs. On a page in another language they open the
+// same page in that language.
+function sitePath(href: string): string | null {
+  const path = internalPath(href);
+  const code = splitLocale(pageData.value.relativePath)?.locale.code;
+  if (!path || !code) return path;
+  const [route] = path.split(/[?#]/);
+  const known = route === "/" ? "/index.md" : `${route.replace(/\/$/, "")}.md`;
+  return known in relaySidebarKeys ? `/${code}${path}` : path;
+}
+
+const dropLabels = computed(() => ({
+  page: t("Don't send this page with my questions"),
+  pageShort: t("Don't send this page"),
+  text: t("Don't send the highlighted text"),
+}));
 
 const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
 
@@ -303,7 +327,7 @@ const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
 // router; everything else is a normal external link (new tab).
 function goInternal(e: MouseEvent, href: string) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const path = internalPath(href);
+  const path = sitePath(href);
   if (!path) return;
   e.preventDefault();
   router.go(path);
@@ -318,14 +342,14 @@ function onAnswerClick(e: MouseEvent) {
     copyText(code).then(
       () => {
         copyBtn.classList.add("is-copied");
-        copyBtn.setAttribute("aria-label", "Copied");
-        announcement.value = "Code copied.";
+        copyBtn.setAttribute("aria-label", t("Copied"));
+        announcement.value = t("Code copied.");
         setTimeout(() => {
           copyBtn.classList.remove("is-copied");
-          copyBtn.setAttribute("aria-label", "Copy code");
+          copyBtn.setAttribute("aria-label", t("Copy code"));
         }, 2000);
       },
-      () => (announcement.value = "Couldn't copy the code.")
+      () => (announcement.value = t("Couldn't copy the code."))
     );
     return;
   }
@@ -341,7 +365,7 @@ function sourceLabel(s: Source) {
     return s.url;
   }
 }
-const sourceHref = (s: Source) => internalPath(s.url) ?? (/^https?:/i.test(s.url) ? s.url : undefined);
+const sourceHref = (s: Source) => sitePath(s.url) ?? (/^https?:/i.test(s.url) ? s.url : undefined);
 const sourceExternal = (s: Source) => !internalPath(s.url);
 
 // Prompt input: Enter sends, Shift+Enter adds a line.
@@ -378,15 +402,15 @@ function scrollToBottom(smooth = false) {
 }
 let resize: ResizeObserver | undefined;
 
-function hasSources(t: Turn) {
-  return t.sources.length > 0 && t.status !== "pending" && t.answered !== false;
+function hasSources(turn: Turn) {
+  return turn.sources.length > 0 && turn.status !== "pending" && turn.answered !== false;
 }
-function toggleSources(t: Turn) {
-  t.sourcesOpen = !t.sourcesOpen;
+function toggleSources(turn: Turn) {
+  turn.sourcesOpen = !turn.sourcesOpen;
   persist();
 }
-function showFooter(t: Turn) {
-  return hasSources(t) || ((t.status === "done" || t.status === "stopped") && !!t.answer);
+function showFooter(turn: Turn) {
+  return hasSources(turn) || ((turn.status === "done" || turn.status === "stopped") && !!turn.answer);
 }
 
 // Sidebar mode: only on screens wide enough to keep the article readable next
@@ -398,7 +422,7 @@ function onWide() {
   wide.value = !!wideQuery?.matches;
   // The dock button disappears below the breakpoint; don't drop focus to <body>.
   if (was && !wide.value && document.activeElement?.closest?.(".lr-ask__actions")) {
-    nextTick(() => panel.value?.querySelector<HTMLElement>('.lr-ask__iconbtn[aria-label="Close Ask AI"]')?.focus());
+    nextTick(() => panel.value?.querySelector<HTMLElement>("[data-lr-ask-close]")?.focus());
   }
 }
 const canDock = computed(() => wide.value);
@@ -542,8 +566,8 @@ onBeforeUnmount(() => {
                 v-if="turns.length"
                 type="button"
                 class="lr-ask__iconbtn"
-                aria-label="New chat"
-                title="New chat"
+                :aria-label="t('New chat')"
+                :title="t('New chat')"
                 @click="newChat"
               >
                 <PhIcon name="note-pencil" />
@@ -552,14 +576,14 @@ onBeforeUnmount(() => {
                 v-if="canDock"
                 type="button"
                 class="lr-ask__iconbtn"
-                :aria-label="docked ? 'Shrink to a floating box' : 'Expand into a sidebar'"
-                :title="docked ? 'Shrink to a box' : 'Expand into a sidebar'"
+                :aria-label="docked ? t('Shrink to a floating box') : t('Expand into a sidebar')"
+                :title="docked ? t('Shrink to a box') : t('Expand into a sidebar')"
                 :aria-pressed="docked"
                 @click="setDocked(!askDocked)"
               >
                 <PhIcon :name="docked ? 'arrows-in-simple' : 'sidebar-simple'" />
               </button>
-              <button type="button" class="lr-ask__iconbtn" aria-label="Close Ask AI" title="Close" @click="closeAsk()">
+              <button type="button" class="lr-ask__iconbtn" :aria-label="t('Close Ask AI')" :title="t('Close')" data-lr-ask-close @click="closeAsk()">
                 <PhIcon name="x" />
               </button>
             </div>
@@ -570,47 +594,47 @@ onBeforeUnmount(() => {
           <div ref="content" class="lr-ask__content">
             <div v-if="!turns.length" class="lr-ask-empty">
               <p v-if="pageMode" class="lr-ask-empty__intro">
-                Ask about <strong>{{ pageTitle }}</strong>. Answers use this page first, then the rest of the docs.
+                {{ t("Ask about") }} <strong>{{ pageTitle }}</strong>. {{ t("Answers use this page first, then the rest of the docs.") }}
               </p>
-              <p v-else class="lr-ask-empty__intro">Ask a question about setting up or using Linkrunner.</p>
-              <ul class="lr-ask-suggestions" aria-label="Suggested questions">
+              <p v-else class="lr-ask-empty__intro">{{ t("Ask a question about setting up or using Linkrunner.") }}</p>
+              <ul class="lr-ask-suggestions" :aria-label="t('Suggested questions')">
                 <li v-for="s in suggestions" :key="s">
                   <button type="button" class="lr-ask-chip" @click="send(s)">{{ s }}</button>
                 </li>
               </ul>
             </div>
 
-            <template v-for="t in turns" :key="t.id">
+            <template v-for="turn in turns" :key="turn.id">
               <div class="lr-ask-msg lr-ask-msg--user">
-                <p class="lr-ask-bubble"><span class="lr-sr-only">You asked: </span>{{ t.question }}</p>
+                <p class="lr-ask-bubble"><span class="lr-sr-only">{{ t("You asked:") }} </span>{{ turn.question }}</p>
               </div>
               <div class="lr-ask-msg lr-ask-msg--ai">
-                <div v-if="t.status === 'pending'" class="lr-ask-loader">
+                <div v-if="turn.status === 'pending'" class="lr-ask-loader">
                   <span class="lr-ask-loader__dots" aria-hidden="true"><i /><i /><i /></span>
-                  {{ t.sources.length ? "Writing an answer" : "Searching the docs" }}
+                  {{ turn.sources.length ? t("Writing an answer") : t("Searching the docs") }}
                 </div>
 
                 <!-- Sanitised by renderMarkdown: html off, safe links only, no images. -->
                 <div
-                  v-if="t.answer"
+                  v-if="turn.answer"
                   class="lr-ask-md"
-                  :class="{ 'is-streaming': t.status === 'streaming' }"
-                  v-html="html(t)"
+                  :class="{ 'is-streaming': turn.status === 'streaming' }"
+                  v-html="html(turn)"
                   @click="onAnswerClick"
                 />
 
-                <p v-if="t.status === 'stopped'" class="lr-ask-meta">Stopped.</p>
+                <p v-if="turn.status === 'stopped'" class="lr-ask-meta">{{ t("Stopped.") }}</p>
 
-                <div v-if="t.status === 'error' && t.error" class="lr-ask-error" role="alert">
+                <div v-if="turn.status === 'error' && turn.error" class="lr-ask-error" role="alert">
                   <PhIcon name="warning" />
                   <div>
-                    <p>{{ errorText(t.error) }}</p>
+                    <p>{{ errorText(turn.error) }}</p>
                     <div class="lr-ask-error__actions">
-                      <button v-if="t.error.kind === 'busy'" type="button" class="lr-ask-btn" @click="openSearch">
-                        <PhIcon name="magnifying-glass" />Search the docs
+                      <button v-if="turn.error.kind === 'busy'" type="button" class="lr-ask-btn" @click="openSearch">
+                        <PhIcon name="magnifying-glass" />{{ t("Search the docs") }}
                       </button>
-                      <button v-else-if="canRetry(t.error)" type="button" class="lr-ask-btn" :disabled="busy" @click="retry(t)">
-                        <PhIcon name="arrows-clockwise" />Try again
+                      <button v-else-if="canRetry(turn.error)" type="button" class="lr-ask-btn" :disabled="busy" @click="retry(turn)">
+                        <PhIcon name="arrows-clockwise" />{{ t("Try again") }}
                       </button>
                     </div>
                   </div>
@@ -619,65 +643,65 @@ onBeforeUnmount(() => {
                 <!-- One quiet row under the answer: sources folded into a count,
                      then icon-only copy and rating. Not covered or refused
                      (done.answered false): the sources are noise, so no count. -->
-                <div v-if="showFooter(t)" class="lr-ask-foot">
+                <div v-if="showFooter(turn)" class="lr-ask-foot">
                   <button
-                    v-if="hasSources(t)"
+                    v-if="hasSources(turn)"
                     type="button"
                     class="lr-ask-foot__sources"
-                    :aria-expanded="!!t.sourcesOpen"
-                    :aria-controls="`lr-ask-src-${t.id}`"
-                    @click="toggleSources(t)"
+                    :aria-expanded="!!turn.sourcesOpen"
+                    :aria-controls="`lr-ask-src-${turn.id}`"
+                    @click="toggleSources(turn)"
                   >
-                    {{ t.sources.length }} {{ t.sources.length === 1 ? "source" : "sources" }}
+                    {{ turn.sources.length }} {{ turn.sources.length === 1 ? t("source") : t("sources") }}
                     <PhIcon name="caret-down" />
                   </button>
                   <span class="lr-ask-foot__spacer" />
-                  <template v-if="(t.status === 'done' || t.status === 'stopped') && t.answer">
+                  <template v-if="(turn.status === 'done' || turn.status === 'stopped') && turn.answer">
                     <button
-                      v-if="t.status === 'done' && t.answered === false"
+                      v-if="turn.status === 'done' && turn.answered === false"
                       type="button"
                       class="lr-ask-foot__btn lr-ask-foot__btn--text"
                       @click="openSearch"
                     >
-                      <PhIcon name="magnifying-glass" />Search the docs
+                      <PhIcon name="magnifying-glass" />{{ t("Search the docs") }}
                     </button>
                     <button
                       type="button"
                       class="lr-ask-foot__btn"
-                      :aria-label="t.copied ? 'Copied' : 'Copy answer'"
-                      :title="t.copied ? 'Copied' : 'Copy answer'"
-                      @click="copyAnswer(t)"
+                      :aria-label="turn.copied ? t('Copied') : t('Copy answer')"
+                      :title="turn.copied ? t('Copied') : t('Copy answer')"
+                      @click="copyAnswer(turn)"
                     >
-                      <PhIcon :name="t.copied ? 'check' : 'copy'" />
+                      <PhIcon :name="turn.copied ? 'check' : 'copy'" />
                     </button>
-                    <template v-if="t.status === 'done' && t.questionId">
+                    <template v-if="turn.status === 'done' && turn.questionId">
                       <button
                         type="button"
                         class="lr-ask-foot__btn lr-ask-rate"
-                        :class="{ 'is-selected': t.rating === 1 }"
-                        aria-label="Helpful"
-                        title="Helpful"
-                        :aria-pressed="t.rating === 1"
-                        @click="rate(t, 1)"
+                        :class="{ 'is-selected': turn.rating === 1 }"
+                        :aria-label="t('Helpful')"
+                        :title="t('Helpful')"
+                        :aria-pressed="turn.rating === 1"
+                        @click="rate(turn, 1)"
                       >
                         <PhIcon name="thumbs-up" />
                       </button>
                       <button
                         type="button"
                         class="lr-ask-foot__btn lr-ask-rate"
-                        :class="{ 'is-selected': t.rating === -1 }"
-                        aria-label="Not helpful"
-                        title="Not helpful"
-                        :aria-pressed="t.rating === -1"
-                        @click="rate(t, -1)"
+                        :class="{ 'is-selected': turn.rating === -1 }"
+                        :aria-label="t('Not helpful')"
+                        :title="t('Not helpful')"
+                        :aria-pressed="turn.rating === -1"
+                        @click="rate(turn, -1)"
                       >
                         <PhIcon name="thumbs-down" />
                       </button>
                     </template>
                   </template>
                 </div>
-                <ul v-if="hasSources(t) && t.sourcesOpen" :id="`lr-ask-src-${t.id}`" class="lr-ask-sources" aria-label="Sources">
-                  <li v-for="s in t.sources" :key="s.url">
+                <ul v-if="hasSources(turn) && turn.sourcesOpen" :id="`lr-ask-src-${turn.id}`" class="lr-ask-sources" :aria-label="t('Sources')">
+                  <li v-for="s in turn.sources" :key="s.url">
                     <a
                       :href="sourceHref(s)"
                       class="lr-ask-source"
@@ -700,24 +724,24 @@ onBeforeUnmount(() => {
           v-if="!atBottom && turns.length"
           type="button"
           class="lr-ask-jump"
-          aria-label="Scroll to the latest message"
+          :aria-label="t('Scroll to the latest message')"
           @click="scrollToBottom(true)"
         >
           <PhIcon name="arrow-down" />
         </button>
 
-        <div v-if="showPageChip || askSelection" class="lr-ask-ctx" role="group" aria-label="Context sent with your question">
+        <div v-if="showPageChip || askSelection" class="lr-ask-ctx" role="group" :aria-label="t('Context sent with your question')">
           <span v-if="showPageChip" class="lr-ask-ctx__chip">
             <PhIcon name="file-text" />
             <span class="lr-ask-ctx__text" :title="section ? `${pageTitle} › ${section}` : pageTitle">
-              <span class="lr-ask-ctx__lead">Asking about</span> {{ pageTitle
+              <span class="lr-ask-ctx__lead">{{ t("Asking about") }}</span> {{ pageTitle
               }}<template v-if="section"> › {{ section }}</template>
             </span>
             <button
               type="button"
               class="lr-ask-ctx__x"
-              aria-label="Don't send this page with my questions"
-              title="Don't send this page"
+              :aria-label="dropLabels.page"
+              :title="dropLabels.pageShort"
               @click="pageDropped = true"
             >
               <PhIcon name="x" />
@@ -726,13 +750,13 @@ onBeforeUnmount(() => {
           <span v-if="askSelection" class="lr-ask-ctx__chip">
             <PhIcon name="quotes" />
             <span class="lr-ask-ctx__text" :title="askSelection">
-              <span class="lr-sr-only">Highlighted text: </span>“{{ askSelection }}”
+              <span class="lr-sr-only">{{ t("Highlighted text:") }} </span>“{{ askSelection }}”
             </span>
             <button
               type="button"
               class="lr-ask-ctx__x"
-              aria-label="Don't send the highlighted text"
-              title="Remove highlighted text"
+              :aria-label="dropLabels.text"
+              :title="t('Remove highlighted text')"
               @click="setSelection(null)"
             >
               <PhIcon name="x" />
@@ -741,36 +765,36 @@ onBeforeUnmount(() => {
         </div>
 
         <form class="lr-ask-input" @submit.prevent="send()">
-          <label for="lr-ask-q" class="lr-sr-only">Ask a question about Linkrunner</label>
+          <label for="lr-ask-q" class="lr-sr-only">{{ t("Ask a question about Linkrunner") }}</label>
           <textarea
             id="lr-ask-q"
             ref="input"
             v-model="draft"
             rows="1"
             :maxlength="MAX_QUESTION_CHARS"
-            :placeholder="pageMode ? 'Ask about this page' : 'Ask a question about Linkrunner'"
+            :placeholder="pageMode ? t('Ask about this page') : t('Ask a question about Linkrunner')"
             enterkeyhint="send"
             @keydown="onInputKey"
             @input="autosize"
           />
           <div class="lr-ask-input__bar">
             <span v-if="nearLimit" class="lr-ask-input__count">{{ draft.length }} / {{ MAX_QUESTION_CHARS }}</span>
-            <button v-if="busy" type="button" class="lr-ask-send" aria-label="Stop answer" title="Stop" @click="stop">
+            <button v-if="busy" type="button" class="lr-ask-send" :aria-label="t('Stop answer')" :title="t('Stop')" @click="stop">
               <PhIcon name="stop" />
             </button>
             <button
               v-else
               type="submit"
               class="lr-ask-send"
-              aria-label="Send question"
-              title="Send"
+              :aria-label="t('Send question')"
+              :title="t('Send')"
               :disabled="!draft.trim()"
             >
               <PhIcon name="arrow-up" />
             </button>
           </div>
         </form>
-        <p id="lr-ask-note" class="lr-ask__note" title="Questions are saved to improve the docs.">AI can make mistakes. Verify important info.</p>
+        <p id="lr-ask-note" class="lr-ask__note" :title="t('Questions are saved to improve the docs.')">{{ t("AI can make mistakes. Verify important info.") }}</p>
 
         <div class="lr-sr-only" aria-live="polite" aria-atomic="true">{{ announcement }}</div>
       </section>

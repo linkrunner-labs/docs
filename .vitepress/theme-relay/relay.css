@@ -857,6 +857,68 @@ body {
   background: var(--vp-c-bg-elv);
 }
 
+/* Language menu: a native select, in the top bar and in the phone drawer. */
+.lr-language {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  font-size: 13px;
+  color: var(--vp-c-text-1);
+}
+
+.lr-language select {
+  padding: 4px 18px 4px 0;
+  border-radius: var(--lr-radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.lr-language option {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-elv);
+}
+
+/* Pages without a sidebar, such as the 404 page, have no space at the edge. */
+.VPNavBar:not(.has-sidebar) .lr-language {
+  margin-right: 32px;
+}
+
+.lr-flow__count {
+  white-space: nowrap;
+}
+
+.lr-language__caret {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+
+.lr-sidebar-bottom .lr-language {
+  margin: 16px 0 0 12px;
+}
+
+@media (max-width: 959px) {
+  .lr-sidebar-bottom .lr-language {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPNavBar .lr-language {
+    display: inline-flex;
+  }
+}
+
+/* One quiet line under the introduction of a translated page. */
+.vp-doc .lr-translation-note {
+  margin: 12px 0 24px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
 .lr-sidebar-bottom {
   margin: 8px 0 0;
   border-top: 1px solid var(--vp-c-divider);

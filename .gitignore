@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 .vitepress/dist-relay/
 .vitepress/cache-relay/
+
+# Pages in other languages, written from the English ones (.vitepress/i18n/pages.ts)
+/de/

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { HeadConfig, TransformContext } from "vitepress";
 import { relaySidebars } from "./relay-nav";
+import { splitLocale } from "./i18n/locales";
 import { findGroup, pagePath, plainText } from "./theme-relay/page-path";
 
 /**
@@ -46,17 +47,20 @@ function groupFor(path: string): string {
 export function ogHead({ pageData, title, description, siteData }: TransformContext): HeadConfig[] {
   if (pageData.isNotFound || pageData.relativePath === "404.md") return [];
   const path = pagePath(pageData.relativePath);
-  const file = `og/${path === "/" ? "index" : path.slice(1)}.png`;
+  const twin = splitLocale(pageData.relativePath);
+  // The card is the English one: a second set of images per language would cost 9 MB each.
+  const sharePath = twin ? pagePath(twin.path) : path;
+  const file = `og/${sharePath === "/" ? "index" : sharePath.slice(1)}.png`;
   const desc = pageData.description || description || siteData.description;
   const pageTitle = pageData.title || siteData.title;
-  cards.set(file, { file, title: pageTitle, description: desc, group: groupFor(path) });
+  if (!twin) cards.set(file, { file, title: pageTitle, description: desc, group: groupFor(path) });
 
   const url = SITE_URL + (path === "/" ? "/" : path);
   const image = `${SITE_URL}/${file}`;
   const alt = `${pageTitle}: Linkrunner documentation`;
   return [
     // The main site names itself as the page's address; the preview is noindex.
-    ...(MAIN_SITE ? ([["link", { rel: "canonical", href: url }]] as HeadConfig[]) : []),
+    ...(MAIN_SITE && !twin ? ([["link", { rel: "canonical", href: url }]] as HeadConfig[]) : []),
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "Linkrunner Docs" }],
     ["meta", { property: "og:title", content: title }],
