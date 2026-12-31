@@ -27,7 +27,7 @@ You need to be a project admin. You do this once per project.
 2. Read what to expect, then click **Set up Test mode** again.
 3. Wait 30 seconds before you open your app.
 
-<img src="/images/test-mode/set-up-test-mode.webp" alt="Set up Test mode dialog: test devices and debug builds go to Test, everyone else goes to Live" width="551" />
+![Set up Test mode dialog: test devices and debug builds go to Test, everyone else goes to Live](/images/test-mode/set-up-test-mode.webp)
 
 Your timezone, currency, attribution windows and deep link settings are copied from Live, and stay in sync when you change them there.
 
@@ -35,11 +35,11 @@ Your timezone, currency, attribution windows and deep link settings are copied f
 
 Admins and members see a **Live** switch beside the Linkrunner logo. Click it to see Test data.
 
-<img src="/images/test-mode/live-test-switch.webp" alt="Live switch beside the Linkrunner logo" width="640" />
+![Live dashboard, with the Live switch beside the Linkrunner logo](/images/test-mode/live-dashboard.webp)
 
-In Test, the dashboard has an orange frame, so you always know where you are:
+In Test, the dashboard has an orange frame, and pages that need live data are hidden:
 
-![Dashboard in Test mode, with the orange bar, the Test switch and the Back to Live button](/images/test-mode/test-mode-frame.webp)
+![The same dashboard in Test mode, with the orange frame, the Test switch and the Back to Live button](/images/test-mode/test-dashboard.webp)
 
 The switch only changes what **you** see. It does not change where installs go.
 
@@ -143,7 +143,7 @@ The app you want to test needs the same permission. The Linkrunner SDK asks for 
 
 In [Settings → Test mode](https://dashboard.linkrunner.io/dashboard/settings/test-mode), click **Add device**. Choose the platform, paste the ID and give the phone a name. Set how many days it stays registered: 30 by default, 90 at most. Only admins can do this.
 
-<img src="/images/test-mode/add-test-device.webp" alt="Add test device form with the platform, advertising ID, name and number of days" width="550" />
+![Add test device form with the platform, advertising ID, name and number of days](/images/test-mode/add-test-device.webp)
 
 </Step>
 
@@ -159,7 +159,7 @@ You can use the build that is already on the phone. If the app is open, close it
 
 Open [Settings → Test mode](https://dashboard.linkrunner.io/dashboard/settings/test-mode) and look at **Where recent installs went**. Your install shows up within a minute.
 
-![Recent installs with the time, device, Live or Test, and the reason](/images/test-mode/where-recent-installs-went.webp)
+![Test mode settings, with Force live, the test devices and where recent installs went](/images/test-mode/test-mode-settings.webp)
 
 | Why | What it means |
 | --- | --- |
@@ -181,7 +181,7 @@ Test has its own links. A Test link uses your live [link domain](/features/subdo
 
 The link now shows 1 click and 1 install.
 
-![All Campaigns table in Test mode, with one click, one install and one sign-up on the test link](/images/test-mode/test-link-results.webp)
+![App Campaigns in Test mode, with one click, one install and one sign-up on the QA test link](/images/test-mode/test-link-results.webp)
 
 Links and installs only match inside the same mode:
 
@@ -201,6 +201,8 @@ Use the app as a normal user would, and check each step in Test:
 
 Use a `user_id` that no live user has. Events you send from your server only carry the `user_id`, so Linkrunner uses it to find the right mode. Keep using your live server key, and send them after the test user has signed up in the app.
 
+![Events log in Test mode, with a test payment and custom events](/images/test-mode/test-events-log.webp)
+
 For field names and duplicates, see [Test events and payments](/testing/event-and-revenue-testing).
 
 ### Test your webhook
@@ -210,6 +212,8 @@ Live and Test have separate webhook URLs. Test data never goes to your live URL.
 1. Switch to **Test** and open [Settings → Data Export → Webhooks](https://dashboard.linkrunner.io/dashboard/settings/data-export?tab=webhooks).
 2. Enter your URL and click **Update Webhook**.
 3. Turn on **Send webhooks for organic users** if you test without a link.
+
+![Webhook settings in Test mode, with a test URL](/images/test-mode/test-webhook.webp)
 
 Payloads are the same as in Live, with one extra field:
 
@@ -224,7 +228,7 @@ Live payloads do not have `environment`. Test webhooks are signed with your live
 
 ## Manage test devices
 
-![Test devices list with the expiry date, Renew and remove](/images/test-mode/test-devices.webp)
+Your devices are listed in [Settings → Test mode](https://dashboard.linkrunner.io/dashboard/settings/test-mode).
 
 - **Renew** adds 30 days, up to 90 days from today.
 - The bin icon removes the device. New installs and later activity from it go to Live within a minute.
