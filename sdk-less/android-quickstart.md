@@ -99,7 +99,6 @@ object LinkrunnerDeviceData {
         }
 
         // Device info
-        d.put("device_id", Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "")
         d.put("device_name", "${Build.MANUFACTURER} ${Build.MODEL}")
         d.put("device_model", Build.MODEL ?: "")
         d.put("manufacturer", Build.MANUFACTURER)
@@ -116,8 +115,15 @@ object LinkrunnerDeviceData {
         // Device IP (best effort)
         deviceIp()?.let { d.put("device_ip", it) }
 
-        // Advertising ID
-        d.put("gaid", gaid(context) ?: "")
+        // Advertising ID. The Android ID is only sent when the GAID can't be read at all
+        val adInfo = advertisingIdInfo(context)
+        val optedOut = adInfo?.isLimitAdTrackingEnabled == true
+        val gaid = if (optedOut) null else adInfo?.id
+        d.put("gaid", gaid ?: "")
+        d.put(
+            "device_id",
+            if (!optedOut && gaid.isNullOrEmpty()) Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "" else ""
+        )
 
         // App Set ID
         appSet(context)?.let {
@@ -177,9 +183,8 @@ object LinkrunnerDeviceData {
         null
     }
 
-    private fun gaid(context: Context): String? = try {
-        val info = AdvertisingIdClient.getAdvertisingIdInfo(context)
-        if (info.isLimitAdTrackingEnabled) null else info.id
+    private fun advertisingIdInfo(context: Context): AdvertisingIdClient.Info? = try {
+        AdvertisingIdClient.getAdvertisingIdInfo(context)
     } catch (e: Exception) {
         null
     }

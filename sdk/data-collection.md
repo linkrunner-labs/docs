@@ -26,11 +26,13 @@ The SDK sends this device data with the `init` call, and again with `signup`, de
 | Field | What it is | Why Linkrunner needs it | Can you turn it off? |
 | --- | --- | --- | --- |
 | `install_instance_id` | A random ID the SDK creates on first launch and stores in your app | Ties all requests from one install together | No |
-| `device_id` | The Android ID (`Settings.Secure.ANDROID_ID`) | Recognises the device when no advertising ID is available | Yes, with [privacy mode](#privacy-mode). The field is then sent empty |
+| `device_id` | The Android ID (`Settings.Secure.ANDROID_ID`). From Android SDK 5.7.0, only sent when the SDK could not read the Google Advertising ID at all, for example on phones without Google Play services. Sent empty when the SDK reads a GAID or the user opted out of ads personalisation | Identifies the device when it has no advertising ID. Linkrunner does not match installs on it. Google Play's ads policy doesn't allow the advertising ID to be connected to persistent device identifiers such as the Android ID, so the SDK never sends both | Yes, with [`setDisableAaidCollection(true)`](/sdk/android#disabling-aaid-collection) from Android SDK 5.7.0, or with [privacy mode](#privacy-mode). The field is then sent empty |
 | `gaid` | Google Advertising ID. Empty when the user deleted it or opted out of ads personalisation | Matches installs to ad clicks on Google, Meta and other networks | Yes, see [Turn off collection](#turn-off-collection) |
 | `limit_ad_tracking` | Whether the user opted out of ads personalisation | Tells Google how it may use the conversion | Yes, together with `gaid` |
 | `app_set_id`, `app_set_id_scope` | Google's App Set ID and its scope | Fallback ID for Google Ads when there is no advertising ID | Yes, together with `gaid` |
 | `install_ref` and the other install referrer fields | Google Play Install Referrer: the referrer string, the click and install timestamps (device and server time), and the installer version | Attributes the install to the link or ad that led to it | No |
+| `store_referrers` | The install referrer from Xiaomi GetApps, Samsung Galaxy Store, Huawei AppGallery or Vivo App Store, with its click and install times, when the app came from one of them. Android SDK 5.7.0 or later | Attributes installs from phone maker app stores | Yes, with [`setDisableStoreReferrerCollection(true)`](/sdk/android#app-store-referrers) |
+| `oaid` | The Open Anonymous Device Identifier, on phones without Google Play services. Only sent when your app includes Huawei's ads identifier library or calls `setOaid`. Android SDK 5.7.0 or later | Matches installs to ad clicks when there is no GAID | Yes, together with `gaid`, or with [privacy mode](#privacy-mode) |
 | `meta_install_ref` | Meta's install referrer from the Facebook, Instagram or Facebook Lite app, when one exists | Attributes installs from Meta ads | Yes, with [privacy mode](#privacy-mode) |
 | `meta_anonymous_id` | The Meta (Facebook) SDK's anonymous app ID, read from the Meta SDK's own storage. Only present when your app bundles the Meta SDK | Lets Meta match the events Linkrunner sends it to the device its own SDK already knows. Sent only to Meta | Yes, see [Turn off collection](#turn-off-collection), or use [privacy mode](#privacy-mode) |
 | `brand`, `manufacturer`, `device_model`, `device_name` | Device make and model. `device_name` is make plus model, not the name the user gave the phone | Attribution matching and reporting | No |
@@ -44,7 +46,7 @@ The SDK sends this device data with the `init` call, and again with `signup`, de
 | `country`, `language`, `locale` | From the device's language and region settings, not from GPS | Reporting, and required by Google's App Conversion API | No |
 | `consent` | The consent values you pass with `setConsent` | Sent to Google Ads with each conversion | Only sent when you set it |
 
-The SDK declares the `INTERNET`, `ACCESS_NETWORK_STATE` and `com.google.android.gms.permission.AD_ID` permissions. It also declares `<queries>` entries for the Facebook, Instagram and Facebook Lite apps, only to read Meta's install referrer from them. It does not read location, contacts, files, or the list of installed apps.
+The SDK declares the `INTERNET`, `ACCESS_NETWORK_STATE` and `com.google.android.gms.permission.AD_ID` permissions. It also declares `<queries>` entries for the Facebook, Instagram and Facebook Lite apps, only to read Meta's install referrer from them, and from Android SDK 5.7.0 for the Xiaomi, Samsung, Huawei and Vivo app stores, only to read their install referrer. It does not read location, contacts, files, or the list of installed apps.
 
 ## iOS
 
@@ -114,7 +116,7 @@ When an iOS user denies tracking, Linkrunner has no IDFA and tells Meta that tra
 
 | Platform | What you can turn off | How |
 | --- | --- | --- |
-| Android | Google Advertising ID, limit ad tracking and App Set ID | [`setDisableAaidCollection(true)`](/sdk/android#disabling-aaid-collection) before `init`. Available on Android, Flutter and Unity |
+| Android | Google Advertising ID, limit ad tracking and App Set ID. From Android SDK 5.7.0 also the Android ID and the OAID | [`setDisableAaidCollection(true)`](/sdk/android#disabling-aaid-collection) before `init`. Available on Android, Flutter and Unity |
 | Android, any SDK | Google Advertising ID | [Remove the `AD_ID` permission](/sdk/android#removing-ad_id-permission) from your manifest. Use this from React Native, Expo, Capacitor and Cordova, which don't have `setDisableAaidCollection` yet. It blanks the ID on Android 13 and later when your app targets API 33 or higher. App Set ID is still collected |
 | iOS | IDFA and the SDK's ATT prompt | `disableIdfa: true` in `initialize` |
 | Android and iOS | Meta anonymous ID | `io.linkrunner.sdk.MetaAnonymousIdCollectionEnabled` set to `false` in `AndroidManifest.xml`, and `LinkrunnerMetaAnonymousIdCollectionEnabled` set to `NO` in `Info.plist`. Expo apps use the `collectMetaAnonymousId` plugin option. See your [SDK page](/sdk/android#meta-anonymous-id) |
@@ -141,7 +143,7 @@ Privacy mode needs Android SDK 5.1.0 and iOS SDK 5.1.0. The wrappers need Flutte
 
 - `install_instance_id`
 - Device and app details: brand, model, OS version, locale, language, country, connectivity, user agent and your app's version. On iOS also the screen size, time zone and `att_status`, which the SDK reads without asking for permission
-- The Google Play Install Referrer (Android) and Apple's AdServices token (iOS), so installs from Google Play links and Apple Search Ads are still attributed
+- The Google Play Install Referrer and the phone maker app store referrers (Android), and Apple's AdServices token (iOS), so installs from store links and Apple Search Ads are still attributed
 - `consent`, if you call `setConsent`
 - `privacy_mode: true`, on every request that carries device data
 - Everything your app passes in. Privacy mode does not block `signup`, `setUserData`, `trackEvent`, `setPushToken` or `setAdditionalData`. Don't send a child's name, email or phone number through them
