@@ -5,7 +5,7 @@
  *                                English text. Also fails on a shared file edited here (sync.mjs).
  *   bun run i18n:check --built   the built pages, next to their English ones: same sections, code,
  *                                images, tabs and accordions; links stay in the language and reach a
- *                                page and an anchor that exist.
+ *                                page and an anchor that exist; no two words run together.
  *
  * Texts without a translation are counted, not refused: they show in English, so an English change
  * never waits for a translation.
@@ -90,6 +90,18 @@ const SAME: [string, RegExp][] = [
   ["callouts", /class="lr-callout (lr-callout-\w+)"/g],
 ];
 
+/** Spans the theme draws as a block of their own, and links that stand apart: no space needed. */
+const APART =
+  /class="(?:title|VPLink[^"]*|lr-(?:link-grid__detail|accordion__description|checklist__items|flow__detail|flow__count|guide-card__title|guide-card__text))"|^<\/a><a href="#[^>]*>$/;
+/** Words that run together across a tag, in English too: "Ask AI<span>about this page". */
+const glued = (page: string) =>
+  [
+    ...page
+      .slice(page.indexOf("<body"))
+      .replace(/<!--[\s\S]*?-->|<(script|style|pre|svg)\b[\s\S]*?<\/\1>/g, "")
+      .matchAll(/([\p{L}\p{N}]+)((?:<\/?(?:span|strong|em|b|i|a|code)\b[^>]*>)+)(?=([\p{L}\p{N}]+))/gu),
+  ].flatMap(([, before, tags, after]) => (APART.test(tags) ? [] : [`${before}|${after}`]));
+
 function checkBuilt() {
   for (const { code, name } of LOCALES) {
     let links = 0;
@@ -112,6 +124,8 @@ function checkBuilt() {
         if (a.length !== b.length) fail(`${b.length} ${what}, the English page has ${a.length}`);
         else if (at >= 0) fail(`${what} differ from the English page: ${b[at].slice(0, 80)} instead of ${a[at].slice(0, 80)}`);
       }
+      for (const [what, page] of [["", own], [" on the English page", english]])
+        if (glued(page).length) fail(`words run together${what}: ${[...new Set(glued(page))].slice(0, 3).join(", ")}`);
       const note = own.match(/<p class="lr-translation-note"[\s\S]*?<\/p>/)?.[0] ?? "";
       for (const href of all(article(own).replace(note, ""), /<a\b[^>]*?\shref="([^"]*)"/g)) {
         if (!/^[/#]/.test(href) || href.startsWith("//")) continue;
