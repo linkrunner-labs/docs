@@ -65,7 +65,7 @@
   "Click **Create records**": "Klicken Sie auf **Create records**",
   "Namecheap": "Namecheap",
   "Log in to your [Namecheap account](1) and go to **Domain List**": "Melden Sie sich in Ihrem [Namecheap-Konto](1) an und öffnen Sie **Domain List**",
-  "Click **Manage** next to your domain": "Klicken Sie neben Ihrer Domain auf **Verwalten** (Manage)",
+  "Click **Manage** next to your domain": "Klicken Sie neben Ihrer Domain auf **Manage**",
   "Go to the **Advanced DNS** tab": "Öffnen Sie den Tab **Advanced DNS**",
   "Select **CNAME Record** as the type": "Wählen Sie **CNAME Record** als Typ aus",
   "In the **Host** field, enter your subdomain prefix (e.g. `link`)": "Geben Sie im Feld **Host** das Präfix Ihrer Subdomain ein (z. B. `link`)",

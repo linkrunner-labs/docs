@@ -62,7 +62,7 @@ export function labelFor(name: string, labels: Labels): string | undefined {
 const OTHER_PRODUCT =
   /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|Ads Manager|Events manager|X Pixel|[Bb]rowser|\bad\b/;
 const OTHER_PRODUCT_PAGE =
-  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations|sdk)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql/;
+  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations|sdk)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|remarketing-audience|subdomain-setup/;
 const maybeOurs = (name: string, english: string, path: string) =>
   !OTHER_PRODUCT.test(english) &&
   (OTHER_PRODUCT_PAGE.test(path) ? /^Settings\s*→/.test(name) : /\s/.test(name) || !path.includes("mcp"));

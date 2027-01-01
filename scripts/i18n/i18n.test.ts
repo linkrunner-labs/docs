@@ -197,6 +197,9 @@ test("new and renamed dashboard labels reach the translations", () => {
   const meta = (english: string, translated: string) => relabel(english, translated, accounts, {}, "ad-networks/meta-support-access.md");
   expect(meta("Select **Ad accounts**.", "Wählen Sie **Ad accounts** aus.")).toBe("Wählen Sie **Ad accounts** aus.");
   expect(meta("Open **Settings → Ad accounts**.", "Öffnen Sie **Settings → Ad accounts**.")).toContain("**Einstellungen → Werbekonten**");
+  // Namecheap's button: neither the sentence nor the name says so, only the page does.
+  for (const page of ["features/subdomain-setup.md", "features/remarketing-audiences.md"])
+    expect(relabel("Click **Manage**.", "Klicken Sie auf **Manage**.", { Manage: "Verwalten" }, {}, page)).toBe("Klicken Sie auf **Manage**.");
   // Shopify's own button, left in English on purpose.
   expect(put("In Shopify, click **Save**.", "Klicken Sie in Shopify auf **Save**.")).toBe("Klicken Sie in Shopify auf **Save**.");
 });
