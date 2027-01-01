@@ -52,7 +52,7 @@ Enter their work email. To invite several people, separate the emails with comma
 
 <Step title="They sign in with that email">
 
-If they already have a Linkrunner account, they are added right away. Otherwise they get an email invitation, and their row shows **Invited** until they sign in with the invited address, using Google or a sign-in link. They then see your project.
+If they already have a Linkrunner account, they are added right away. Otherwise they get an email invitation, and their row shows **Invited** until they sign in with the invited address, using Google or a sign-in link. They then see your project. Someone new to Linkrunner, other than an influencer, starts in the project's [default language](/features/dashboard-language#set-a-default-language-for-new-teammates).
 
 </Step>
 
