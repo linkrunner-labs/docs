@@ -152,7 +152,7 @@
   "The exact mapping depends on how you configured conversion values in your SKAN setup.": "Die genaue Zuordnung hängt davon ab, wie Sie die Conversion-Werte in Ihrer SKAN-Konfiguration festgelegt haben.",
   "What do High, Medium, and Low mean?": "Bedeutung von High, Mittel (Medium) und Niedrig (Low)",
   "These are coarse conversion values that represent user engagement levels:": "Diese groben Conversion-Werte stehen für verschiedene Stufen der Nutzeraktivität:",
-  "**High**: Users who performed your most valuable actions (for example, purchases or subscriptions)": "**High**: Nutzer, die Ihre wertvollsten Aktionen ausgeführt haben (z. B. einen Kauf getätigt oder ein Abo abgeschlossen haben)",
+  "**High**: Users who performed your most valuable actions (for example, purchases or subscriptions)": "**Hoch** (High): Nutzer, die Ihre wertvollsten Aktionen ausgeführt haben (z. B. einen Kauf getätigt oder ein Abo abgeschlossen haben)",
   "**Medium**: Users with moderate engagement (for example, completed onboarding or added to cart)": "**Mittel** (Medium): Nutzer mit mittlerer Aktivität, die z. B. das Onboarding abgeschlossen oder einen Artikel in den Warenkorb gelegt haben",
   "**Low**: Users with minimal engagement (for example, only opened the app)": "**Niedrig** (Low): Nutzer mit geringer Aktivität, die z. B. nur die App geöffnet haben",
   "You decide which events map to each level in your SKAN configuration. These levels help you understand user quality even when fine-grained data isn't available.": "In Ihrer SKAN-Konfiguration legen Sie fest, welche Events zu welcher Stufe gehören. So können Sie die Qualität der gewonnenen Nutzer auch ohne detaillierte Daten einschätzen.",

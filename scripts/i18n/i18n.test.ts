@@ -192,6 +192,14 @@ test("new and renamed dashboard labels reach the translations", () => {
   expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "features/reports.md")).toBe("Klicken Sie auf **Erstellen** (Create).");
   expect(relabel("Click **Create**.", "Klicken Sie auf **Create**.", { Create: "Erstellen" }, {}, "sdk/android.md")).toBe("Klicken Sie auf **Create**.");
   expect(relabel("Open **Ads Manager** and click **Create**.", "Klicken Sie im **Ads Manager** auf **Create**.", { Create: "Erstellen" }, {}, "features/a.md")).toContain("**Create**");
+  // Two words are no proof that a button is ours, on a page about another product.
+  const accounts = { "Ad accounts": "Werbekonten", Settings: "Einstellungen" };
+  const meta = (english: string, translated: string) => relabel(english, translated, accounts, {}, "ad-networks/meta-support-access.md");
+  expect(meta("Select **Ad accounts**.", "Wählen Sie **Ad accounts** aus.")).toBe("Wählen Sie **Ad accounts** aus.");
+  expect(meta("Open **Settings → Ad accounts**.", "Öffnen Sie **Settings → Ad accounts**.")).toContain("**Einstellungen → Werbekonten**");
+  // Namecheap's button: neither the sentence nor the name says so, only the page does.
+  for (const page of ["features/subdomain-setup.md", "features/remarketing-audiences.md"])
+    expect(relabel("Click **Manage**.", "Klicken Sie auf **Manage**.", { Manage: "Verwalten" }, {}, page)).toBe("Klicken Sie auf **Manage**.");
   // Shopify's own button, left in English on purpose.
   expect(put("In Shopify, click **Save**.", "Klicken Sie in Shopify auf **Save**.")).toBe("Klicken Sie in Shopify auf **Save**.");
 });

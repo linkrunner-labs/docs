@@ -55,19 +55,23 @@ export function labelFor(name: string, labels: Labels): string | undefined {
   return own === name ? undefined : own;
 }
 
-/** Texts that may be about another product, and pages where a name of one word, such as "Create", is often another product's. */
+/**
+ * Texts that may be about another product, and pages full of another product's buttons: "Ad accounts" is a name in
+ * Meta too. There only a path into our settings is surely ours. The MCP pages name AI apps, so only one word is open.
+ */
 const OTHER_PRODUCT =
   /Meta|Facebook|Google|Snap|TikTok|Reddit|LinkedIn|ShareChat|ChatGPT|OpenAI|Apple|Shopify|Amplitude|Mixpanel|PostHog|Braze|CleverTap|MoEngage|Netcore|WebEngage|RevenueCat|Everflow|Okta|Entra|Xcode|Android Studio|Play|TestFlight|Slack|Claude|AWS|BigQuery|Cloudflare|Lovable|Appbrew|Ads Manager|Events manager|X Pixel|[Bb]rowser|\bad\b/;
 const OTHER_PRODUCT_PAGE =
-  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations|sdk)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|mcp/;
+  /^(?:ad-networks|analytics-integrations|ecommerce-manager|integrations|sdk)\/|shopify|lovable|appbrew|single-sign-on|meta-|google-|bigquery|s3-export|postgresql|remarketing-audience|subdomain-setup/;
 const maybeOurs = (name: string, english: string, path: string) =>
-  !OTHER_PRODUCT.test(english) && (/\s/.test(name) || !OTHER_PRODUCT_PAGE.test(path));
+  !OTHER_PRODUCT.test(english) &&
+  (OTHER_PRODUCT_PAGE.test(path) ? /^Settings\s*→/.test(name) : /\s/.test(name) || !path.includes("mcp"));
 
 /**
  * A translation with the dashboard's names of today: a button it renamed, and one it had no name for before
  * (`previous`). An English name that had a German one all along stays: someone meant another product's button.
- * So does a new name in a text that may be about another product: "Website URL" is also a field in Meta. On
- * a page about another product (`path`) that goes for every new name of one word, such as "Create".
+ * So does a new name in a text or on a page (`path`) that may be about another product: "Website URL" is also a
+ * field in Meta.
  */
 export function relabel(english: string, translated: string, labels: Labels, previous: Labels, path = ""): string {
   let text = translated;
