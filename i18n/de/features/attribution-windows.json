@@ -15,7 +15,7 @@
   "The timeline shows each connected channel and its current click-to-install window. Italic values use the Linkrunner default for that channel.": "Die Zeitleiste zeigt jeden verbundenen Kanal mit seinem aktuellen Klickfenster. Kursiv dargestellte Werte sind die Linkrunner-Standardwerte für den jeweiligen Kanal.",
   "Attribution Windows settings with connected channels and their click-to-install windows": "Attributionsfenster mit den verbundenen Kanälen und ihren Klickfenstern",
   "Choose a channel": "Kanal auswählen",
-  "Click the current day value for a connected channel. To configure another available channel, click **Add channel** and choose it.": "Klicken Sie bei einem verbundenen Kanal auf die aktuell eingestellte Anzahl an Tagen. Um einen anderen verfügbaren Kanal zu konfigurieren, klicken Sie auf **Add channel** und wählen Sie ihn aus.",
+  "Click the current day value for a connected channel. To configure another available channel, click **Add channel** and choose it.": "Klicken Sie bei einem verbundenen Kanal auf die aktuell eingestellte Anzahl an Tagen. Um einen anderen verfügbaren Kanal zu konfigurieren, klicken Sie auf **Kanal hinzufügen** (Add channel) und wählen Sie ihn aus.",
   "Choose the new window": "Neues Fenster auswählen",
   "Select a value from **1 day** to **30 days**. Linkrunner saves the change automatically for this project.": "Wählen Sie einen Wert zwischen **1 Tag** und **30 Tagen**. Linkrunner speichert die Änderung automatisch für dieses Projekt.",
   "Click-to-install window selector with values from 1 to 30 days": "Auswahl des Klickfensters mit Werten von 1 bis 30 Tagen",

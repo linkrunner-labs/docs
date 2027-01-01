@@ -19,7 +19,7 @@
   "Switch to Web": "Zum Tab Web (Web) wechseln",
   "Click **Web** above the timeline. **App** shows the app install windows instead. A project that tracks only a website has no switch and already shows its website windows.": "Klicken Sie oberhalb der Zeitleiste auf **Web**. Unter **App** sehen Sie stattdessen die Attributionsfenster für App-Installationen. Wenn Ihr Projekt nur eine Website erfasst, gibt es keinen Umschalter. Die Website-Fenster werden direkt angezeigt.",
   "Choose a channel": "Kanal auswählen",
-  "Click the current day value for a channel. To configure another available channel, click **Add channel** and choose it.": "Klicken Sie bei einem Kanal auf die aktuell eingestellte Anzahl an Tagen. Um einen weiteren verfügbaren Kanal zu konfigurieren, klicken Sie auf **Add channel** und wählen Sie ihn aus.",
+  "Click the current day value for a channel. To configure another available channel, click **Add channel** and choose it.": "Klicken Sie bei einem Kanal auf die aktuell eingestellte Anzahl an Tagen. Um einen weiteren verfügbaren Kanal zu konfigurieren, klicken Sie auf **Kanal hinzufügen** (Add channel) und wählen Sie ihn aus.",
   "Choose the new window": "Neues Fenster auswählen",
   "Select a value from **1 day** to **90 days**. Linkrunner saves the change automatically for this project.": "Wählen Sie einen Wert zwischen **1 Tag** und **90 Tagen**. Linkrunner speichert die Änderung automatisch für dieses Projekt.",
   "Attribution Windows on the Web tab, with Web marked 1, the Meta Ads day value marked 2 and 7 days in the open list marked 3": "Attributionsfenster im Tab Web (Web): 1 markiert den Tab, 2 die eingestellte Anzahl an Tagen für Meta Ads und 3 den Eintrag „7 Tage“ in der geöffneten Liste",

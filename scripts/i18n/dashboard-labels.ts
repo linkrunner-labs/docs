@@ -20,7 +20,7 @@ if (!dashboard) {
   process.exit(2);
 }
 /** Words these docs set in bold for stress, or use for another product, that the dashboard uses for something else. "Health" is a tab without a German name yet. */
-const NOT_LABELS = new Set(["You", "Click", "Primary", "Required", "Optional", "Note", "Before", "Example", "Show", "Add", "Signup", "App Open", "Health", "Network"]);
+const NOT_LABELS = new Set(["You", "Click", "Primary", "Required", "Optional", "Note", "Before", "Example", "Show", "Add", "Signup", "App Open", "Health", "Network", "Destination", "Record name"]);
 const names = new Set<string>();
 for (const [path, source] of englishPages())
   for (const { text } of textsOf(englishPage(path, source)))

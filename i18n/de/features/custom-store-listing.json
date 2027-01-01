@@ -33,7 +33,7 @@
   "Click on the \"+ Add Listing\" button": "Klicken Sie auf die Schaltfläche „+ Add Listing“.",
   "Fill in the required information:": "Füllen Sie die Pflichtfelder aus:",
   "**Name**: A descriptive name for your store listing (e.g. \"Holiday Campaign - US\")": "**Name**: ein aussagekräftiger Name für Ihren Store-Eintrag, z. B. „Holiday Campaign - US“",
-  "**Store Listing Link**: The full URL of your custom store listing including the `listing` or `ppid` parameter": "**Store Listing Link**: die vollständige URL Ihres benutzerdefinierten Store-Eintrags mit dem Parameter `listing` oder `ppid`",
+  "**Store Listing Link**: The full URL of your custom store listing including the `listing` or `ppid` parameter": "**Link zum Store-Eintrag** (Store Listing Link): die vollständige URL Ihres benutzerdefinierten Store-Eintrags mit dem Parameter `listing` oder `ppid`",
   "Click \"Create\" to save your store listing": "Klicken Sie auf „Create“, um Ihren Store-Eintrag zu speichern.",
   "Linkrunner will automatically extract the custom listing identifier from the URL. If you see an error, make sure your URL contains the `listing` (Google Play) or `ppid` (App Store) parameter.": "Linkrunner liest die Kennung des benutzerdefinierten Store-Eintrags automatisch aus der URL aus. Wenn ein Fehler angezeigt wird, prüfen Sie, ob Ihre URL den Parameter `listing` (Google Play) oder `ppid` (App Store) enthält.",
   "Step 4: Manage Your Store Listings": "Schritt 4: Store-Einträge verwalten",
