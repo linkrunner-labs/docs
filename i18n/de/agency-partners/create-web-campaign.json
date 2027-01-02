@@ -11,7 +11,7 @@
   "1. Ask the customer to turn on Web campaigns": "1. Kunden um Freigabe für Web-Kampagnen bitten",
   "The customer does this once, from their own dashboard. Send them these steps.": "Der Kunde nimmt diese Einstellung einmalig in seinem eigenen Dashboard vor. Senden Sie ihm diese Schritte.",
   "Open your agency's access": "Zugriffseinstellungen Ihrer Agentur öffnen",
-  "In their project, they go to [**Integrations → Agencies**](1) and click **Configure** on your agency's card.": "Der Kunde öffnet in seinem Projekt [**Integrationen → Agenturen**](1) (Integrations → Agencies) und klickt auf der Karte Ihrer Agentur auf **Configure**.",
+  "In their project, they go to [**Integrations → Agencies**](1) and click **Configure** on your agency's card.": "Der Kunde öffnet in seinem Projekt [**Integrationen → Agenturen**](1) (Integrations → Agencies) und klickt auf der Karte Ihrer Agentur auf **Konfigurieren** (Configure).",
   "Turn on Web campaigns → Edit": "Web-Kampagnen (Web campaigns) → Bearbeiten (Edit) aktivieren",
   "On the **Web campaigns** tab, they turn on **Edit** next to **Web campaigns**. This also turns on **Read**. Then they click **Save**.": "Auf dem Tab **Web-Kampagnen** (Web campaigns) schaltet der Kunde neben **Web-Kampagnen** (Web campaigns) die Option **Bearbeiten** (Edit) ein. Dadurch wird auch **Lesen** (Read) eingeschaltet. Anschließend klickt der Kunde auf **Speichern** (Save).",
   "The Web campaigns tab on the agency's page, with Read and Edit turned on": "Tab Web-Kampagnen (Web campaigns) auf der Seite der Agentur mit eingeschaltetem Read und eingeschaltetem Bearbeiten (Edit)",

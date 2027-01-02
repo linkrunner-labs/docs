@@ -25,7 +25,7 @@
   "Your balance is split into two numbers on the wallet screen:": "In der Guthabenübersicht sehen Sie zwei Beträge:",
   "| Balance       | What it is                                             |": "| Guthaben | Bedeutung |",
   "| **Locked**    | Held against your estimated bill for the current month |": "| **Gesperrt** (Locked) | Für die voraussichtliche Rechnung des laufenden Monats reserviert |",
-  "| **Available** | Everything above that, which you can withdraw          |": "| **Available** | Nicht reserviertes Guthaben, das Sie sich auszahlen lassen können |",
+  "| **Available** | Everything above that, which you can withdraw          |": "| **Verfügbar** (Available) | Nicht reserviertes Guthaben, das Sie sich auszahlen lassen können |",
   "The locked portion is what your next invoice will be settled against, so it cannot be withdrawn. The estimate updates through the month as your installs accumulate.": "Der gesperrte Teil wird mit Ihrer nächsten Rechnung verrechnet und kann daher nicht ausgezahlt werden. Die Schätzung wird im Laufe des Monats aktualisiert, wenn weitere Installationen hinzukommen.",
   "4. Withdraw funds": "4. Guthaben auszahlen lassen",
   "Click **Withdraw** on the wallet screen and enter an amount up to your available balance.": "Klicken Sie in der Guthabenübersicht auf **Auszahlen** (Withdraw) und geben Sie einen Betrag ein, der Ihr verfügbares Guthaben nicht übersteigt.",
