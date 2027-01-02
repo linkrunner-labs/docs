@@ -116,7 +116,7 @@
   "What is different in Test": "Unterschiede im Testmodus",
   "| | In Test mode |": "| | Im Testmodus |",
   "| **Works** | Home, App Campaigns, Users, Events, Webhooks and Export Data |": "| **Verfügbar** | Home, App Campaigns, Nutzer (Users), Events, Webhooks und Export Data |",
-  "| **Read only** | Project Details, Store Listings, Deeplinks, Remarketing and Attribution Windows. Change them in Live. |": "| **Schreibgeschützt** | Projektdetails (Project Details), Store Listings, Deeplinks, Remarketing und Attribution Windows. Nehmen Sie Änderungen im Live-Modus vor. |",
+  "| **Read only** | Project Details, Store Listings, Deeplinks, Remarketing and Attribution Windows. Change them in Live. |": "| **Nur Lesezugriff** (Read only) | Projektdetails, Store-Einträge, Deep Links, Remarketing und Attributionsfenster. Nehmen Sie Änderungen im Live-Modus vor. |",
   "| **Live only** | Integrations, Signals, Multi-touch, Web Campaigns, SKAN, Creatives, Fraud Control, Reports, SDK Console, Ask AI, MCP, Members, Manage Domains and Usage & Billing |": "| **Nur im Live-Modus** | Integrations, Signals, Multi-touch, Web Campaigns, SKAN, Creatives, Fraud Control, Reports, SDK Console, Ask AI, MCP, Members, Manage Domains und Usage & Billing |",
   "**Campaign limit:** Test links count towards your plan's campaign limit, together with your live links.": "**Kampagnenlimit:** Test-Links und Live-Links zählen gemeinsam zum Kampagnenlimit Ihres Tarifs.",
   "**Access:** admins and members can use Test mode. Partner and finance accounts cannot.": "**Zugriff:** Admins und Mitglieder können den Testmodus nutzen. Partner- und Finanzkonten haben keinen Zugriff.",
