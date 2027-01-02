@@ -250,7 +250,7 @@ Since `expo-linkrunner` is a config plugin that prepares your project, the actua
 
 ### Initialize and Handle Deep Links
 
-Call `init` once when the app starts, then read deferred deep links and pass direct opens to `handleDeeplink`. Pass `debug` as `false`: registering your device in [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) is enough for testing. Set it to `true` only if GAID collection is turned off on Android or the ATT prompt is turned off on iOS, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+Call `init` once when the app starts, then read deferred deep links and pass direct opens to `handleDeeplink`. Pass `debug` as `false`. You do not need it to test your setup. See [Verify your setup](/quickstart#verify-your-setup).
 
 ```javascript
 import { useEffect } from "react";

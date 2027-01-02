@@ -288,10 +288,10 @@ A member can approve `invite_member` when the new person is a member or influenc
 | `save_sdk_stack` | Which install guide Get Started shows | Change | Admin or member | Code |
 | `dismiss_setup_checklist` | Hide Get Started for the person asking | Change | Person who asked | Code |
 | `remind_teammate` | Email a teammate a Get Started reminder | Change | Admin or member | Code |
-| `register_test_device` | Register a phone as the SDK console's test device | Change | Admin or member | Code |
+| `register_test_device` | Register a phone as a test device | Change | Admin or member | Code |
 | `select_test_device` | Choose which registered device is the test device | Change | Admin or member | Code |
 | `remove_test_device` | Remove a registered test device | Delete | Admin or member | Code |
-| `change_test_link_domain` | Move the SDK console's test link to another of your domains | Change | Admin or member | Code |
+| `change_test_link_domain` | Move the test link to another of your domains | Change | Admin or member | Code |
 
 ## Exports
 
@@ -316,7 +316,7 @@ These read tools help the assistant find the right ids before it proposes a chan
 | `list_members`, `list_affiliate_partners`, `list_agencies` | The team, partners and agencies |
 | `list_google_conversion_actions` | A Google Ads account's conversion actions |
 | `list_landing_pages` | Landing pages, their versions and where each shows |
-| `list_test_devices` | Registered SDK console test devices |
+| `list_test_devices` | Registered test devices |
 | `list_ad_accounts` | Connected ad accounts, whether each can be changed, and which kinds of change the project allows |
 | `list_ad_entities`, `get_ad_entity` | Campaigns, ad sets, ads and their current values in a Meta ad account |
 

@@ -193,7 +193,7 @@ Then open your browser's developer tools:
 
 Debug logging turns on automatically on `localhost`, `127.0.0.1`, and `[::1]`. Remove `data-debug="true"` after testing.
 
-To confirm sign-ups, campaign attribution, custom events, and purchases end to end from your own browser, follow [Test the Web SDK](/testing/web-sdk-testing).
+To check sign-ups, campaign attribution, custom events, and purchases end to end, [audit your website](/testing/website-sdk-audit).
 
 ## Send ad visitors from your website to your app
 

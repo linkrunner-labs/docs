@@ -1,0 +1,13 @@
+{
+  "Affiliate APIs": "Affiliate-APIs",
+  "Server-to-server APIs for affiliate partners": "Server-to-Server-APIs für Affiliate-Partner",
+  "Use these APIs to send Linkrunner traffic from your server instead of through a tracking link. The advertiser's app ID or link domain, plus your campaign code, identify the traffic. Every request must also carry your partner token in the `X-Linkrunner-Token` header. Generate it in your affiliate dashboard under [**Settings → S2S Credentials**](1).": "Senden Sie mit diesen APIs Traffic direkt von Ihrem Server an Linkrunner statt über einen Tracking-Link. Der Traffic wird anhand der App-ID oder der Link-Domain des Werbetreibenden und Ihres Kampagnencodes identifiziert. Jede Anfrage muss außerdem Ihren Partner-Token im Header `X-Linkrunner-Token` enthalten. Erstellen Sie den Token in Ihrem Affiliate-Dashboard unter [**Einstellungen → S2S-Zugangsdaten**](1) (Settings → S2S Credentials).",
+  "S2S Click API": "S2S Click API",
+  "Report a click from your server when the user goes straight to the store. Accepts AppsFlyer parameter names.": "Wenn der Nutzer direkt zum Store gelangt, melden Sie den Klick über Ihren Server. Die API akzeptiert Parameternamen von AppsFlyer.",
+  "S2S Impression API": "S2S Impression API",
+  "Report an ad impression so an install without a click can be credited to your view.": "Melden Sie eine Anzeigenimpression, damit eine Installation ohne Klick dieser Impression zugeordnet werden kann.",
+  "CTV Impression API": "CTV Impression API",
+  "Report a connected TV ad impression with the TV's IP address so installs from the same home can be credited to it.": "Melden Sie die Impression einer Connected-TV-Anzeige zusammen mit der IP-Adresse des Fernsehgeräts. So können Installationen aus demselben Haushalt der Impression zugeordnet werden.",
+  "For setup steps and how attribution works, start with the guides: [Server-to-Server Clicks](1), [Server-to-Server Impressions](2) and [Connected TV Impressions](3).": "Informationen zur Einrichtung und zur Funktionsweise der Attribution finden Sie in den Anleitungen [Server-to-Server-Klicks](1), [Server-to-Server-Impressionen](2) und [Connected-TV-Impressionen](3).",
+  "**Need help?** Contact <support@linkrunner.io>": "**Brauchen Sie Hilfe?** Schreiben Sie an <support@linkrunner.io>"
+}

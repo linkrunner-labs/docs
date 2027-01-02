@@ -3,6 +3,9 @@ import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "vitepress";
 import { useSidebar } from "vitepress/theme";
 import PhIcon from "./PhIcon.vue";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // VitePress keeps the sidebar's open state inside its Layout, and only its
 // local-nav "Menu" button can open it. This button sits at the left of the top
@@ -103,7 +106,7 @@ function toggle() {
     ref="self"
     type="button"
     class="lr-menu-button"
-    :aria-label="expanded ? 'Close navigation menu' : 'Open navigation menu'"
+    :aria-label="expanded ? t('Close navigation menu') : t('Open navigation menu')"
     aria-controls="VPSidebarNav"
     :aria-expanded="expanded"
     @click="toggle"

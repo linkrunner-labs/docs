@@ -13,6 +13,8 @@ const props = defineProps<{
   icon?: string;
   defaultOpen?: boolean | string;
   anchor?: string;
+  /** The English title, on a page in another language: the id stays the same. */
+  sourceTitle?: string;
 }>();
 
 const startOpen = props.defaultOpen === true || props.defaultOpen === "" || props.defaultOpen === "true";
@@ -20,7 +22,7 @@ const startOpen = props.defaultOpen === true || props.defaultOpen === "" || prop
 const id = computed(
   () =>
     "q-" +
-    (props.title ?? "")
+    (props.sourceTitle ?? props.title ?? "")
       .toLowerCase()
       .replace(/['’"“”]/g, "")
       .replace(/[^a-z0-9]+/g, "-")

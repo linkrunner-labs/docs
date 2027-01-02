@@ -16,6 +16,7 @@ Edit pages here, in this repository. Each page is a `.md` file in its topic fold
 | Page titles that differ from the page, merged or hidden pages and their redirects, renamed anchors | `.vitepress/relay-content.ts` |
 | Pages with custom layouts (Overview, Quickstart, merged pages) | `relay-pages/` |
 | "Before you start" boxes | `.vitepress/relay-before-you-start.json` |
+| German text | `i18n/de/`, see [Languages](#languages). Never `de/` |
 | Theme and components | `.vitepress/theme-relay/` (Relay tokens, see below) |
 | Share cards and files for AI agents (`llms.txt`, `skill.md`) | `.vitepress/og.ts`, `.vitepress/agent-files.ts`. The agent instructions at the top of `llms.txt` are `agentInstructions` in `.vitepress/nav.json` |
 
@@ -66,6 +67,20 @@ Edit pages here, in this repository. Each page is a `.md` file in its topic fold
 - Theme work uses the Relay design system (relay.linkrunner.io): semantic tokens from `theme-relay/tokens.css` (synced with `bun run relay:sync`), Phosphor icons, Inter and DM Mono. Do not add local palette overrides.
 
 `bun run check:pages` enforces the frontmatter, em dash, link, image, tab order, and support line rules on every page docs.v2 serves, and that each page is in the sidebar (and, for `relay-pages/`, in `RELAY_PAGES`). Problems that already existed are counted per page in `scripts/check-pages-baseline.json`. The counts may only go down: one more problem on any page fails, and so does a fixed problem still counted in the file (lower it with `bun run check:pages -- --update-baseline`).
+
+## Languages
+
+Every page also exists in German at `/de/<page>`. **Edit the English page only.** The build makes the German one from it (`.vitepress/i18n/pages.ts`) and fills in the translations from `i18n/de/<page>.json`, where the English text is the key.
+
+- A new or changed paragraph shows in English on the German page until it is translated. An old translation is never shown for a changed step, and a page without a translation does not break the build or a link.
+- Code, link targets, image paths, tabs, steps and anchors always come from the English page. A German page keeps the English `#anchors`, so links work in both languages.
+- Never edit `de/` in the repository root: it is written by the build and ignored by git. To correct a German sentence, edit its value in `i18n/de/<page>.json`. The script does not touch values that are there.
+- The site's own words (navigation, Ask AI, search) are in `i18n/de/_ui.json`. In a Relay component, use `const t = useT()` and `t("Copy page")` for any text a reader sees.
+- `bun run scripts/i18n/dashboard-labels.ts <dashboard checkout>` takes over button names that are new or changed in the dashboard.
+- `bun run i18n:translate` translates what is missing. It needs our model gateway, so it does not run in CI: this repository is public. A PR that changes English pages does not have to wait for it.
+- `bun run check` refuses a translation that lost code, a link, a number or a dashboard label. `build:relay` compares every German page with its English one.
+- `scripts/i18n/engine.mjs` and `glossary.json` are copies from `linkrunner-dashboard` (`scripts/i18n/sync.mjs`). Dashboard labels in `dashboard-labels.json` come from the dashboard's own catalog (`scripts/i18n/dashboard-labels.ts`).
+- `listed: false` in `.vitepress/i18n/locales.ts` keeps a language out of the language menu, the sitemap and search engines.
 
 ## Local checks
 

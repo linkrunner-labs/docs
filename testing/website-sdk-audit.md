@@ -9,7 +9,7 @@ description: "Run an automated audit that visits your website like a customer an
 
 Website audits are on the **Health** tab of [SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console?kind=website), under **Web**. A real browser lands on your site from ad links, signs up, shops up to the payment step, and checks every request the Web SDK sends. You get a report with each issue and how to fix it. Project admins and members can run audits; [limited members](/features/add-teammates#limited-members) can't.
 
-For a quick manual check from your own browser, use [Test the Web SDK](/testing/web-sdk-testing) instead. For an Android app, see [Check your Android build with SDK Health](/testing/sdk-health).
+For a quick manual check from your own browser, [verify the integration](/sdk/web#3-verify-the-integration) instead. For an Android app, see [Check your Android build with SDK Health](/testing/sdk-health).
 
 ## Before you start
 

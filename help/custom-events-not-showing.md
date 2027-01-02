@@ -21,7 +21,7 @@ description: "Find out why a custom event you send from your app or server is mi
 
 **Check:** open [Events](https://dashboard.linkrunner.io/dashboard/events) and look for the name under [Your Events](/features/events-tab#your-events). It lists every event name Linkrunner has received for the project.
 
-**Fix:** if the name is missing, confirm your app actually calls `trackEvent` with that name, and that it's built with this project's token. Then send the event once from a test device in SDK Console under **Custom Events Tracking**.
+**Fix:** if the name is missing, confirm your app actually calls `trackEvent` with that name, and that it's built with this project's token. Then send the event once from a test device and check for it again. On Android, you can also [audit your build](/testing/sdk-health), which triggers every event it can reach.
 
 ### 2. Sent from your server? Has that user signed up through the SDK?
 
@@ -53,7 +53,7 @@ That event was sent without all of its payment fields. See [Test custom events a
 
 ## Confirm it's fixed
 
-Send the event from a registered test device, or from your server for a user who has signed up. Then filter the [Events Log](/features/events-tab#events-log) by the event name or your test user and check the row is there.
+Send the event from a test device, or from your server for a user who has signed up. Then filter the [Events Log](/features/events-tab#events-log) by the event name or your test user and check the row is there.
 
 ## Still stuck?
 

@@ -2,6 +2,9 @@
 import { computed } from "vue";
 import { useData } from "vitepress";
 import PhIcon from "./PhIcon.vue";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // Optional "More to explore" links under the page outline, set per page with
 // `moreLinks: [{ text, link }]` in frontmatter.
@@ -11,7 +14,7 @@ const links = computed(() => (frontmatter.value.moreLinks || []) as { text: stri
 
 <template>
   <nav v-if="links.length" class="lr-more-links" aria-labelledby="lr-more-links-title">
-    <p id="lr-more-links-title" class="lr-more-links__title">More to explore</p>
+    <p id="lr-more-links-title" class="lr-more-links__title">{{ t("More to explore") }}</p>
     <ul>
       <li v-for="l in links" :key="l.link">
         <a :href="l.link">{{ l.text }} <PhIcon name="arrow-right" /></a>

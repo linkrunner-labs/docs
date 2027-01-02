@@ -133,7 +133,7 @@ Revenue comes from the purchase event's `value`, `amount_paid` or `amount` field
 
 **Web Campaigns is not in the sidebar.** Turn on **Web Campaigns** for your project. See [Track your website in an app project](/features/website-projects#track-your-website-in-an-app-project).
 
-**The page asks you to set up the Web SDK.** Linkrunner has not received a visit yet. [Install the Web SDK](/sdk/web) and [test it](/testing/web-sdk-testing).
+**The page asks you to set up the Web SDK.** Linkrunner has not received a visit yet. [Install the Web SDK](/sdk/web), then [audit your website](/testing/website-sdk-audit).
 
 **Sign-ups or Revenue show 0.** Your website is not sending the events yet, or their names don't match the table above. See [Track sign-ups and purchases on your website](/features/web-events-tracking).
 

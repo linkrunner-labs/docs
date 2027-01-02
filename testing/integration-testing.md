@@ -11,7 +11,7 @@ description: "Validate your Linkrunner setup end-to-end: click → install → s
 
 This guide helps you verify your Linkrunner integration end-to-end using a real test campaign link. **This testing process applies to all Linkrunner SDKs** (React Native, Flutter, iOS, Android, Expo, and Web).
 
-For mobile SDKs, [Open SDK Console](https://dashboard.linkrunner.io/dashboard/sdk-console/register-test-device) in the dashboard. It lets you register a test device and verify SDK initialization, attribution data, signup, custom events, and revenue events from one place.
+To check your setup automatically, [run an audit](#audit-your-setup) on your Android build or your website.
 
 You'll confirm that:
 
@@ -25,7 +25,11 @@ You'll confirm that:
 
 </Note>
 
-On Android, you can also [check a build with SDK Health](/testing/sdk-health) and get a report with fixes.
+<Tip>
+
+**Keep test data out of your live numbers.** Turn on [Test mode](/testing/test-mode) first. Your debug builds and test devices then go to a separate Test space. Switch the dashboard to **Test**, create the campaign link there, and check the results there. A test install is never credited to a live link.
+
+</Tip>
 
 ## Video walkthrough
 
@@ -59,39 +63,16 @@ Complete integration for any supported SDK:
 - [Flutter SDK](/sdk/flutter)
 - [Expo SDK](/sdk/expo)
 
-### 3) Register a test device in SDK Console
+## Audit your setup
 
-Open SDK Console in the dashboard and register your testing device.
+An audit uses your app or website like a real person, checks what the SDK sends, and gives you a report with a fix for each problem. Start one from [SDK Console → Health](https://dashboard.linkrunner.io/dashboard/sdk-console).
 
-You can register the device by opening your app while SDK Console listens, or by entering the device identifier manually.
+| Platform | Audit |
+| --- | --- |
+| Android | [Check your Android build with SDK Health](/testing/sdk-health) |
+| Website | [Audit your website's SDK setup](/testing/website-sdk-audit) |
 
-<Note>
-
-For normal testing, you do not need `debug = true`. Registering the device in SDK Console is enough.
-
-</Note>
-
-<Warning>
-
-Set `debug = true` in SDK init only when SDK Console cannot use the normal device identifier:
-GAID (Android device identifier) collection is disabled, or the iOS ATT prompt is disabled so IDFA
-(iOS device identifier) is unavailable. Remove `debug = true` before production.
-
-</Warning>
-
-## Test with SDK Console (beta)
-
-Use this flow for most mobile SDK tests:
-
-1. Open SDK Console.
-2. Register your test device.
-3. Go to **SDK Initialization** and open the generated test link on that device.
-4. Install and open your app on the same device.
-5. Continue through **Sign-up Tracking**, **Attribution Data Testing**, **Custom Events Tracking**, and **Revenue Event Tracking** as needed.
-
-**Revenue Event Tracking** lists each payment your app sends with `trackEvent` and the payment keys (`amount`, `paymentId`, and `currency`), with the event name shown as the type. Payments sent with `trackEvent` from [older SDK versions](/sdk/migrate-to-track-event#older-sdk-versions) show too when they have all four keys, including `userId`. It also lists payments from the deprecated `capturePayment`. See [Migrate payments to in-app events](/sdk/migrate-to-track-event).
-
-If your app cannot collect GAID on Android or IDFA on iOS, set `debug = true` in SDK init before you use SDK Console.
+Audits don't cover iOS. For an iOS app, use the test flow below.
 
 ## Test flow (click → install → signup)
 
@@ -233,22 +214,16 @@ This test verifies that a user who uninstalls and reinstalls the app is attribut
 
 ### Install count not increasing
 
+- If [Test mode](/testing/test-mode) is on, installs from debug builds and test devices show in **Test**, not in **Live**. Create the campaign link in Test too.
 - Confirm the app was **uninstalled before the test**.
 - Confirm you **clicked the link before opening the app**. A click that lands after the install is never matched to
   it. The click stays eligible for the campaign's full attribution window (7 days by default, 30 for Google and
   Meta).
-- If you are using SDK Console, confirm the device is registered as a test device.
 - If GAID collection is disabled on Android or the ATT prompt is disabled on iOS, set `debug = true` in SDK init and reopen the app.
 
 ### Signup count not increasing
 
 - Confirm your app calls `signup` as soon as the user is identified (signup or login), and not before.
 - Confirm you are passing the required user identifier fields per your SDK usage guide.
-
-### Test device not showing in SDK Console
-
-- Confirm the app with the Linkrunner SDK was opened on the test device.
-- If GAID collection is disabled on Android, set `debug = true` in SDK init and reopen the app.
-- If the ATT prompt is disabled on iOS, set `debug = true` in SDK init and reopen the app.
 
 **Need help?** Contact <support@linkrunner.io>.

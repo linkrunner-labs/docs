@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vitepress";
+import { useT } from "../../i18n/ui";
+
+const t = useT();
 
 // VitePress's search box is exposed as a "button" and drops focus on <body>
 // when it closes. While it is open, present it as a named modal dialog with a
@@ -35,7 +38,7 @@ function opened(el: HTMLElement) {
   openedOn = route.path;
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
-  el.setAttribute("aria-label", "Search documentation");
+  el.setAttribute("aria-label", t("Search documentation"));
   el.removeAttribute("aria-labelledby");
   el.removeAttribute("aria-expanded");
   el.removeAttribute("aria-haspopup");

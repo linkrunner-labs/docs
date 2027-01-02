@@ -239,7 +239,7 @@ class MyApplication : Application() {
 }
 ```
 
-Registering your test device in SDK Console is enough for testing. Set `debug = true` only if GAID collection is turned off, and remove it before production. See [Verify your setup](/quickstart#verify-your-setup).
+Leave `debug` as `false`. You do not need it to test your setup. See [Verify your setup](/quickstart#verify-your-setup).
 
 ## SDK Signing Parameters (Optional)
 

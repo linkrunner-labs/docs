@@ -104,12 +104,12 @@ Events can take up to **1 hour** to appear in Meta Events Manager after Linkrunn
 
 <Accordion title="Installs show in Linkrunner but not in Meta">
 
-Linkrunner sends `MobileAppInstall` to Meta only for installs it attributes to a Meta campaign. Organic installs and installs attributed to other networks are never sent, so they can't appear in Meta's numbers.
+By default, Linkrunner sends `MobileAppInstall` to Meta only for installs it attributes to a Meta campaign, so organic installs and installs from other networks don't appear in Meta's numbers. To send them too, turn on **Send all installs to Meta** below the table in [Integrations → Meta Ads → Event Mapping](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=event_mapping). Ads Manager can then show more installs than Linkrunner attributes to Meta.
 
 Two more common causes:
 
 - **The 7-day event window.** Meta accepts conversion events up to 7 days old. An install processed or attributed more than 7 days after it happened is not sent to Meta at all.
-- **Missing CAPI credentials.** Postbacks require the Dataset ID and access token on the ad account connected to that campaign. Without them, Linkrunner tracks the install but sends nothing to Meta.
+- **Conversions API is not set up.** Postbacks need it on the ad account connected to that campaign. Without it, Linkrunner tracks the install but sends nothing to Meta.
 
 </Accordion>
 
@@ -208,7 +208,7 @@ Meta measures iOS through Aggregated Event Measurement and SKAdNetwork: aggregat
 If the gap is much bigger than expected:
 
 - **App ID** and **Install Referrer Decryption Key** are saved in the [integration tab](https://dashboard.linkrunner.io/dashboard/integrations/meta-ads?tab=integration).
-- **CAPI Dataset ID and access token** are configured for the connected ad account.
+- **Conversions API** is configured for the connected ad account.
 - Events are **mapped** and a test event (paper plane icon) reaches Meta Events Manager.
 - If the Facebook SDK is also integrated, its **automatic event logging is disabled**.
 - Android: [Meta Install Referrer](/features/meta-install-referrer) is configured if you expect view-through installs.

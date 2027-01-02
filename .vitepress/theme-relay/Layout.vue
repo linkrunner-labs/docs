@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, watch, nextTick } from "vue";
+import { onMounted, ref, watch, nextTick } from "vue";
 import DefaultTheme from "vitepress/theme";
-import { useRoute } from "vitepress";
+import { useData, useRoute } from "vitepress";
 import MenuButton from "./components/MenuButton.vue";
 import SidebarTabs from "./components/SidebarTabs.vue";
 import NavTabs from "./components/NavTabs.vue";
@@ -15,6 +15,8 @@ import MediaViewer from "./components/MediaViewer.vue";
 import SearchA11y from "./components/SearchA11y.vue";
 import TableScroll from "./components/TableScroll.vue";
 import AskAiButton from "./components/AskAiButton.vue";
+import LanguageMenu from "./components/LanguageMenu.vue";
+import { splitLocale } from "../i18n/locales";
 import { landOnHash } from "./legacy-hash";
 
 const { Layout } = DefaultTheme;
@@ -83,7 +85,12 @@ function afterRender() {
 }
 
 const route = useRoute();
+const { page } = useData();
+// There is one 404.html, in English. On an address in another language it is drawn again in that
+// language, because a page taken over from the server keeps the server's links.
+const redraw = ref(0);
 onMounted(() => {
+  if (page.value.isNotFound && splitLocale(route.path)) redraw.value++;
   setTimeout(afterRender);
   window.addEventListener("hashchange", () => landOnHash(route.path));
 });
@@ -91,11 +98,12 @@ watch(() => route.path, () => nextTick(() => setTimeout(afterRender)));
 </script>
 
 <template>
-  <Layout>
+  <Layout :key="redraw">
     <template #nav-bar-content-before><MenuButton @open="nextTick(revealActiveLink)" /><NavTabs /></template>
     <template #sidebar-nav-before><SidebarTabs /></template>
     <template #sidebar-nav-after><SidebarFooter /></template>
     <template #doc-before><div class="lr-doc-top"><Breadcrumbs /><div class="lr-doc-actions"><AskAboutPage /><CopyPage /></div></div></template>
+    <template #nav-bar-content-after><LanguageMenu /></template>
     <template #doc-footer-before><LastUpdated /></template>
     <template #aside-outline-after><MoreLinks /></template>
     <template #layout-bottom><MediaViewer /><SearchA11y /><TableScroll /><AskAiButton /></template>

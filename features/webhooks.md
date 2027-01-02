@@ -52,6 +52,8 @@ Enter your public webhook URL, then click **Update Webhook**.
 
 Click **Test Webhook**. Your endpoint must accept JSON POST requests and return a direct 2xx response.
 
+To receive webhooks for real test installs, use [Test mode](/testing/test-mode#test-your-webhook). It has its own webhook URL, and its payloads have `environment: "test"`.
+
 </Step>
 
 <Step title="Include organic users">
@@ -70,25 +72,15 @@ Your endpoint must be publicly accessible. Linkrunner retries failed requests up
 
 ### Allowlisting Linkrunner IPs
 
-If your endpoint sits behind a firewall or IP allowlist, allow inbound requests from these addresses. All Linkrunner webhooks are sent from one of them:
+If your endpoint sits behind a firewall or IP allowlist, allow this range. Linkrunner sends webhooks from no other address:
 
-<Warning>
+```
+4.213.10.200/30
+```
 
-Add `4.213.10.200/30` by **14 December 2026**. From that date, Linkrunner sends webhooks only from this range, and a firewall that does not accept it will reject them. Until then, keep `8.234.94.188` and `8.234.80.204` too. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
+This is one range of four addresses: `4.213.10.200`, `4.213.10.201`, `4.213.10.202` and `4.213.10.203`. If your firewall only accepts single addresses, add all four, because a webhook can come from any of them.
 
-</Warning>
-
-| IP address or range | Addresses                          |
-| ------------------- | ---------------------------------- |
-| `8.234.94.188`      | 1                                  |
-| `8.234.80.204`      | 1                                  |
-| `4.213.10.200/30`   | 4 (`4.213.10.200` to `4.213.10.203`) |
-
-<Note>
-
-Allowlist all of them, because webhooks may be sent from any one.
-
-</Note>
+Remove any other address you allowed for Linkrunner webhooks or postbacks. The same applies to [postbacks](/affiliate-partners/postbacks#allowlist-linkrunner-postback-ips).
 
 ## Webhook Events
 

@@ -10,7 +10,7 @@ keywords: "passkey, two-step verification, 2FA, two-factor, MFA, authenticator a
 
 Everything on this page is in **Settings → Sign-in & security** in the dashboard. Each setting is yours alone: turning on two-step verification or adding a passkey changes how you sign in, not how your teammates sign in.
 
-For how sign-in and invites work, see [Sign in and add teammates](/features/add-teammates). For company-wide sign-in through Okta, Microsoft Entra ID or Google Workspace, see [Set up single sign-on (SSO)](/features/single-sign-on).
+For how sign-in and invites work, see [Sign in and add teammates](/features/add-teammates). For company-wide sign-in through Okta, Microsoft Entra ID or Google Workspace, see [Set up single sign-on (SSO)](/features/single-sign-on). To use the dashboard in German, see [Dashboard language](/features/dashboard-language).
 
 ## Passkeys
 
