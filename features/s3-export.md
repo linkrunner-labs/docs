@@ -276,7 +276,7 @@ Open the **⋮** menu on a destination.
 
 <Frame>
 
-<img src="/images/s3-export/destinations-list.webp" alt="The Amazon S3 tab with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
+<img src="/images/s3-export/destinations-list.webp" alt="The Amazon S3 page with three buckets: one Active with its last and next delivery, one waiting for its first delivery, and one Paused" />
 
 </Frame>
 
